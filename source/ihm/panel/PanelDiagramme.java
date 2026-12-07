@@ -1,4 +1,4 @@
-package panel;
+package source.ihm.panel;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
