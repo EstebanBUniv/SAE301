@@ -1,5 +1,6 @@
 package source.ihm;
 
+import source.Controleur;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -11,7 +12,8 @@ import source.ihm.panel.*;
 
 public class FramePrincipale extends JFrame implements ActionListener
 {
-
+	private Controleur ctrl;
+	
 	private PanelDiagramme panelDiagramme;
 	private PanelInfos     panelInfos;
 	private PanelModif     panelModif;
@@ -52,9 +54,9 @@ public class FramePrincipale extends JFrame implements ActionListener
 	private JMenuItem itemManuelUtilisateur;
 	private JMenuItem itemManuelRaccourci;
 
-	public FramePrincipale()
+	public FramePrincipale(Controleur ctrl)
 	{
-
+		this.ctrl = ctrl;
 		this.setLayout(new BorderLayout());
 
 
@@ -70,7 +72,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 		/* Création des composants */
 		/*-------------------------*/
 
-		this.panelDiagramme = new PanelDiagramme();
+		this.panelDiagramme = new PanelDiagramme(ctrl.getClasse("test.xml"));
 		this.panelInfos     = new PanelInfos();
 		this.panelModif     = new PanelModif();
 		this.panelStyle     = new PanelStyle();
@@ -193,9 +195,5 @@ public class FramePrincipale extends JFrame implements ActionListener
 	public void actionPerformed(ActionEvent e)
 	{
 
-	}
-
-	public static void main(String[] args) {
-		new FramePrincipale();
 	}
 }
