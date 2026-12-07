@@ -46,16 +46,25 @@ public class PanelDiagramme extends JPanel implements ActionListener
 
 		for ( Classe c : this.tabClasse )
 		{
-			g2.drawRect( c.getPosX(), c.getPosY(), 250, 100 + 10 * c.getNbAttributs());
+			cpt = 0;
+			g2.drawRect( c.getPosX(), c.getPosY(), 250, 100 + 15 * (c.getNbAttributs() + c.getNbMethodes()));
 			g2.drawLine( c.getPosX(), c.getPosY() + 20,c.getPosX()+ 250, c.getPosY() + 20);
 			g2.drawString( c.getNom(), c.getPosX() + 10, c.getPosY() + 15 );
 			ArrayList<Attribut> tabAtribut = c.getAttributs();
 			for(Attribut a : tabAtribut)
 			{
-				g2.drawString( a.toString(), c.getPosX() + 20, c.getPosY() + 30 + cpt );
+				g2.drawString( a.toString(), c.getPosX() + 10, c.getPosY() + 30 + cpt );
 				cpt += 20;
 			}
-			cpt = 0;
+			cpt+= 20;
+			g2.drawLine( c.getPosX(), c.getPosY() + cpt,c.getPosX()+ 250, c.getPosY() + cpt);
+			
+			ArrayList<Methode> tabMethode = c.getMethodes();
+			for (Methode m : tabMethode)
+			{
+				g2.drawString( m.toString(), c.getPosX() + 10, c.getPosY() + 30 + cpt );
+				cpt += 20;
+			}
 		}
 	}
 
