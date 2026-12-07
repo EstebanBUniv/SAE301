@@ -21,16 +21,20 @@ public class Methode
 		this.arguments       = arguments;
 	}	
 		
-		public String              getNom()             { return this.nom;             }
-		public String              getAccessibilite()   { return this.accessibilite;   }
-		public boolean             getEstConstructeur() { return this.estConstructeur; }
-		public boolean             getEstStatique()     { return this.estStatique;     }
-		public boolean             getEstAbstraite()    { return this.estAbstraite;    }
-		public String              getTypeRenvoi()      { return this.typeRenvoi;      }
-		public ArrayList<Attribut> getArguments()       { return this.arguments;       }
-		
-		public String toString()
-		{
-			return "";
-		}
+	public String              getNom()             { return this.nom;             }
+	public String              getAccessibilite()   { return this.accessibilite;   }
+	public boolean             getEstConstructeur() { return this.estConstructeur; }
+	public boolean             getEstStatique()     { return this.estStatique;     }
+	public boolean             getEstAbstraite()    { return this.estAbstraite;    }
+	public String              getTypeRenvoi()      { return this.typeRenvoi;      }
+	public ArrayList<Attribut> getArguments()       { return this.arguments;       }
+	
+	public String toString()
+	{
+		return accessibilite + " "
+			 + (estStatique ? "static " : "")
+			 + (estAbstraite ? "abstract " : "")
+			 + (estConstructeur ? nom : typeRenvoi + " " + nom)
+			 + "(" + arguments + ")";
+	}
 }

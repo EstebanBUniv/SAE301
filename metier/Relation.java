@@ -22,6 +22,7 @@ public class Relation
 	
 	public String toString()
 	{
-		return "";
+		return classe1.getNom() + " (" + multipliciteCl1 + ") ---- "
+		     + classe2.getNom() + " (" + multipliciteCl2 + ")";
 	}
 }

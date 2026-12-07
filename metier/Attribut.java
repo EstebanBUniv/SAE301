@@ -8,7 +8,7 @@ public class Attribut
 	private boolean constante;
 	
 	
-	/* ATTRIBUTS  */
+	/* METHODES  */
 	public Attribut( String nom, String accessibilite, String type, boolean statique, boolean constante)
 	{
 		this.nom           = nom;
@@ -23,7 +23,10 @@ public class Attribut
 	public String getType()          { return this.type;          }
 	
 	public String toString()
-	{	
-		return "";
+	{
+		return accessibilite + " " 
+		     + (statique ? "static " : "")
+		     + (constante ? "final " : "")
+		     + type + " " + nom;
 	}
 }
