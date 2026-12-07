@@ -18,7 +18,7 @@ public class PanelDiagramme extends JPanel implements ActionListener
 		/*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
-
+//Test
 
 		/*-------------------------*/
 		/* Ajout des composants    */
