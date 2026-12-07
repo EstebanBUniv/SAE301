@@ -3,26 +3,42 @@ import java.util.*;
 public class Relation
 {
 	/* ATTRIBUTS */
-	private Classe classe1, classe2;
-	private String multipliciteCl1, multipliciteCl2;
+	private Classe classeMere, classeFille;
+	private String multipliciteClMere, multipliciteClFille;
 	
 	/* METHODES  */
-	public Relation( Classe classe1, Classe classe2, String multipliciteCl1, String multipliciteCl2 )
+	public Relation( Classe classeMere, Classe classeFille, String multipliciteClMere, String multipliciteClFille )
 	{
-		this.classe1         = classe1;
-		this.classe2         = classe2;
-		this.multipliciteCl1 = multipliciteCl1;
-		this.multipliciteCl2 = multipliciteCl2;
+		this.classeMere          = classeMere;
+		this.classeFille         = classeFille;
+		this.multipliciteClMere  = multipliciteClMere;
+		this.multipliciteClFille = multipliciteClFille;
 	}
 	
-	public Classe getClasse1         () { return this.classe1;         }
-	public Classe getClasse2         () { return this.classe2;         }
-	public String getMultipliciteCl1 () { return this.multipliciteCl1; }
-	public String getMultipliciteCl2 () { return this.multipliciteCl2; }
+	public Classe getClasseMere()           { return this.classeMere;          }
+	public Classe getClasseFille()          { return this.classeFille;         }
+	public String getMultipliciteClMere()   { return this.multipliciteClMere;  }
+	public String getMultipliciteClFille()  { return this.multipliciteClFille; }
+	
+	public String getSens() // renvoie une chaine vide si le sens n'est pas valide ( si la realtion n'est pas valide )
+	{
+		String sRet = "";
+		
+		if ( this.classeFille.getHerite() == null || this.classeFille.getImplemente() == null )
+		{
+			return sRet;
+		}
+		
+		sRet += this.classeFille.getNom() + " -> " + this.classeMere.getNom();
+		
+		sRet += "\n";
+		
+		return sRet;
+	}
 	
 	public String toString()
 	{
-		return classe1.getNom() + " (" + multipliciteCl1 + ") ---- "
-		     + classe2.getNom() + " (" + multipliciteCl2 + ")";
+		return classeMere.getNom() + " (" + multipliciteClMere + ") ---- "
+		     + classeFille.getNom() + " (" + multipliciteClFille + ")";
 	}
 }

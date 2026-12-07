@@ -33,6 +33,8 @@ public class Classe
 	public ArrayList<Attribut> getAttributs()     { return this.attributs;     }
 	public ArrayList<Methode>  getMethodes()      { return this.methodes;      }
 	public String              getType()          { return this.type;          }
+	public Classe              getHerite()        { return this.herite;        }
+	public ArrayList<Classe>   getImplemente()    { return this.implemente;   }
 	public boolean             getStereotype()    { return this.stereotype;    }
 	public int                 getPosX()          { return this.coordX;        }
 	public int                 getPosY()          { return this.coordY;        }
