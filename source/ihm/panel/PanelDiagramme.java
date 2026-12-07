@@ -5,16 +5,18 @@ import source.metier.classe.*;
 import java.util.*;
 
 import javax.swing.*;
-import java.awt.event.ActionListener;
+
 import java.io.File;
-import java.awt.event.ActionEvent;
+import java.awt.event.*;
 import java.awt.*;
 
 
-public class PanelDiagramme extends JPanel implements ActionListener
+public class PanelDiagramme extends JPanel
 {
 	private Controleur ctrl;
 	private ArrayList<Classe> tabClasse;
+	private HashMap<Classe, Rectangle> rectangles;
+	private Classe classeSelectionnee;
 
 	private int zoom = 100;
 
@@ -22,7 +24,9 @@ public class PanelDiagramme extends JPanel implements ActionListener
 	{
 		this.ctrl = ctrl;
 
-		this.tabClasse = tabClasse;
+		this.tabClasse = new ArrayList<Classe>();
+		this.rectangles = new HashMap<Classe, Rectangle>();
+		this.addMouseListener(new GereSouris());
 		this.setBackground( Color.WHITE );
 		this.setPreferredSize( new Dimension( 1500, 1000 ) );
 
@@ -46,41 +50,76 @@ public class PanelDiagramme extends JPanel implements ActionListener
 	protected void paintComponent( Graphics g )
 	{
 		super.paintComponent( g );
+<<<<<<< HEAD
 		Graphics2D g2 = (Graphics2D) g.create();
 		g2.scale(this.zoom / 100.0, this.zoom / 100.0);
 		int cpt = 0;
 
 		if (this.tabClasse != null)
+=======
+		Graphics2D  g2 = (Graphics2D) g;
+		FontMetrics fm = g2.getFontMetrics();
+		
+		for ( Classe c : this.tabClasse )
+>>>>>>> cdfa96e0255f0a667b34ffe51a2c3049ff965edb
 		{
-			for ( Classe c : this.tabClasse )
-			{
-				cpt = 0;
-				g2.drawRect( c.getPosX(), c.getPosY(), 250, 100 + 15 * (c.getNbAttributs() + c.getNbMethodes()));
-				g2.drawLine( c.getPosX(), c.getPosY() + 20,c.getPosX()+ 250, c.getPosY() + 20);
-				g2.drawString( c.getNom(), c.getPosX() + 10, c.getPosY() + 15 );
-				ArrayList<Attribut> tabAtribut = c.getAttributs();
-				for(Attribut a : tabAtribut)
-				{
-					g2.drawString( a.toString(), c.getPosX() + 10, c.getPosY() + 30 + cpt );
-					cpt += 20;
-				}
-				cpt+= 20;
-				g2.drawLine( c.getPosX(), c.getPosY() + cpt,c.getPosX()+ 250, c.getPosY() + cpt);
+			int x = c.getPosX();
+			int y = c.getPosY();
 
-				ArrayList<Methode> tabMethode = c.getMethodes();
-				for (Methode m : tabMethode)
-				{
-					g2.drawString( m.toString(), c.getPosX() + 10, c.getPosY() + 30 + cpt );
-					cpt += 20;
-				}
+			int largeur = fm.stringWidth( c.getNom() );
+			for ( Attribut a : c.getAttributs() ) largeur = Math.max( largeur, fm.stringWidth( a.toString() ) );
+			for ( Methode  m : c.getMethodes()  ) largeur = Math.max( largeur, fm.stringWidth( m.toString() ) );
+			largeur += 20;
+
+			y += 15;
+			g2.drawString( c.getNom(), x + 10, y );
+			y += 5;
+			g2.drawLine( x, y, x + largeur, y );
+
+			y += 15;
+			for ( Attribut a : c.getAttributs() )
+			{
+				g2.drawString( a.toString(), x + 10, y );
+				y += 20;
 			}
+			y -= 10;
+			g2.drawLine( x, y, x + largeur, y );
+
+			y += 15;
+			for ( Methode m : c.getMethodes() )
+			{
+				g2.drawString( m.toString(), x + 10, y );
+				y += 20;
+			}
+			y -= 10;
+
+			Rectangle r = new Rectangle( c.getPosX(), c.getPosY(), largeur, y - c.getPosY() );
+			this.rectangles.put( c, r );
+
+			if ( c == this.classeSelectionnee ) g2.setColor( Color.BLUE );
+			g2.drawRect( r.x, r.y, r.width, r.height );
+			g2.setColor( Color.BLACK );
 		}
 	}
 
-	public void actionPerformed( ActionEvent e )
+	private class GereSouris extends MouseAdapter
 	{
+		public void mousePressed( MouseEvent e )
+		{
+			classeSelectionnee = null;
 
+			for ( Classe c : tabClasse )
+			{
+				Rectangle r = rectangles.get( c );
+				if ( r != null && r.contains( e.getPoint() ) )
+					classeSelectionnee = c;
+			}
+
+			repaint();
+		}
 	}
+	
+	public Classe getClasseSelectionnee() { return this.classeSelectionnee; }
 
 	public void setFile(String nom)
 	{
