@@ -1,12 +1,13 @@
 import java.awt.BorderLayout;
-import java.security.PrivateKey;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
 import panel.*;
 
 
-public class FramePrincipale extends JFrame
+public class FramePrincipale extends JFrame implements ActionListener
 {
 
 	private PanelDiagramme panelDiagramme;
@@ -153,7 +154,43 @@ public class FramePrincipale extends JFrame
 		this.add(this.panelStyle    , BorderLayout.NORTH );
 		this.add(this.panelXML      , BorderLayout.WEST  );
 
+		/*---------------------------*/
+		/* Activation des composants */
+		/*---------------------------*/
+
+		this.itemOuvrir.addActionListener(this);
+		this.itemEnregistrer.addActionListener(this);
+		this.itemEnregistrerSous.addActionListener(this);
+
+		this.itemExporterPDF.addActionListener(this);
+		this.itemExporterXML.addActionListener(this);
+
+		this.itemCentrer.addActionListener(this);
+		this.itemZoomPlus.addActionListener(this);
+		this.itemZoomMoins.addActionListener(this);
+		this.itemDeplacer.addActionListener(this);
+		this.itemRechercher.addActionListener(this);
+		this.itemVueXML.addActionListener(this);
+
+		this.itemRemplacer.addActionListener(this);
+		this.itemDeplacerObjet.addActionListener(this);
+		this.itemSelectionner.addActionListener(this);
+		this.itemCreer.addActionListener(this);
+		this.itemSupprimer.addActionListener(this);
+		this.itemModifier.addActionListener(this);
+		this.itemCopier.addActionListener(this);
+		this.itemColler.addActionListener(this);
+		this.itemCouper.addActionListener(this);
+
+		this.itemManuelUtilisateur.addActionListener(this);
+		this.itemManuelRaccourci.addActionListener(this);
+
 		this.setVisible(true);
+	}
+
+	public void actionPerformed(ActionEvent e)
+	{
+
 	}
 
 	public static void main(String[] args) {
