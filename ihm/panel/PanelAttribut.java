@@ -2,6 +2,7 @@ package panel;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 
 public class PanelAttribut extends JPanel implements ActionListener
@@ -12,8 +13,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JTextField txtTypeAttribut;
 	private JTextField txtPorteeAttribut;
 
-    public PanelAttribut() 
+    public PanelAttribut()
     {
+    	this.setLayout(new GridLayout(0, 2, 5, 5));
+
         /*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
@@ -50,30 +53,30 @@ public class PanelAttribut extends JPanel implements ActionListener
 
     public void actionPerformed( ActionEvent e )
     {
-        if (e.getSource() == this.txtVisibilite) 
+        if (e.getSource() == this.txtVisibilite)
         {
             System.out.println("Visibilité : " + this.txtVisibilite.getText());
 
-        } 
-        else if (e.getSource() == this.txtNomAttribut) 
+        }
+        else if (e.getSource() == this.txtNomAttribut)
         {
             System.out.println("Nom de l'attribut : " + this.txtNomAttribut.getText());
 
-        } 
-        else if (e.getSource() == this.txtNomModifAttribut) 
+        }
+        else if (e.getSource() == this.txtNomModifAttribut)
         {
             System.out.println("Nom modifié de l'attribut : " + this.txtNomModifAttribut.getText());
 
-        } 
-        else if (e.getSource() == this.txtTypeAttribut) 
+        }
+        else if (e.getSource() == this.txtTypeAttribut)
         {
             System.out.println("Type de l'attribut : " + this.txtTypeAttribut.getText());
 
-        } 
-        else if (e.getSource() == this.txtPorteeAttribut) 
+        }
+        else if (e.getSource() == this.txtPorteeAttribut)
         {
             System.out.println("Portée de l'attribut : " + this.txtPorteeAttribut.getText());
         }
     }
-    
+
 }

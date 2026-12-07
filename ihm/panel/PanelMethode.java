@@ -2,6 +2,7 @@ package panel;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 
 public class PanelMethode extends JPanel implements ActionListener
@@ -14,8 +15,10 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JTextField txtTypeParametre;
 
 
-    public PanelMethode() 
+    public PanelMethode()
     {
+    	this.setLayout(new GridLayout(0, 2, 5, 5));
+
         /*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
@@ -58,35 +61,35 @@ public class PanelMethode extends JPanel implements ActionListener
 
     public void actionPerformed( ActionEvent e )
     {
-        if (e.getSource() == this.txtNomMethode) 
+        if (e.getSource() == this.txtNomMethode)
         {
             System.out.println("Nom de la méthode : " + this.txtNomMethode.getText());
 
-        } 
-        else if (e.getSource() == this.txtVisibiliteMethode) 
+        }
+        else if (e.getSource() == this.txtVisibiliteMethode)
         {
             System.out.println("Visibilité de la méthode : " + this.txtVisibiliteMethode.getText());
 
-        } 
-        else if (e.getSource() == this.txtNomModifMethode) 
+        }
+        else if (e.getSource() == this.txtNomModifMethode)
         {
             System.out.println("Nom modifié de la méthode : " + this.txtNomModifMethode.getText());
 
-        } 
-        else if (e.getSource() == this.txtNomParametre) 
+        }
+        else if (e.getSource() == this.txtNomParametre)
         {
             System.out.println("Nom du paramètre : " + this.txtNomParametre.getText());
 
-        } 
-        else if (e.getSource() == this.txtNomModifParametre) 
+        }
+        else if (e.getSource() == this.txtNomModifParametre)
         {
             System.out.println("Nom modifié du paramètre : " + this.txtNomModifParametre.getText());
 
-        } 
-        else if (e.getSource() == this.txtTypeParametre) 
+        }
+        else if (e.getSource() == this.txtTypeParametre)
         {
             System.out.println("Type du paramètre : " + this.txtTypeParametre.getText());
         }
     }
-    
+
 }

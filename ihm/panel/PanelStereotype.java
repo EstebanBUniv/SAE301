@@ -6,7 +6,7 @@ import java.awt.event.ActionEvent;
 
 public class PanelStereotype extends JPanel implements ActionListener
 {
-    public PanelStereotype() 
+    public PanelStereotype()
     {
         /*-------------------------*/
 		/* Création des composants */
@@ -23,5 +23,5 @@ public class PanelStereotype extends JPanel implements ActionListener
     {
 
     }
-    
+
 }

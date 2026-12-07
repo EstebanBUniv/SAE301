@@ -16,7 +16,7 @@ public class PanelModif extends JPanel implements ActionListener
 	public PanelModif()
 	{
 
-		this.setLayout(new GridLayout(1, 4));
+		this.setLayout(new GridLayout(4, 1));
 
 
 		/*-------------------------*/
