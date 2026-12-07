@@ -15,7 +15,7 @@ public class FramePrincipale extends JFrame
 
 
 		this.setTitle("Générateur de diagrammes de classes UML");
-		this.setSize(750, 750);
+		this.setSize(1250, 750);
 
 
 		this.setLocationRelativeTo(null);
