@@ -1,5 +1,4 @@
-// Frame principale
-
+package panel;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -23,6 +22,7 @@ public class PanelStyle extends JPanel implements ActionListener
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
+
 
         this.setVisible(true);
 	}

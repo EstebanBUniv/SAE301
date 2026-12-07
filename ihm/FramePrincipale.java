@@ -4,9 +4,13 @@
 import java.awt.BorderLayout;
 import javax.swing.*;
 
+import panel.PanelDiagramme;
+
 
 public class FramePrincipale extends JFrame
 {
+
+	private PanelDiagramme panelDiagramme;
 
 	public FramePrincipale()
 	{
@@ -26,12 +30,13 @@ public class FramePrincipale extends JFrame
 		/* Création des composants */
 		/*-------------------------*/
 
-		
+		this.panelDiagramme = new PanelDiagramme();
 
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
+		this.add(this.panelDiagramme);
 
 		this.setVisible(true);
 	}

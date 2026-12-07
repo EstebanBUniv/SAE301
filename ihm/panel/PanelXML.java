@@ -1,5 +1,4 @@
-// Frame principale
-
+package panel;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
