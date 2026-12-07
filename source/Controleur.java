@@ -1,7 +1,8 @@
 package source;
 
-import source.metier.*;
+import source.metier.classe*;
 import source.ihm.*;
+import source.ihm;
 
 public class Controleur
 {
