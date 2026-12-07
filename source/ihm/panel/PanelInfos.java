@@ -4,15 +4,18 @@ import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import source.ihm.FramePrincipale;
+
 import java.awt.event.ActionListener;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 
 
 public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 {
+
+	private FramePrincipale frame;
 
 	private JPanel panelInformations;
 
@@ -35,9 +38,11 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 	private JLabel labelZoom;
 
 
-	public PanelInfos()
+	public PanelInfos(FramePrincipale frame)
 	{
 		this.setLayout(new BorderLayout());
+
+		this.frame = frame;
 
 		/*-------------------------*/
 		/* Création des composants */
@@ -117,6 +122,11 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 		this.txtCoordY.setText( String.format("%d", y) );
 	}
 
+	public void modifierZoom(int delta)
+	{
+		this.sliderZoom.setValue(this.sliderZoom.getValue() + delta);
+	}
+
 	public void actionPerformed( ActionEvent e )
 	{
 		if (e.getSource() == this.btnMoins)
@@ -136,6 +146,7 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 		{
 			int zoom = this.sliderZoom.getValue();
 			this.labelZoom.setText(zoom + "%");
+			this.frame.setZoom(zoom);
 		}
 
 	}

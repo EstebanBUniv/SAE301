@@ -19,6 +19,7 @@ public class PanelDiagramme extends JPanel
 	private Classe classeSelectionnee;
 	private int decalageX, decalageY;
 
+	private int zoom = 100;
 
 	public PanelDiagramme(Controleur ctrl)
 	{
@@ -53,17 +54,27 @@ public class PanelDiagramme extends JPanel
 	protected void paintComponent( Graphics g )
 	{
 		super.paintComponent( g );
-		Graphics2D  g2 = (Graphics2D) g;
+
+		if ( this.tabClasse == null ) return;
+
+		Graphics2D g2 = (Graphics2D) g.create();
+		g2.scale( this.zoom / 100.0, this.zoom / 100.0 );
+
 		FontMetrics fm = g2.getFontMetrics();
-		
+
+		this.rectangles.clear();
+
 		for ( Classe c : this.tabClasse )
 		{
 			int x = c.getPosX();
 			int y = c.getPosY();
 
 			int largeur = fm.stringWidth( c.getNom() );
+
 			for ( Attribut a : c.getAttributs() ) largeur = Math.max( largeur, fm.stringWidth( a.toString() ) );
-			for ( Methode  m : c.getMethodes()  ) largeur = Math.max( largeur, fm.stringWidth( m.toString() ) );
+
+			for ( Methode m : c.getMethodes() ) largeur = Math.max( largeur, fm.stringWidth( m.toString() ) );
+
 			largeur += 20;
 
 			y += 15;
@@ -77,6 +88,7 @@ public class PanelDiagramme extends JPanel
 				g2.drawString( a.toString(), x + 10, y );
 				y += 20;
 			}
+
 			y -= 10;
 			g2.drawLine( x, y, x + largeur, y );
 
@@ -86,15 +98,19 @@ public class PanelDiagramme extends JPanel
 				g2.drawString( m.toString(), x + 10, y );
 				y += 20;
 			}
+
 			y -= 10;
 
-			Rectangle r = new Rectangle( c.getPosX(), c.getPosY(), largeur, y - c.getPosY() );
+			Rectangle r = new Rectangle( x, c.getPosY(), largeur, y - c.getPosY() );
 			this.rectangles.put( c, r );
 
 			if ( c == this.classeSelectionnee ) g2.setColor( Color.BLUE );
+
 			g2.drawRect( r.x, r.y, r.width, r.height );
 			g2.setColor( Color.BLACK );
 		}
+
+		g2.dispose();
 	}
 
 	private class GereSouris extends MouseAdapter
@@ -103,35 +119,46 @@ public class PanelDiagramme extends JPanel
 		{
 			classeSelectionnee = null;
 
+			double facteur = zoom / 100.0;
+			double x = e.getX() / facteur;
+			double y = e.getY() / facteur;
+
 			for ( Classe c : tabClasse )
 			{
 				Rectangle r = rectangles.get( c );
-				if ( r != null && r.contains( e.getPoint() ) )
+				if ( r != null && r.contains( x, y ) )
 				{
 					classeSelectionnee = c;
-					decalageX = e.getX() - c.getPosX();
-					decalageY = e.getY() - c.getPosY();
+					decalageX = (int) x - c.getPosX();
+					decalageY = (int) y - c.getPosY();
 				}
 			}
 
 			repaint();
 		}
-		
+
 		public void mouseDragged( MouseEvent e )
 		{
 			if ( classeSelectionnee == null ) return;
 
-			classeSelectionnee.setPosX( e.getX() - decalageX );
-			classeSelectionnee.setPosY( e.getY() - decalageY );
+			double facteur = zoom / 100.0;
+			classeSelectionnee.setPosX( (int) Math.round( e.getX() / facteur - decalageX ) );
+			classeSelectionnee.setPosY( (int) Math.round( e.getY() / facteur - decalageY ) );
 			repaint();
 		}
 	}
-	
+
 	public Classe getClasseSelectionnee() { return this.classeSelectionnee; }
 
 	public void setFile(String nom)
 	{
 		this.tabClasse = this.ctrl.getClasse(nom);
 		this.repaint();
+	}
+
+	public void setZoom(int zoom)
+	{
+		this.zoom = zoom;
+		repaint();
 	}
 }
