@@ -29,12 +29,30 @@ public class Methode
 	public String              getTypeRenvoi()      { return this.typeRenvoi;      }
 	public ArrayList<Attribut> getArguments()       { return this.arguments;       }
 	
+	
+	public void setNom            ( String nom )                    { this.nom             = nom;             }
+	public void setAccessibilite  ( String accessibilite )          { this.accessibilite   = accessibilite;   }
+	public void setEstConstructeur( boolean estConstructeur )       { this.estConstructeur = estConstructeur; }
+	public void setEstStatique    ( boolean estStatique )           { this.estStatique     = estStatique;     }
+	public void setEstAbstraite   ( boolean estAbstraite )          { this.estAbstraite    = estAbstraite;    }
+	public void setTypeRenvoi     ( String typeRenvoi )             { this.typeRenvoi      = typeRenvoi;      }
+	public void setArguments      ( ArrayList<Attribut> arguments ) { this.arguments       = arguments;       }
+
 	public String toString()
 	{
+		String sArgs = "";
+
+		if ( arguments != null )
+			for ( int cpt = 0; cpt < arguments.size(); cpt++ )
+			{
+				if ( cpt > 0 ) sArgs += ", ";
+				sArgs += arguments.get(cpt).getType() + " " + arguments.get(cpt).getNom();
+			}
+
 		return accessibilite + " "
-			 + (estStatique ? "static " : "")
-			 + (estAbstraite ? "abstract " : "")
-			 + (estConstructeur ? nom : typeRenvoi + " " + nom)
-			 + "(" + arguments + ")";
+			 + (estStatique     ? "static "   : "")
+			 + (estAbstraite    ? "abstract " : "")
+			 + (estConstructeur ? ""          : typeRenvoi + " ")
+			 + nom + "(" + sArgs + ")";
 	}
 }

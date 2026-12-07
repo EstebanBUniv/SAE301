@@ -22,18 +22,30 @@ public class Attribut
 		this.multiplicite  = multiplicite;
 	}
 	
-	public String getNom()           { return this.nom;           }
-	public String getAccessibilite() { return this.accessibilite; }
-	public String getType()          { return this.type;          }
-	public boolean getEstStatique()  { return this.estStatique;   }
-	public boolean getEstConstant()  { return this.estConstant;   }
-	public String getMultiplicite()  { return this.multiplicite;  }
+	public String  getNom()           { return this.nom;           }
+	public String  getAccessibilite() { return this.accessibilite; }
+	public String  getType()          { return this.type;          }
+	public boolean getEstStatique()   { return this.estStatique;   }
+	public boolean getEstConstant()   { return this.estConstant;   }
+	public String  getMultiplicite()  { return this.multiplicite;  }
+	
+	public void  setNom(String nom)                     { this.nom           = nom            }
+	public void  setAccessibilite(String accessibilite) { this.accessibilite = accessibilite; }
+	public void  setType(String type)                   { this.type          = type;          }
+	public void  setStatique(boolean statique)          { this.estStatique   = statique;      }
+	public void  setConstant(boolean constant)          { this.estConstant   = constant;      }
+	public void  setMultiplicite(String multiplicite)   { this.multiplicite  = multiplicite;  }
 	
 	public String toString()
 	{
-		return accessibilite + " " 
-		     + (estStatique ? "static " : "")
-		     + (estConstant ? "final " : "")
-		     + type + " " + nom;
+		String sRet = accessibilite + " "
+					+ (estStatique ? "static " : "")
+					+ (estConstant ? "final "  : "")
+					+ type + " " + nom;
+
+		if ( valeurInit   != null ) sRet += " = " + valeurInit;
+		if ( multiplicite != null ) sRet += " [" + multiplicite + "]";
+
+		return sRet;
 	}
 }
