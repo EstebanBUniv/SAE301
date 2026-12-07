@@ -1,3 +1,5 @@
+package source;
+
 import source.metier.*;
 import source.ihm.*;
 
