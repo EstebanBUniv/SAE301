@@ -6,3 +6,6 @@
 ./metier/classe/Attribut.java
 
 ./metier/lectureEcriture/Lecture.java
+
+./ihm/*.java
+./ihm/panel/*.java
