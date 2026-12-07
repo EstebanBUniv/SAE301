@@ -10,9 +10,11 @@ public class Classe
 	private String type;
 	private Classe herite;
 	private ArrayList<Classe> implemente;
+	private boolean stereotype;
+	private int coordX, coordY;
 	
 	/* METHODES  */
-	public Classe( String nom, String accessibilite, ArrayList<Attribut> attributs, ArrayList<Methode> methodes, String type, Classe herite, ArrayList<Classe> implemente )
+	public Classe( String nom, String accessibilite, ArrayList<Attribut> attributs, ArrayList<Methode> methodes, String type, Classe herite, ArrayList<Classe> implemente, boolean stereotype, int x, int y )
 	{
 		this.nom           = nom;
 		this.accessibilite = accessibilite;
@@ -21,6 +23,9 @@ public class Classe
 		this.type          = type;
 		this.herite        = herite;
 		this.implemente    = implemente;
+		this.stereotype    = stereotype;
+		this.coordX        = x;
+		this.coordY        = y;
 	}
 	
 	public String              getNom()           { return this.nom;           }
@@ -28,6 +33,9 @@ public class Classe
 	public ArrayList<Attribut> getAttributs()     { return this.attributs;     }
 	public ArrayList<Methode>  getMethodes()      { return this.methodes;      }
 	public String              getType()          { return this.type;          }
+	public boolean             getStereotype()    { return this.stereotype;    }
+	public int                 getPosX()          { return this.coordX;        }
+	public int                 getPosY()          { return this.coordY;        }
 	
 	public String toString()
 	{
