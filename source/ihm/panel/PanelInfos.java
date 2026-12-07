@@ -1,4 +1,4 @@
-package panel;
+package source.ihm.panel;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
@@ -7,10 +7,9 @@ import java.awt.Label;
 import java.awt.event.ActionEvent;
 
 
-public class PanelXML extends JPanel implements ActionListener
+public class PanelInfos extends JPanel implements ActionListener
 {
-
-	public PanelXML()
+	public PanelInfos()
 	{
 		this.setLayout(new BorderLayout());
 
@@ -25,11 +24,13 @@ public class PanelXML extends JPanel implements ActionListener
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-		this.add(new Label("PanelXML"));
+		this.add(new Label("PanelInfos"));
 
 		this.setVisible(true);
 	}
-    public void actionPerformed(ActionEvent e) {
-        // Code à exécuter lorsque l'événement se produit
-    }
+
+	public void actionPerformed( ActionEvent e )
+	{
+
+	}
 }
