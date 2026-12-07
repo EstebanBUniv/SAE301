@@ -74,7 +74,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 		/* Création des composants */
 		/*-------------------------*/
 
-		this.panelDiagramme = new PanelDiagramme(ctrl.getClasse("test.xml"));
+		this.panelDiagramme = new PanelDiagramme(this.ctrl);
 		this.panelInfos     = new PanelInfos();
 		this.panelModif     = new PanelModif();
 		this.panelStyle     = new PanelStyle();
@@ -208,7 +208,8 @@ public class FramePrincipale extends JFrame implements ActionListener
 
 				Path chemin = Path.of("").toAbsolutePath().relativize(fichier.toPath().toAbsolutePath());
 
-				System.out.println("Fichier sélectionné : ");
+				this.panelDiagramme.setFile(fichier.getName());
+				System.out.println(chemin.toString());
 			}
 		}
 	}

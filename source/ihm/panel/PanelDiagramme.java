@@ -6,17 +6,21 @@ import java.util.*;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.awt.event.ActionEvent;
 import java.awt.*;
 
 
 public class PanelDiagramme extends JPanel implements ActionListener
 {
+	private Controleur ctrl;
 	private ArrayList<Classe> tabClasse;
 
 
-	public PanelDiagramme(ArrayList<Classe> tabClasse)
+	public PanelDiagramme(Controleur ctrl)
 	{
+		this.ctrl = ctrl;
+
 		this.tabClasse = tabClasse;
 		this.setBackground( Color.WHITE );
 		this.setPreferredSize( new Dimension( 1500, 1000 ) );
@@ -44,26 +48,29 @@ public class PanelDiagramme extends JPanel implements ActionListener
 		Graphics2D g2 = (Graphics2D) g;
 		int cpt = 0;
 
-		for ( Classe c : this.tabClasse )
+		if (this.tabClasse != null)
 		{
-			cpt = 0;
-			g2.drawRect( c.getPosX(), c.getPosY(), 250, 100 + 15 * (c.getNbAttributs() + c.getNbMethodes()));
-			g2.drawLine( c.getPosX(), c.getPosY() + 20,c.getPosX()+ 250, c.getPosY() + 20);
-			g2.drawString( c.getNom(), c.getPosX() + 10, c.getPosY() + 15 );
-			ArrayList<Attribut> tabAtribut = c.getAttributs();
-			for(Attribut a : tabAtribut)
+			for ( Classe c : this.tabClasse )
 			{
-				g2.drawString( a.toString(), c.getPosX() + 10, c.getPosY() + 30 + cpt );
-				cpt += 20;
-			}
-			cpt+= 20;
-			g2.drawLine( c.getPosX(), c.getPosY() + cpt,c.getPosX()+ 250, c.getPosY() + cpt);
-			
-			ArrayList<Methode> tabMethode = c.getMethodes();
-			for (Methode m : tabMethode)
-			{
-				g2.drawString( m.toString(), c.getPosX() + 10, c.getPosY() + 30 + cpt );
-				cpt += 20;
+				cpt = 0;
+				g2.drawRect( c.getPosX(), c.getPosY(), 250, 100 + 15 * (c.getNbAttributs() + c.getNbMethodes()));
+				g2.drawLine( c.getPosX(), c.getPosY() + 20,c.getPosX()+ 250, c.getPosY() + 20);
+				g2.drawString( c.getNom(), c.getPosX() + 10, c.getPosY() + 15 );
+				ArrayList<Attribut> tabAtribut = c.getAttributs();
+				for(Attribut a : tabAtribut)
+				{
+					g2.drawString( a.toString(), c.getPosX() + 10, c.getPosY() + 30 + cpt );
+					cpt += 20;
+				}
+				cpt+= 20;
+				g2.drawLine( c.getPosX(), c.getPosY() + cpt,c.getPosX()+ 250, c.getPosY() + cpt);
+
+				ArrayList<Methode> tabMethode = c.getMethodes();
+				for (Methode m : tabMethode)
+				{
+					g2.drawString( m.toString(), c.getPosX() + 10, c.getPosY() + 30 + cpt );
+					cpt += 20;
+				}
 			}
 		}
 	}
@@ -71,5 +78,11 @@ public class PanelDiagramme extends JPanel implements ActionListener
 	public void actionPerformed( ActionEvent e )
 	{
 
+	}
+
+	public void setFile(String nom)
+	{
+		this.tabClasse = this.ctrl.getClasse(nom);
+		this.repaint();
 	}
 }
