@@ -26,6 +26,7 @@ public class FramePrincipale extends JFrame
 		/* Création des composants */
 		/*-------------------------*/
 
+		
 
 		/*-------------------------*/
 		/* Ajout des composants    */
