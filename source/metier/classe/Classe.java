@@ -30,16 +30,19 @@ public class Classe
 		this.coordY        = y;
 	}
 	
-	public String              getNom()           { return this.nom;           }
-	public String              getAccessibilite() { return this.accessibilite; }
-	public ArrayList<Attribut> getAttributs()     { return this.attributs;     }
-	public ArrayList<Methode>  getMethodes()      { return this.methodes;      }
-	public String              getType()          { return this.type;          }
-	public Classe              getHerite()        { return this.herite;        }
-	public ArrayList<Classe>   getImplemente()    { return this.implemente;   }
-	public boolean             getStereotype()    { return this.stereotype;    }
-	public int                 getPosX()          { return this.coordX;        }
-	public int                 getPosY()          { return this.coordY;        }
+	public String              getNom()           { return this.nom;              }  
+	public String              getAccessibilite() { return this.accessibilite;    }
+	public ArrayList<Attribut> getAttributs()     { return this.attributs;        }
+	public ArrayList<Methode>  getMethodes()      { return this.methodes;         }
+	public String              getType()          { return this.type;             }
+	public Classe              getHerite()        { return this.herite;           }
+	public ArrayList<Classe>   getImplemente()    { return this.implemente;       }
+	public boolean             getStereotype()    { return this.stereotype;       }
+	public int                 getPosX()          { return this.coordX;           }
+	public int                 getPosY()          { return this.coordY;           }
+	public int                 getNbAttributs()   { return this.attributs.size(); }
+	public int                 getNbMethodes()    { return this.methodes.size(); }
+	
 	
 	public void setNom(String nom)                          { this.nom = nom;                     }
 	public void setAccessibilite(String accessibilite)      { this.accessibilite = accessibilite; }
