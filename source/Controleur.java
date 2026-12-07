@@ -3,6 +3,8 @@ package source;
 import source.metier.classe.*;
 import source.ihm.*;
 import source.ihm.FramePrincipale;
+import source.metier.lectureEcriture.Lecture;
+import java.util.*;
 
 public class Controleur
 {
