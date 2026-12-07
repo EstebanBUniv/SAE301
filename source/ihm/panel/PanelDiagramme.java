@@ -5,6 +5,7 @@ import java.awt.event.ActionListener;
 import java.awt.BorderLayout;
 import java.awt.Label;
 import java.awt.event.ActionEvent;
+import java.awt.*;
 
 
 public class PanelDiagramme extends JPanel implements ActionListener
@@ -29,7 +30,10 @@ public class PanelDiagramme extends JPanel implements ActionListener
 
 		this.setVisible(true);
 		
-		protected void paintComponent( Graphics g )
+		
+	}
+	
+	protected void paintComponent( Graphics g )
 		{
 			super.paintComponent( g );
 			Graphics2D g2 = (Graphics2D) g;
@@ -38,7 +42,6 @@ public class PanelDiagramme extends JPanel implements ActionListener
 			g2.drawRect( 50, 50, 150, 100 );
 			g2.drawString( "Test", 60, 70 );
 		}
-	}
 
 	public void actionPerformed( ActionEvent e )
 	{

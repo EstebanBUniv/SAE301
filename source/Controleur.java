@@ -2,7 +2,7 @@ package source;
 
 import source.metier.classe.*;
 import source.ihm.*;
-import source.ihm;
+import source.ihm.FramePrincipale;
 
 public class Controleur
 {
