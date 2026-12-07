@@ -45,10 +45,10 @@ public class Attribut
 		
 		switch ( accessibilite )
 		{
-			case "private" -> sRet+="-";break;
-			case "public" -> sRet+="+";break;
-			case "protected" -> sRet+="#";break;
-			default -> sRet"-";break;
+			case "private" ->   { sRet+="-";break;}
+			case "public" ->    { sRet+="+";break;}
+			case "protected" -> { sRet+="#";break;}
+			default ->          { sRet+="-";break;}
 		}
 		
 		
