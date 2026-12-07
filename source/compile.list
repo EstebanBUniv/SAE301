@@ -1,11 +1,11 @@
-./Controleur.java
+./source/Controleur.java
 
-./metier/classe/Classe.java
-./metier/classe/Relation.java
-./metier/classe/Methode.java
-./metier/classe/Attribut.java
+./source/metier/classe/Classe.java
+./source/metier/classe/Relation.java
+./source/metier/classe/Methode.java
+./source/metier/classe/Attribut.java
 
-./metier/lectureEcriture/Lecture.java
+./source/metier/lectureEcriture/Lecture.java
 
-./ihm/*.java
-./ihm/panel/*.java
+./source/ihm/*.java
+./source/ihm/panel/*.java
