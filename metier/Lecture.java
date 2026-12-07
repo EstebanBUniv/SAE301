@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.*;
 import org.jdom2.*;
 import org.jdom2.input.*;
 import org.jdom2.input.sax.XMLReaders;
@@ -7,17 +8,90 @@ public class Lecture
 {
 	public static void main(String[] args)
 	{
+		String nomClasse;
+		String accessibiliteClasse;
+		String typeClasse;
+		Classe heriteClasse;
+		ArrayList<Classe>   implementeClasse = new ArrayList<Classe>();
+		boolean stereotype;
+		int coordX;
+		int coordY;
+		ArrayList<Attribut> argumentsClasse = new ArrayList<Attribut>();
+		
+		ArrayList<Classe> tabClasse = new ArrayList<Classe>();
+		
+		String              nomMethode;
+		String              accessibiliteMethode;
+		boolean             estConstructeurMethode;
+		boolean             estStatiqueMethode;
+		boolean             estAbstraiteMethode;
+		String              typeRenvoiMethode;
+		ArrayList<Attribut> argumentsMethode = new ArrayList<Attribut>();
+		
+		ArrayList<Methode>   tabMethode = new ArrayList<Methode>();
+		
 		try
 		{
+			
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
 			Document doc = builder.build(new File("test.xml"));
 			
 			Element racine = doc.getRootElement();
-			
-			for(Element classe : racine.getChildren("classe"))
+			for (Element classe : racine.getChildren("classe"))
 			{
-				System.out.println("Classe : " + classe.getAttributeValue("nom"));
+				nomClasse           = classe.getAttributeValue("nom");
+				accessibiliteClasse = classe.getAttributeValue("accessibilite");
+				typeClasse          = classe.getAttributeValue("type");
+				heriteClasse        = null;
+				stereotype          = typeBool(classe.getAttributeValue("stereotype"));
+				coordX              = Integer.parseInt(classe.getAttributeValue("x"));
+				coordY              = Integer.parseInt(classe.getAttributeValue("y"));
+				
+				argumentsClasse = creerAttribut(classe);
+				
+				for(Element methode : classe.getChildren("methode"))
+				{
+					
+					nomMethode              = methode.getAttributeValue("nom");
+					accessibiliteMethode    = methode.getAttributeValue("accessibilite");
+					estConstructeurMethode  = typeBool(methode.getAttributeValue("constructeur"));
+					estStatiqueMethode      = typeBool(methode.getAttributeValue("statique"));
+					estAbstraiteMethode     = typeBool(methode.getAttributeValue("abstraite"));
+					typeRenvoiMethode       = methode.getAttributeValue("typeRenvoi");
+					
+					argumentsMethode = creerAttribut(methode);
+					
+					tabMethode.add(new Methode(nomMethode, accessibiliteMethode, 
+					estConstructeurMethode, estStatiqueMethode,estAbstraiteMethode, typeRenvoiMethode, argumentsMethode));
+				}
+				
+				tabClasse.add(new Classe(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotype, coordX, coordY));
 			}
-		} catch(JDOMException e){}catch (IOException e) {}
+
+		} catch(JDOMException e){System.out.println("erreur de la JDOM");}catch (IOException e) {System.out.println("erreur");}
+		
+		for (Classe c : tabClasse)
+			System.out.println(c);
+	}
+	
+	private static boolean typeBool (String type)
+	{
+		return (type.equals("true") ? true : false);
+	}
+	
+	private static ArrayList<Attribut> creerAttribut(Element e)
+	{
+		ArrayList<Attribut> tabAtribut = new ArrayList<Attribut>();
+		for(Element attribut : e.getChildren("attribut"))
+				{
+					tabAtribut.add(new Attribut(attribut.getAttributeValue("nom"),
+					attribut.getAttributeValue("accessibilite"),
+					attribut.getAttributeValue("type"),
+					typeBool(attribut.getAttributeValue("statique")),
+					typeBool(attribut.getAttributeValue("constante")),
+					attribut.getAttributeValue("valeurDefaut"),
+					attribut.getAttributeValue("multiplicite")));
+				}
+			return tabAtribut;
 	}
 }

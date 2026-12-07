@@ -39,9 +39,32 @@ public class Classe
 	
 	public String toString()
 	{
-		return  type + accessibilite + " class " + nom
-		     + "\nAttributs : " + attributs
-		     + "\nMethodes : " + methodes;
+		String sRet = "===== " + accessibilite + " " + type + " " + nom;
+
+		if ( herite != null ) sRet += " extends " + herite.getNom();
+
+		if ( implemente != null && !implemente.isEmpty() )
+		{
+			sRet += " implements ";
+			for ( int cpt = 0; cpt < implemente.size(); cpt++ )
+			{
+				if ( cpt > 0 ) sRet += ", ";
+				sRet += implemente.get(cpt).getNom();
+			}
+		}
+
+		sRet += " =====\n";
+		sRet += "Position : (" + coordX + ", " + coordY + ")   Stéréotype : " + stereotype + "\n";
+
+		sRet += "Attributs :\n";
+		if ( attributs == null || attributs.isEmpty() ) sRet += "   aucun\n";
+		else for ( Attribut a : attributs ) sRet += "   " + a + "\n";
+
+		sRet += "Méthodes :\n";
+		if ( methodes == null || methodes.isEmpty() ) sRet += "   aucune\n";
+		else for ( Methode m : methodes ) sRet += "   " + m + "\n";
+
+		return sRet;
 	}
 	
 }

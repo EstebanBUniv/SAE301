@@ -4,61 +4,46 @@
     nom  CDATA  #REQUIRED>
 
 <!-- Classe / abstraite / interface / énumération -->
-<!ELEMENT classe (valeur*, attribut*, methode*)>
+<!ELEMENT classe (attribut*, methode*)>
 <!ATTLIST classe
     id                ID                                         #REQUIRED
     nom               CDATA                                      #REQUIRED
+    accessibilite (public|private|protected|package)             "private"
     type              (classe|abstraite|interface|enumeration)   "classe"
-    stereotype        CDATA                                      #IMPLIED
+    herite            IDREF                                      #IMPLIED
+    implemente        IDREF                                      #IMPLIED
+    stereotype        CDATA                                      "false"
     x                 CDATA                                      "0"
-    y                 CDATA                                      "0"
-    masque            (true|false)                               "false"
-    masquerAttributs  (true|false)                               "false"
-    masquerMethodes   (true|false)                               "false">
-
-<!-- Valeur d'énumération -->
-<!ELEMENT valeur EMPTY>
-<!ATTLIST valeur
-    nom  CDATA  #REQUIRED>
+    y                 CDATA                                      "0">
 
 <!-- Attribut -->
 <!ELEMENT attribut EMPTY>
 <!ATTLIST attribut
     nom           CDATA                                 #REQUIRED
+    accessibilite (public|private|protected|package)    "private"
     type          CDATA                                 #REQUIRED
-    visibilite    (public|private|protected|package)    "private"
     statique      (true|false)                          "false"
     constante     (true|false)                          "false"
-    multiplicite  CDATA                                 #IMPLIED
-    valeurDefaut  CDATA                                 #IMPLIED>
+    valeurDefaut  CDATA                                 #IMPLIED
+    multiplicite  CDATA                                 #IMPLIED>
 
 <!-- Méthode -->
-<!ELEMENT methode (parametre*)>
+<!ELEMENT methode (attribut*)>
 <!ATTLIST methode
     nom           CDATA                                 #REQUIRED
-    typeRetour    CDATA                                 "void"
-    visibilite    (public|private|protected|package)    "public"
+    accessibilite (public|private|protected|package)    "public"
+    constructeur  (true|false)                          "false"
     statique      (true|false)                          "false"
     abstraite     (true|false)                          "false"
-    constructeur  (true|false)                          "false">
+    typeRenvoi    CDATA                                 "void">
 
-<!-- Paramètre -->
-<!ELEMENT parametre EMPTY>
-<!ATTLIST parametre
-    nom   CDATA  #REQUIRED
-    type  CDATA  #REQUIRED>
 
 <!-- Relation -->
 <!ELEMENT relation EMPTY>
 <!ATTLIST relation
-    type                (heritage|implementation|association|agregation|composition|dependance)  #REQUIRED
-    source              IDREF                  #REQUIRED
-    cible               IDREF                  #REQUIRED
-    multipliciteSource  CDATA                  #IMPLIED
-    multipliciteCible   CDATA                  #IMPLIED
-    nom                 CDATA                  #IMPLIED
-    roleSource          CDATA                  #IMPLIED
-    roleCible           CDATA                  #IMPLIED
-    navigable           (source|cible|deux)    "deux">
+    classeMere          IDREF                  #REQUIRED
+    classeFille         IDREF                  #REQUIRED
+    multipliciteClMere  CDATA                  #IMPLIED
+    multipliciteClFille CDATA                  #IMPLIED>
 
 
