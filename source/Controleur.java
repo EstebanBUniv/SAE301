@@ -13,6 +13,11 @@ public class Controleur
 		this.frm = new FramePrincipale();
 	}
 	
+	public ArrayList<Classe> getClasse( String nomFichier )
+	{
+		return Lecture.lireXML(nomFichier);
+	}
+	
 	public static void main(String[] args)
 	{
 		new Controleur();

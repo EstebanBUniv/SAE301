@@ -9,7 +9,7 @@ import org.jdom2.input.sax.XMLReaders;
 
 public class Lecture
 {
-	public static void lireXML(String nomFichier)
+	public static ArrayList<Classe> lireXML(String nomFichier)
 	{
 		String              nomClasse;
 		String              accessibiliteClasse;
@@ -74,8 +74,7 @@ public class Lecture
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
 		
-		for (Classe c : tabClasse)
-			System.out.println(c);
+		return tabClasse;
 	}
 	
 	private static boolean typeBool (String type)
