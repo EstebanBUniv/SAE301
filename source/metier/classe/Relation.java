@@ -38,10 +38,10 @@ public class Relation
 		return sRet;
 	}
 	
-	public void setClasse1         (Classe classe1)         { this.classe1 = classe1;                 }
-	public void setClasse2         (Classe classe2)         { this.classe2 = classe2;                 }
-	public void setMultipliciteCl1 (String multipliciteCl1) { this.multipliciteCl1 = multipliciteCl1; }
-	public void setMultipliciteCl2 (String multipliciteCl2) { this.multipliciteCl2 = multipliciteCl2; }
+	public void setClasseMere          (Classe classeMere)          { this.classeMere = classeMere;                   }
+	public void setClasseFille         (Classe classeFille)         { this.classeFille = classeFille;                 }
+	public void setMultipliciteClMere  (String multipliciteClMere)  { this.multipliciteClMere = multipliciteClMere;   }
+	public void setMultipliciteClFille (String multipliciteClFille) { this.multipliciteClFille = multipliciteClFille; }
 	
 	public String toString()
 	{
