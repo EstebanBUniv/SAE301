@@ -75,7 +75,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 		/*-------------------------*/
 
 		this.panelDiagramme = new PanelDiagramme(this.ctrl);
-		this.panelInfos     = new PanelInfos();
+		this.panelInfos     = new PanelInfos(this);
 		this.panelModif     = new PanelModif();
 		this.panelStyle     = new PanelStyle();
 		this.panelXML       = new PanelXML();
@@ -212,5 +212,10 @@ public class FramePrincipale extends JFrame implements ActionListener
 				System.out.println(chemin.toString());
 			}
 		}
+	}
+
+	public void setZoom(int zoom)
+	{
+		this.panelDiagramme.setZoom(zoom);
 	}
 }

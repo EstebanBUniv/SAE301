@@ -16,6 +16,7 @@ public class PanelDiagramme extends JPanel implements ActionListener
 	private Controleur ctrl;
 	private ArrayList<Classe> tabClasse;
 
+	private int zoom = 100;
 
 	public PanelDiagramme(Controleur ctrl)
 	{
@@ -45,7 +46,8 @@ public class PanelDiagramme extends JPanel implements ActionListener
 	protected void paintComponent( Graphics g )
 	{
 		super.paintComponent( g );
-		Graphics2D g2 = (Graphics2D) g;
+		Graphics2D g2 = (Graphics2D) g.create();
+		g2.scale(this.zoom / 100.0, this.zoom / 100.0);
 		int cpt = 0;
 
 		if (this.tabClasse != null)
@@ -84,5 +86,11 @@ public class PanelDiagramme extends JPanel implements ActionListener
 	{
 		this.tabClasse = this.ctrl.getClasse(nom);
 		this.repaint();
+	}
+
+	public void setZoom(int zoom)
+	{
+		this.zoom = zoom;
+		repaint();
 	}
 }
