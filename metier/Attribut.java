@@ -31,9 +31,14 @@ public class Attribut
 	
 	public String toString()
 	{
-		return accessibilite + " " 
-		     + (estStatique ? "static " : "")
-		     + (estConstant ? "final " : "")
-		     + type + " " + nom;
+		String sRet = accessibilite + " "
+					+ (estStatique ? "static " : "")
+					+ (estConstant ? "final "  : "")
+					+ type + " " + nom;
+
+		if ( valeurInit   != null ) sRet += " = " + valeurInit;
+		if ( multiplicite != null ) sRet += " [" + multiplicite + "]";
+
+		return sRet;
 	}
 }

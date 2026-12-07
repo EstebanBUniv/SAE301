@@ -31,10 +31,19 @@ public class Methode
 	
 	public String toString()
 	{
+		String sArgs = "";
+
+		if ( arguments != null )
+			for ( int cpt = 0; cpt < arguments.size(); cpt++ )
+			{
+				if ( cpt > 0 ) sArgs += ", ";
+				sArgs += arguments.get(cpt).getType() + " " + arguments.get(cpt).getNom();
+			}
+
 		return accessibilite + " "
-			 + (estStatique ? "static " : "")
-			 + (estAbstraite ? "abstract " : "")
-			 + (estConstructeur ? nom : typeRenvoi + " " + nom)
-			 + "(" + arguments + ")";
+			 + (estStatique     ? "static "   : "")
+			 + (estAbstraite    ? "abstract " : "")
+			 + (estConstructeur ? ""          : typeRenvoi + " ")
+			 + nom + "(" + sArgs + ")";
 	}
 }

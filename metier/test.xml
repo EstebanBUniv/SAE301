@@ -1,36 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE diagramme SYSTEM "diagramme.dtd">
 
-<diagramme nom="Les Aventuriers du Rail">
+<diagramme nom="SAE301">
 
-    <classe id="couleur" nom="Couleur" type="enumeration" x="0" y="200">
-        <valeur nom="ROUGE"/>
-        <valeur nom="BLEU"/>
-        <valeur nom="VERT"/>
-    </classe>
+	<classe id="classe" nom="classe" type="classe" x="0" y="200">
+		<attribut nom="nom" type="String"/>
+		<attribut nom="accessibilite" type="String"/>
+		<attribut nom="attributs" type="Liste(Attribut)" multiplicite="0..*"/>
+		<attribut nom="methodes" type="Liste(Methode)" multiplicite="0..*"/>
+		<attribut nom="type" type="String"/>
+		<attribut nom="herite" type="Classe"/>
+		<attribut nom="implemente" type="Liste(Classe)" multiplicite="0..*"/>
+		<attribut nom="coordX" type="int"/>
+		<attribut nom="coordY" type="int"/>
+			<methode nom="getNom" typeRenvoi="String">
+				<attribut nom="nom" type="String"/>
+			</methode>
+			<methode nom="getNom" typeRenvoi="String">
+				<attribut nom="accessibilite" type="String"/>
+			</methode>
+	</classe>
+	
+	<classe id="methode" nom="methode" type="classe" x="200" y="300">
+		<attribut nom="nom" type="String"/>
+		<attribut nom="accessibilite" type="String"/>
+		<attribut nom="estConstructeur" type="boolean"/>
+		<attribut nom="estStatique" type="boolean"/>
+		<attribut nom="estAbstraite" type="boolean"/>
+		<attribut nom="typeRenvoi" type="String"/>
+		<attribut nom="arguments" type="Liste(Attribut)" multiplicite="0..*"/>
+			<methode nom="getNom" typeRenvoi="String">
+				<attribut nom="nom" type="String"/>
+			</methode>
+			<methode nom="getEstConstructeur" typeRenvoi="boolean"/>
+	</classe>
 
-    <classe id="joueur" nom="Joueur" x="0" y="0">
-        <attribut nom="nom" type="String"/>
-        <attribut nom="NB_WAGONS" type="int" statique="true"
-                  constante="true" valeurDefaut="45"/>
-        <methode nom="Joueur" constructeur="true">
-            <parametre nom="nom" type="String"/>
-        </methode>
-    </classe>
-
-    <classe id="carte" nom="Carte" type="abstraite" x="300" y="0">
-        <methode nom="afficher" abstraite="true"/>
-    </classe>
-
-    <classe id="carteWagon" nom="CarteWagon" x="300" y="200">
-        <attribut nom="couleur" type="Couleur"/>
-        <methode nom="afficher"/>
-    </classe>
-
-    <relation type="association" source="joueur" cible="carte"
-              multipliciteSource="1" multipliciteCible="*"
-              roleCible="main" navigable="cible"/>
-    <relation type="heritage" source="carteWagon" cible="carte"/>
+	<relation classeMere="classe" classeFille="methode"
+	          multipliciteClMere="0..*" multipliciteClFille="1"/>
 
 </diagramme>
 
