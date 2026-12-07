@@ -1,3 +1,6 @@
+package source.metier.lectureEcriture;
+
+import source.metier.classe.*;
 import java.io.*;
 import java.util.*;
 import org.jdom2.*;
@@ -34,7 +37,7 @@ public class Lecture
 		{
 			
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File(nomFichier));
+			Document   doc     = builder.build(new File("../xml/" + nomFichier));
 			
 			Element racine = doc.getRootElement();
 			for (Element classe : racine.getChildren("classe"))

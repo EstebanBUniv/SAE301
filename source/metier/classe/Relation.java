@@ -1,3 +1,5 @@
+package source.metier.classe;
+
 import java.util.*;
 
 public class Relation

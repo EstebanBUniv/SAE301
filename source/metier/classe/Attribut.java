@@ -1,3 +1,5 @@
+package source.metier.classe;
+
 public class Attribut
 {
 	/* ATTRIBUTS  */
@@ -29,7 +31,7 @@ public class Attribut
 	public boolean getEstConstant()   { return this.estConstant;   }
 	public String  getMultiplicite()  { return this.multiplicite;  }
 	
-	public void  setNom(String nom)                     { this.nom           = nom            }
+	public void  setNom(String nom)                     { this.nom           = nom;           }
 	public void  setAccessibilite(String accessibilite) { this.accessibilite = accessibilite; }
 	public void  setType(String type)                   { this.type          = type;          }
 	public void  setStatique(boolean statique)          { this.estStatique   = statique;      }
