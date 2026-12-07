@@ -1,7 +1,11 @@
 package panel;
 
-public class PanelAttribut {
-    public PanelAttribut() {
+import javax.swing.*;
+
+public class PanelAttribut extends JPanel
+{
+    public PanelAttribut() 
+    {
         
     }
     

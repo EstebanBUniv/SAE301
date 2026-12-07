@@ -1,7 +1,11 @@
 package panel;
 
-public class PanelStereotype {
-    public PanelStereotype() {
+import javax.swing.*;
+
+public class PanelStereotype extends JPanel 
+{
+    public PanelStereotype() 
+    {
         
     }
     

@@ -1,7 +1,11 @@
 package panel;
 
-public class PanelMethode {
-    public PanelMethode() {
+import javax.swing.*;
+
+public class PanelMethode extends JPanel
+{
+    public PanelMethode() 
+    {
         
     }
     
