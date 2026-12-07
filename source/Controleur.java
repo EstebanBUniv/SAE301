@@ -8,16 +8,52 @@ import java.util.*;
 
 public class Controleur
 {
-	FramePrincipale frm;
+	private FramePrincipale frm;
+	private ArrayList<Classe> tabClasse;
 	
 	public Controleur()
 	{
+		this.tabClasse = new ArrayList<Classe>();
 		this.frm = new FramePrincipale(this);
 	}
 	
-	public ArrayList<Classe> getClasse( String nomFichier )
+	// Méthodes pour récupérer les infos de Classe : 
+	
+	public int    getNbClasses ()               { return this.tabClasse.size();                    }
+	public String getNomClasse (int numClasse)  { return this.tabClasse.get(numClasse).getNom();   }
+	public int    getPosXClasse(int numClasse)  { return this.tabClasse.get(numClasse).getPosX();  }
+	public int    getPosYClasse(int numClasse)  { return this.tabClasse.get(numClasse).getPosY();  }
+
+	public ArrayList<String> getAttributs(int numClasse)
+	{
+		ArrayList<String> lst = new ArrayList<String>();
+		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
+			lst.add(a.toString());
+		return lst;
+	}
+
+	public ArrayList<String> getMethodes(int numClasse)
+	{
+		ArrayList<String> lst = new ArrayList<String>();
+		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
+			lst.add(m.toString());
+		return lst;
+	}
+	
+	public ArrayList<Classe> getClasse(String nomFichier)
 	{
 		return Lecture.lireXML(nomFichier);
+	}
+	
+	public void ouvrirFichier(String nomFichier)
+	{
+		this.tabClasse = Lecture.lireXML(nomFichier);
+	}
+
+	public void deplacerClasse(int i, int x, int y)
+	{
+		this.tabClasse.get(i).setPosX(x);
+		this.tabClasse.get(i).setPosY(y);
 	}
 	
 	public static void main(String[] args)

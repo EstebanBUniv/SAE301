@@ -74,7 +74,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 		/* Création des composants */
 		/*-------------------------*/
 
-		this.panelDiagramme = new PanelDiagramme(this.ctrl);
+		this.panelDiagramme = new PanelDiagramme(this.ctrl, this);
 		this.panelInfos     = new PanelInfos(this);
 		this.panelModif     = new PanelModif();
 		this.panelStyle     = new PanelStyle();
@@ -208,7 +208,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 
 				Path chemin = Path.of("").toAbsolutePath().relativize(fichier.toPath().toAbsolutePath());
 
-				this.panelDiagramme.setFile(fichier.getName());
+				this.ctrl.ouvrirFichier(fichier.getName());
 				System.out.println(chemin.toString());
 			}
 		}
@@ -216,6 +216,11 @@ public class FramePrincipale extends JFrame implements ActionListener
 			this.panelInfos.modifierZoom(25);
 		else if (e.getSource() == this.itemZoomMoins)
 			this.panelInfos.modifierZoom(-25);
+	}
+	
+	public void setInfoClasse(int indiceClasseSelectionne)
+	{
+		this.panelInfos.setCoord(this.ctrl.getPosXClasse(indiceClasseSelectionne), this.ctrl.getPosYClasse(indiceClasseSelectionne));
 	}
 
 	public void setZoom(int zoom)
