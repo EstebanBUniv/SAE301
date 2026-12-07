@@ -17,6 +17,7 @@ public class PanelDiagramme extends JPanel
 	private ArrayList<Classe> tabClasse;
 	private HashMap<Classe, Rectangle> rectangles;
 	private Classe classeSelectionnee;
+	private int decalageX, decalageY;
 
 
 	public PanelDiagramme(Controleur ctrl)
@@ -25,7 +26,10 @@ public class PanelDiagramme extends JPanel
 
 		this.tabClasse = new ArrayList<Classe>();
 		this.rectangles = new HashMap<Classe, Rectangle>();
-		this.addMouseListener(new GereSouris());
+		GereSouris gs = new GereSouris();
+		this.addMouseListener(gs);
+		this.addMouseListener      ( gs );
+		this.addMouseMotionListener( gs );
 		this.setBackground( Color.WHITE );
 		this.setPreferredSize( new Dimension( 1500, 1000 ) );
 
@@ -103,9 +107,22 @@ public class PanelDiagramme extends JPanel
 			{
 				Rectangle r = rectangles.get( c );
 				if ( r != null && r.contains( e.getPoint() ) )
+				{
 					classeSelectionnee = c;
+					decalageX = e.getX() - c.getPosX();
+					decalageY = e.getY() - c.getPosY();
+				}
 			}
 
+			repaint();
+		}
+		
+		public void mouseDragged( MouseEvent e )
+		{
+			if ( classeSelectionnee == null ) return;
+
+			classeSelectionnee.setPosX( e.getX() - decalageX );
+			classeSelectionnee.setPosY( e.getY() - decalageY );
 			repaint();
 		}
 	}
