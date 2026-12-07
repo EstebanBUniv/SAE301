@@ -212,6 +212,10 @@ public class FramePrincipale extends JFrame implements ActionListener
 				System.out.println(chemin.toString());
 			}
 		}
+		else if (e.getSource() == this.itemZoomPlus)
+			this.panelInfos.modifierZoom(25);
+		else if (e.getSource() == this.itemZoomMoins)
+			this.panelInfos.modifierZoom(-25);
 	}
 
 	public void setZoom(int zoom)

@@ -122,6 +122,11 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 		this.txtCoordY.setText( String.format("%d", y) );
 	}
 
+	public void modifierZoom(int delta)
+	{
+		this.sliderZoom.setValue(this.sliderZoom.getValue() + delta);
+	}
+
 	public void actionPerformed( ActionEvent e )
 	{
 		if (e.getSource() == this.btnMoins)
