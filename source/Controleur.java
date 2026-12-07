@@ -12,7 +12,7 @@ public class Controleur
 	
 	public Controleur()
 	{
-		this.frm = new FramePrincipale();
+		this.frm = new FramePrincipale(this);
 	}
 	
 	public ArrayList<Classe> getClasse( String nomFichier )

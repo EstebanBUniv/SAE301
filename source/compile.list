@@ -7,5 +7,13 @@
 
 ./source/metier/lectureEcriture/Lecture.java
 
-./source/ihm/*.java
-./source/ihm/panel/*.java
+./source/ihm/FramePrincipale.java
+./source/ihm/panel/PanelAttribut.java
+./source/ihm/panel/PanelClasse.java
+./source/ihm/panel/PanelDiagramme.java
+./source/ihm/panel/PanelInfos.java
+./source/ihm/panel/PanelMethode.java
+./source/ihm/panel/PanelModif.java
+./source/ihm/panel/PanelStereotype.java
+./source/ihm/panel/PanelStyle.java
+./source/ihm/panel/PanelXML.java

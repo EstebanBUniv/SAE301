@@ -37,7 +37,7 @@ public class Lecture
 		{
 			
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File("../xml/" + nomFichier));
+			Document   doc     = builder.build(new File("source/metier/xml/" + nomFichier));
 			
 			Element racine = doc.getRootElement();
 			for (Element classe : racine.getChildren("classe"))
