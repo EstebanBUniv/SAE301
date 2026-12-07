@@ -51,8 +51,16 @@ public class Methode
 				if ( cpt > 0 ) sArgs += ", ";
 				sArgs += arguments.get(cpt).getType() + " " + arguments.get(cpt).getNom();
 			}
-
-		return accessibilite + " "
+		String sRet="";
+		switch ( accessibilite )
+		{
+			case "private" ->   { sRet+="-";break;}
+			case "public" ->    { sRet+="+";break;}
+			case "protected" -> { sRet+="#";break;}
+			default ->          { sRet+="-";break;}
+		}
+		
+		return sRet + " "
 			 + (estStatique     ? "static "   : "")
 			 + (estAbstraite    ? "abstract " : "")
 			 + (estConstructeur ? ""          : typeRenvoi + " ")
