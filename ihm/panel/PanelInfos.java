@@ -2,6 +2,7 @@ package panel;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
+import java.awt.BorderLayout;
 import java.awt.Label;
 import java.awt.event.ActionEvent;
 
@@ -10,7 +11,7 @@ public class PanelInfos extends JPanel implements ActionListener
 {
 	public PanelInfos()
 	{
-
+		this.setLayout(new BorderLayout());
 
 
 

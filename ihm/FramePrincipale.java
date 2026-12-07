@@ -165,22 +165,22 @@ public class FramePrincipale extends JFrame implements ActionListener
 		this.itemExporterPDF.addActionListener(this);
 		this.itemExporterXML.addActionListener(this);
 
-		this.itemCentrer.addActionListener(this);
-		this.itemZoomPlus.addActionListener(this);
-		this.itemZoomMoins.addActionListener(this);
-		this.itemDeplacer.addActionListener(this);
+		this.itemCentrer   .addActionListener(this);
+		this.itemZoomPlus  .addActionListener(this);
+		this.itemZoomMoins .addActionListener(this);
+		this.itemDeplacer  .addActionListener(this);
 		this.itemRechercher.addActionListener(this);
-		this.itemVueXML.addActionListener(this);
+		this.itemVueXML    .addActionListener(this);
 
-		this.itemRemplacer.addActionListener(this);
+		this.itemRemplacer    .addActionListener(this);
 		this.itemDeplacerObjet.addActionListener(this);
-		this.itemSelectionner.addActionListener(this);
-		this.itemCreer.addActionListener(this);
-		this.itemSupprimer.addActionListener(this);
-		this.itemModifier.addActionListener(this);
-		this.itemCopier.addActionListener(this);
-		this.itemColler.addActionListener(this);
-		this.itemCouper.addActionListener(this);
+		this.itemSelectionner .addActionListener(this);
+		this.itemCreer        .addActionListener(this);
+		this.itemSupprimer    .addActionListener(this);
+		this.itemModifier     .addActionListener(this);
+		this.itemCopier       .addActionListener(this);
+		this.itemColler       .addActionListener(this);
+		this.itemCouper       .addActionListener(this);
 
 		this.itemManuelUtilisateur.addActionListener(this);
 		this.itemManuelRaccourci.addActionListener(this);

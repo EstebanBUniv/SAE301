@@ -2,6 +2,7 @@ package panel;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 
 public class PanelClasse extends JPanel implements ActionListener
@@ -11,8 +12,10 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JTextField txtInterfaces;
 	private JTextField txtMultiplicite;
 
-    public PanelClasse() 
+    public PanelClasse()
     {
+    	this.setLayout(new GridLayout(0, 2, 5, 5));
+
         /*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
@@ -47,22 +50,22 @@ public class PanelClasse extends JPanel implements ActionListener
 
     public void actionPerformed( ActionEvent e )
     {
-        if (e.getSource() == this.txtNomClasse) 
+        if (e.getSource() == this.txtNomClasse)
         {
             System.out.println("Nom de la classe : " + this.txtNomClasse.getText());
 
-        } 
-        else if (e.getSource() == this.txtClasseHeritee) 
+        }
+        else if (e.getSource() == this.txtClasseHeritee)
         {
             System.out.println("Classe héritée : " + this.txtClasseHeritee.getText());
 
-        } 
-        else if (e.getSource() == this.txtInterfaces) 
+        }
+        else if (e.getSource() == this.txtInterfaces)
         {
             System.out.println("Interfaces : " + this.txtInterfaces.getText());
 
-        } 
-        else if (e.getSource() == this.txtMultiplicite) 
+        }
+        else if (e.getSource() == this.txtMultiplicite)
         {
             System.out.println("Multiplicité : " + this.txtMultiplicite.getText());
         }
