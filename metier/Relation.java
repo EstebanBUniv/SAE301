@@ -20,6 +20,11 @@ public class Relation
 	public String getMultipliciteCl1 () { return this.multipliciteCl1; }
 	public String getMultipliciteCl2 () { return this.multipliciteCl2; }
 	
+	public void setClasse1         (Classe classe1)         { this.classe1 = classe1;                 }
+	public void setClasse2         (Classe classe2)         { this.classe2 = classe2;                 }
+	public void setMultipliciteCl1 (String multipliciteCl1) { this.multipliciteCl1 = multipliciteCl1; }
+	public void setMultipliciteCl2 (String multipliciteCl2) { this.multipliciteCl2 = multipliciteCl2; }
+	
 	public String toString()
 	{
 		return classe1.getNom() + " (" + multipliciteCl1 + ") ---- "

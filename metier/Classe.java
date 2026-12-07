@@ -37,6 +37,15 @@ public class Classe
 	public int                 getPosX()          { return this.coordX;        }
 	public int                 getPosY()          { return this.coordY;        }
 	
+	public void setNom(String nom)                          { this.nom = nom;                     }
+	public void setAccessibilite(String accessibilite)      { this.accessibilite = accessibilite; }
+	public void setAttributs(ArrayList<Attribut> attributs) { this.attributs = attributs;         }
+	public void setMethodes(ArrayList<Methode> methodes)    { this.methodes = methodes;           }
+	public void setType(String type)                        { this.type = type;                   }
+	public void setStereotype(boolean stereotype)           { this.stereotype = stereotype;       }
+	public void setPosX(int x)                              { this.coordX = x;                    }
+	public void setPosY(int y)                              { this.coordY = y;                    }
+	
 	public String toString()
 	{
 		String sRet = "===== " + accessibilite + " " + type + " " + nom;

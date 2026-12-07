@@ -6,19 +6,19 @@ import org.jdom2.input.sax.XMLReaders;
 
 public class Lecture
 {
-	public static void main(String[] args)
+	public static void lireXML(String nomFichier)
 	{
-		String nomClasse;
-		String accessibiliteClasse;
-		String typeClasse;
-		Classe heriteClasse;
+		String              nomClasse;
+		String              accessibiliteClasse;
+		String              typeClasse;
+		Classe              heriteClasse;
 		ArrayList<Classe>   implementeClasse = new ArrayList<Classe>();
-		boolean stereotype;
-		int coordX;
-		int coordY;
+		boolean             stereotype;
+		int                 coordX;
+		int                 coordY;
 		ArrayList<Attribut> argumentsClasse = new ArrayList<Attribut>();
 		
-		ArrayList<Classe> tabClasse = new ArrayList<Classe>();
+		ArrayList<Classe>   tabClasse = new ArrayList<Classe>();
 		
 		String              nomMethode;
 		String              accessibiliteMethode;
@@ -28,13 +28,13 @@ public class Lecture
 		String              typeRenvoiMethode;
 		ArrayList<Attribut> argumentsMethode = new ArrayList<Attribut>();
 		
-		ArrayList<Methode>   tabMethode = new ArrayList<Methode>();
+		ArrayList<Methode>  tabMethode = new ArrayList<Methode>();
 		
 		try
 		{
 			
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document doc = builder.build(new File("test.xml"));
+			Document   doc     = builder.build(new File(nomFichier));
 			
 			Element racine = doc.getRootElement();
 			for (Element classe : racine.getChildren("classe"))
@@ -68,7 +68,8 @@ public class Lecture
 				tabClasse.add(new Classe(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotype, coordX, coordY));
 			}
 
-		} catch(JDOMException e){System.out.println("erreur de la JDOM");}catch (IOException e) {System.out.println("erreur");}
+		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
+		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
 		
 		for (Classe c : tabClasse)
 			System.out.println(c);
