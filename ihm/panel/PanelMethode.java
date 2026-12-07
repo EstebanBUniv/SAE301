@@ -43,11 +43,50 @@ public class PanelMethode extends JPanel implements ActionListener
         this.add( this.txtNomModifParametre );
         this.add( new JLabel("Type du paramètre :"));
         this.add( this.txtTypeParametre );
+
+		/*---------------------------*/
+		/* Activation des composants */
+		/*---------------------------*/
+
+        this.txtNomMethode       .addActionListener(this);
+        this.txtVisibiliteMethode.addActionListener(this);
+        this.txtNomModifMethode  .addActionListener(this);
+        this.txtNomParametre     .addActionListener(this);
+        this.txtNomModifParametre.addActionListener(this);
+        this.txtTypeParametre    .addActionListener(this);
     }
 
     public void actionPerformed( ActionEvent e )
     {
+        if (e.getSource() == this.txtNomMethode) 
+        {
+            System.out.println("Nom de la méthode : " + this.txtNomMethode.getText());
 
+        } 
+        else if (e.getSource() == this.txtVisibiliteMethode) 
+        {
+            System.out.println("Visibilité de la méthode : " + this.txtVisibiliteMethode.getText());
+
+        } 
+        else if (e.getSource() == this.txtNomModifMethode) 
+        {
+            System.out.println("Nom modifié de la méthode : " + this.txtNomModifMethode.getText());
+
+        } 
+        else if (e.getSource() == this.txtNomParametre) 
+        {
+            System.out.println("Nom du paramètre : " + this.txtNomParametre.getText());
+
+        } 
+        else if (e.getSource() == this.txtNomModifParametre) 
+        {
+            System.out.println("Nom modifié du paramètre : " + this.txtNomModifParametre.getText());
+
+        } 
+        else if (e.getSource() == this.txtTypeParametre) 
+        {
+            System.out.println("Type du paramètre : " + this.txtTypeParametre.getText());
+        }
     }
     
 }
