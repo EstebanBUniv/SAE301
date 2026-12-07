@@ -1,7 +1,7 @@
 package source.ihm.panel;
 
 import source.Controleur;
-import source.metier.classe.*;
+import source.ihm.FramePrincipale;
 import java.util.*;
 
 import javax.swing.*;
@@ -14,25 +14,26 @@ import java.awt.*;
 public class PanelDiagramme extends JPanel
 {
 	private Controleur ctrl;
-	private ArrayList<Classe> tabClasse;
-	private HashMap<Classe, Rectangle> rectangles;
-	private Classe classeSelectionnee;
+	private ArrayList<Rectangle> rectangles;
+	private int indiceSelectionne;
 	private int decalageX, decalageY;
-
 	private int zoom = 100;
+	private FramePrincipale frameMere;
 
-	public PanelDiagramme(Controleur ctrl)
+	public PanelDiagramme(Controleur ctrl, FramePrincipale frameMere)
 	{
-		this.ctrl = ctrl;
+		this.ctrl              = ctrl;
+		this.frameMere         = frameMere;
+		this.rectangles        = new ArrayList<Rectangle>();
+		this.indiceSelectionne = -1;
+		this.zoom              = 100;
 
-		this.tabClasse = new ArrayList<Classe>();
-		this.rectangles = new HashMap<Classe, Rectangle>();
+		this.setBackground(Color.WHITE);
+		this.setPreferredSize(new Dimension(1500, 1000));
+
 		GereSouris gs = new GereSouris();
-		this.addMouseListener(gs);
-		this.addMouseListener      ( gs );
-		this.addMouseMotionListener( gs );
-		this.setBackground( Color.WHITE );
-		this.setPreferredSize( new Dimension( 1500, 1000 ) );
+		this.addMouseListener      (gs);
+		this.addMouseMotionListener(gs);
 
 
 		/*-------------------------*/
@@ -51,11 +52,9 @@ public class PanelDiagramme extends JPanel
 
 	}
 
-	protected void paintComponent( Graphics g )
+	protected void paintComponent(Graphics g)
 	{
-		super.paintComponent( g );
-
-		if ( this.tabClasse == null ) return;
+		super.paintComponent(g);
 
 		Graphics2D g2 = (Graphics2D) g.create();
 		g2.scale( this.zoom / 100.0, this.zoom / 100.0 );
@@ -64,50 +63,54 @@ public class PanelDiagramme extends JPanel
 
 		this.rectangles.clear();
 
-		for ( Classe c : this.tabClasse )
+		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
 		{
-			int x = c.getPosX();
-			int y = c.getPosY();
+			String            nom       = this.ctrl.getNomClasse(i);
+			ArrayList<String> attributs = this.ctrl.getAttributs(i);
+			ArrayList<String> methodes  = this.ctrl.getMethodes (i);
 
-			int largeur = fm.stringWidth( c.getNom() );
+			int xDebut = this.ctrl.getPosXClasse(i);
+			int yDebut = this.ctrl.getPosYClasse(i);
+			int x      = xDebut;
+			int y      = yDebut;
 
-			for ( Attribut a : c.getAttributs() ) largeur = Math.max( largeur, fm.stringWidth( a.toString() ) );
-
-			for ( Methode m : c.getMethodes() ) largeur = Math.max( largeur, fm.stringWidth( m.toString() ) );
-
+			int largeur = fm.stringWidth(nom);
+			for (String a : attributs) largeur = Math.max(largeur, fm.stringWidth(a));
+			for (String m : methodes ) largeur = Math.max(largeur, fm.stringWidth(m));
 			largeur += 20;
 
 			y += 15;
-			g2.drawString( c.getNom(), x + 10, y );
+			g2.drawString(nom, x + 10, y);
 			y += 5;
-			g2.drawLine( x, y, x + largeur, y );
+			g2.drawLine(x, y, x + largeur, y);
 
 			y += 15;
-			for ( Attribut a : c.getAttributs() )
+			for (String a : attributs)
 			{
-				g2.drawString( a.toString(), x + 10, y );
+				g2.drawString(a, x + 10, y);
 				y += 20;
 			}
-
 			y -= 10;
-			g2.drawLine( x, y, x + largeur, y );
+			g2.drawLine(x, y, x + largeur, y);
 
 			y += 15;
-			for ( Methode m : c.getMethodes() )
+			for ( String m : methodes )
 			{
-				g2.drawString( m.toString(), x + 10, y );
+				g2.drawString(m, x + 10, y);
 				y += 20;
 			}
-
 			y -= 10;
 
-			Rectangle r = new Rectangle( x, c.getPosY(), largeur, y - c.getPosY() );
-			this.rectangles.put( c, r );
+			Rectangle r = new Rectangle(xDebut, yDebut, largeur, y - yDebut);
+			this.rectangles.add( r );
 
-			if ( c == this.classeSelectionnee ) g2.setColor( Color.BLUE );
-
-			g2.drawRect( r.x, r.y, r.width, r.height );
-			g2.setColor( Color.BLACK );
+			if (i == this.indiceSelectionne)
+			{
+				g2.setStroke(new BasicStroke(3));
+				this.frameMere.setInfoClasse(this.indiceSelectionne);
+			}
+			g2.drawRect(r.x, r.y, r.width, r.height);
+			g2.setStroke(new BasicStroke(1));
 		}
 
 		g2.dispose();
@@ -117,20 +120,19 @@ public class PanelDiagramme extends JPanel
 	{
 		public void mousePressed( MouseEvent e )
 		{
-			classeSelectionnee = null;
+			indiceSelectionne = -1;
 
 			double facteur = zoom / 100.0;
 			double x = e.getX() / facteur;
 			double y = e.getY() / facteur;
 
-			for ( Classe c : tabClasse )
+			for (int i = 0; i < rectangles.size(); i++)
 			{
-				Rectangle r = rectangles.get( c );
-				if ( r != null && r.contains( x, y ) )
+				if ( rectangles.get(i).contains(x, y))
 				{
-					classeSelectionnee = c;
-					decalageX = (int) x - c.getPosX();
-					decalageY = (int) y - c.getPosY();
+					indiceSelectionne = i;
+					decalageX = (int) x - ctrl.getPosXClasse(i);
+					decalageY = (int) y - ctrl.getPosYClasse(i);
 				}
 			}
 
@@ -139,22 +141,18 @@ public class PanelDiagramme extends JPanel
 
 		public void mouseDragged( MouseEvent e )
 		{
-			if ( classeSelectionnee == null ) return;
+			if ( indiceSelectionne == -1 ) return;
 
 			double facteur = zoom / 100.0;
-			classeSelectionnee.setPosX( (int) Math.round( e.getX() / facteur - decalageX ) );
-			classeSelectionnee.setPosY( (int) Math.round( e.getY() / facteur - decalageY ) );
+			int    nouvX   = (int) Math.round( e.getX() / facteur - decalageX );
+			int    nouvY   = (int) Math.round( e.getY() / facteur - decalageY );
 			repaint();
+			
+			ctrl.deplacerClasse(indiceSelectionne, nouvX, nouvY);
 		}
 	}
 
-	public Classe getClasseSelectionnee() { return this.classeSelectionnee; }
-
-	public void setFile(String nom)
-	{
-		this.tabClasse = this.ctrl.getClasse(nom);
-		this.repaint();
-	}
+	public int getIndiceSelectionne() {return this.indiceSelectionne;}
 
 	public void setZoom(int zoom)
 	{
