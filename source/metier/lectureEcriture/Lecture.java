@@ -76,7 +76,29 @@ public class Lecture
 		
 		return tabClasse;
 	}
-	
+	/*
+	public static ArrayList<Relation> lireXMLRelation( String nomFichier )
+	try
+		{
+			tabRelation = new ArrayList<Relation>();
+			
+			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
+			Document   doc     = builder.build(new File("source/metier/xml/" + nomFichier));
+			
+			Element racine = doc.getRootElement();
+			for (Element classe : racine.getChildren("relation"))
+			{
+				
+				
+				tabRelation.add(new Relation(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotype, coordX, coordY));
+			}
+
+		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
+		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
+		
+		return null;
+	}
+	*/
 	private static boolean typeBool (String type)
 	{
 		return (type.equals("true") ? true : false);
