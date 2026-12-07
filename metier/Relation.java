@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class Relation
 {
 	/* ATTRIBUTS */
@@ -13,10 +15,10 @@ public class Relation
 		this.multipliciteCl2 = multipliciteCl2;
 	}
 	
-	public getClasse1         () { return this.classe1;         }
-	public getClasse2         () { return this.classe2;         }
-	public getMultipliciteCl1 () { return this.multipliciteCl1; }
-	public getMultipliciteCl2 () { return this.multipliciteCl2; }
+	public Classe getClasse1         () { return this.classe1;         }
+	public Classe getClasse2         () { return this.classe2;         }
+	public String getMultipliciteCl1 () { return this.multipliciteCl1; }
+	public String getMultipliciteCl2 () { return this.multipliciteCl2; }
 	
 	public String toString()
 	{
