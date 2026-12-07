@@ -25,8 +25,8 @@ public class PanelDiagramme extends JPanel implements ActionListener
 		/*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
-		
-		
+
+
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -34,10 +34,10 @@ public class PanelDiagramme extends JPanel implements ActionListener
 
 
 		this.setVisible(true);
-		
-		
+
+
 	}
-	
+
 	protected void paintComponent( Graphics g )
 	{
 		super.paintComponent( g );

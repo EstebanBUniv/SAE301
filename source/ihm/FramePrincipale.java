@@ -4,6 +4,8 @@ import source.Controleur;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.nio.file.Path;
 
 import javax.swing.*;
 
@@ -13,7 +15,7 @@ import source.ihm.panel.*;
 public class FramePrincipale extends JFrame implements ActionListener
 {
 	private Controleur ctrl;
-	
+
 	private PanelDiagramme panelDiagramme;
 	private PanelInfos     panelInfos;
 	private PanelModif     panelModif;
@@ -194,6 +196,20 @@ public class FramePrincipale extends JFrame implements ActionListener
 
 	public void actionPerformed(ActionEvent e)
 	{
+		if (e.getSource() == this.itemOuvrir)
+		{
+			JFileChooser explorateur = new JFileChooser();
 
+			int resultat = explorateur.showOpenDialog(null);
+
+			if (resultat == JFileChooser.APPROVE_OPTION)
+			{
+				File fichier = explorateur.getSelectedFile();
+
+				Path chemin = Path.of("").toAbsolutePath().relativize(fichier.toPath().toAbsolutePath());
+
+				System.out.println("Fichier sélectionné : ");
+			}
+		}
 	}
 }
