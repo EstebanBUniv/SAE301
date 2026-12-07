@@ -1,6 +1,6 @@
 package source;
 
-import source.metier.classe*;
+import source.metier.classe.*;
 import source.ihm.*;
 import source.ihm;
 
