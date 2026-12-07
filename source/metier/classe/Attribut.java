@@ -40,10 +40,22 @@ public class Attribut
 	
 	public String toString()
 	{
-		String sRet = accessibilite + " "
-					+ (estStatique ? "static " : "")
-					+ (estConstant ? "final "  : "")
-					+ type + " " + nom;
+		
+		String sRet = "";
+		
+		switch ( accessibilite )
+		{
+			case "private" -> sRet+="-";break;
+			case "public" -> sRet+="+";break;
+			case "protected" -> sRet+="#";break;
+			default -> sRet"-";break;
+		}
+		
+		
+		sRet += " "
+			 + (estStatique ? "static " : "")
+			 + (estConstant ? "{gelé} "  : "")
+			 + type + " " + nom;
 
 		if ( valeurInit   != null ) sRet += " = " + valeurInit;
 		if ( multiplicite != null ) sRet += " [" + multiplicite + "]";
