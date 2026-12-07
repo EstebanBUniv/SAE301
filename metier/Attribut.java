@@ -4,12 +4,18 @@ public class Attribut
 	private String nom;
 	private String accessibilite;
 	private String type;
+	private boolean statique;
+	private boolean constante;
 	
-	public Attribut( String nom, String accessibilite, String type)
+	
+	/* ATTRIBUTS  */
+	public Attribut( String nom, String accessibilite, String type, boolean statique, boolean constante)
 	{
 		this.nom           = nom;
 		this.accessibilite = accessibilite;
 		this.type          = type;
+		this.statique      = statique;
+		this.constante     = constante;
 	}
 	
 	public String getNom()           { return this.nom;           }
