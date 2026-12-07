@@ -6,7 +6,7 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
-import panel.*;
+import source.ihm.panel.*;
 
 
 public class FramePrincipale extends JFrame implements ActionListener
