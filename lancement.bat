@@ -5,4 +5,4 @@ if not exist class mkdir class
 
 javac -d class @source/compile.list || exit /b 1
 
-java -cp class source.Controleur
+java -cp "class;%CLASSPATH%" source.Controleur
