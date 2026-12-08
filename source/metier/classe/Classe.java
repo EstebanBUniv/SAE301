@@ -45,6 +45,7 @@ public class Classe
 	public int                 getNbAttributs()   { return this.attributs.size(); }
 	public int                 getNbMethodes()    { return this.methodes.size();  }
 	public Attribut            getAttribut(int i) { return this.attributs.get(i); }
+	public Methode             getMethode(int i)  { return this.methodes.get(i);  }
 	
 	
 	public void setNom(String nom)                          { this.nom = nom;                     }

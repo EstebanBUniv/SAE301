@@ -117,27 +117,27 @@ public class PanelMethode extends JPanel implements ActionListener
 	{
 		if (e.getSource() == this.txtVisibiliteMethode)
 		{
-			System.out.println("Visibilité de la méthode : " + this.txtVisibiliteMethode.getText());
+
 		}
 		else if (e.getSource() == this.txtNomModifMethode)
 		{
-			System.out.println("Nom modifié de la méthode : " + this.txtNomModifMethode.getText());
+
 		}
 		else if (e.getSource() == this.txtNomParametre)
 		{
-			System.out.println("Nom du paramètre : " + this.txtNomParametre.getText());
+
 		}
 		else if (e.getSource() == this.txtNomModifParametre)
 		{
-			System.out.println("Nom modifié du paramètre : " + this.txtNomModifParametre.getText());
+
 		}
 		else if (e.getSource() == this.txtTypeParametre)
 		{
-			System.out.println("Type du paramètre : " + this.txtTypeParametre.getText());
+
 		}
 		else if (e.getSource() == this.cmbMethode)
 		{
-			System.out.println("Nom de la méthode : " + this.cmbMethode.getSelectedItem());
+
 		}
 		else if (e.getSource() == this.btnAjouterMethode)
 		{
@@ -154,7 +154,6 @@ public class PanelMethode extends JPanel implements ActionListener
 		else if (e.getSource() == this.txtAjoutNomMethode)
 		{
 			String nomMethode = this.txtAjoutNomMethode.getText();
-			System.out.println("Nom de la méthode à ajouter : " + nomMethode);
 
 			this.panelModifMethode.removeAll();
 			this.panelModifMethode.add(this.cmbMethode);
@@ -164,7 +163,6 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.cmbParametre)
 		{
-			System.out.println("Nom du paramètre : " + this.cmbParametre.getSelectedItem());
 		}
 		else if (e.getSource() == this.btnAjouterParametre)
 		{
@@ -176,12 +174,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnSupprimerParametre)
 		{
-			System.out.println("Bouton 'Supprimer' cliqué");
 		}
 		else if (e.getSource() == this.txtAjoutNomParametre)
 		{
 			String nomParametre = this.txtAjoutNomParametre.getText();
-			System.out.println("Nom du paramètre à ajouter : " + nomParametre);
 
 			this.panelModifParametre.removeAll();
 			this.panelModifParametre.add(this.cmbParametre);
@@ -191,17 +187,34 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.cmbTypeRetour)
 		{
-			System.out.println("Type de retour sélectionné : " + this.cmbTypeRetour.getSelectedItem());
 		}
 	}
 
 	public void setText(int indiceClasseSelectionne)
 	{
-		/*this.txtNomMethode.setText();
-		this.txtVisibiliteMethode.setText();
-		this.txtNomModifMethode.setText();
-		this.txtNomParametre.setText();
-		this.txtNomModifParametre.setText();
-		this.txtTypeParametre.setText();*/
+		this.cmbMethode.removeAllItems();
+		for (String s : this.ctrl.getNomMethodes(indiceClasseSelectionne))
+			this.cmbMethode.addItem(s);
+
+		this.txtVisibiliteMethode.setText(this.ctrl.getAccessibiliteMethode(indiceClasseSelectionne, 0));
+		this.txtAjoutNomMethode.setText(this.ctrl.getNomMethode(indiceClasseSelectionne, 0));
+		this.cmbTypeRetour.setSelectedItem(this.ctrl.getTypeRenvoiMethode(indiceClasseSelectionne, 0));
+
+	
+		this.cmbParametre.removeAllItems();
+		for(String s : this.ctrl.getNomsAttributsMethode(indiceClasseSelectionne, 0))
+			this.cmbParametre.addItem(s);
+			
+		if(this.ctrl.getNbArgumentsMethode(indiceClasseSelectionne, 0) > 0)
+		{
+			this.txtNomModifParametre.setText(this.ctrl.getNomAttributMethode(indiceClasseSelectionne,0,0));
+			this.txtTypeParametre.setText(this.ctrl.getTypeAttributMethode(indiceClasseSelectionne,0,0));
+		}
+		else
+		{
+			this.txtNomModifParametre.setText("");
+			this.txtNomParametre.setText("");
+		}
+	
 	}
 }

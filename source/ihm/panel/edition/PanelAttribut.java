@@ -131,11 +131,11 @@ public class PanelAttribut extends JPanel implements ActionListener
 	{
 		this.cmbNomAttribut.removeAllItems();
 
-		for (String s : this.ctrl.getNomAttributs(indiceClasseSelectionne))
+		for (String s : this.ctrl.getNomAttributsClasse(indiceClasseSelectionne))
 			this.cmbNomAttribut.addItem(s);
 
-		//this.txtNomModifAttribut.setText(indiceClasseSelectionne, 0);
-		this.txtTypeAttribut.setText(this.ctrl.getTypeAttribut(indiceClasseSelectionne, 0));
-		//this.txtPorteeAttribut.setText(indiceClasseSelectionne, 0);
+		this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(indiceClasseSelectionne, 0));
+		this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(indiceClasseSelectionne, 0));
+		this.txtPorteeAttribut.setText(this.ctrl.getAccessibiliteAttributsClasse(indiceClasseSelectionne, 0));
 	}
 }
