@@ -10,11 +10,13 @@ public class Controleur
 {
 	private FramePrincipale frm;
 	private ArrayList<Classe> tabClasse;
+	private ArrayList<Relation> tabRelation;
 
 	public Controleur()
 	{
-		this.tabClasse = new ArrayList<Classe>();
 		this.frm = new FramePrincipale(this);
+		this.tabClasse = new ArrayList<Classe>();
+		this.tabRelation = new ArrayList<Relation>();
 	}
 
 	// Méthodes pour récupérer les infos de Classe :
@@ -28,6 +30,22 @@ public class Controleur
 	public ArrayList<Classe> getInterface (int numClasse)  { return this.tabClasse.get(numClasse).getImplemente(); }
 	// multiplicté
 	// visibilité
+	
+	// LIEN RELATION
+	public int getNbRelation() { return this.tabRelation.size(); }
+	
+	public int[] getPosRelation(int numRel)
+	{
+		Relation rel = this.tabRelation.get(numRel);
+		
+		Classe clMere = rel.getClasseMere();
+		Classe clFille = rel.getClasseFille();
+		
+		int[] tab = new int[] { clMere.getPosX(), clMere.getPosY(),  clFille.getPosX(), clFille.getPosX() };
+		
+		return tab;
+	}
+	//
 
 	public ArrayList<String> getAttributs(int numClasse)
 	{
@@ -49,10 +67,16 @@ public class Controleur
 	{
 		return Lecture.lireXML(nomFichier);
 	}
+	
+	public ArrayList<Relation> getRelation(String nomFichier)
+	{	
+		return Lecture.lireXMLRelation(nomFichier);
+	}
 
 	public void ouvrirFichier(String nomFichier)
 	{
 		this.tabClasse = Lecture.lireXML(nomFichier);
+		this.tabRelation = Lecture.lireXMLRelation(nomFichier);
 	}
 
 	public void deplacerClasse(int i, int x, int y)

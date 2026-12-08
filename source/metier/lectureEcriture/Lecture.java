@@ -107,13 +107,16 @@ public class Lecture
 					
 				for ( Classe c : tabClasse )
 				{
+					
 					if (c.getNom().equals( nomClasseMere ) )
 					{
 						clMere = c;
+						System.out.println(c);
 					}
 					if (c.getNom().equals( nomClasseFille ) )
 					{
 						clFille = c;
+						System.out.println(c);
 					}
 				}
 				
@@ -122,6 +125,9 @@ public class Lecture
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
 			
+		//test
+		System.out.println(tabRelation.get(0));
+		
 		return tabRelation;
 	}
 
