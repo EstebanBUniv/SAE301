@@ -32,13 +32,11 @@ public class Lecture
 		String              typeRenvoiMethode;
 		ArrayList<Attribut> argumentsMethode = new ArrayList<Attribut>();
 
-		ArrayList<Methode>  tabMethode = new ArrayList<Methode>();
-
 		try
 		{
 
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File("../source/metier/xml/" + nomFichier));
+			Document   doc     = builder.build(new File(nomFichier));
 
 			Element racine = doc.getRootElement();
 			for (Element classe : racine.getChildren("classe"))
@@ -52,10 +50,11 @@ public class Lecture
 				coordY              = Integer.parseInt(classe.getAttributeValue("y"));
 
 				argumentsClasse = creerAttribut(classe);
-
+				
+				ArrayList<Methode>  tabMethode = new ArrayList<Methode>();
 				for(Element methode : classe.getChildren("methode"))
 				{
-
+					
 					nomMethode              = methode.getAttributeValue("nom");
 					accessibiliteMethode    = methode.getAttributeValue("accessibilite");
 					estConstructeurMethode  = typeBool(methode.getAttributeValue("constructeur"));
@@ -69,7 +68,7 @@ public class Lecture
 					tabMethode.add(new Methode(nomMethode, accessibiliteMethode,
 					estConstructeurMethode, estStatiqueMethode,estAbstraiteMethode, typeRenvoiMethode, argumentsMethode, stereotypeMethode));
 				}
-
+	
 				tabClasse.add(new Classe(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotypeClasse, coordX, coordY));
 			}
 
@@ -86,12 +85,13 @@ public class Lecture
 		try
 		{
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File("../source/metier/xml/" + nomFichier));
+			Document   doc     = builder.build(new File(nomFichier));
 
 			String nomClasseMere;
 			String nomClasseFille;
 			String multiMere;
 			String multiFille;
+			String typeRel;
 			Classe clMere = null;
 			Classe clFille = null;
 
@@ -103,6 +103,7 @@ public class Lecture
 				nomClasseFille = relation.getAttributeValue("classeFille");
 				multiMere      = relation.getAttributeValue("multiplicteClMere");
 				multiFille     = relation.getAttributeValue("multiplicteClFille");
+				typeRel        = relation.getAttributeValue("type");
 
 
 				for ( Classe c : tabClasse )
@@ -118,7 +119,7 @@ public class Lecture
 					}
 				}
 
-				tabRelation.add(new Relation( clMere, clFille, multiMere, multiFille ) );
+				tabRelation.add(new Relation( clMere, clFille, multiMere, multiFille, typeRel ) );
 			}
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}

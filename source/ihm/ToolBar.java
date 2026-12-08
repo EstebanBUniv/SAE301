@@ -46,6 +46,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 	private JMenuItem itemManuelUtilisateur;
 	private JMenuItem itemManuelRaccourci;
+	
+	private String nomFichier;
 
 	public ToolBar(Controleur ctrl, FramePrincipale frame)
 	{
@@ -172,14 +174,19 @@ public class ToolBar extends JMenuBar implements ActionListener
 				File fichier = explorateur.getSelectedFile();
 
 				Path chemin = Path.of("").toAbsolutePath().relativize(fichier.toPath().toAbsolutePath());
-
-				this.ctrl.ouvrirFichier(fichier.getName());
-				System.out.println(chemin.toString());
+				
+				this.nomFichier = chemin.toString();
+				this.ctrl.ouvrirFichier(nomFichier);
 			}
 		}
 		else if (e.getSource() == this.itemZoomPlus)
 			this.frame.modifierZoom(25);
 		else if (e.getSource() == this.itemZoomMoins)
 			this.frame.modifierZoom(-25);
+		else if(e.getSource() == this.itemEnregistrer)
+		{
+			if (nomFichier != null)
+				this.ctrl.Enregistrer(nomFichier);
+		}
 	}
 }

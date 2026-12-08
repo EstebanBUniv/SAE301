@@ -8,16 +8,18 @@ import org.jdom2.output.*;
 
 public class Ecriture
 {
-	public static void lireXML(String nomFichier, ArrayList<Classe> tabClasse, ArrayList<Relation> tabRelation)
+	public static void ecrireXML(String nomFichier, ArrayList<Classe> tabClasse, ArrayList<Relation> tabRelation)
 	{
 		Element racine = new Element("diagramme");
-
+		
+		racine.setAttribute("nom", nomFichier.substring(nomFichier.lastIndexOf("/")+1, nomFichier.lastIndexOf(".")));
+		
 		for (Classe c : tabClasse)
 		{
 			Element classe = new Element("classe");
 			classe.setAttribute("id", c.getNom());
 			classe.setAttribute("nom", c.getNom());
-			if(!c.getAccessibilite().equals("private"));
+			if(!c.getAccessibilite().equals("private"))
 				classe.setAttribute("accessibilite", c.getAccessibilite());
 			if(!c.getType().equals("classe"))
 				classe.setAttribute("type",c.getType());
@@ -31,7 +33,7 @@ public class Ecriture
 			if (c.getPosX() != 0)
 				classe.setAttribute("x", String.valueOf(c.getPosX()));
 			if (c.getPosY() != 0)
-				classe.setAttribute("x", String.valueOf(c.getPosY()));
+				classe.setAttribute("y", String.valueOf(c.getPosY()));
 
 			if (c.getAttributs() != null)
 				for (Attribut a : c.getAttributs())
@@ -43,18 +45,18 @@ public class Ecriture
 			{
 				Element methode = new Element("methode");
 
-				methode.getAttributeValue("nom", m.getNom());
-				if(!m.getAccessibilite().equals("private"));
-					methode.getAttributeValue("accessibilite", m.getAccessibilite());
+				methode.setAttribute("nom", m.getNom());
+				if(!m.getAccessibilite().equals("public"))
+					methode.setAttribute("accessibilite", m.getAccessibilite());
 
 				if (m.getEstConstructeur())
-					methode.getAttributeValue("constructeur", setBool(m.getEstConstructeur()));
+					methode.setAttribute("constructeur", setBool(m.getEstConstructeur()));
 				if (m.getEstStatique())
-					methode.getAttributeValue("statique", setBool(m.getEstStatique()));
+					methode.setAttribute("statique", setBool(m.getEstStatique()));
 				if (m.getEstAbstraite())
-					methode.getAttributeValue("abstraite", setBool(m.getEstAbstraite()));
+					methode.setAttribute("abstraite", setBool(m.getEstAbstraite()));
 				if (!m.getTypeRenvoi().equals("void"))
-					methode.getAttributeValue("typeRenvoi", m.getTypeRenvoi());
+					methode.setAttribute("typeRenvoi", m.getTypeRenvoi());
 
 				for (Attribut a : m.getArguments())
 					creerAttribut(a, methode);
@@ -71,28 +73,28 @@ public class Ecriture
 			relation.setAttribute("classeMere", r.getClasseMere().getNom());
 			relation.setAttribute("classeFille", r.getClasseFille().getNom());
 			if (r.getMultipliciteClMere() != null)
-				relation.setAttribute("multipliciteMere", r.getMultipliciteClMere());
+				relation.setAttribute("multipliciteClMere", r.getMultipliciteClMere());
 			if(r.getMultipliciteClFille() != null)
-				relation.setAttribute("multipliciteFille", r.getMultipliciteClFille());
+				relation.setAttribute("multipliciteClFille", r.getMultipliciteClFille());
 
 			racine.addContent(relation);
 		}
 
 		Document doc = new Document(racine, new DocType("diagramme", "diagramme.dtd"));
 
-		try
+		try (FileOutputStream fos = new FileOutputStream(nomFichier))
 		{
 			XMLOutputter sortie = new XMLOutputter(Format.getPrettyFormat());
-			sortie.output(doc, new FileOutputStream("source/metier/xml/" + nomFichier + ".xml"));
+			sortie.output(doc, fos);
 		}
-		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
+		catch(IOException e){System.out.println("Erreur sur le fichier : " + e.getMessage());}
 	}
 
 	private static void creerAttribut(Attribut a, Element e)
 	{
 		Element attribut = new Element("attribut");
 		attribut.setAttribute("nom", a.getNom());
-		if(!a.getAccessibilite().equals("public"));
+		if(!a.getAccessibilite().equals("private"))
 			attribut.setAttribute("accessibilite", a.getAccessibilite());
 		attribut.setAttribute("type", a.getType());
 		if (a.getEstStatique())
