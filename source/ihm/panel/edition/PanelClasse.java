@@ -132,7 +132,7 @@ public class PanelClasse extends JPanel implements ActionListener
 	{
 		this.txtNomClasse.setText(this.ctrl.getNomClasse(indiceClasseSelectionne));
 
-		Classe tmp = this.ctrl.getClasseHerite(indiceClasseSelectionne);
+		Classe tmp = this.ctrl.getClasseHeriter(indiceClasseSelectionne);
 		if (tmp != null) this.txtClasseHeritee.setText(tmp.getNom());
 
 

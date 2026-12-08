@@ -14,10 +14,10 @@ public class Classe
 	private ArrayList<Classe> implemente;
 	private String stereotype;
 	private int coordX, coordY;
-	
+
 	/* METHODES  */
-	public Classe( String nom, String accessibilite, ArrayList<Attribut> attributs, 
-	ArrayList<Methode> methodes, String type, Classe herite, ArrayList<Classe> implemente, 
+	public Classe( String nom, String accessibilite, ArrayList<Attribut> attributs,
+	ArrayList<Methode> methodes, String type, Classe herite, ArrayList<Classe> implemente,
 	String stereotype, int x, int y )
 	{
 		this.nom           = nom;
@@ -31,8 +31,8 @@ public class Classe
 		this.coordX        = x;
 		this.coordY        = y;
 	}
-	
-	public String              getNom()           { return this.nom;              }  
+
+	public String              getNom()           { return this.nom;              }
 	public String              getAccessibilite() { return this.accessibilite;    }
 	public ArrayList<Attribut> getAttributs()     { return this.attributs;        }
 	public ArrayList<Methode>  getMethodes()      { return this.methodes;         }
@@ -46,17 +46,19 @@ public class Classe
 	public int                 getNbMethodes()    { return this.methodes.size();  }
 	public Attribut            getAttribut(int i) { return this.attributs.get(i); }
 	public Methode             getMethode(int i)  { return this.methodes.get(i);  }
-	
-	
+
+
 	public void setNom(String nom)                          { this.nom = nom;                     }
 	public void setAccessibilite(String accessibilite)      { this.accessibilite = accessibilite; }
 	public void setAttributs(ArrayList<Attribut> attributs) { this.attributs = attributs;         }
 	public void setMethodes(ArrayList<Methode> methodes)    { this.methodes = methodes;           }
 	public void setType(String type)                        { this.type = type;                   }
+	public void setHeriter(Classe classe)                   { this.herite = classe;               }
+	public void addImplemente(Classe classe)                { this.implemente.add(classe);        }
 	public void setStereotype(String stereotype)            { this.stereotype = stereotype;       }
 	public void setPosX(int x)                              { this.coordX = x;                    }
 	public void setPosY(int y)                              { this.coordY = y;                    }
-	
+
 	public String toString()
 	{
 		String sRet = "===== " + accessibilite + " " + type + " " + nom;
@@ -86,5 +88,5 @@ public class Classe
 
 		return sRet;
 	}
-	
+
 }
