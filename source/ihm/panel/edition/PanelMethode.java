@@ -59,7 +59,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.cmbParametre		   = new JComboBox<String>();
 		this.btnAjouterParametre   = new JButton("+");
 		this.btnSupprimerParametre = new JButton("-");
-		
+
 		this.cmbTypeRetour = new JComboBox<String>();
 
 		/*-------------------------*/
@@ -110,7 +110,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.txtAjoutNomParametre .addActionListener(this);
 
 		this.cmbTypeRetour.addActionListener(this);
-		
+
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -197,14 +197,15 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.cmbMethode.addItem(s);
 
 		this.txtVisibiliteMethode.setText(this.ctrl.getAccessibiliteMethode(indiceClasseSelectionne, 0));
+		this.txtNomModifMethode.setText(this.ctrl.getNomMethode(indiceClasseSelectionne, 0));
 		this.txtAjoutNomMethode.setText(this.ctrl.getNomMethode(indiceClasseSelectionne, 0));
 		this.cmbTypeRetour.setSelectedItem(this.ctrl.getTypeRenvoiMethode(indiceClasseSelectionne, 0));
 
-	
+
 		this.cmbParametre.removeAllItems();
 		for(String s : this.ctrl.getNomsAttributsMethode(indiceClasseSelectionne, 0))
 			this.cmbParametre.addItem(s);
-			
+
 		if(this.ctrl.getNbArgumentsMethode(indiceClasseSelectionne, 0) > 0)
 		{
 			this.txtNomModifParametre.setText(this.ctrl.getNomAttributMethode(indiceClasseSelectionne,0,0));
@@ -215,6 +216,8 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.txtNomModifParametre.setText("");
 			this.txtNomParametre.setText("");
 		}
-	
+
+
+
 	}
 }

@@ -14,7 +14,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JComboBox<String> cmbVisibilite;
 	private JTextField txtNomModifAttribut;
 	private JTextField txtTypeAttribut;
-	private JTextField txtPorteeAttribut;
 
 	private JComboBox<String> cmbNomAttribut;
 	private JButton btnAjouterAttribut;
@@ -41,7 +40,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.cmbVisibilite       = new JComboBox<String>();
 		this.txtNomModifAttribut = new JTextField();
 		this.txtTypeAttribut     = new JTextField();
-		this.txtPorteeAttribut   = new JTextField();
 
 		this.cmbNomAttribut       = new JComboBox<String>();
 		this.btnAjouterAttribut   = new JButton("+");
@@ -64,8 +62,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelChamps.add(this.txtNomModifAttribut);
 		this.panelChamps.add(new JLabel("Type :"));
 		this.panelChamps.add(this.txtTypeAttribut);
-		this.panelChamps.add(new JLabel("Portée :"));
-		this.panelChamps.add(this.txtPorteeAttribut);
 
 		this.add(this.panelChamps, BorderLayout.CENTER);
 		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);
@@ -77,7 +73,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.cmbVisibilite       .addActionListener(this);
 		this.txtNomModifAttribut .addActionListener(this);
 		this.txtTypeAttribut     .addActionListener(this);
-		this.txtPorteeAttribut   .addActionListener(this);
 
 		this.cmbNomAttribut      .addActionListener(this);
 		this.btnAjouterAttribut  .addActionListener(this);
@@ -94,9 +89,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 		{
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
-		{
-		}
-		else if (e.getSource() == this.txtPorteeAttribut)
 		{
 		}
 		else if (e.getSource() == this.cmbNomAttribut)
@@ -136,6 +128,5 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 		this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(indiceClasseSelectionne, 0));
 		this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(indiceClasseSelectionne, 0));
-		this.txtPorteeAttribut.setText(this.ctrl.getAccessibiliteAttributsClasse(indiceClasseSelectionne, 0));
 	}
 }
