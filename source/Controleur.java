@@ -4,6 +4,7 @@ import source.metier.classe.*;
 import source.ihm.*;
 import source.ihm.FramePrincipale;
 import source.metier.lectureEcriture.Lecture;
+import source.metier.lectureEcriture.Ecriture;
 import java.util.*;
 
 public class Controleur
@@ -231,6 +232,11 @@ public class Controleur
 	{
 		this.tabClasse.get(i).setPosX(Math.max(0,x));
 		this.tabClasse.get(i).setPosY(Math.max(0,y));
+	}
+	
+	public void Enregistrer(String nomFichier)
+	{
+		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation);
 	}
 
 	public static void main(String[] args)
