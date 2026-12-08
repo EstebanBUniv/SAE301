@@ -1,6 +1,9 @@
 package source.ihm.panel;
 
 import javax.swing.*;
+
+import source.Controleur;
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
@@ -11,9 +14,13 @@ public class PanelModifAttribut extends JPanel implements ActionListener
     private JButton btnSupprimerAttribut;
     private JTextField txtAjoutNomAttribut;
 
-    public PanelModifAttribut()
+    private Controleur ctrl;
+
+    public PanelModifAttribut(Controleur ctrl)
     {
-        
+
+    	this.ctrl = ctrl;
+
         /*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/

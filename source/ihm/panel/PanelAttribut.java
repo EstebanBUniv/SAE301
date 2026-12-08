@@ -1,6 +1,9 @@
 package source.ihm.panel;
 
 import javax.swing.*;
+
+import source.Controleur;
+
 import java.awt.event.ActionListener;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -27,7 +30,7 @@ public class PanelAttribut extends JPanel implements ActionListener
         this.txtNomModifAttribut    = new JTextField();
         this.txtTypeAttribut        = new JTextField();
         this.txtPorteeAttribut      = new JTextField();
-        this.panelModifAttribut     = new PanelModifAttribut();
+        this.panelModifAttribut     = new PanelModifAttribut(this.ctrl);
         /*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/

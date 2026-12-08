@@ -30,7 +30,7 @@ public class PanelModif extends JPanel implements ActionListener
 		/*-------------------------*/
 
 		this.panelClasse     = new PanelClasse(this.ctrl);
-		this.panelAttribut   = new PanelAttribut();
+		this.panelAttribut   = new PanelAttribut(this.ctrl);
 		this.panelMethode    = new PanelMethode();
 		this.panelStereotype = new PanelStereotype();
 
