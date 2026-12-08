@@ -36,7 +36,7 @@ public class Lecture
 		{
 
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File("../source/metier/xml/" + nomFichier));
+			Document   doc     = builder.build(new File(nomFichier));
 
 			Element racine = doc.getRootElement();
 			for (Element classe : racine.getChildren("classe"))
@@ -85,7 +85,7 @@ public class Lecture
 		try
 		{
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File("../source/metier/xml/" + nomFichier));
+			Document   doc     = builder.build(new File(nomFichier));
 
 			String nomClasseMere;
 			String nomClasseFille;

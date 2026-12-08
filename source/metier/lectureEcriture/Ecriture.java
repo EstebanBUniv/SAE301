@@ -12,7 +12,7 @@ public class Ecriture
 	{
 		Element racine = new Element("diagramme");
 		
-		racine.setAttribute("nom", nomFichier);
+		racine.setAttribute("nom", nomFichier.substring(nomFichier.lastIndexOf("/")+1, nomFichier.lastIndexOf(".")));
 		
 		for (Classe c : tabClasse)
 		{
@@ -82,7 +82,7 @@ public class Ecriture
 
 		Document doc = new Document(racine, new DocType("diagramme", "diagramme.dtd"));
 
-		try (FileOutputStream fos = new FileOutputStream("../source/metier/xml/" + nomFichier + ".xml"))
+		try (FileOutputStream fos = new FileOutputStream(nomFichier))
 		{
 			XMLOutputter sortie = new XMLOutputter(Format.getPrettyFormat());
 			sortie.output(doc, fos);

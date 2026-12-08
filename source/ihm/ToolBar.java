@@ -175,9 +175,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 				Path chemin = Path.of("").toAbsolutePath().relativize(fichier.toPath().toAbsolutePath());
 				
-				this.nomFichier = fichier.getName();
+				this.nomFichier = chemin.toString();
 				this.ctrl.ouvrirFichier(nomFichier);
-				System.out.println(chemin.toString());
 			}
 		}
 		else if (e.getSource() == this.itemZoomPlus)
@@ -187,7 +186,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		else if(e.getSource() == this.itemEnregistrer)
 		{
 			if (nomFichier != null)
-				this.ctrl.Enregistrer(nomFichier.substring(0, nomFichier.length() - 4));
+				this.ctrl.Enregistrer(nomFichier);
 		}
 	}
 }
