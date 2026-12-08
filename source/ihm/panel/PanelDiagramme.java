@@ -111,7 +111,22 @@ public class PanelDiagramme extends JPanel
 			g2.drawRect(r.x, r.y, r.width, r.height);
 			g2.setStroke(new BasicStroke(1));
 		}
-
+		int maxX = 0;
+		int maxY = 0;
+		
+		for (Rectangle r : this.rectangles)
+		{
+			maxX = Math.max(maxX, r.x + r.width );
+			maxY = Math.max(maxY, r.y + r.height);
+		}
+		
+		Dimension nouvelle = new Dimension((int)((maxX+50)*this.zoom/100.0),
+		                                   (int)((maxY+50)*this.zoom/100.0));
+		if (!nouvelle.equals(this.getPreferredSize()))
+		{
+			this.setPreferredSize(nouvelle);
+			this.revalidate();
+		}
 		g2.dispose();
 	}
 
@@ -156,6 +171,8 @@ public class PanelDiagramme extends JPanel
 	public void setZoom(int zoom)
 	{
 		this.zoom = zoom;
+		this.setPreferredSize(new Dimension(1500 * zoom / 100, 1000 * zoom / 100));
+		this.revalidate();
 		repaint();
 	}
 }

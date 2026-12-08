@@ -52,8 +52,8 @@ public class Controleur
 
 	public void deplacerClasse(int i, int x, int y)
 	{
-		this.tabClasse.get(i).setPosX(x);
-		this.tabClasse.get(i).setPosY(y);
+		this.tabClasse.get(i).setPosX(Math.max(0,x));
+		this.tabClasse.get(i).setPosY(Math.max(0,y));
 	}
 	
 	public static void main(String[] args)
