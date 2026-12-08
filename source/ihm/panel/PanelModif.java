@@ -3,6 +3,10 @@ package source.ihm.panel;
 import javax.swing.*;
 
 import source.Controleur;
+import source.ihm.panel.edition.PanelAttribut;
+import source.ihm.panel.edition.PanelClasse;
+import source.ihm.panel.edition.PanelMethode;
+import source.ihm.panel.edition.PanelStereotype;
 
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -55,7 +59,7 @@ public class PanelModif extends JPanel implements ActionListener
 	{
 
 	}
-	
+
 	public void setText(int indiceClasseSelectionne)
 	{
 		this.panelClasse.setText(indiceClasseSelectionne);
