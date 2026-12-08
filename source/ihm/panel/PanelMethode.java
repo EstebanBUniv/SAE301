@@ -1,5 +1,7 @@
 package source.ihm.panel;
 
+import source.Controleur;
+
 import javax.swing.*;
 import java.awt.event.ActionListener;
 import java.awt.GridLayout;
@@ -7,89 +9,96 @@ import java.awt.event.ActionEvent;
 
 public class PanelMethode extends JPanel implements ActionListener
 {
-    private JTextField txtNomMethode;
-	private JTextField txtVisibiliteMethode;
-	private JTextField txtNomModifMethode;
-	private JTextField txtNomParametre;
-	private JTextField txtNomModifParametre;
-	private JTextField txtTypeParametre;
+	private PanelModifMethode panelModifMethode;
+	private JTextField        txtVisibiliteMethode;
+	private JTextField        txtNomModifMethode;
+	private JTextField        txtNomParametre;
+	private JTextField        txtNomModifParametre;
+	private JTextField        txtTypeParametre;
+	private Controleur        ctrl;
 
 
-    public PanelMethode()
-    {
-    	this.setLayout(new GridLayout(0, 2, 5, 5));
+	public PanelMethode(Controleur ctrl)
+	{
+		this.ctrl = ctrl;
+		this.setLayout(new GridLayout(0, 2, 5, 5));
 
-        /*-------------------------*/
+		/*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
 
-        this.txtNomMethode          = new JTextField();
-        this.txtVisibiliteMethode   = new JTextField();
-        this.txtNomModifMethode     = new JTextField();
-        this.txtNomParametre        = new JTextField();
-        this.txtNomModifParametre   = new JTextField();
-        this.txtTypeParametre       = new JTextField();
+		this.panelModifMethode      = new PanelModifMethode(ctrl);
+		this.txtVisibiliteMethode   = new JTextField();
+		this.txtNomModifMethode     = new JTextField();
+		this.txtNomParametre        = new JTextField();
+		this.txtNomModifParametre   = new JTextField();
+		this.txtTypeParametre       = new JTextField();
 
-        /*-------------------------*/
+		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-        this.add( new JLabel("Nom de la méthode :"));
-        this.add( this.txtNomMethode );
-        this.add( new JLabel("Visibilité de la méthode :"));
-        this.add( this.txtVisibiliteMethode );
-        this.add( new JLabel("Nom modifié de la méthode :"));
-        this.add( this.txtNomModifMethode );
-        this.add( new JLabel("Nom du paramètre :"));
-        this.add( this.txtNomParametre );
-        this.add( new JLabel("Nom modifié du paramètre :"));
-        this.add( this.txtNomModifParametre );
-        this.add( new JLabel("Type du paramètre :"));
-        this.add( this.txtTypeParametre );
+		this.add( new JLabel("Méthodes :"));
+		this.add( this.panelModifMethode );
+		this.add( new JLabel("Visibilité :"));
+		this.add( this.txtVisibiliteMethode );
+		this.add( new JLabel("Nom :"));
+		this.add( this.txtNomModifMethode );
+		this.add( new JLabel("Paramètres :"));
+		this.add( this.txtNomParametre );
+		this.add( new JLabel("Nom :"));
+		this.add( this.txtNomModifParametre );
+		this.add( new JLabel("Type :"));
+		this.add( this.txtTypeParametre );
+		this.add( new JLabel("Type de retour :"));
 
 		/*---------------------------*/
 		/* Activation des composants */
 		/*---------------------------*/
 
-        this.txtNomMethode       .addActionListener(this);
-        this.txtVisibiliteMethode.addActionListener(this);
-        this.txtNomModifMethode  .addActionListener(this);
-        this.txtNomParametre     .addActionListener(this);
-        this.txtNomModifParametre.addActionListener(this);
-        this.txtTypeParametre    .addActionListener(this);
-    }
+		this.txtVisibiliteMethode.addActionListener(this);
+		this.txtNomModifMethode  .addActionListener(this);
+		this.txtNomParametre     .addActionListener(this);
+		this.txtNomModifParametre.addActionListener(this);
+		this.txtTypeParametre    .addActionListener(this);
+	}
 
-    public void actionPerformed( ActionEvent e )
-    {
-        if (e.getSource() == this.txtNomMethode)
-        {
-            System.out.println("Nom de la méthode : " + this.txtNomMethode.getText());
+	public void actionPerformed( ActionEvent e )
+	{
+		if (e.getSource() == this.txtVisibiliteMethode)
+		{
+		    System.out.println("Visibilité de la méthode : " + this.txtVisibiliteMethode.getText());
 
-        }
-        else if (e.getSource() == this.txtVisibiliteMethode)
-        {
-            System.out.println("Visibilité de la méthode : " + this.txtVisibiliteMethode.getText());
+		}
+		else if (e.getSource() == this.txtNomModifMethode)
+		{
+		    System.out.println("Nom modifié de la méthode : " + this.txtNomModifMethode.getText());
 
-        }
-        else if (e.getSource() == this.txtNomModifMethode)
-        {
-            System.out.println("Nom modifié de la méthode : " + this.txtNomModifMethode.getText());
+		}
+		else if (e.getSource() == this.txtNomParametre)
+		{
+		    System.out.println("Nom du paramètre : " + this.txtNomParametre.getText());
 
-        }
-        else if (e.getSource() == this.txtNomParametre)
-        {
-            System.out.println("Nom du paramètre : " + this.txtNomParametre.getText());
+		}
+		else if (e.getSource() == this.txtNomModifParametre)
+		{
+		    System.out.println("Nom modifié du paramètre : " + this.txtNomModifParametre.getText());
 
-        }
-        else if (e.getSource() == this.txtNomModifParametre)
-        {
-            System.out.println("Nom modifié du paramètre : " + this.txtNomModifParametre.getText());
-
-        }
-        else if (e.getSource() == this.txtTypeParametre)
-        {
-            System.out.println("Type du paramètre : " + this.txtTypeParametre.getText());
-        }
-    }
+		}
+		else if (e.getSource() == this.txtTypeParametre)
+		{
+		    System.out.println("Type du paramètre : " + this.txtTypeParametre.getText());
+		}
+	}
+	
+	public void setText(int indiceClasseSelectionne)
+	{
+		/*this.txtNomMethode.setText();
+		this.txtVisibiliteMethode.setText();
+		this.txtNomModifMethode.setText();
+		this.txtNomParametre.setText();
+		this.txtNomModifParametre.setText();
+		this.txtTypeParametre.setText();*/
+	}
 
 }
