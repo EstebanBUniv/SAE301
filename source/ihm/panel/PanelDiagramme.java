@@ -65,7 +65,7 @@ public class PanelDiagramme extends JPanel
 		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
 		{
 			String            nom       = this.ctrl.getNomClasse(i);
-			ArrayList<String> attributs = this.ctrl.getAttributs(i);
+			ArrayList<String> attributs = this.ctrl.getAttributsClasse(i);
 			ArrayList<String> methodes  = this.ctrl.getMethodes (i);
 
 			int xDebut = this.ctrl.getPosXClasse(i);
