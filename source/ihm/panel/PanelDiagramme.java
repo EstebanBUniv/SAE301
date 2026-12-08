@@ -6,7 +6,6 @@ import java.util.*;
 
 import javax.swing.*;
 
-import java.io.File;
 import java.awt.event.*;
 import java.awt.*;
 
@@ -147,7 +146,7 @@ public class PanelDiagramme extends JPanel
 			int    nouvX   = (int) Math.round( e.getX() / facteur - decalageX );
 			int    nouvY   = (int) Math.round( e.getY() / facteur - decalageY );
 			repaint();
-			
+
 			ctrl.deplacerClasse(indiceSelectionne, nouvX, nouvY);
 		}
 	}
