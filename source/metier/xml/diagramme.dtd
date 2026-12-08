@@ -43,9 +43,10 @@
 <!-- Relation -->
 <!ELEMENT relation EMPTY>
 <!ATTLIST relation
-    classeMere          IDREF                  #REQUIRED
-    classeFille         IDREF                  #REQUIRED
-    multipliciteClMere  CDATA                  #IMPLIED
-    multipliciteClFille CDATA                  #IMPLIED>
+    classeMere          IDREF                                   #REQUIRED
+    classeFille         IDREF                                   #REQUIRED
+    multipliciteClMere  CDATA                                   #IMPLIED
+    multipliciteClFille CDATA                                   #IMPLIED
+    type                (multiplicite|implementation|heritage)  "multiplicite">
 
 
