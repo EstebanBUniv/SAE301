@@ -20,9 +20,14 @@ public class Controleur
 	// Méthodes pour récupérer les infos de Classe :
 
 	public int    getNbClasses ()               { return this.tabClasse.size();                    }
-	public String getNomClasse (int numClasse)  { return this.tabClasse.get(numClasse).getNom();   }
 	public int    getPosXClasse(int numClasse)  { return this.tabClasse.get(numClasse).getPosX();  }
 	public int    getPosYClasse(int numClasse)  { return this.tabClasse.get(numClasse).getPosY();  }
+
+	public String getNomClasse    (int numClasse)  { return this.tabClasse.get(numClasse).getNom(); }
+	public Classe getClasseHerite (int numClasse)  { return this.tabClasse.get(numClasse).getHerite(); }
+	public ArrayList<Classe> getInterface (int numClasse)  { return this.tabClasse.get(numClasse).getImplemente(); }
+	// multiplicté
+	// visibilité
 
 	public ArrayList<String> getAttributs(int numClasse)
 	{
