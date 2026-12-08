@@ -32,8 +32,6 @@ public class Lecture
 		String              typeRenvoiMethode;
 		ArrayList<Attribut> argumentsMethode = new ArrayList<Attribut>();
 
-		ArrayList<Methode>  tabMethode = new ArrayList<Methode>();
-
 		try
 		{
 
@@ -52,10 +50,11 @@ public class Lecture
 				coordY              = Integer.parseInt(classe.getAttributeValue("y"));
 
 				argumentsClasse = creerAttribut(classe);
-
+				
+				ArrayList<Methode>  tabMethode = new ArrayList<Methode>();
 				for(Element methode : classe.getChildren("methode"))
 				{
-
+					
 					nomMethode              = methode.getAttributeValue("nom");
 					accessibiliteMethode    = methode.getAttributeValue("accessibilite");
 					estConstructeurMethode  = typeBool(methode.getAttributeValue("constructeur"));
@@ -69,7 +68,7 @@ public class Lecture
 					tabMethode.add(new Methode(nomMethode, accessibiliteMethode,
 					estConstructeurMethode, estStatiqueMethode,estAbstraiteMethode, typeRenvoiMethode, argumentsMethode, stereotypeMethode));
 				}
-
+	
 				tabClasse.add(new Classe(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotypeClasse, coordX, coordY));
 			}
 

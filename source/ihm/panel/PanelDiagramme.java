@@ -133,11 +133,13 @@ public class PanelDiagramme extends JPanel
 			if (r1 != null && r2 != null)
 			{
 				Point[] points = calculerExtremites(r1, r2);
-
-				g2.drawLine(
-				    points[0].x, points[0].y,
-				    points[1].x, points[1].y
-				);
+				if ( points != null )
+				{	
+					g2.drawLine(
+						points[0].x, points[0].y,
+						points[1].x, points[1].y
+					);
+				}
 			}
 		}
 
@@ -207,20 +209,31 @@ public class PanelDiagramme extends JPanel
 	}
 	
 	
+	
 	private Point[] calculerExtremites(Rectangle r1, Rectangle r2)
 	{
-		// Centres des deux rectangles
 		double cx1 = r1.getCenterX();
 		double cy1 = r1.getCenterY();
 
 		double cx2 = r2.getCenterX();
 		double cy2 = r2.getCenterY();
 
-		// Direction de la droite
 		double dx = cx2 - cx1;
 		double dy = cy2 - cy1;
 
-		// Calcul des intersections avec les bords
+		// Si les centres sont identiques, on ne peut pas
+		// déterminer une direction de liaison.
+		if (dx == 0 && dy == 0)
+		    return null;
+
+		// Détection de la superposition
+		if (r1.intersects(r2))
+		{
+		    // Les rectangles se chevauchent :
+		    // on ne dessine pas de liaison.
+		    return null;
+		}
+
 		double t1 = 1.0 / Math.max(
 		    Math.abs(dx) / (r1.width / 2.0),
 		    Math.abs(dy) / (r1.height / 2.0)
@@ -243,5 +256,6 @@ public class PanelDiagramme extends JPanel
 
 		return new Point[] { p1, p2 };
 	}
+
 
 }

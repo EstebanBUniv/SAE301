@@ -16,7 +16,7 @@
 			<methode nom="getNom" typeRenvoi="String">
 				<attribut nom="nom" type="String"/>
 			</methode>
-			<methode nom="getNom" typeRenvoi="String">
+			<methode nom="getAccessiblite" typeRenvoi="String">
 				<attribut nom="accessibilite" type="String"/>
 			</methode>
 	</classe>
@@ -34,9 +34,18 @@
 			</methode>
 			<methode nom="getEstConstructeur" typeRenvoi="boolean"/>
 	</classe>
+	
+	<classe id="AlexisMod" nom="AlexisMod" type="classe" herite="Alexis" x="500" y="500">
+		<attribut nom="att1" type="int"/>
+		<attribut nom="att2" type="char"/>
+		<attribut nom="att3" type="String"/>
+			<methode nom="getNom" typeRenvoi="String">
+				<attribut nom="nom" type="String"/>
+			</methode>
+	</classe>
 
-	<relation classeMere="Ethan" classeFille="Alexis"
-	          multipliciteClMere="0..*" multipliciteClFille="1"/>
+	<relation classeMere="Ethan" classeFille="Alexis" multipliciteClMere="0..*" multipliciteClFille="1"/>
+	<relation classeMere="Alexis" classeFille="AlexisMod" type="heritage"/>
 
 </diagramme>
 
