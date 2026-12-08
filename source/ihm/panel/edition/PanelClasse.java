@@ -3,6 +3,7 @@ package source.ihm.panel.edition;
 import javax.swing.*;
 
 import source.Controleur;
+import source.metier.classe.Classe;
 
 import java.awt.event.ActionListener;
 import java.awt.BorderLayout;
@@ -117,5 +118,10 @@ public class PanelClasse extends JPanel implements ActionListener
 	public void setText(int indiceClasseSelectionne)
 	{
 		this.txtNomClasse.setText(this.ctrl.getNomClasse(indiceClasseSelectionne));
+
+		Classe tmp = this.ctrl.getClasseHerite(indiceClasseSelectionne);
+		if (tmp != null) this.txtClasseHeritee.setText(tmp.getNom());
+
+		//this.ctrl.getInterface(numClasse)
 	}
 }
