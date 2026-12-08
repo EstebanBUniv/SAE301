@@ -41,7 +41,7 @@ public class Controleur
 		Classe clMere = rel.getClasseMere();
 		Classe clFille = rel.getClasseFille();
 		
-		int[] tab = new int[] { clMere.getPosX(), clMere.getPosY(),  clFille.getPosX(), clFille.getPosX() };
+		int[] tab = new int[] { clMere.getPosX(), clMere.getPosY(),  clFille.getPosX(), clFille.getPosY() };
 		
 		return tab;
 	}
@@ -70,13 +70,13 @@ public class Controleur
 	
 	public ArrayList<Relation> getRelation(String nomFichier)
 	{	
-		return Lecture.lireXMLRelation(nomFichier);
+		return Lecture.lireXMLRelation(nomFichier, this.tabClasse);
 	}
 
 	public void ouvrirFichier(String nomFichier)
 	{
 		this.tabClasse = Lecture.lireXML(nomFichier);
-		this.tabRelation = Lecture.lireXMLRelation(nomFichier);
+		this.tabRelation = Lecture.lireXMLRelation(nomFichier, this.tabClasse);
 	}
 
 	public void deplacerClasse(int i, int x, int y)

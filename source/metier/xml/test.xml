@@ -3,7 +3,7 @@
 
 <diagramme nom="SAE301">
 
-	<classe id="classe" nom="Ethan" type="classe" x="0" y="0">
+	<classe id="Ethan" nom="Ethan" type="classe" x="0" y="0">
 		<attribut nom="nom" type="String"/>
 		<attribut nom="accessibilite" type="String"/>
 		<attribut nom="attributs" type="Liste(Attribut)" multiplicite="0..*"/>
@@ -21,7 +21,7 @@
 			</methode>
 	</classe>
 	
-	<classe id="methode" nom="Alexis" type="classe" x="500" y="100">
+	<classe id="Alexis" nom="Alexis" type="classe" x="500" y="100">
 		<attribut nom="nom" type="String"/>
 		<attribut nom="accessibilite" type="String"/>
 		<attribut nom="estConstructeur" type="boolean"/>
@@ -35,7 +35,7 @@
 			<methode nom="getEstConstructeur" typeRenvoi="boolean"/>
 	</classe>
 
-	<relation classeMere="classe" classeFille="methode"
+	<relation classeMere="Ethan" classeFille="Alexis"
 	          multipliciteClMere="0..*" multipliciteClFille="1"/>
 
 </diagramme>
