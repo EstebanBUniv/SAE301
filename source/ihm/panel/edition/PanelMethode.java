@@ -15,12 +15,20 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JTextField txtNomModifParametre;
 	private JTextField txtTypeParametre;
 
+	private JComboBox<String> cmbTypeRetour;
+
 	private JComboBox<String> cmbMethode;
-	private JButton btnAjouterMethode;
-	private JButton btnSupprimerMethode;
-	private JTextField txtAjoutNomMethode;
+	private JButton           btnAjouterMethode;
+	private JButton           btnSupprimerMethode;
+	private JTextField        txtAjoutNomMethode;
+
+	private  JComboBox<String> cmbParametre;
+	private JButton            btnAjouterParametre;
+	private JButton            btnSupprimerParametre;
+	private JTextField         txtAjoutNomParametre;
 
 	private JPanel panelModifMethode;
+	private JPanel panelModifParametre;
 
 	private Controleur ctrl;
 
@@ -34,6 +42,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		/*-------------------------*/
 
 		this.panelModifMethode    = new JPanel();
+		this.panelModifParametre  = new JPanel();
 
 		this.txtVisibiliteMethode = new JTextField();
 		this.txtNomModifMethode   = new JTextField();
@@ -46,6 +55,13 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.btnSupprimerMethode = new JButton("-");
 		this.txtAjoutNomMethode  = new JTextField(10);
 
+		this.txtAjoutNomParametre = new JTextField(10);
+		this.cmbParametre		   = new JComboBox<String>();
+		this.btnAjouterParametre   = new JButton("+");
+		this.btnSupprimerParametre = new JButton("-");
+		
+		this.cmbTypeRetour = new JComboBox<String>();
+
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
@@ -54,6 +70,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelModifMethode.add(this.btnAjouterMethode);
 		this.panelModifMethode.add(this.btnSupprimerMethode);
 
+		this.panelModifParametre.add(this.cmbParametre);
+		this.panelModifParametre.add(this.btnAjouterParametre);
+		this.panelModifParametre.add(this.btnSupprimerParametre);
+
 		this.add( new JLabel("Méthodes :"));
 		this.add( this.panelModifMethode );
 		this.add( new JLabel("Visibilité :"));
@@ -61,12 +81,13 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.add( new JLabel("Nom :"));
 		this.add( this.txtNomModifMethode );
 		this.add( new JLabel("Paramètres :"));
-		this.add( this.txtNomParametre );
+		this.add( this.panelModifParametre );
 		this.add( new JLabel("Nom :"));
 		this.add( this.txtNomModifParametre );
 		this.add( new JLabel("Type :"));
 		this.add( this.txtTypeParametre );
 		this.add( new JLabel("Type de retour :"));
+		this.add( this.cmbTypeRetour );
 
 		/*---------------------------*/
 		/* Activation des composants */
@@ -82,6 +103,14 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.btnAjouterMethode  .addActionListener(this);
 		this.btnSupprimerMethode.addActionListener(this);
 		this.txtAjoutNomMethode .addActionListener(this);
+
+		this.cmbParametre         .addActionListener(this);
+		this.btnAjouterParametre  .addActionListener(this);
+		this.btnSupprimerParametre.addActionListener(this);
+		this.txtAjoutNomParametre .addActionListener(this);
+
+		this.cmbTypeRetour.addActionListener(this);
+		
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -132,6 +161,37 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.panelModifMethode.add(this.btnAjouterMethode);
 			this.panelModifMethode.add(this.btnSupprimerMethode);
 			this.panelModifMethode.repaint();
+		}
+		else if (e.getSource() == this.cmbParametre)
+		{
+			System.out.println("Nom du paramètre : " + this.cmbParametre.getSelectedItem());
+		}
+		else if (e.getSource() == this.btnAjouterParametre)
+		{
+			this.panelModifParametre.removeAll();
+			this.panelModifParametre.add(this.txtAjoutNomParametre);
+			this.panelModifParametre.add(this.btnAjouterParametre);
+			this.panelModifParametre.add(this.btnSupprimerParametre);
+			this.panelModifParametre.repaint();
+		}
+		else if (e.getSource() == this.btnSupprimerParametre)
+		{
+			System.out.println("Bouton 'Supprimer' cliqué");
+		}
+		else if (e.getSource() == this.txtAjoutNomParametre)
+		{
+			String nomParametre = this.txtAjoutNomParametre.getText();
+			System.out.println("Nom du paramètre à ajouter : " + nomParametre);
+
+			this.panelModifParametre.removeAll();
+			this.panelModifParametre.add(this.cmbParametre);
+			this.panelModifParametre.add(this.btnAjouterParametre);
+			this.panelModifParametre.add(this.btnSupprimerParametre);
+			this.panelModifParametre.repaint();
+		}
+		else if (e.getSource() == this.cmbTypeRetour)
+		{
+			System.out.println("Type de retour sélectionné : " + this.cmbTypeRetour.getSelectedItem());
 		}
 	}
 

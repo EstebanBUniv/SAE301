@@ -14,7 +14,7 @@ public class PanelStyle extends JPanel implements ActionListener
 	private JButton    btnItalique;
 	private JTextField txtTaille;
 	private JButton    btnRetour;
-	private JButton   btnRetourner;
+	private JButton    btnRetourner;
 
 	public PanelStyle()
 	{
