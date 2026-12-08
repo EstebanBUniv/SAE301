@@ -6,6 +6,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.nio.file.Path;
+import java.util.Locale;
 
 import javax.swing.*;
 
@@ -198,7 +199,8 @@ public class FramePrincipale extends JFrame implements ActionListener
 	{
 		if (e.getSource() == this.itemOuvrir)
 		{
-			JFileChooser explorateur = new JFileChooser();
+			JFileChooser.setDefaultLocale( Locale.FRANCE );
+			JFileChooser explorateur = new JFileChooser( new File(".") );
 
 			int resultat = explorateur.showOpenDialog(null);
 
@@ -217,7 +219,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 		else if (e.getSource() == this.itemZoomMoins)
 			this.panelInfos.modifierZoom(-25);
 	}
-	
+
 	public void setInfoClasse(int indiceClasseSelectionne)
 	{
 		this.panelInfos.setCoord(this.ctrl.getPosXClasse(indiceClasseSelectionne), this.ctrl.getPosYClasse(indiceClasseSelectionne));
