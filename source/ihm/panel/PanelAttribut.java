@@ -7,11 +7,11 @@ import java.awt.event.ActionEvent;
 
 public class PanelAttribut extends JPanel implements ActionListener
 {
-	private JTextField txtVisibilite;
-	private JTextField txtNomAttribut;
-	private JTextField txtNomModifAttribut;
-	private JTextField txtTypeAttribut;
-	private JTextField txtPorteeAttribut;
+	private JTextField         txtVisibilite;
+	private JTextField         txtNomModifAttribut;
+	private JTextField         txtTypeAttribut;
+	private JTextField         txtPorteeAttribut;
+    private PanelModifAttribut panelModifAttribut;
 
     public PanelAttribut()
     {
@@ -22,10 +22,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 		/*-------------------------*/
 
         this.txtVisibilite          = new JTextField();
-        this.txtNomAttribut         = new JTextField();
         this.txtNomModifAttribut    = new JTextField();
         this.txtTypeAttribut        = new JTextField();
         this.txtPorteeAttribut      = new JTextField();
+        this.panelModifAttribut     = new PanelModifAttribut();
         /*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
@@ -33,7 +33,7 @@ public class PanelAttribut extends JPanel implements ActionListener
         this.add(new JLabel("Visibilité :"));
         this.add(this.txtVisibilite);
         this.add(new JLabel("Nom de l'attribut :"));
-        this.add(this.txtNomAttribut);
+        this.add(panelModifAttribut);
         this.add(new JLabel("Nom modifié de l'attribut :"));
         this.add(this.txtNomModifAttribut);
         this.add(new JLabel("Type de l'attribut :"));
@@ -45,7 +45,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 		/* Activation des composants */
 		/*---------------------------*/
         this.txtVisibilite      .addActionListener(this);
-        this.txtNomAttribut     .addActionListener(this);
         this.txtNomModifAttribut.addActionListener(this);
         this.txtTypeAttribut    .addActionListener(this);
         this.txtPorteeAttribut  .addActionListener(this);
@@ -56,11 +55,6 @@ public class PanelAttribut extends JPanel implements ActionListener
         if (e.getSource() == this.txtVisibilite)
         {
             System.out.println("Visibilité : " + this.txtVisibilite.getText());
-
-        }
-        else if (e.getSource() == this.txtNomAttribut)
-        {
-            System.out.println("Nom de l'attribut : " + this.txtNomAttribut.getText());
 
         }
         else if (e.getSource() == this.txtNomModifAttribut)
