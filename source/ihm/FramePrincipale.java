@@ -4,15 +4,18 @@ import source.Controleur;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseWheelEvent;
+import java.awt.event.MouseWheelListener;
 import java.io.File;
 import java.nio.file.Path;
+import java.util.Locale;
 
 import javax.swing.*;
 
 import source.ihm.panel.*;
 
 
-public class FramePrincipale extends JFrame implements ActionListener
+public class FramePrincipale extends JFrame implements ActionListener, MouseWheelListener
 {
 	private Controleur ctrl;
 
@@ -56,6 +59,8 @@ public class FramePrincipale extends JFrame implements ActionListener
 	private JMenuItem itemManuelUtilisateur;
 	private JMenuItem itemManuelRaccourci;
 
+	private JScrollPane scroll;
+
 	public FramePrincipale(Controleur ctrl)
 	{
 		this.ctrl = ctrl;
@@ -75,7 +80,9 @@ public class FramePrincipale extends JFrame implements ActionListener
 		/*-------------------------*/
 
 		this.panelDiagramme = new PanelDiagramme(this.ctrl, this);
+		this.scroll         = new JScrollPane(this.panelDiagramme);
 		this.panelInfos     = new PanelInfos(this);
+
 		this.panelModif     = new PanelModif();
 		this.panelStyle     = new PanelStyle();
 		this.panelXML       = new PanelXML();
@@ -154,7 +161,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 
 		this.setJMenuBar(menuBar);
 
-		this.add(this.panelDiagramme, BorderLayout.CENTER);
+		this.add(scroll, BorderLayout.CENTER);
 		this.add(this.panelInfos    , BorderLayout.SOUTH );
 		this.add(this.panelModif    , BorderLayout.EAST  );
 		this.add(this.panelStyle    , BorderLayout.NORTH );
@@ -191,14 +198,24 @@ public class FramePrincipale extends JFrame implements ActionListener
 		this.itemManuelUtilisateur.addActionListener(this);
 		this.itemManuelRaccourci.addActionListener(this);
 
+		this.scroll.setWheelScrollingEnabled(false);
+		this.scroll.addMouseWheelListener(this);
+
 		this.setVisible(true);
+	}
+
+	public void mouseWheelMoved(MouseWheelEvent e)
+	{
+		this.panelInfos.modifierZoom(-10 * e.getWheelRotation());
+		e.consume();
 	}
 
 	public void actionPerformed(ActionEvent e)
 	{
 		if (e.getSource() == this.itemOuvrir)
 		{
-			JFileChooser explorateur = new JFileChooser();
+			JFileChooser.setDefaultLocale( Locale.FRANCE );
+			JFileChooser explorateur = new JFileChooser( new File(".") );
 
 			int resultat = explorateur.showOpenDialog(null);
 
@@ -217,7 +234,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 		else if (e.getSource() == this.itemZoomMoins)
 			this.panelInfos.modifierZoom(-25);
 	}
-	
+
 	public void setInfoClasse(int indiceClasseSelectionne)
 	{
 		this.panelInfos.setCoord(this.ctrl.getPosXClasse(indiceClasseSelectionne), this.ctrl.getPosYClasse(indiceClasseSelectionne));
