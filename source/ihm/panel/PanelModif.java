@@ -31,7 +31,7 @@ public class PanelModif extends JPanel implements ActionListener
 
 		this.panelClasse     = new PanelClasse(this.ctrl);
 		this.panelAttribut   = new PanelAttribut(this.ctrl);
-		this.panelMethode    = new PanelMethode();
+		this.panelMethode    = new PanelMethode(this.ctrl);
 		this.panelStereotype = new PanelStereotype();
 
 		/*-------------------------*/
@@ -54,5 +54,12 @@ public class PanelModif extends JPanel implements ActionListener
 	public void actionPerformed( ActionEvent e )
 	{
 
+	}
+	
+	public void setText(int indiceClasseSelectionne)
+	{
+		this.panelClasse.setText(indiceClasseSelectionne);
+		this.panelMethode.setText(indiceClasseSelectionne);
+		this.panelAttribut.setText(indiceClasseSelectionne);
 	}
 }
