@@ -12,11 +12,13 @@ public class Classe
 	private String type;
 	private Classe herite;
 	private ArrayList<Classe> implemente;
-	private boolean stereotype;
+	private String stereotype;
 	private int coordX, coordY;
 	
 	/* METHODES  */
-	public Classe( String nom, String accessibilite, ArrayList<Attribut> attributs, ArrayList<Methode> methodes, String type, Classe herite, ArrayList<Classe> implemente, boolean stereotype, int x, int y )
+	public Classe( String nom, String accessibilite, ArrayList<Attribut> attributs, 
+	ArrayList<Methode> methodes, String type, Classe herite, ArrayList<Classe> implemente, 
+	String stereotype, int x, int y )
 	{
 		this.nom           = nom;
 		this.accessibilite = accessibilite;
@@ -37,7 +39,7 @@ public class Classe
 	public String              getType()          { return this.type;             }
 	public Classe              getHerite()        { return this.herite;           }
 	public ArrayList<Classe>   getImplemente()    { return this.implemente;       }
-	public boolean             getStereotype()    { return this.stereotype;       }
+	public String              getStereotype()    { return this.stereotype;       }
 	public int                 getPosX()          { return this.coordX;           }
 	public int                 getPosY()          { return this.coordY;           }
 	public int                 getNbAttributs()   { return this.attributs.size(); }
@@ -50,7 +52,7 @@ public class Classe
 	public void setAttributs(ArrayList<Attribut> attributs) { this.attributs = attributs;         }
 	public void setMethodes(ArrayList<Methode> methodes)    { this.methodes = methodes;           }
 	public void setType(String type)                        { this.type = type;                   }
-	public void setStereotype(boolean stereotype)           { this.stereotype = stereotype;       }
+	public void setStereotype(String stereotype)            { this.stereotype = stereotype;       }
 	public void setPosX(int x)                              { this.coordX = x;                    }
 	public void setPosY(int y)                              { this.coordY = y;                    }
 	

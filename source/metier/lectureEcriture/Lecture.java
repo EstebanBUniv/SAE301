@@ -16,13 +16,14 @@ public class Lecture
 		String              typeClasse;
 		Classe              heriteClasse;
 		ArrayList<Classe>   implementeClasse = new ArrayList<Classe>();
-		boolean             stereotype;
+		String              stereotypeClasse;
 		int                 coordX;
 		int                 coordY;
 		ArrayList<Attribut> argumentsClasse = new ArrayList<Attribut>();
 		
 		ArrayList<Classe>   tabClasse = new ArrayList<Classe>();
 		
+		String              stereotypeMethode;
 		String              nomMethode;
 		String              accessibiliteMethode;
 		boolean             estConstructeurMethode;
@@ -46,7 +47,7 @@ public class Lecture
 				accessibiliteClasse = classe.getAttributeValue("accessibilite");
 				typeClasse          = classe.getAttributeValue("type");
 				heriteClasse        = null;
-				stereotype          = typeBool(classe.getAttributeValue("stereotype"));
+				stereotypeClasse    = classe.getAttributeValue("stereotype");
 				coordX              = Integer.parseInt(classe.getAttributeValue("x"));
 				coordY              = Integer.parseInt(classe.getAttributeValue("y"));
 				
@@ -61,14 +62,15 @@ public class Lecture
 					estStatiqueMethode      = typeBool(methode.getAttributeValue("statique"));
 					estAbstraiteMethode     = typeBool(methode.getAttributeValue("abstraite"));
 					typeRenvoiMethode       = methode.getAttributeValue("typeRenvoi");
+					stereotypeMethode       = methode.getAttributeValue("stereotype");
 					
 					argumentsMethode = creerAttribut(methode);
 					
 					tabMethode.add(new Methode(nomMethode, accessibiliteMethode, 
-					estConstructeurMethode, estStatiqueMethode,estAbstraiteMethode, typeRenvoiMethode, argumentsMethode));
+					estConstructeurMethode, estStatiqueMethode,estAbstraiteMethode, typeRenvoiMethode, argumentsMethode, stereotypeMethode));
 				}
 				
-				tabClasse.add(new Classe(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotype, coordX, coordY));
+				tabClasse.add(new Classe(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotypeClasse, coordX, coordY));
 			}
 
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
@@ -101,8 +103,8 @@ public class Lecture
 				nomClasseFille = relation.getAttributeValue("classeFille");
 				multiMere      = relation.getAttributeValue("multiplicteClMere");
 				multiFille     = relation.getAttributeValue("multiplicteClFille");
-					
-					
+				
+				
 				for ( Classe c : tabClasse )
 				{
 					
@@ -141,7 +143,8 @@ public class Lecture
 					typeBool(attribut.getAttributeValue("statique")),
 					typeBool(attribut.getAttributeValue("constante")),
 					attribut.getAttributeValue("valeurDefaut"),
-					attribut.getAttributeValue("multiplicite")));
+					attribut.getAttributeValue("multiplicite"),
+					attribut.getAttributeValue("stereotype")));
 				}
 			return tabAtribut;
 	}
