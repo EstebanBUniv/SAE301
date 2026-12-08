@@ -210,8 +210,46 @@ public class Controleur
 
 		return tab;
 	}
-	//
 
+	public String ajouterRelation(int indice, String nom, String implementation)
+	{
+		if (indice < 0 || indice >= this.tabClasse.size())
+			return "Sélectionne d’abord une classe.";
+
+		Classe source = this.tabClasse.get(indice);
+		Classe cible  = null;
+
+		for (Classe c : this.tabClasse)
+		{
+			if (c.getNom().equals(nom))
+			{
+				cible = c;
+				break;
+			}
+		}
+
+		if (cible == null)   return "Classe introuvable : " + nom;
+		if (cible == source) return "Choisis une autre classe.";
+
+		if (implementation.equals("interface"))
+		{
+			if (!"interface".equals(cible.getType()))
+				return nom + " n’est pas une interface.";
+
+			if (source.getImplemente().contains(cible))
+				return "Cette interface est déjà implémentée.";
+
+			this.setInterface(indice, cible);
+			this.tabRelation.add(new Relation(cible, source, null, null, "implementation"));
+		}
+		else
+		{
+			this.tabRelation.add(new Relation(source, cible, "1", "1", "multiplicite"));
+		}
+
+		this.frm.repaint();
+		return null;
+	}
 
 
 	public ArrayList<String> getMethodes(int numClasse)
