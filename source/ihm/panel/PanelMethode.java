@@ -34,18 +34,19 @@ public class PanelMethode extends JPanel implements ActionListener
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-        this.add( new JLabel("Nom de la méthode :"));
+        this.add( new JLabel("Méthodes :"));
         this.add( this.txtNomMethode );
-        this.add( new JLabel("Visibilité de la méthode :"));
+        this.add( new JLabel("Visibilité :"));
         this.add( this.txtVisibiliteMethode );
-        this.add( new JLabel("Nom modifié de la méthode :"));
+        this.add( new JLabel("Nom :"));
         this.add( this.txtNomModifMethode );
-        this.add( new JLabel("Nom du paramètre :"));
+        this.add( new JLabel("Paramètres :"));
         this.add( this.txtNomParametre );
-        this.add( new JLabel("Nom modifié du paramètre :"));
+        this.add( new JLabel("Nom :"));
         this.add( this.txtNomModifParametre );
-        this.add( new JLabel("Type du paramètre :"));
+        this.add( new JLabel("Type :"));
         this.add( this.txtTypeParametre );
+        this.add( new JLabel("Type de retour :"));
 
 		/*---------------------------*/
 		/* Activation des composants */

@@ -43,6 +43,7 @@ public class PanelModif extends JPanel implements ActionListener
 		this.add(this.panelMethode);
 		this.add(this.panelStereotype);
 
+
 		/*---------------------------*/
 		/* Activation des composants */
 		/*---------------------------*/

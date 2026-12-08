@@ -5,6 +5,7 @@ import javax.swing.*;
 import source.Controleur;
 
 import java.awt.event.ActionListener;
+import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 
@@ -14,67 +15,75 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JTextField         txtNomModifAttribut;
 	private JTextField         txtTypeAttribut;
 	private JTextField         txtPorteeAttribut;
-    private PanelModifAttribut panelModifAttribut;
-    private Controleur         ctrl;
+	private PanelModifAttribut panelModifAttribut;
 
-    public PanelAttribut(Controleur ctrl)
-    {
-        this.ctrl = ctrl;
-    	this.setLayout(new GridLayout(0, 2, 5, 5));
+	private JPanel panelChamps;
 
-        /*-------------------------*/
+	private Controleur ctrl;
+
+	public PanelAttribut(Controleur ctrl)
+	{
+		this.ctrl = ctrl;
+		this.setLayout(new BorderLayout(0, 5));
+
+		/*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
 
-        this.cmbVisibilite          = new JComboBox<String>();
-        this.txtNomModifAttribut    = new JTextField();
-        this.txtTypeAttribut        = new JTextField();
-        this.txtPorteeAttribut      = new JTextField();
-        this.panelModifAttribut     = new PanelModifAttribut(this.ctrl);
-        /*-------------------------*/
+		this.panelChamps = new JPanel(new GridLayout(0, 2, 5, 5));
+
+		this.cmbVisibilite          = new JComboBox<String>();
+		this.txtNomModifAttribut    = new JTextField();
+		this.txtTypeAttribut        = new JTextField();
+		this.txtPorteeAttribut      = new JTextField();
+		this.panelModifAttribut     = new PanelModifAttribut(this.ctrl);
+		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-        this.add(new JLabel("Visibilité :"));
-        this.add(this.cmbVisibilite);
-        this.add(new JLabel("Nom de l'attribut :"));
-        this.add(panelModifAttribut);
-        this.add(new JLabel("Nom modifié de l'attribut :"));
-        this.add(this.txtNomModifAttribut);
-        this.add(new JLabel("Type de l'attribut :"));
-        this.add(this.txtTypeAttribut);
-        this.add(new JLabel("Portée de l'attribut :"));
-        this.add(this.txtPorteeAttribut);
+		panelChamps.add(new JLabel("Attribut :"));
+		panelChamps.add(this.panelModifAttribut);
+		panelChamps.add(new JLabel("Visibilité :"));
+		panelChamps.add(this.cmbVisibilite);
+		panelChamps.add(new JLabel("Nom :"));
+		panelChamps.add(this.txtNomModifAttribut);
+		panelChamps.add(new JLabel("Type :"));
+		panelChamps.add(this.txtTypeAttribut);
+		panelChamps.add(new JLabel("Portée :"));
+		panelChamps.add(this.txtPorteeAttribut);
+
+		this.add(panelChamps, BorderLayout.CENTER);
+		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);
 
 		/*---------------------------*/
 		/* Activation des composants */
 		/*---------------------------*/
-        this.cmbVisibilite      .addActionListener(this);
-        this.txtNomModifAttribut.addActionListener(this);
-        this.txtTypeAttribut    .addActionListener(this);
-        this.txtPorteeAttribut  .addActionListener(this);
-    }
+		this.cmbVisibilite      .addActionListener(this);
+		this.txtNomModifAttribut.addActionListener(this);
+		this.txtTypeAttribut    .addActionListener(this);
+		this.txtPorteeAttribut  .addActionListener(this);
+	}
 
-    public void actionPerformed( ActionEvent e )
-    {
-        if (e.getSource() == this.cmbVisibilite)
-        {
-            System.out.println("Visibilité : " + this.cmbVisibilite.getSelectedItem());
-        }
-        else if (e.getSource() == this.txtNomModifAttribut)
-        {
-            System.out.println("Nom modifié de l'attribut : " + this.txtNomModifAttribut.getText());
+	public void actionPerformed( ActionEvent e )
+	{
+		if (e.getSource() == this.cmbVisibilite)
+		{
+			System.out.println("Visibilité : " + this.cmbVisibilite.getSelectedItem());
+		}
+		else if (e.getSource() == this.txtNomModifAttribut)
+		{
+			System.out.println("Nom modifié de l'attribut : " + this.txtNomModifAttribut.getText());
 
-        }
-        else if (e.getSource() == this.txtTypeAttribut)
-        {
-            System.out.println("Type de l'attribut : " + this.txtTypeAttribut.getText());
+		}
+		else if (e.getSource() == this.txtTypeAttribut)
+		{
+			System.out.println("Type de l'attribut : " + this.txtTypeAttribut.getText());
 
-        }
-        else if (e.getSource() == this.txtPorteeAttribut)
-        {
-            System.out.println("Portée de l'attribut : " + this.txtPorteeAttribut.getText());
-        }
-    }
+		}
+		else if (e.getSource() == this.txtPorteeAttribut)
+		{
+			System.out.println("Portée de l'attribut : " + this.txtPorteeAttribut.getText());
+		}
+	}
 
 }
