@@ -47,14 +47,14 @@ public class PanelDiagramme extends JPanel
 
 
 		this.setVisible(true);
-
+		
 
 	}
 
 	protected void paintComponent(Graphics g)
 	{
 		super.paintComponent(g);
-
+		
 		Graphics2D g2 = (Graphics2D) g.create();
 		g2.scale( this.zoom / 100.0, this.zoom / 100.0 );
 

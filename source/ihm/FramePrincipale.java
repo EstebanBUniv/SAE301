@@ -90,4 +90,10 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.panelInfos.modifierZoom(valeur);
 	}
+	
+	public void majIhm()
+	{
+		this.revalidate();
+		this.repaint();
+	}
 }

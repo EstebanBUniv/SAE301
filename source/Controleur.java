@@ -253,6 +253,7 @@ public class Controleur
 	{
 		this.tabClasse = Lecture.lireXML(nomFichier);
 		this.tabRelation = Lecture.lireXMLRelation(nomFichier, this.tabClasse);
+		this.frm.majIhm();
 	}
 
 	public void deplacerClasse(int i, int x, int y)
