@@ -68,22 +68,26 @@ public class PanelAttribut extends JPanel implements ActionListener
 	{
 		if (e.getSource() == this.cmbVisibilite)
 		{
-			System.out.println("Visibilité : " + this.cmbVisibilite.getSelectedItem());
 		}
 		else if (e.getSource() == this.txtNomModifAttribut)
 		{
-			System.out.println("Nom modifié de l'attribut : " + this.txtNomModifAttribut.getText());
 
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
 		{
-			System.out.println("Type de l'attribut : " + this.txtTypeAttribut.getText());
 
 		}
 		else if (e.getSource() == this.txtPorteeAttribut)
 		{
-			System.out.println("Portée de l'attribut : " + this.txtPorteeAttribut.getText());
 		}
+	}
+	
+	public void setText (int indiceClasseSelectionne)
+	{
+		this.panelModifAttribut.setText(indiceClasseSelectionne);
+		//this.txtNomModifAttribut.setText(indiceClasseSelectionne, 0);
+		this.txtTypeAttribut.setText(this.ctrl.getTypeAttribut(indiceClasseSelectionne, 0));
+		//this.txtPorteeAttribut.setText(indiceClasseSelectionne, 0);
 	}
 
 }

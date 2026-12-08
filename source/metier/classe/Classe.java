@@ -41,7 +41,8 @@ public class Classe
 	public int                 getPosX()          { return this.coordX;           }
 	public int                 getPosY()          { return this.coordY;           }
 	public int                 getNbAttributs()   { return this.attributs.size(); }
-	public int                 getNbMethodes()    { return this.methodes.size(); }
+	public int                 getNbMethodes()    { return this.methodes.size();  }
+	public Attribut            getAttribut(int i) { return this.attributs.get(i); }
 	
 	
 	public void setNom(String nom)                          { this.nom = nom;                     }
