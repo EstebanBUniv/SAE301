@@ -26,14 +26,15 @@ public class Controleur
 
 	public int    getNbClasses ()                  { return this.tabClasse.size();                    }
 
-	public String getNomClasse    (int numClasse)       { return this.tabClasse.get(numClasse).getNom(); }
-	public String getAccessibiliteClasse(int numClasse) { return this.tabClasse.get(numClasse).getAccessibilite();}
-	public String getTypeClasse (int numClasse)         { return this.tabClasse.get(numClasse).getType();   }
-	public ArrayList<Classe> getInterface (int numClasse)  { return this.tabClasse.get(numClasse).getImplemente(); }
-	public Classe getClasseHerite (int numClasse)       { return this.tabClasse.get(numClasse).getHerite(); }
-	public String getStereotype(int numClasse)          { return this.tabClasse.get(numClasse).getStereotype();}
-	public int    getPosXClasse(int numClasse)          { return this.tabClasse.get(numClasse).getPosX();  }
-	public int    getPosYClasse(int numClasse)          { return this.tabClasse.get(numClasse).getPosY();  }
+	public String            getNomClasse          (int numClasse) { return this.tabClasse.get(numClasse).getNom(); }
+	public String            getAccessibiliteClasse(int numClasse) { return this.tabClasse.get(numClasse).getAccessibilite();}
+	public String            getTypeClasse         (int numClasse) { return this.tabClasse.get(numClasse).getType();   }
+	public ArrayList<Classe> getInterface          (int numClasse) { return this.tabClasse.get(numClasse).getImplemente(); }
+	public int               getNbInterfaces       ()              { return this.tabClasse.size(); }
+	public Classe            getClasseHerite       (int numClasse) { return this.tabClasse.get(numClasse).getHerite(); }
+	public String            getStereotype         (int numClasse) { return this.tabClasse.get(numClasse).getStereotype();}
+	public int               getPosXClasse         (int numClasse) { return this.tabClasse.get(numClasse).getPosX();  }
+	public int               getPosYClasse         (int numClasse) { return this.tabClasse.get(numClasse).getPosY();  }
 
 
 	/* ====================================================== */
@@ -171,7 +172,7 @@ public class Controleur
 	{
 		return this.tabRelation.get(numRel).getMultipliciteClFille();
 	}
-	
+
 	public String getTypeRel(int numRel)
 	{
 		return this.tabRelation.get(numRel).getTypeRel();
@@ -209,6 +210,31 @@ public class Controleur
 		return lst;
 	}
 
+	public ArrayList<String> getNomInterface(int numClasse)
+	{
+		ArrayList<String> lst = new ArrayList<String>();
+		for (Classe c : this.tabClasse.get(numClasse).getImplemente())
+			lst.add(c.getNom());
+		return lst;
+	}
+
+	public ArrayList<String> getNomMultiplicite(int numClasse)
+	{
+		ArrayList<String> lst = new ArrayList<String>();
+		String nomClasse = this.getNomClasse(numClasse);
+
+		for (Relation r : this.tabRelation)
+		{
+			if (r.getTypeRel().equals("multiplicite") && (r.getClasseMere().getNom().equals(nomClasse) || r.getClasseFille().getNom().equals(nomClasse)))
+			{
+				System.out.println("Mere  = " + r.getClasseMere().getNom()); //Celui qui est selectionner
+				System.out.println("Fille = " + r.getClasseFille().getNom());
+				lst.add(r.toString());
+			}
+		}
+		return lst;
+	}
+
 	public ArrayList<String> getNomMethodes(int numClasse)
 	{
 		ArrayList<String> lst = new ArrayList<String>();
@@ -238,7 +264,7 @@ public class Controleur
 		this.tabClasse.get(i).setPosX(Math.max(0,x));
 		this.tabClasse.get(i).setPosY(Math.max(0,y));
 	}
-	
+
 	public void Enregistrer(String nomFichier)
 	{
 		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation);
