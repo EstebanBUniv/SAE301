@@ -43,7 +43,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.panelModif = new PanelModif(this.ctrl);
 		this.panelStyle = new PanelStyle();
-		this.panelXML   = new PanelXML();
+		this.panelXML   = new PanelXML(this,this.ctrl);
 
 		this.toolBar = new ToolBar(this.ctrl, this);
 
@@ -95,5 +95,12 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.revalidate();
 		this.repaint();
+	}
+	
+	public String getFichier()
+	{
+		if (this.toolBar != null)
+			return this.toolBar.getFichier();
+		return null;
 	}
 }
