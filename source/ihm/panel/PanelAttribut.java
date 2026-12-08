@@ -1,39 +1,44 @@
 package source.ihm.panel;
 
 import javax.swing.*;
+
+import source.Controleur;
+
 import java.awt.event.ActionListener;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 
 public class PanelAttribut extends JPanel implements ActionListener
 {
-	private JTextField txtVisibilite;
-	private JTextField txtNomAttribut;
-	private JTextField txtNomModifAttribut;
-	private JTextField txtTypeAttribut;
-	private JTextField txtPorteeAttribut;
+	private JComboBox<String>  cmbVisibilite;
+	private JTextField         txtNomModifAttribut;
+	private JTextField         txtTypeAttribut;
+	private JTextField         txtPorteeAttribut;
+    private PanelModifAttribut panelModifAttribut;
+    private Controleur         ctrl;
 
-    public PanelAttribut()
+    public PanelAttribut(Controleur ctrl)
     {
+        this.ctrl = ctrl;
     	this.setLayout(new GridLayout(0, 2, 5, 5));
 
         /*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
 
-        this.txtVisibilite          = new JTextField();
-        this.txtNomAttribut         = new JTextField();
+        this.cmbVisibilite          = new JComboBox<String>();
         this.txtNomModifAttribut    = new JTextField();
         this.txtTypeAttribut        = new JTextField();
         this.txtPorteeAttribut      = new JTextField();
+        this.panelModifAttribut     = new PanelModifAttribut(this.ctrl);
         /*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
         this.add(new JLabel("Visibilité :"));
-        this.add(this.txtVisibilite);
+        this.add(this.cmbVisibilite);
         this.add(new JLabel("Nom de l'attribut :"));
-        this.add(this.txtNomAttribut);
+        this.add(panelModifAttribut);
         this.add(new JLabel("Nom modifié de l'attribut :"));
         this.add(this.txtNomModifAttribut);
         this.add(new JLabel("Type de l'attribut :"));
@@ -44,8 +49,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		/*---------------------------*/
 		/* Activation des composants */
 		/*---------------------------*/
-        this.txtVisibilite      .addActionListener(this);
-        this.txtNomAttribut     .addActionListener(this);
+        this.cmbVisibilite      .addActionListener(this);
         this.txtNomModifAttribut.addActionListener(this);
         this.txtTypeAttribut    .addActionListener(this);
         this.txtPorteeAttribut  .addActionListener(this);
@@ -53,15 +57,9 @@ public class PanelAttribut extends JPanel implements ActionListener
 
     public void actionPerformed( ActionEvent e )
     {
-        if (e.getSource() == this.txtVisibilite)
+        if (e.getSource() == this.cmbVisibilite)
         {
-            System.out.println("Visibilité : " + this.txtVisibilite.getText());
-
-        }
-        else if (e.getSource() == this.txtNomAttribut)
-        {
-            System.out.println("Nom de l'attribut : " + this.txtNomAttribut.getText());
-
+            System.out.println("Visibilité : " + this.cmbVisibilite.getSelectedItem());
         }
         else if (e.getSource() == this.txtNomModifAttribut)
         {

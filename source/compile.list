@@ -18,3 +18,5 @@
 ./source/ihm/panel/PanelStereotype.java
 ./source/ihm/panel/PanelStyle.java
 ./source/ihm/panel/PanelXML.java
+./source/ihm/panel/PanelModifAttribut.java
+./source/ihm/panel/PanelModifClasse.java

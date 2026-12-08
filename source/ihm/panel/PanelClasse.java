@@ -1,6 +1,9 @@
 package source.ihm.panel;
 
 import javax.swing.*;
+
+import source.Controleur;
+
 import java.awt.event.ActionListener;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -10,11 +13,15 @@ public class PanelClasse extends JPanel implements ActionListener
     private JTextField txtNomClasse;
 	private JTextField txtClasseHeritee;
 	private JTextField txtInterfaces;
-	private JTextField txtMultiplicite;
+	private PanelModifClasse panelModifClasse;
 
-    public PanelClasse()
+	private Controleur ctrl;
+
+    public PanelClasse(Controleur ctrl)
     {
     	this.setLayout(new GridLayout(0, 2, 5, 5));
+
+     	this.ctrl = ctrl;
 
         /*-------------------------*/
 		/* Création des composants */
@@ -23,7 +30,8 @@ public class PanelClasse extends JPanel implements ActionListener
         this.txtNomClasse      = new JTextField();
         this.txtClasseHeritee  = new JTextField();
         this.txtInterfaces     = new JTextField();
-        this.txtMultiplicite   = new JTextField();
+
+        this.panelModifClasse   = new PanelModifClasse(this.ctrl);
 
         /*-------------------------*/
 		/* Ajout des composants    */
@@ -36,7 +44,7 @@ public class PanelClasse extends JPanel implements ActionListener
         this.add(new JLabel("Interfaces :"));
         this.add(this.txtInterfaces);
         this.add(new JLabel("Multiplicité :"));
-        this.add(this.txtMultiplicite);
+        this.add(this.panelModifClasse);
 
 		/*---------------------------*/
 		/* Activation des composants */
@@ -45,7 +53,6 @@ public class PanelClasse extends JPanel implements ActionListener
         this.txtNomClasse    .addActionListener(this);
         this.txtClasseHeritee.addActionListener(this);
         this.txtInterfaces   .addActionListener(this);
-        this.txtMultiplicite .addActionListener(this);
     }
 
     public void actionPerformed( ActionEvent e )
@@ -64,10 +71,6 @@ public class PanelClasse extends JPanel implements ActionListener
         {
             System.out.println("Interfaces : " + this.txtInterfaces.getText());
 
-        }
-        else if (e.getSource() == this.txtMultiplicite)
-        {
-            System.out.println("Multiplicité : " + this.txtMultiplicite.getText());
         }
     }
 }
