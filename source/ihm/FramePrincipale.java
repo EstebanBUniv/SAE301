@@ -83,7 +83,7 @@ public class FramePrincipale extends JFrame implements ActionListener, MouseWhee
 		this.scroll         = new JScrollPane(this.panelDiagramme);
 		this.panelInfos     = new PanelInfos(this);
 
-		this.panelModif     = new PanelModif();
+		this.panelModif     = new PanelModif(this.ctrl);
 		this.panelStyle     = new PanelStyle();
 		this.panelXML       = new PanelXML();
 

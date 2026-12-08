@@ -1,6 +1,9 @@
 package source.ihm.panel;
 
 import javax.swing.*;
+
+import source.Controleur;
+
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.GridLayout;
@@ -13,17 +16,20 @@ public class PanelModif extends JPanel implements ActionListener
 	private PanelMethode    panelMethode;
 	private PanelStereotype panelStereotype;
 
-	public PanelModif()
+	private Controleur ctrl;
+
+	public PanelModif(Controleur ctrl)
 	{
 
 		this.setLayout(new GridLayout(4, 1));
 
+		this.ctrl = ctrl;
 
 		/*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
 
-		this.panelClasse     = new PanelClasse();
+		this.panelClasse     = new PanelClasse(this.ctrl);
 		this.panelAttribut   = new PanelAttribut();
 		this.panelMethode    = new PanelMethode();
 		this.panelStereotype = new PanelStereotype();
