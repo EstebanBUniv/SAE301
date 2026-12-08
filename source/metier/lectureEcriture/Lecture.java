@@ -20,9 +20,9 @@ public class Lecture
 		int                 coordX;
 		int                 coordY;
 		ArrayList<Attribut> argumentsClasse = new ArrayList<Attribut>();
-		
+
 		ArrayList<Classe>   tabClasse = new ArrayList<Classe>();
-		
+
 		String              stereotypeMethode;
 		String              nomMethode;
 		String              accessibiliteMethode;
@@ -31,15 +31,15 @@ public class Lecture
 		boolean             estAbstraiteMethode;
 		String              typeRenvoiMethode;
 		ArrayList<Attribut> argumentsMethode = new ArrayList<Attribut>();
-		
+
 		ArrayList<Methode>  tabMethode = new ArrayList<Methode>();
-		
+
 		try
 		{
-			
+
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File("source/metier/xml/" + nomFichier));
-			
+			Document   doc     = builder.build(new File("../source/metier/xml/" + nomFichier));
+
 			Element racine = doc.getRootElement();
 			for (Element classe : racine.getChildren("classe"))
 			{
@@ -50,12 +50,12 @@ public class Lecture
 				stereotypeClasse    = classe.getAttributeValue("stereotype");
 				coordX              = Integer.parseInt(classe.getAttributeValue("x"));
 				coordY              = Integer.parseInt(classe.getAttributeValue("y"));
-				
+
 				argumentsClasse = creerAttribut(classe);
-				
+
 				for(Element methode : classe.getChildren("methode"))
 				{
-					
+
 					nomMethode              = methode.getAttributeValue("nom");
 					accessibiliteMethode    = methode.getAttributeValue("accessibilite");
 					estConstructeurMethode  = typeBool(methode.getAttributeValue("constructeur"));
@@ -63,51 +63,51 @@ public class Lecture
 					estAbstraiteMethode     = typeBool(methode.getAttributeValue("abstraite"));
 					typeRenvoiMethode       = methode.getAttributeValue("typeRenvoi");
 					stereotypeMethode       = methode.getAttributeValue("stereotype");
-					
+
 					argumentsMethode = creerAttribut(methode);
-					
-					tabMethode.add(new Methode(nomMethode, accessibiliteMethode, 
+
+					tabMethode.add(new Methode(nomMethode, accessibiliteMethode,
 					estConstructeurMethode, estStatiqueMethode,estAbstraiteMethode, typeRenvoiMethode, argumentsMethode, stereotypeMethode));
 				}
-				
+
 				tabClasse.add(new Classe(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotypeClasse, coordX, coordY));
 			}
 
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
-		
+
 		return tabClasse;
 	}
-	
+
 	public static ArrayList<Relation> lireXMLRelation( String nomFichier, ArrayList<Classe> tabClasse )
 	{
 		ArrayList<Relation> tabRelation = new ArrayList<Relation>();
-		
+
 		try
-		{	
+		{
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File("source/metier/xml/" + nomFichier));
-			
+			Document   doc     = builder.build(new File("../source/metier/xml/" + nomFichier));
+
 			String nomClasseMere;
 			String nomClasseFille;
 			String multiMere;
 			String multiFille;
 			Classe clMere = null;
 			Classe clFille = null;
-				
+
 			Element racine = doc.getRootElement();
 			for (Element relation : racine.getChildren("relation"))
 			{
-					
+
 				nomClasseMere  = relation.getAttributeValue("classeMere");
 				nomClasseFille = relation.getAttributeValue("classeFille");
 				multiMere      = relation.getAttributeValue("multiplicteClMere");
 				multiFille     = relation.getAttributeValue("multiplicteClFille");
-				
-				
+
+
 				for ( Classe c : tabClasse )
 				{
-					
+
 					if (c.getNom().equals( nomClasseMere ) )
 					{
 						clMere = c;
@@ -117,13 +117,13 @@ public class Lecture
 						clFille = c;
 					}
 				}
-				
+
 				tabRelation.add(new Relation( clMere, clFille, multiMere, multiFille ) );
 			}
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
-			
-		
+
+
 		return tabRelation;
 	}
 
@@ -131,7 +131,7 @@ public class Lecture
 	{
 		return (type.equals("true") ? true : false);
 	}
-	
+
 	private static ArrayList<Attribut> creerAttribut(Element e)
 	{
 		ArrayList<Attribut> tabAtribut = new ArrayList<Attribut>();
