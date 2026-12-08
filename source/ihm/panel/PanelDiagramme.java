@@ -112,12 +112,35 @@ public class PanelDiagramme extends JPanel
 			g2.setStroke(new BasicStroke(1));
 		}
 		
+		// Dessine les liaisons entre les classes
 		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
 		{
-			int tabCoords[] = this.ctrl.getPosRelation(nbRel);
-			g2.drawLine(tabCoords[0], tabCoords[1], tabCoords[2], tabCoords[3]);
+			int[] tabCoords = this.ctrl.getPosRelation(nbRel);
+
+			Rectangle r1 = null;
+			Rectangle r2 = null;
+
+			// Recherche des deux rectangles à partir de leurs coordonnées
+			for (Rectangle r : this.rectangles)
+			{
+				if (r.x == tabCoords[0] && r.y == tabCoords[1])
+				    r1 = r;
+
+				if (r.x == tabCoords[2] && r.y == tabCoords[3])
+				    r2 = r;
+			}
+
+			if (r1 != null && r2 != null)
+			{
+				Point[] points = calculerExtremites(r1, r2);
+
+				g2.drawLine(
+				    points[0].x, points[0].y,
+				    points[1].x, points[1].y
+				);
+			}
 		}
-		
+
 		int maxX = 0;
 		int maxY = 0;
 		
@@ -182,4 +205,43 @@ public class PanelDiagramme extends JPanel
 		this.revalidate();
 		repaint();
 	}
+	
+	
+	private Point[] calculerExtremites(Rectangle r1, Rectangle r2)
+	{
+		// Centres des deux rectangles
+		double cx1 = r1.getCenterX();
+		double cy1 = r1.getCenterY();
+
+		double cx2 = r2.getCenterX();
+		double cy2 = r2.getCenterY();
+
+		// Direction de la droite
+		double dx = cx2 - cx1;
+		double dy = cy2 - cy1;
+
+		// Calcul des intersections avec les bords
+		double t1 = 1.0 / Math.max(
+		    Math.abs(dx) / (r1.width / 2.0),
+		    Math.abs(dy) / (r1.height / 2.0)
+		);
+
+		double t2 = 1.0 / Math.max(
+		    Math.abs(dx) / (r2.width / 2.0),
+		    Math.abs(dy) / (r2.height / 2.0)
+		);
+
+		Point p1 = new Point(
+		    (int) Math.round(cx1 + dx * t1),
+		    (int) Math.round(cy1 + dy * t1)
+		);
+
+		Point p2 = new Point(
+		    (int) Math.round(cx2 - dx * t2),
+		    (int) Math.round(cy2 - dy * t2)
+		);
+
+		return new Point[] { p1, p2 };
+	}
+
 }
