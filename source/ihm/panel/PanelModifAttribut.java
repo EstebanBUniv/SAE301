@@ -20,7 +20,7 @@ public class PanelModifAttribut extends JPanel implements ActionListener
         this.cmbNomAttribut       = new JComboBox<String>();
         this.btnAjouterAttribut   = new JButton("+");
         this.btnSupprimerAttribut = new JButton("-");
-        this.txtAjoutNomAttribut  = new JTextField();
+        this.txtAjoutNomAttribut  = new JTextField(10);
 
         /*-------------------------*/
         /* Ajout des composants    */
@@ -51,6 +51,7 @@ public class PanelModifAttribut extends JPanel implements ActionListener
             this.add(this.txtAjoutNomAttribut);
             this.add(this.btnAjouterAttribut);
             this.add(this.btnSupprimerAttribut);
+            this.repaint();
         }
         else if (e.getSource() == this.btnSupprimerAttribut)
         {
@@ -60,11 +61,13 @@ public class PanelModifAttribut extends JPanel implements ActionListener
         {
             String nomAttribut = this.txtAjoutNomAttribut.getText();
             System.out.println("Nom de l'attribut à ajouter : " + nomAttribut);
-            /*this.cmbNomAttribut.addItem(nomAttribut);
+            //this.cmbNomAttribut.addItem(nomAttribut);
+            this.txtAjoutNomAttribut.setText("");
             this.removeAll();
             this.add(this.cmbNomAttribut);
             this.add(this.btnAjouterAttribut);
-            this.add(this.btnSupprimerAttribut); */
+            this.add(this.btnSupprimerAttribut);
+            this.repaint();
         }
     }
 }
