@@ -77,7 +77,7 @@ public class Lecture
 		return tabClasse;
 	}
 	
-	public static ArrayList<Relation> lireXMLRelation( String nomFichier )
+	public static ArrayList<Relation> lireXMLRelation( String nomFichier, ArrayList<Classe> tabClasse )
 	{
 		ArrayList<Relation> tabRelation = new ArrayList<Relation>();
 		
@@ -93,8 +93,6 @@ public class Lecture
 			Classe clMere = null;
 			Classe clFille = null;
 				
-			ArrayList<Classe> tabClasse = Lecture.lireXML( nomFichier );
-				
 			Element racine = doc.getRootElement();
 			for (Element relation : racine.getChildren("relation"))
 			{
@@ -107,6 +105,7 @@ public class Lecture
 					
 				for ( Classe c : tabClasse )
 				{
+					
 					if (c.getNom().equals( nomClasseMere ) )
 					{
 						clMere = c;
@@ -122,6 +121,7 @@ public class Lecture
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
 			
+		
 		return tabRelation;
 	}
 
