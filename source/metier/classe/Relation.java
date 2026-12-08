@@ -22,7 +22,7 @@ public class Relation
 	public String getMultipliciteClMere()   { return this.multipliciteClMere;  }
 	public String getMultipliciteClFille()  { return this.multipliciteClFille; }
 	
-	public String getSens() // renvoie une chaine vide si le sens n'est pas valide ( si la realtion n'est pas valide )
+	public String getSens() 
 	{
 		String sRet = "";
 		

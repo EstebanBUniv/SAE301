@@ -29,6 +29,7 @@ public class Attribut
 	public String  getType()          { return this.type;          }
 	public boolean getEstStatique()   { return this.estStatique;   }
 	public boolean getEstConstant()   { return this.estConstant;   }
+	public String  getValeurInit()    { return this.valeurInit;    }
 	public String  getMultiplicite()  { return this.multiplicite;  }
 	
 	public void  setNom(String nom)                     { this.nom           = nom;           }

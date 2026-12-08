@@ -76,29 +76,55 @@ public class Lecture
 		
 		return tabClasse;
 	}
-	/*
+	
 	public static ArrayList<Relation> lireXMLRelation( String nomFichier )
-	try
-		{
-			tabRelation = new ArrayList<Relation>();
-			
+	{
+		ArrayList<Relation> tabRelation = new ArrayList<Relation>();
+		
+		try
+		{	
 			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
 			Document   doc     = builder.build(new File("source/metier/xml/" + nomFichier));
 			
+			String nomClasseMere;
+			String nomClasseFille;
+			String multiMere;
+			String multiFille;
+			Classe clMere = null;
+			Classe clFille = null;
+				
+			ArrayList<Classe> tabClasse = Lecture.lireXML( nomFichier );
+				
 			Element racine = doc.getRootElement();
-			for (Element classe : racine.getChildren("relation"))
+			for (Element relation : racine.getChildren("relation"))
 			{
+					
+				nomClasseMere  = relation.getAttributeValue("classeMere");
+				nomClasseFille = relation.getAttributeValue("classeFille");
+				multiMere      = relation.getAttributeValue("multiplicteClMere");
+				multiFille     = relation.getAttributeValue("multiplicteClFille");
+					
+					
+				for ( Classe c : tabClasse )
+				{
+					if (c.getNom().equals( nomClasseMere ) )
+					{
+						clMere = c;
+					}
+					if (c.getNom().equals( nomClasseFille ) )
+					{
+						clFille = c;
+					}
+				}
 				
-				
-				tabRelation.add(new Relation(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotype, coordX, coordY));
+				tabRelation.add(new Relation( clMere, clFille, multiMere, multiFille ) );
 			}
-
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
-		
-		return null;
+			
+		return tabRelation;
 	}
-	*/
+
 	private static boolean typeBool (String type)
 	{
 		return (type.equals("true") ? true : false);

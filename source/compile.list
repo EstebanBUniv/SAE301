@@ -6,6 +6,7 @@
 ./source/metier/classe/Attribut.java
 
 ./source/metier/lectureEcriture/Lecture.java
+./source/metier/lectureEcriture/Ecriture.java
 
 ./source/ihm/FramePrincipale.java
 ./source/ihm/panel/PanelAttribut.java
