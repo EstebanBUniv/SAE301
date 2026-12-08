@@ -22,9 +22,9 @@ public class Controleur
 	/* ============================================ */
 	/*Méthodes pour récupérer les infos de Classe : */
 	/* ============================================ */
-	
+
 	public int    getNbClasses ()                  { return this.tabClasse.size();                    }
-	
+
 	public String getNomClasse    (int numClasse)       { return this.tabClasse.get(numClasse).getNom(); }
 	public String getAccessibiliteClasse(int numClasse) { return this.tabClasse.get(numClasse).getAccessibilite();}
 	public String getTypeClasse (int numClasse)         { return this.tabClasse.get(numClasse).getType();   }
@@ -33,17 +33,17 @@ public class Controleur
 	public String getStereotype(int numClasse)          { return this.tabClasse.get(numClasse).getStereotype();}
 	public int    getPosXClasse(int numClasse)          { return this.tabClasse.get(numClasse).getPosX();  }
 	public int    getPosYClasse(int numClasse)          { return this.tabClasse.get(numClasse).getPosY();  }
-	
-	
+
+
 	/* ====================================================== */
 	/*Méthodes pour récupérer les infos d'Attribut de classe: */
 	/* ====================================================== */
-	
+
 	private Attribut getAttribut(int numClasse, int numAttribut)
 	{
 		return this.tabClasse.get(numClasse).getAttribut(numAttribut);
 	}
-	
+
 	public ArrayList<String> getAttributsClasse(int numClasse)
 	{
 		ArrayList<String> lst = new ArrayList<String>();
@@ -51,7 +51,7 @@ public class Controleur
 			lst.add(a.toString());
 		return lst;
 	}
-	
+
 	public ArrayList<String> getNomAttributsClasse(int numClasse)
 	{
 		ArrayList<String> lst = new ArrayList<String>();
@@ -59,71 +59,71 @@ public class Controleur
 			lst.add(a.getNom());
 		return lst;
 	}
-	
+
 	public String getNomAttributClasse(int numClasse, int numAttribut)
 	{
 		return this.getAttribut(numClasse, numAttribut).getNom();
 	}
-	
+
 	public String getTypeAttributClasse(int numClasse, int numAttribut)
 	{
 		return this.getAttribut(numClasse, numAttribut).getType();
 	}
-	
+
 	public String getAccessibiliteAttributsClasse(int numClasse, int numAttribut)
 	{
 		return this.getAttribut(numClasse, numAttribut).getAccessibilite();
 	}
-	
+
 	public String getValeurInitAttributClasse(int numClasse, int numAttribut)
 	{
 		return this.getAttribut(numClasse, numAttribut).getValeurInit();
 	}
-	
+
 	public String getMultipliciteAttributClasse(int numClasse, int numAttribut)
 	{
 		return this.getAttribut(numClasse, numAttribut).getMultiplicite();
 	}
-	
+
 	public String getStereotypeAttributClasse(int numClasse, int numAttribut)
 	{
 		return this.getAttribut(numClasse, numAttribut).getStereotype();
 	}
-	
+
 	/* ============================================= */
 	/*Méthodes pour récupérer les infos de Méthode : */
 	/* ============================================= */
-	
+
 	private Methode getMethode(int numClasse, int numMethode)
 	{
 		return this.tabClasse.get(numClasse).getMethode(numMethode);
 	}
-	
+
 	public String getNomMethode(int numClasse, int numMethode)
 	{
 		return this.getMethode(numClasse, numMethode).getNom();
 	}
-	
+
 	public String getAccessibiliteMethode(int numClasse, int numMethode)
 	{
 		return this.getMethode(numClasse, numMethode).getAccessibilite();
 	}
-	
+
 	public String getTypeRenvoiMethode(int numClasse, int numMethode)
 	{
 		return this.getMethode(numClasse, numMethode).getTypeRenvoi();
 	}
-	
+
 	public int getNbArgumentsMethode(int numClasse, int numMethode)
 	{
 		return this.getMethode(numClasse, numMethode).getNbArguments();
 	}
-	
+
 	public String getStereotypeMethode(int numClasse, int numMethode)
 	{
 		return this.getMethode(numClasse, numMethode).getStereotype();
 	}
-	
+
 	/* ========================================================= */
 	/*Méthodes pour récupérer les infos de Attriut de méthode: */
 	/* ========================================================= */
@@ -146,11 +146,11 @@ public class Controleur
 		return this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).getType();
 	}
 
-	
+
 	/* ============================================== */
 	/*Méthodes pour récupérer les infos de Relation : */
 	/* ============================================== */
-	
+
 	public int getIndiceClasseMereRelation(int numRel)
 	{
 		return this.tabClasse.indexOf(this.tabRelation.get(numRel).getClasseMere());
@@ -170,30 +170,30 @@ public class Controleur
 	{
 		return this.tabRelation.get(numRel).getMultipliciteClFille();
 	}
-	
-	
-	
+
+
+
 
 	// multiplicté
 	// visibilité
-	
+
 	// LIEN RELATION
 	public int getNbRelation() { return this.tabRelation.size(); }
-	
+
 	public int[] getPosRelation(int numRel)
 	{
 		Relation rel = this.tabRelation.get(numRel);
-		
+
 		Classe clMere = rel.getClasseMere();
 		Classe clFille = rel.getClasseFille();
-		
+
 		int[] tab = new int[] { clMere.getPosX(), clMere.getPosY(),  clFille.getPosX(), clFille.getPosY() };
-		
+
 		return tab;
 	}
 	//
 
-	
+
 
 	public ArrayList<String> getMethodes(int numClasse)
 	{
@@ -202,7 +202,7 @@ public class Controleur
 			lst.add(m.toString());
 		return lst;
 	}
-	
+
 	public ArrayList<String> getNomMethodes(int numClasse)
 	{
 		ArrayList<String> lst = new ArrayList<String>();
@@ -215,9 +215,9 @@ public class Controleur
 	{
 		return Lecture.lireXML(nomFichier);
 	}
-	
+
 	public ArrayList<Relation> getRelation(String nomFichier)
-	{	
+	{
 		return Lecture.lireXMLRelation(nomFichier, this.tabClasse);
 	}
 

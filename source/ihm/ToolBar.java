@@ -163,7 +163,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		if (e.getSource() == this.itemOuvrir)
 		{
 			JFileChooser.setDefaultLocale(Locale.FRANCE);
-			JFileChooser explorateur = new JFileChooser(new File("."));
+			JFileChooser explorateur = new JFileChooser(new File("./../"));
 
 			int resultat = explorateur.showOpenDialog(this.frame);
 

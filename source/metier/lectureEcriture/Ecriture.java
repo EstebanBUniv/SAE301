@@ -1,4 +1,4 @@
-package source.metier.Ecriture;
+package source.metier.lectureEcriture;
 
 import source.metier.classe.*;
 import java.io.*;
@@ -11,7 +11,7 @@ public class Ecriture
 	public static void lireXML(String nomFichier, ArrayList<Classe> tabClasse, ArrayList<Relation> tabRelation)
 	{
 		Element racine = new Element("diagramme");
-		
+
 		for (Classe c : tabClasse)
 		{
 			Element classe = new Element("classe");
@@ -32,21 +32,21 @@ public class Ecriture
 				classe.setAttribute("x", String.valueOf(c.getPosX()));
 			if (c.getPosY() != 0)
 				classe.setAttribute("x", String.valueOf(c.getPosY()));
-			
+
 			if (c.getAttributs() != null)
 				for (Attribut a : c.getAttributs())
 					creerAttribut(a,classe);
-			
+
 			racine.addContent(classe);
-			
+
 			for(Methode m : c.getMethodes())
 			{
 				Element methode = new Element("methode");
-				
+
 				methode.getAttributeValue("nom", m.getNom());
 				if(!m.getAccessibilite().equals("private"));
 					methode.getAttributeValue("accessibilite", m.getAccessibilite());
-				
+
 				if (m.getEstConstructeur())
 					methode.getAttributeValue("constructeur", setBool(m.getEstConstructeur()));
 				if (m.getEstStatique())
@@ -55,31 +55,31 @@ public class Ecriture
 					methode.getAttributeValue("abstraite", setBool(m.getEstAbstraite()));
 				if (!m.getTypeRenvoi().equals("void"))
 					methode.getAttributeValue("typeRenvoi", m.getTypeRenvoi());
-				
+
 				for (Attribut a : m.getArguments())
 					creerAttribut(a, methode);
-				
+
 				classe.addContent(methode);
-				
+
 			}
 		}
-		
+
 		for(Relation r : tabRelation)
 		{
 			Element relation = new Element("relation");
-			
+
 			relation.setAttribute("classeMere", r.getClasseMere().getNom());
 			relation.setAttribute("classeFille", r.getClasseFille().getNom());
 			if (r.getMultipliciteClMere() != null)
 				relation.setAttribute("multipliciteMere", r.getMultipliciteClMere());
 			if(r.getMultipliciteClFille() != null)
 				relation.setAttribute("multipliciteFille", r.getMultipliciteClFille());
-			
+
 			racine.addContent(relation);
 		}
-		
+
 		Document doc = new Document(racine, new DocType("diagramme", "diagramme.dtd"));
-		
+
 		try
 		{
 			XMLOutputter sortie = new XMLOutputter(Format.getPrettyFormat());
@@ -87,7 +87,7 @@ public class Ecriture
 		}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
 	}
-	
+
 	private static void creerAttribut(Attribut a, Element e)
 	{
 		Element attribut = new Element("attribut");
@@ -103,10 +103,10 @@ public class Ecriture
 			attribut.setAttribute("valeurDefaut", a.getValeurInit());
 		if(a.getMultiplicite() != null)
 			attribut.setAttribute("multiplicite", a.getMultiplicite());
-		
+
 		e.addContent(attribut);
 	}
-	
+
 	private static String setBool(boolean b)
 	{
 		return (b ? "true" : "false");
