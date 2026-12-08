@@ -61,17 +61,6 @@ public class PanelDiagramme extends JPanel
 		FontMetrics fm = g2.getFontMetrics();
 
 		this.rectangles.clear();
-		
-		// LIEN RELATION
-		
-		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
-		{
-			int tabCoords[] = this.ctrl.getPosRelation(nbRel);
-			
-			g2.drawLine(tabCoords[0], tabCoords[1], tabCoords[2], tabCoords[3]);
-		}
-		
-		//
 
 		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
 		{
@@ -122,6 +111,13 @@ public class PanelDiagramme extends JPanel
 			g2.drawRect(r.x, r.y, r.width, r.height);
 			g2.setStroke(new BasicStroke(1));
 		}
+		
+		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
+		{
+			int tabCoords[] = this.ctrl.getPosRelation(nbRel);
+			g2.drawLine(tabCoords[0], tabCoords[1], tabCoords[2], tabCoords[3]);
+		}
+		
 		int maxX = 0;
 		int maxY = 0;
 		

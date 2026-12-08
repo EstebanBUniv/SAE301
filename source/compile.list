@@ -9,6 +9,7 @@
 ./source/metier/lectureEcriture/Ecriture.java
 
 ./source/ihm/FramePrincipale.java
+./source/ihm/ToolBar.java
 ./source/ihm/panel/PanelAttribut.java
 ./source/ihm/panel/PanelClasse.java
 ./source/ihm/panel/PanelDiagramme.java
@@ -20,3 +21,4 @@
 ./source/ihm/panel/PanelXML.java
 ./source/ihm/panel/PanelModifAttribut.java
 ./source/ihm/panel/PanelModifClasse.java
+./source/ihm/panel/PanelModifMethode.java
