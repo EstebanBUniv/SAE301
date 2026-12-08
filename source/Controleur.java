@@ -171,6 +171,11 @@ public class Controleur
 	{
 		return this.tabRelation.get(numRel).getMultipliciteClFille();
 	}
+	
+	public String getTypeRel(int numRel)
+	{
+		return this.tabRelation.get(numRel).getTypeRel();
+	}
 
 
 

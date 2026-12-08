@@ -139,6 +139,8 @@ public class PanelDiagramme extends JPanel
 						points[0].x, points[0].y,
 						points[1].x, points[1].y
 					);
+					
+					g2.drawString(this.ctrl.getTypeRel(nbRel), (int)((points[0].x + points[1].x)/2), (int)((points[0].y + points[1].y)/2));
 				}
 			}
 		}

@@ -91,6 +91,7 @@ public class Lecture
 			String nomClasseFille;
 			String multiMere;
 			String multiFille;
+			String typeRel;
 			Classe clMere = null;
 			Classe clFille = null;
 
@@ -102,6 +103,7 @@ public class Lecture
 				nomClasseFille = relation.getAttributeValue("classeFille");
 				multiMere      = relation.getAttributeValue("multiplicteClMere");
 				multiFille     = relation.getAttributeValue("multiplicteClFille");
+				typeRel        = relation.getAttributeValue("type");
 
 
 				for ( Classe c : tabClasse )
@@ -117,7 +119,7 @@ public class Lecture
 					}
 				}
 
-				tabRelation.add(new Relation( clMere, clFille, multiMere, multiFille ) );
+				tabRelation.add(new Relation( clMere, clFille, multiMere, multiFille, typeRel ) );
 			}
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
 		  catch(IOException   e){System.out.println("Erreur sur le fichier");}

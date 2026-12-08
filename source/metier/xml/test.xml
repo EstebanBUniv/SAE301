@@ -40,5 +40,5 @@
     </methode>
   </classe>
   <relation classeMere="Ethan" classeFille="Alexis" />
-  <relation classeMere="Alexis" classeFille="AlexisMod" />
+  <relation classeMere="Alexis" classeFille="AlexisMod" type="heritage" />
 </diagramme>
