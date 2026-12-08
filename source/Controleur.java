@@ -226,11 +226,7 @@ public class Controleur
 		for (Relation r : this.tabRelation)
 		{
 			if (r.getTypeRel().equals("multiplicite") && (r.getClasseMere().getNom().equals(nomClasse) || r.getClasseFille().getNom().equals(nomClasse)))
-			{
-				System.out.println("Mere  = " + r.getClasseMere().getNom()); //Celui qui est selectionner
-				System.out.println("Fille = " + r.getClasseFille().getNom());
-				lst.add(r.toString());
-			}
+				lst.add( r.getClasseMere().getNom().equals(nomClasse) ? r.getClasseFille().getNom() : r.getClasseMere().getNom() );
 		}
 		return lst;
 	}
