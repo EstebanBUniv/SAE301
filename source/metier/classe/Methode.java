@@ -10,9 +10,10 @@ public class Methode
 	private boolean estConstructeur, estStatique, estAbstraite;
 	private String typeRenvoi;
 	private ArrayList<Attribut> arguments;
+	private String stereotype;
 	
 	/* METHODES  */
-	public Methode( String nom, String accessibilite, boolean estConstructeur, boolean estStatique, boolean estAbstraite, String typeRenvoi, ArrayList<Attribut> arguments)
+	public Methode( String nom, String accessibilite, boolean estConstructeur, boolean estStatique, boolean estAbstraite, String typeRenvoi, ArrayList<Attribut> arguments, String stereotype)
 	{
 		this.nom             = nom;
 		this.accessibilite   = accessibilite;
@@ -21,6 +22,7 @@ public class Methode
 		this.estAbstraite    = estAbstraite;
 		this.typeRenvoi      = typeRenvoi;
 		this.arguments       = arguments;
+		this.stereotype      = stereotype;
 	}	
 		
 	public String              getNom()             { return this.nom;              }
@@ -31,6 +33,7 @@ public class Methode
 	public String              getTypeRenvoi()      { return this.typeRenvoi;       }
 	public ArrayList<Attribut> getArguments()       { return this.arguments;        }
 	public int                 getNbArguments()     { return this.arguments.size(); }
+	public String              getStereotype()      { return this.stereotype;       }
 	
 	
 	public void setNom            ( String nom )                    { this.nom             = nom;             }
@@ -40,7 +43,8 @@ public class Methode
 	public void setEstAbstraite   ( boolean estAbstraite )          { this.estAbstraite    = estAbstraite;    }
 	public void setTypeRenvoi     ( String typeRenvoi )             { this.typeRenvoi      = typeRenvoi;      }
 	public void setArguments      ( ArrayList<Attribut> arguments ) { this.arguments       = arguments;       }
-
+	public void setStereotype     (String stereotype)               { this.stereotype      = stereotype;      }
+	
 	public String toString()
 	{
 		String sArgs = "";

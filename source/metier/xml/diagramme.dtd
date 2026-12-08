@@ -12,7 +12,7 @@
     type              (classe|abstraite|interface|enumeration)   "classe"
     herite            IDREF                                      #IMPLIED
     implemente        IDREF                                      #IMPLIED
-    stereotype        CDATA                                      "false"
+    stereotype        CDATA                                      #IMPLIED
     x                 CDATA                                      "0"
     y                 CDATA                                      "0">
 
@@ -25,6 +25,7 @@
     statique      (true|false)                          "false"
     constante     (true|false)                          "false"
     valeurDefaut  CDATA                                 #IMPLIED
+    stereotype    CDATA                                 #IMPLIED
     multiplicite  CDATA                                 #IMPLIED>
 
 <!-- Méthode -->
@@ -35,6 +36,7 @@
     constructeur  (true|false)                          "false"
     statique      (true|false)                          "false"
     abstraite     (true|false)                          "false"
+    stereotype    CDATA                                 #IMPLIED
     typeRenvoi    CDATA                                 "void">
 
 
