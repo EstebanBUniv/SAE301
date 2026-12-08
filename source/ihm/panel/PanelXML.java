@@ -1,18 +1,37 @@
 package source.ihm.panel;
 
+import source.Controleur;
+import source.ihm.FramePrincipale;
+
 import javax.swing.*;
 import java.awt.event.ActionListener;
 import java.awt.BorderLayout;
 import java.awt.Label;
 import java.awt.event.ActionEvent;
+import javax.swing.JTextArea;
+import javax.swing.JScrollPane;
+
+import java.awt.Font;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.IOException;
 
 
 public class PanelXML extends JPanel implements ActionListener
 {
-
-	public PanelXML()
+	private JButton btnOuvrirXML;
+	private JTextArea txtFichier;
+	private boolean afficher;
+	private Controleur ctrl;
+	private FramePrincipale frameMere;
+	private JScrollPane scrollFichier;
+	
+	public PanelXML(FramePrincipale frameMere, Controleur ctrl)
 	{
 		this.setLayout(new BorderLayout());
+		this.ctrl = ctrl;
+		this.frameMere = frameMere;
 
 
 
@@ -20,16 +39,60 @@ public class PanelXML extends JPanel implements ActionListener
 		/* Création des composants */
 		/*-------------------------*/
 
-
+		this.btnOuvrirXML = new JButton(">");
+		this.txtFichier = new JTextArea();
+		this.afficher = false;
+		
+		
+		
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-		this.add(new Label("PanelXML"));
+		
+		this.scrollFichier = new JScrollPane(this.txtFichier);
+		this.add(this.btnOuvrirXML, BorderLayout.EAST);
+		
+		this.btnOuvrirXML.addActionListener(this);
 
 		this.setVisible(true);
 	}
-    public void actionPerformed(ActionEvent e) {
-        // Code à exécuter lorsque l'événement se produit
-    }
+	public void actionPerformed(ActionEvent e)
+	{
+		if (e.getSource() == this.btnOuvrirXML)
+		{
+			if (this.frameMere.getFichier() == null) return;
+
+			if (this.afficher)
+			{
+				this.remove(this.scrollFichier);
+				this.btnOuvrirXML.setText(">");
+			}
+			else
+			{
+				try
+				{
+					this.txtFichier.setText(Files.readString(Path.of(this.frameMere.getFichier())));
+				}
+				catch(IOException ex){ this.txtFichier.setText("Erreur"); }
+
+				this.txtFichier.setCaretPosition(0);
+				this.add(this.scrollFichier, BorderLayout.CENTER);
+				this.btnOuvrirXML.setText("<");
+			}
+
+			this.afficher = !this.afficher;
+			this.revalidate();
+			this.repaint();
+		}
+	}
+	
+	/*
+public String getFichier()
+	{
+		if (this.toolBar != null)
+			return this.toolBar.getFichier();
+		return null;
+	}
+	*/
 }

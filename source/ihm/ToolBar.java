@@ -189,4 +189,9 @@ public class ToolBar extends JMenuBar implements ActionListener
 				this.ctrl.Enregistrer(nomFichier);
 		}
 	}
+	
+	public String getFichier()
+	{
+		return this.nomFichier;
+	}
 }

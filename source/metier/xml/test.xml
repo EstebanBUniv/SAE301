@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE diagramme SYSTEM "diagramme.dtd">
 <diagramme nom="test">
-  <classe id="Ethan" nom="Ethan" x="98" y="86">
+  <classe id="Ethan" nom="Ethan" x="54" y="93">
     <attribut nom="nom" type="String" />
     <attribut nom="accessibilite" type="String" />
     <attribut nom="attributs" type="Liste(Attribut)" multiplicite="0..*" />
@@ -18,7 +18,7 @@
       <attribut nom="accessibilite" type="String" />
     </methode>
   </classe>
-  <classe id="Alexis" nom="Alexis" x="447" y="51">
+  <classe id="Alexis" nom="Alexis" x="558" y="261">
     <attribut nom="nom" type="String" />
     <attribut nom="accessibilite" type="String" />
     <attribut nom="estConstructeur" type="boolean" />
@@ -31,7 +31,7 @@
     </methode>
     <methode nom="getEstConstructeur" typeRenvoi="boolean" />
   </classe>
-  <classe id="AlexisMod" nom="AlexisMod" x="425" y="347">
+  <classe id="AlexisMod" nom="AlexisMod" x="112" y="477">
     <attribut nom="att1" type="int" />
     <attribut nom="att2" type="char" />
     <attribut nom="att3" type="String" />
@@ -40,5 +40,5 @@
     </methode>
   </classe>
   <relation classeMere="Ethan" classeFille="Alexis" />
-  <relation classeMere="Alexis" classeFille="AlexisMod" type="heritage" />
+  <relation classeMere="Alexis" classeFille="AlexisMod" />
 </diagramme>
