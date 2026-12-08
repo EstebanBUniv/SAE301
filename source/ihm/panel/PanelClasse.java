@@ -41,7 +41,7 @@ public class PanelClasse extends JPanel implements ActionListener
         this.add(this.txtNomClasse);
         this.add(new JLabel("Classe héritée :"));
         this.add(this.txtClasseHeritee);
-        this.add(new JLabel("Interfaces :"));
+        this.add(new JLabel("Interfaces implémentées :"));
         this.add(this.txtInterfaces);
         this.add(new JLabel("Multiplicité :"));
         this.add(this.panelModifClasse);

@@ -35,15 +35,15 @@ public class PanelAttribut extends JPanel implements ActionListener
 		/* Ajout des composants    */
 		/*-------------------------*/
 
+        this.add(new JLabel("Attribut :"));
+        this.add(this.panelModifAttribut);
         this.add(new JLabel("Visibilité :"));
         this.add(this.cmbVisibilite);
-        this.add(new JLabel("Nom de l'attribut :"));
-        this.add(panelModifAttribut);
-        this.add(new JLabel("Nom modifié de l'attribut :"));
+        this.add(new JLabel("Nom :"));
         this.add(this.txtNomModifAttribut);
-        this.add(new JLabel("Type de l'attribut :"));
+        this.add(new JLabel("Type :"));
         this.add(this.txtTypeAttribut);
-        this.add(new JLabel("Portée de l'attribut :"));
+        this.add(new JLabel("Portée :"));
         this.add(this.txtPorteeAttribut);
 
 		/*---------------------------*/
