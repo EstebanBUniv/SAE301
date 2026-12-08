@@ -36,6 +36,19 @@ public class Controleur
 			lst.add(a.toString());
 		return lst;
 	}
+	
+	public ArrayList<String> getNomAttributs(int numClasse)
+	{
+		ArrayList<String> lst = new ArrayList<String>();
+		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
+			lst.add(a.getNom());
+		return lst;
+	}
+	
+	public String getTypeAttribut(int numClasse, int numAttribut)
+	{
+		return this.tabClasse.get(numClasse).getAttribut(numAttribut).getType();
+	}
 
 	public ArrayList<String> getMethodes(int numClasse)
 	{

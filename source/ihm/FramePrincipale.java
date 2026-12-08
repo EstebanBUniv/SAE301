@@ -78,6 +78,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	public void setInfoClasse(int indiceClasseSelectionne)
 	{
 		this.panelInfos.setCoord(this.ctrl.getPosXClasse(indiceClasseSelectionne), this.ctrl.getPosYClasse(indiceClasseSelectionne));
+		this.panelModif.setText(indiceClasseSelectionne);
 	}
 
 	public void setZoom(int zoom)

@@ -80,4 +80,9 @@ public class PanelClasse extends JPanel implements ActionListener
 
 		}
 	}
+	
+	public void setText(int indiceClasseSelectionne)
+	{
+		this.txtNomClasse.setText(this.ctrl.getNomClasse(indiceClasseSelectionne));
+	}
 }
