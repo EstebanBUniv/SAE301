@@ -10,10 +10,11 @@ public class Attribut
 	private boolean estConstant;
 	private String valeurInit;
 	private String multiplicite;
+	private String stereotype;
 	
 	
 	/* METHODES  */
-	public Attribut( String nom, String accessibilite, String type, boolean estStatique, boolean estConstant, String valeurInit, String multiplicite)
+	public Attribut( String nom, String accessibilite, String type, boolean estStatique, boolean estConstant, String valeurInit, String multiplicite, String stereotype)
 	{
 		this.nom           = nom;
 		this.accessibilite = accessibilite;
@@ -22,6 +23,7 @@ public class Attribut
 		this.estConstant   = estConstant;
 		this.valeurInit    = valeurInit;
 		this.multiplicite  = multiplicite;
+		this.stereotype    = stereotype;
 	}
 	
 	public String  getNom()           { return this.nom;           }
@@ -31,6 +33,7 @@ public class Attribut
 	public boolean getEstConstant()   { return this.estConstant;   }
 	public String  getValeurInit()    { return this.valeurInit;    }
 	public String  getMultiplicite()  { return this.multiplicite;  }
+	public String  getStereotype()    { return this.stereotype;    }
 	
 	public void  setNom(String nom)                     { this.nom           = nom;           }
 	public void  setAccessibilite(String accessibilite) { this.accessibilite = accessibilite; }
@@ -38,6 +41,7 @@ public class Attribut
 	public void  setStatique(boolean statique)          { this.estStatique   = statique;      }
 	public void  setConstant(boolean constant)          { this.estConstant   = constant;      }
 	public void  setMultiplicite(String multiplicite)   { this.multiplicite  = multiplicite;  }
+	public void  setStereotype(String stereotype)       { this.stereotype    = stereotype;    }
 	
 	public String toString()
 	{

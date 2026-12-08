@@ -26,8 +26,8 @@ public class Ecriture
 			if(c.getImplemente() != null)
 				for (Classe i : c.getImplemente())
 					classe.setAttribute("implemente", i.getNom());
-			if(!c.getStereotype())
-				classe.setAttribute("stereotype", setBool(c.getStereotype()));
+			if(c.getStereotype()!=null)
+				classe.setAttribute("stereotype", c.getStereotype());
 			if (c.getPosX() != 0)
 				classe.setAttribute("x", String.valueOf(c.getPosX()));
 			if (c.getPosY() != 0)
