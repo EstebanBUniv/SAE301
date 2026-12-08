@@ -76,6 +76,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 		/*-------------------------*/
 
 		this.panelDiagramme = new PanelDiagramme(this.ctrl, this);
+		JScrollPane scroll  = new JScrollPane(this.panelDiagramme);
 		this.panelInfos     = new PanelInfos(this);
 		this.panelModif     = new PanelModif();
 		this.panelStyle     = new PanelStyle();
@@ -155,7 +156,7 @@ public class FramePrincipale extends JFrame implements ActionListener
 
 		this.setJMenuBar(menuBar);
 
-		this.add(this.panelDiagramme, BorderLayout.CENTER);
+		this.add(scroll, BorderLayout.CENTER);
 		this.add(this.panelInfos    , BorderLayout.SOUTH );
 		this.add(this.panelModif    , BorderLayout.EAST  );
 		this.add(this.panelStyle    , BorderLayout.NORTH );
