@@ -43,9 +43,9 @@ public class PanelStyle extends JPanel implements ActionListener
 		this.add(this.btnRetour);
 		this.add(this.btnRetourner); */
 
-        this.setVisible(true); 
+        this.setVisible(true);
 	}
-    public void actionPerformed(ActionEvent e) 
+    public void actionPerformed(ActionEvent e)
 	{
 		/*if ( e.getSource() == this.btnGras )
 		{
