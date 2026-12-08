@@ -4,6 +4,8 @@ import source.Controleur;
 import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseWheelEvent;
+import java.awt.event.MouseWheelListener;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Locale;
@@ -13,7 +15,7 @@ import javax.swing.*;
 import source.ihm.panel.*;
 
 
-public class FramePrincipale extends JFrame implements ActionListener
+public class FramePrincipale extends JFrame implements ActionListener, MouseWheelListener
 {
 	private Controleur ctrl;
 
@@ -57,6 +59,8 @@ public class FramePrincipale extends JFrame implements ActionListener
 	private JMenuItem itemManuelUtilisateur;
 	private JMenuItem itemManuelRaccourci;
 
+	private JScrollPane scroll;
+
 	public FramePrincipale(Controleur ctrl)
 	{
 		this.ctrl = ctrl;
@@ -76,8 +80,9 @@ public class FramePrincipale extends JFrame implements ActionListener
 		/*-------------------------*/
 
 		this.panelDiagramme = new PanelDiagramme(this.ctrl, this);
-		JScrollPane scroll  = new JScrollPane(this.panelDiagramme);
+		this.scroll         = new JScrollPane(this.panelDiagramme);
 		this.panelInfos     = new PanelInfos(this);
+
 		this.panelModif     = new PanelModif();
 		this.panelStyle     = new PanelStyle();
 		this.panelXML       = new PanelXML();
@@ -193,7 +198,16 @@ public class FramePrincipale extends JFrame implements ActionListener
 		this.itemManuelUtilisateur.addActionListener(this);
 		this.itemManuelRaccourci.addActionListener(this);
 
+		this.scroll.setWheelScrollingEnabled(false);
+		this.scroll.addMouseWheelListener(this);
+
 		this.setVisible(true);
+	}
+
+	public void mouseWheelMoved(MouseWheelEvent e)
+	{
+		this.panelInfos.modifierZoom(-10 * e.getWheelRotation());
+		e.consume();
 	}
 
 	public void actionPerformed(ActionEvent e)
