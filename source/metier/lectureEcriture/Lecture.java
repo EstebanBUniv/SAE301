@@ -101,8 +101,8 @@ public class Lecture
 
 				nomClasseMere  = relation.getAttributeValue("classeMere");
 				nomClasseFille = relation.getAttributeValue("classeFille");
-				multiMere      = relation.getAttributeValue("multiplicteClMere");
-				multiFille     = relation.getAttributeValue("multiplicteClFille");
+				multiMere      = relation.getAttributeValue("multipliciteClMere");
+				multiFille     = relation.getAttributeValue("multipliciteClFille");
 				typeRel        = relation.getAttributeValue("type");
 
 
@@ -118,7 +118,6 @@ public class Lecture
 						clFille = c;
 					}
 				}
-
 				tabRelation.add(new Relation( clMere, clFille, multiMere, multiFille, typeRel ) );
 			}
 		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}

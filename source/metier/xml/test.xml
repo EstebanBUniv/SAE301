@@ -39,6 +39,6 @@
       <attribut nom="nom" type="String" />
     </methode>
   </classe>
-  <relation classeMere="Ethan" classeFille="Alexis" />
+  <relation classeMere="Ethan" classeFille="Alexis" multipliciteClMere="*." multipliciteClFille=".1"/>
   <relation classeMere="Alexis" classeFille="AlexisMod" type="heritage"/>
 </diagramme>
