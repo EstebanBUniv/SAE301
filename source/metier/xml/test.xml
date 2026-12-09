@@ -14,7 +14,7 @@
     <methode nom="getNom" typeRenvoi="String">
       <attribut nom="nom" type="String" />
     </methode>
-    <methode nom="getAccessiblite" typeRenvoi="String">
+    <methode nom="getAccessiblite" accessibilite="private" typeRenvoi="String">
       <attribut nom="accessibilite" type="String" />
     </methode>
   </classe>

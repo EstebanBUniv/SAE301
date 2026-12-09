@@ -115,8 +115,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.cmbNomAttribut)
 		{
+			if ( this.cmbNomAttribut.getSelectedIndex() == -1 )
+				return;
 			this.afficherAttribut(this.cmbNomAttribut.getSelectedIndex());
-			this.cmbVisibilite.setSelectedItem(this.cmbNomAttribut.getSelectedItem() );
+			this.cmbVisibilite.setSelectedItem(this.ctrl.getAccessibiliteAttributsClasse(this.indiceClasse ,this.cmbNomAttribut.getSelectedIndex() ) );
 		}
 		else if (e.getSource() == this.btnAjouterAttribut)
 		{
