@@ -11,6 +11,7 @@ public class Methode
 	private String typeRenvoi;
 	private ArrayList<Attribut> arguments;
 	private String stereotype;
+	private boolean estVisible;
 	
 	/* METHODES  */
 	public Methode( String nom, String accessibilite, boolean estConstructeur, boolean estStatique, boolean estAbstraite, String typeRenvoi, ArrayList<Attribut> arguments, String stereotype)
@@ -23,6 +24,7 @@ public class Methode
 		this.typeRenvoi      = typeRenvoi;
 		this.arguments       = arguments;
 		this.stereotype      = stereotype;
+		this.estVisible      = true;
 	}	
 		
 	public String              getNom()             { return this.nom;              }
@@ -34,6 +36,7 @@ public class Methode
 	public ArrayList<Attribut> getArguments()       { return this.arguments;        }
 	public int                 getNbArguments()     { return this.arguments.size(); }
 	public String              getStereotype()      { return this.stereotype;       }
+	public boolean             getEstVisible()      { return this.estVisible;       }
 	
 	
 	public void setNom            ( String nom )                    { this.nom             = nom;             }
@@ -44,6 +47,7 @@ public class Methode
 	public void setTypeRenvoi     ( String typeRenvoi )             { this.typeRenvoi      = typeRenvoi;      }
 	public void setArguments      ( ArrayList<Attribut> arguments ) { this.arguments       = arguments;       }
 	public void setStereotype     (String stereotype)               { this.stereotype      = stereotype;      }
+	public void setEstVisible     (boolean estVisible)              { this.estVisible      = estVisible;      }
 	
 	public String toString()
 	{
