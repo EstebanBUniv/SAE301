@@ -29,26 +29,21 @@ public class ToolBar extends JMenuBar implements ActionListener
 	private JMenuItem itemExporterPDF;
 	private JMenuItem itemExporterXML;
 
-	private JMenuItem itemCentrer;
 	private JMenuItem itemZoomPlus;
 	private JMenuItem itemZoomMoins;
-	private JMenuItem itemDeplacer;
 	private JMenuItem itemRechercher;
 	private JMenuItem itemVueXML;
 
 	private JMenuItem itemRemplacer;
-	private JMenuItem itemDeplacerObjet;
-	private JMenuItem itemSelectionner;
 	private JMenuItem itemCreer;
 	private JMenuItem itemSupprimer;
-	private JMenuItem itemModifier;
 	private JMenuItem itemCopier;
 	private JMenuItem itemColler;
 	private JMenuItem itemCouper;
 
 	private JMenuItem itemManuelUtilisateur;
 	private JMenuItem itemManuelRaccourci;
-	
+
 	private String nomFichier;
 
 	public ToolBar(Controleur ctrl, FramePrincipale frame)
@@ -73,19 +68,14 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemExporterPDF  = new JMenuItem("PDF");
 		this.itemExporterXML  = new JMenuItem("XML");
 
-		this.itemCentrer    = new JMenuItem("Centrer");
 		this.itemZoomPlus   = new JMenuItem("Zoom +");
 		this.itemZoomMoins  = new JMenuItem("Zoom -");
-		this.itemDeplacer   = new JMenuItem("Déplacer");
 		this.itemRechercher = new JMenuItem("Rechercher");
 		this.itemVueXML     = new JMenuItem("Vue XML");
 
 		this.itemRemplacer     = new JMenuItem("Remplacer");
-		this.itemDeplacerObjet = new JMenuItem("Déplacer l'objet");
-		this.itemSelectionner  = new JMenuItem("Sélectionner");
 		this.itemCreer         = new JMenuItem("Créer");
 		this.itemSupprimer     = new JMenuItem("Supprimer");
-		this.itemModifier      = new JMenuItem("Modifier");
 		this.itemCopier        = new JMenuItem("Copier");
 		this.itemColler        = new JMenuItem("Coller");
 		this.itemCouper        = new JMenuItem("Couper");
@@ -105,19 +95,14 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.menuFichier.add(this.itemEnregistrerSous);
 		this.menuFichier.add(this.sousMenuExporter);
 
-		this.menuAffichage.add(this.itemCentrer);
 		this.menuAffichage.add(this.itemZoomPlus);
 		this.menuAffichage.add(this.itemZoomMoins);
-		this.menuAffichage.add(this.itemDeplacer);
 		this.menuAffichage.add(this.itemRechercher);
 		this.menuAffichage.add(this.itemVueXML);
 
 		this.menuEditer.add(this.itemRemplacer);
-		this.menuEditer.add(this.itemDeplacerObjet);
-		this.menuEditer.add(this.itemSelectionner);
 		this.menuEditer.add(this.itemCreer);
 		this.menuEditer.add(this.itemSupprimer);
-		this.menuEditer.add(this.itemModifier);
 		this.menuEditer.add(this.itemCopier);
 		this.menuEditer.add(this.itemColler);
 		this.menuEditer.add(this.itemCouper);
@@ -141,33 +126,41 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemExporterPDF.addActionListener(this);
 		this.itemExporterXML.addActionListener(this);
 
-		this.itemCentrer   .addActionListener(this);
 		this.itemZoomPlus  .addActionListener(this);
 		this.itemZoomMoins .addActionListener(this);
-		this.itemDeplacer  .addActionListener(this);
 		this.itemRechercher.addActionListener(this);
 		this.itemVueXML    .addActionListener(this);
 
 		this.itemRemplacer    .addActionListener(this);
-		this.itemDeplacerObjet.addActionListener(this);
-		this.itemSelectionner .addActionListener(this);
 		this.itemCreer        .addActionListener(this);
 		this.itemSupprimer    .addActionListener(this);
-		this.itemModifier     .addActionListener(this);
 		this.itemCopier       .addActionListener(this);
 		this.itemColler       .addActionListener(this);
 		this.itemCouper       .addActionListener(this);
 
 		this.itemManuelUtilisateur.addActionListener(this);
-		this.itemManuelRaccourci   .addActionListener(this);
-		
-		
-		this.itemOuvrir.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, InputEvent.CTRL_DOWN_MASK));
-		this.itemEnregistrer.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
-		this.itemEnregistrerSous.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK));
-		this.itemZoomPlus.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_ADD, InputEvent.CTRL_DOWN_MASK));
-		this.itemZoomMoins.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_SUBTRACT, InputEvent.CTRL_DOWN_MASK));
-		this.itemSupprimer.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0));
+		this.itemManuelRaccourci  .addActionListener(this);
+
+
+		// Espace fichier
+		this.itemOuvrir         .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_O, InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemEnregistrer    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemEnregistrerSous.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
+
+		// Espace Affichage
+		this.itemZoomPlus  .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_ADD     , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemZoomMoins .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_SUBTRACT, InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemRechercher.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_F       , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemVueXML    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
+
+		// Espace Éditer
+		this.itemRemplacer.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_R       , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemCreer    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_N       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
+		this.itemSupprimer.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_DELETE  , 0                                                      ) );
+		this.itemCopier   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_C       , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
+
 	}
 
 	public void actionPerformed(ActionEvent e)
@@ -184,15 +177,19 @@ public class ToolBar extends JMenuBar implements ActionListener
 				File fichier = explorateur.getSelectedFile();
 
 				Path chemin = Path.of("").toAbsolutePath().relativize(fichier.toPath().toAbsolutePath());
-				
+
 				this.nomFichier = chemin.toString();
 				this.ctrl.ouvrirFichier(nomFichier);
 			}
 		}
 		else if (e.getSource() == this.itemZoomPlus)
+		{
 			this.frame.modifierZoom(25);
+		}
 		else if (e.getSource() == this.itemZoomMoins)
+		{
 			this.frame.modifierZoom(-25);
+		}
 		else if(e.getSource() == this.itemEnregistrer)
 		{
 			if (nomFichier != null)
@@ -215,7 +212,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 			}
 		}
 	}
-	
+
 	public String getFichier()
 	{
 		return this.nomFichier;
