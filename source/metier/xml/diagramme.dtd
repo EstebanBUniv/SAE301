@@ -4,7 +4,7 @@
     nom  CDATA  #REQUIRED>
 
 <!-- Classe -->
-<!ELEMENT classe (attribut*, methode*, stereotype*, implemente*)>
+<!ELEMENT classe (attribut*,  stereotype*, implemente*, predefini*,methode*)>
 <!ATTLIST classe
     id                ID                                         #REQUIRED
     nom               CDATA                                      #REQUIRED
