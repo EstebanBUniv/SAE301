@@ -9,7 +9,7 @@ import java.awt.event.ActionEvent;
 
 public class PanelMethode extends JPanel implements ActionListener
 {
-	private JTextField txtVisibiliteMethode;
+	private JComboBox<String> cmbVisibilite;
 	private JTextField txtNomModifMethode;
 	private JTextField txtNomParametre;
 	private JTextField txtNomModifParametre;
@@ -32,6 +32,8 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JPanel panelModifMethode;
 	private JPanel panelModifParametre;
 
+	private String[] visibilites = {"public", "protected", "private", "package"};
+
 	private Controleur ctrl;
 	
 	private int indiceClasse;
@@ -49,7 +51,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelModifMethode    = new JPanel();
 		this.panelModifParametre  = new JPanel();
 
-		this.txtVisibiliteMethode = new JTextField();
+		this.cmbVisibilite = new JComboBox<String>();
 		this.txtNomModifMethode   = new JTextField();
 		this.txtNomParametre      = new JTextField();
 		this.txtNomModifParametre = new JTextField();
@@ -86,7 +88,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.add( new JLabel("Méthodes :"));
 		this.add( this.panelModifMethode );
 		this.add( new JLabel("Visibilité :"));
-		this.add( this.txtVisibiliteMethode );
+		this.add( this.cmbVisibilite );
 		this.add( new JLabel("Nom :"));
 		this.add( this.txtNomModifMethode );
 		this.add( new JLabel("Paramètres :"));
@@ -102,7 +104,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		/* Activation des composants */
 		/*---------------------------*/
 
-		this.txtVisibiliteMethode.addActionListener(this);
+		this.cmbVisibilite       .addActionListener(this);
 		this.txtNomModifMethode  .addActionListener(this);
 		this.txtNomParametre     .addActionListener(this);
 		this.txtNomModifParametre.addActionListener(this);
@@ -122,11 +124,14 @@ public class PanelMethode extends JPanel implements ActionListener
 
 		this.cmbTypeRetour.addActionListener(this);
 
+		for (String s : this.visibilites)
+			this.cmbVisibilite.addItem(s);
+
 	}
 
 	public void actionPerformed( ActionEvent e )
 	{
-		if (e.getSource() == this.txtVisibiliteMethode)
+		if (e.getSource() == this.cmbVisibilite)
 		{
 
 		}
@@ -176,7 +181,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.cmbMethode)
 		{
+			if (this.cmbMethode.getSelectedIndex() == -1)
+				return;
 			this.afficherMethode(this.cmbMethode.getSelectedIndex());
+			this.cmbVisibilite.setSelectedItem(this.ctrl.getAccessibiliteMethode(this.indiceClasse , this.cmbMethode.getSelectedIndex() ));
 		}
 		else if (e.getSource() == this.btnAjouterMethode)
 		{
@@ -260,7 +268,6 @@ public class PanelMethode extends JPanel implements ActionListener
 	{
 		if (numMethode == -1)
 		{
-			this.txtVisibiliteMethode.setText("");
 			this.txtNomModifMethode.setText("");
 			this.cmbTypeRetour.setSelectedItem("");
 			this.cmbParametre.removeAllItems();
@@ -269,7 +276,6 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else
 		{
-			this.txtVisibiliteMethode.setText(this.ctrl.getAccessibiliteMethode(this.indiceClasse, numMethode));
 			this.txtNomModifMethode.setText(this.ctrl.getNomMethode(this.indiceClasse, numMethode));
 			this.cmbTypeRetour.setSelectedItem(this.ctrl.getTypeRenvoiMethode(this.indiceClasse, numMethode));
 			
