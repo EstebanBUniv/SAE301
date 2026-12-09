@@ -25,6 +25,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JPanel panelChamps;
 	private int indiceClasse;
 
+	private String[] visibilites = {"public", "protected", "private", "package"};
+
 	private Controleur ctrl;
 
 	public PanelAttribut(Controleur ctrl)
@@ -85,6 +87,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnSupprimerAttribut.addActionListener(this);
 		this.btnAfficherAttribut.addActionListener(this);
 		this.txtAjoutNomAttribut.addActionListener(this);
+
+
+		for (String s : this.visibilites)
+			this.cmbVisibilite.addItem(s);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -110,6 +116,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		else if (e.getSource() == this.cmbNomAttribut)
 		{
 			this.afficherAttribut(this.cmbNomAttribut.getSelectedIndex());
+			this.cmbVisibilite.setSelectedItem(this.cmbNomAttribut.getSelectedItem() );
 		}
 		else if (e.getSource() == this.btnAjouterAttribut)
 		{
