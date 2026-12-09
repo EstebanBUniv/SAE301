@@ -42,14 +42,14 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelChamps        = new JPanel(new GridLayout(0, 2, 5, 5));
 		this.panelModifAttribut = new JPanel();
 
-		this.cmbVisibilite       = new JComboBox<String>();
+		this.cmbVisibilite       = new JComboBox<String>(this.visibilites);
 		this.txtNomModifAttribut = new JTextField();
 		this.txtTypeAttribut     = new JTextField();
 
 		this.cmbNomAttribut       = new JComboBox<String>();
 		this.btnAjouterAttribut   = new JButton("+");
 		this.btnSupprimerAttribut = new JButton("-");
-		this.btnAfficherAttribut = new JButton("o");
+		this.btnAfficherAttribut  = new JButton("o");
 
 		this.txtAjoutNomAttribut  = new JTextField(10);
 
@@ -87,10 +87,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnSupprimerAttribut.addActionListener(this);
 		this.btnAfficherAttribut.addActionListener(this);
 		this.txtAjoutNomAttribut.addActionListener(this);
-
-
-		for (String s : this.visibilites)
-			this.cmbVisibilite.addItem(s);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -115,10 +111,9 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.cmbNomAttribut)
 		{
-			if ( this.cmbNomAttribut.getSelectedIndex() == -1 )
-				return;
+			if (this.cmbNomAttribut.getSelectedIndex() == -1) return;
+
 			this.afficherAttribut(this.cmbNomAttribut.getSelectedIndex());
-			this.cmbVisibilite.setSelectedItem(this.ctrl.getAccessibiliteAttributsClasse(this.indiceClasse ,this.cmbNomAttribut.getSelectedIndex() ) );
 		}
 		else if (e.getSource() == this.btnAjouterAttribut)
 		{
@@ -126,7 +121,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.panelModifAttribut.add(this.txtAjoutNomAttribut);
 			this.panelModifAttribut.add(this.btnAjouterAttribut);
 			this.panelModifAttribut.add(this.btnSupprimerAttribut);
-			this.revalidate();
+			this.panelModifAttribut.add(this.btnAfficherAttribut);
+			this.panelModifAttribut.revalidate();
 			this.panelModifAttribut.repaint();
 		}
 		else if (e.getSource() == this.btnSupprimerAttribut)
@@ -136,12 +132,14 @@ public class PanelAttribut extends JPanel implements ActionListener
 		else if (e.getSource() == this.txtAjoutNomAttribut)
 		{
 			String nomAttribut = this.txtAjoutNomAttribut.getText();
-			//this.cmbNomAttribut.addItem(nomAttribut);
+
 			this.txtAjoutNomAttribut.setText("");
 			this.panelModifAttribut.removeAll();
 			this.panelModifAttribut.add(this.cmbNomAttribut);
 			this.panelModifAttribut.add(this.btnAjouterAttribut);
 			this.panelModifAttribut.add(this.btnSupprimerAttribut);
+			this.panelModifAttribut.add(this.btnAfficherAttribut);
+			this.panelModifAttribut.revalidate();
 			this.panelModifAttribut.repaint();
 		}
 	}
@@ -167,7 +165,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else
 		{
-			this.cmbVisibilite.setSelectedItem(this.ctrl.getAccessibiliteAttributsClasse(this.indiceClasse, numAttribut));
+			this.cmbVisibilite.setSelectedItem(this.ctrl.getVisibiliteAttributClasse(this.indiceClasse, numAttribut));
 			this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(this.indiceClasse, numAttribut));
 			this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(this.indiceClasse, numAttribut));
 			this.btnAfficherAttribut.setText(this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, numAttribut) ? "o" : "-");
