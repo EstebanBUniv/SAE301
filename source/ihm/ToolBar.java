@@ -7,8 +7,10 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Locale;
-
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.InputEvent;
 
 public class ToolBar extends JMenuBar implements ActionListener
 {
@@ -158,6 +160,14 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 		this.itemManuelUtilisateur.addActionListener(this);
 		this.itemManuelRaccourci   .addActionListener(this);
+		
+		
+		this.itemOuvrir.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, InputEvent.CTRL_DOWN_MASK));
+		this.itemEnregistrer.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
+		this.itemEnregistrerSous.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK));
+		this.itemZoomPlus.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_ADD, InputEvent.CTRL_DOWN_MASK));
+		this.itemZoomMoins.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_SUBTRACT, InputEvent.CTRL_DOWN_MASK));
+		this.itemSupprimer.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0));
 	}
 
 	public void actionPerformed(ActionEvent e)
@@ -187,6 +197,22 @@ public class ToolBar extends JMenuBar implements ActionListener
 		{
 			if (nomFichier != null)
 				this.ctrl.Enregistrer(nomFichier);
+		}
+		else if (e.getSource() == this.itemEnregistrerSous)
+		{
+			JFileChooser explorateur = new JFileChooser(new File("./../"));
+			explorateur.setFileFilter(new FileNameExtensionFilter("Fichier XML", "xml"));
+
+			if (explorateur.showSaveDialog(this.frame) == JFileChooser.APPROVE_OPTION)
+			{
+				String chemin = explorateur.getSelectedFile().getPath();
+
+				if (!chemin.endsWith(".xml"))
+					chemin += ".xml";
+
+				this.nomFichier = chemin;
+				this.ctrl.Enregistrer(this.nomFichier);
+			}
 		}
 	}
 	
