@@ -106,7 +106,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtClasseHeritee)
 		{
-			//this.ctrl.setClasseHeriter();
+			this.ctrl.setClasseHeriter(this.indiceClasse, this.ctrl.getClasseParNom(this.txtClasseHeritee.getText()));
 		}
 		else if (e.getSource() == this.cmbNomClasseMultiplicite)
 		{

@@ -11,9 +11,9 @@ public class Ecriture
 	public static void ecrireXML(String nomFichier, ArrayList<Classe> tabClasse, ArrayList<Relation> tabRelation)
 	{
 		Element racine = new Element("diagramme");
-		
+
 		racine.setAttribute("nom", nomFichier.substring(nomFichier.lastIndexOf("/")+1, nomFichier.lastIndexOf(".")));
-		
+
 		for (Classe c : tabClasse)
 		{
 			Element classe = new Element("classe");
@@ -72,6 +72,8 @@ public class Ecriture
 
 			relation.setAttribute("classeMere", r.getClasseMere().getNom());
 			relation.setAttribute("classeFille", r.getClasseFille().getNom());
+			relation.setAttribute("type", r.getTypeRel());
+
 			if (r.getMultipliciteClMere() != null)
 				relation.setAttribute("multipliciteClMere", r.getMultipliciteClMere());
 			if(r.getMultipliciteClFille() != null)
