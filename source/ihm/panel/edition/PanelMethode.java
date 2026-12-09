@@ -28,6 +28,11 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JButton           btnAfficherParametre;
 	private JTextField        txtAjoutNomParametre;
 
+	private JComboBox<String> cmbMethodeStereotype;
+	private JButton btnAjouterMethodeStereotype;
+	private JButton btnSupprimerMethodeStereotype;
+
+	private JPanel panelMethodeStereotype;
 	private JPanel panelModifMethode;
 	private JPanel panelModifParametre;
 
@@ -42,7 +47,7 @@ public class PanelMethode extends JPanel implements ActionListener
 	{
 		this.ctrl = ctrl;
 		this.indiceClasse = -1;
-		this.setLayout(new GridLayout(0, 2, 10, 10));
+		this.setLayout(new GridLayout(0, 2, 20, 20));
 
 		/*-------------------------*/
 		/* Création des composants */
@@ -50,6 +55,7 @@ public class PanelMethode extends JPanel implements ActionListener
 
 		this.panelModifMethode   = new JPanel();
 		this.panelModifParametre = new JPanel();
+		this.panelMethodeStereotype = new JPanel();
 
 		this.cmbVisibilite        = new JComboBox<String>(this.visibilites);
 		this.txtNomModifMethode   = new JTextField();
@@ -68,6 +74,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.btnAfficherParametre  = new JButton("o");
 		this.txtAjoutNomParametre  = new JTextField(10);
 
+		this.cmbMethodeStereotype          = new JComboBox<String>();
+		this.btnAjouterMethodeStereotype   = new JButton ("+");
+		this.btnSupprimerMethodeStereotype = new JButton("-");
+
 		this.cmbTypeRetour = new JComboBox<String>(this.types);
 		this.cmbTypeRetour.setEditable(true);
 
@@ -85,6 +95,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelModifParametre.add(this.btnSupprimerParametre);
 		this.panelModifParametre.add(this.btnAfficherParametre);
 
+		this.panelMethodeStereotype.add(this.cmbMethodeStereotype);
+		this.panelMethodeStereotype.add(this.btnAjouterMethodeStereotype);
+		this.panelMethodeStereotype.add(this.btnSupprimerMethodeStereotype);
+
 		this.add( new JLabel("Méthodes :"));
 		this.add( this.panelModifMethode );
 		this.add( new JLabel("Visibilité :"));
@@ -99,6 +113,8 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.add( this.txtTypeParametre );
 		this.add( new JLabel("Type de retour :"));
 		this.add( this.cmbTypeRetour );
+		this.add(new JLabel("Stéréotype :"));
+		this.add( this.panelMethodeStereotype );
 
 		/*---------------------------*/
 		/* Activation des composants */
@@ -120,6 +136,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.btnSupprimerParametre.addActionListener(this);
 		this.btnAfficherParametre .addActionListener(this);
 		this.txtAjoutNomParametre .addActionListener(this);
+
+		this.cmbMethodeStereotype         .addActionListener(this);
+		this.btnAjouterMethodeStereotype  .addActionListener(this);
+		this.btnSupprimerMethodeStereotype.addActionListener(this);
 
 		this.cmbTypeRetour.addActionListener(this);
 	}
@@ -228,6 +248,18 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.panelModifParametre.repaint();
 		}
 		else if (e.getSource() == this.cmbTypeRetour)
+		{
+
+		}
+		else if ( e.getSource() == this.cmbMethodeStereotype )
+		{
+			
+		}
+		else if ( e.getSource() == this.btnAjouterMethodeStereotype )
+		{
+
+		}
+		else if ( e.getSource() ==this.btnSupprimerMethodeStereotype )
 		{
 
 		}
