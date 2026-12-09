@@ -51,6 +51,9 @@ public class PanelXML extends JPanel implements ActionListener
 
 		
 		this.scrollFichier = new JScrollPane(this.txtFichier);
+		
+		this.scrollFichier.setPreferredSize(new java.awt.Dimension(350, 0));
+		
 		this.add(this.btnOuvrirXML, BorderLayout.EAST);
 		
 		this.btnOuvrirXML.addActionListener(this);
@@ -84,6 +87,7 @@ public class PanelXML extends JPanel implements ActionListener
 			this.afficher = !this.afficher;
 			this.revalidate();
 			this.repaint();
+			this.frameMere.majTaillePanelXML();
 		}
 	}
 	
