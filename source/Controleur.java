@@ -62,7 +62,8 @@ public class Controleur
 	{
 		ArrayList<String> lst = new ArrayList<String>();
 		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
-			lst.add(a.toString());
+			if ( a.getEstVisible() )
+				lst.add(a.toString());
 		return lst;
 	}
 
@@ -112,6 +113,16 @@ public class Controleur
 	{
 		return this.tabClasse.get(numClasse).getMethode(numMethode);
 	}
+	
+	public boolean getEstVisibleMethode(int numClasse, int numMethode)
+	{
+		return this.getMethode(numClasse, numMethode).getEstVisible();
+	}
+	
+	public void setEstVisibleMethode(boolean estVisible, int numClasse, int numMethode)
+	{
+		this.getMethode(numClasse, numMethode).setEstVisible(estVisible);
+	}
 
 	public String getNomMethode(int numClasse, int numMethode)
 	{
@@ -153,6 +164,16 @@ public class Controleur
 	public String getNomAttributMethode(int numClasse, int numMethode, int numAttribut)
 	{
 		return this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).getNom();
+	}
+	
+	public boolean getEstVisibleAttributMethode(int numClasse, int numMethode, int numAttribut)
+	{
+		return this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).getEstVisible();
+	}
+	
+	public void setEstVisibleAttributMethode(boolean estVisible, int numClasse, int numMethode, int numAttribut)
+	{
+		this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).setEstVisible(estVisible);
 	}
 
 	public String getTypeAttributMethode(int numClasse, int numMethode, int numAttribut)
@@ -256,7 +277,8 @@ public class Controleur
 	{
 		ArrayList<String> lst = new ArrayList<String>();
 		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
-			lst.add(m.toString());
+			if ( m.getEstVisible() )
+				lst.add(m.toString());
 		return lst;
 	}
 
