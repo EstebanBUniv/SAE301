@@ -24,18 +24,30 @@ public class Controleur
 	/*Méthodes pour récupérer les infos de Classe : */
 	/* ============================================ */
 
-	public int    getNbClasses ()                  { return this.tabClasse.size();                    }
+	public int    getNbClasses ()                  { return this.tabClasse.size(); }
 
-	public String            getNomClasse          (int numClasse) { return this.tabClasse.get(numClasse).getNom(); }
-	public String            getAccessibiliteClasse(int numClasse) { return this.tabClasse.get(numClasse).getAccessibilite();}
-	public String            getTypeClasse         (int numClasse) { return this.tabClasse.get(numClasse).getType();   }
-	public ArrayList<Classe> getInterface          (int numClasse) { return this.tabClasse.get(numClasse).getImplemente(); }
-	public int               getNbInterfaces       ()              { return this.tabClasse.size(); }
-	public Classe            getClasseHerite       (int numClasse) { return this.tabClasse.get(numClasse).getHerite(); }
-	public String            getStereotype         (int numClasse) { return this.tabClasse.get(numClasse).getStereotype();}
-	public int               getPosXClasse         (int numClasse) { return this.tabClasse.get(numClasse).getPosX();  }
-	public int               getPosYClasse         (int numClasse) { return this.tabClasse.get(numClasse).getPosY();  }
+	public String            getNomClasse          (int numClasse) { return this.tabClasse.get(numClasse).getNom();           }
+	public String            getAccessibiliteClasse(int numClasse) { return this.tabClasse.get(numClasse).getAccessibilite(); }
+	public String            getTypeClasse         (int numClasse) { return this.tabClasse.get(numClasse).getType();          }
+	public ArrayList<Classe> getInterface          (int numClasse) { return this.tabClasse.get(numClasse).getImplemente();    }
+	public int               getNbInterfaces       ()              { return this.tabClasse.size();                            }
+	public Classe            getClasseHeriter      (int numClasse) { return this.tabClasse.get(numClasse).getHerite();        }
+	public String            getStereotype         (int numClasse) { return this.tabClasse.get(numClasse).getStereotype();    }
+	public int               getPosXClasse         (int numClasse) { return this.tabClasse.get(numClasse).getPosX();          }
+	public int               getPosYClasse         (int numClasse) { return this.tabClasse.get(numClasse).getPosY();          }
 
+	/* ============================================ */
+	/*Méthodes pour attribuer des valeurs de Classe : */
+	/* ============================================ */
+
+	public void setNomClasse          (int numClasse, String nom)           { this.tabClasse.get(numClasse).setNom(nom);                     }
+	public void setAccessibiliteClasse(int numClasse, String accessibilite) { this.tabClasse.get(numClasse).setAccessibilite(accessibilite); }
+	public void setTypeClasse         (int numClasse, String type)          { this.tabClasse.get(numClasse).setType(type);                   }
+	public void setInterface          (int numClasse, Classe classe)        { this.tabClasse.get(numClasse).addImplemente(classe);           }
+	public void setClasseHeriter      (int numClasse, Classe classe)        { this.tabClasse.get(numClasse).setHeriter(classe);              }
+	public void setStereotype         (int numClasse, String stereotype)    { this.tabClasse.get(numClasse).setStereotype(stereotype);       }
+	public void setPosXClasse         (int numClasse, int posX)             { this.tabClasse.get(numClasse).setPosX(posX);                   }
+	public void setPosYClasse         (int numClasse, int posY)             { this.tabClasse.get(numClasse).setPosY(posY);                   }
 
 	/* ====================================================== */
 	/*Méthodes pour récupérer les infos d'Attribut de classe: */
@@ -198,8 +210,46 @@ public class Controleur
 
 		return tab;
 	}
-	//
 
+	public String ajouterRelation(int indice, String nom, String implementation)
+	{
+		if (indice < 0 || indice >= this.tabClasse.size())
+			return "Sélectionne d’abord une classe.";
+
+		Classe source = this.tabClasse.get(indice);
+		Classe cible  = null;
+
+		for (Classe c : this.tabClasse)
+		{
+			if (c.getNom().equals(nom))
+			{
+				cible = c;
+				break;
+			}
+		}
+
+		if (cible == null)   return "Classe introuvable : " + nom;
+		if (cible == source) return "Choisis une autre classe.";
+
+		if (implementation.equals("interface"))
+		{
+			if (!"interface".equals(cible.getType()))
+				return nom + " n’est pas une interface.";
+
+			if (source.getImplemente().contains(cible))
+				return "Cette interface est déjà implémentée.";
+
+			this.setInterface(indice, cible);
+			this.tabRelation.add(new Relation(cible, source, null, null, "implementation"));
+		}
+		else
+		{
+			this.tabRelation.add(new Relation(source, cible, "1", "1", "multiplicite"));
+		}
+
+		this.frm.repaint();
+		return null;
+	}
 
 
 	public ArrayList<String> getMethodes(int numClasse)

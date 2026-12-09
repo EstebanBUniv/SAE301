@@ -29,6 +29,8 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JPanel panelMultiplicite;
 	private JPanel panelChamps;
 
+	private int indiceClasse = -1;
+
 	private Controleur ctrl;
 
 	public PanelClasse(Controleur ctrl)
@@ -100,22 +102,15 @@ public class PanelClasse extends JPanel implements ActionListener
 	{
 		if (e.getSource() == this.txtNomClasse)
 		{
-			System.out.println("Nom de la classe : " + this.txtNomClasse.getText());
+
 		}
 		else if (e.getSource() == this.txtClasseHeritee)
 		{
-			System.out.println("Classe héritée : " + this.txtClasseHeritee.getText());
+
 		}
 		else if (e.getSource() == this.cmbNomClasseMultiplicite)
 		{
-			System.out.println("Nom de la classe : " + this.cmbNomClasseMultiplicite.getSelectedItem());
-		}
-		else if (e.getSource() == this.btnAjouterClasseMultiplicite)
-		{
-			this.panelMultiplicite.removeAll();
-			this.panelMultiplicite.add(this.cmbNomClasseMultiplicite);
-			this.panelMultiplicite.add(this.btnAjouterClasseMultiplicite);
-			this.panelMultiplicite.add(this.btnSupprimerClasseMultiplicite);
+
 		}
 		else if (e.getSource() == this.btnSupprimerClasseMultiplicite)
 		{
@@ -126,13 +121,46 @@ public class PanelClasse extends JPanel implements ActionListener
 			String nomAttribut = this.txtAjoutNomAttributMultiplicite.getText();
 			System.out.println("Nom de la classe à ajouter : " + nomAttribut);
 		}
+		else if (e.getSource() == this.btnAjouterClasseMultiplicite)
+		{
+			this.demanderRelation("multiplicite");
+		}
+		else if (e.getSource() == this.btnAjouterClasseInterface)
+		{
+			this.demanderRelation("interface");
+		}
+	}
+
+	private void demanderRelation(String implementation)
+	{
+		int indice = this.indiceClasse;
+		if (indice < 0 || indice >= this.ctrl.getNbClasses())
+		{
+			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
+			return;
+		}
+
+		String nom = JOptionPane.showInputDialog(this, implementation.equals("interface") ? "Nom de l’interface :" : "Nom de la classe à relier :");
+
+		if (nom == null || nom.trim().isEmpty()) return;
+
+		String erreur = this.ctrl.ajouterRelation(indice, nom.trim(), implementation);
+		if (erreur != null)
+		{
+			JOptionPane.showMessageDialog(this, erreur);
+			return;
+		}
+
+		this.setText(indice);
 	}
 
 	public void setText(int indiceClasseSelectionne)
 	{
+
+		this.indiceClasse = indiceClasseSelectionne;
 		this.txtNomClasse.setText(this.ctrl.getNomClasse(indiceClasseSelectionne));
 
-		Classe tmp = this.ctrl.getClasseHerite(indiceClasseSelectionne);
+		Classe tmp = this.ctrl.getClasseHeriter(indiceClasseSelectionne);
 		if (tmp != null) this.txtClasseHeritee.setText(tmp.getNom());
 
 
