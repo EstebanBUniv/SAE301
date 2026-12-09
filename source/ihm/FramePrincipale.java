@@ -56,6 +56,8 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.add(this.scroll     , BorderLayout.CENTER);
 		this.add(this.panelInfos , BorderLayout.SOUTH );
 		this.add(this.panelModif , BorderLayout.EAST  );
+		this.panelModif.setVisible(false);
+
 		this.add(this.panelStyle , BorderLayout.NORTH );
 		this.add(this.panelXML   , BorderLayout.WEST  );
 
@@ -75,10 +77,18 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		e.consume();
 	}
 
-	public void setInfoClasse(int indiceClasseSelectionne)
+	public void setInfoClasse(int indice)
 	{
-		this.panelInfos.setCoord(this.ctrl.getPosXClasse(indiceClasseSelectionne), this.ctrl.getPosYClasse(indiceClasseSelectionne));
-		this.panelModif.setText(indiceClasseSelectionne);
+		boolean selection = indice >= 0 && indice < this.ctrl.getNbClasses();
+
+		if (selection)
+		{
+			this.panelInfos.setCoord(this.ctrl.getPosXClasse(indice), this.ctrl.getPosYClasse(indice));
+			this.panelModif.setText(indice);
+		}
+
+		this.panelModif.setVisible(selection);
+		this.majIhm();
 	}
 
 	public void setZoom(int zoom)
@@ -90,13 +100,13 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.panelInfos.modifierZoom(valeur);
 	}
-	
+
 	public void majIhm()
 	{
 		this.revalidate();
 		this.repaint();
 	}
-	
+
 	public String getFichier()
 	{
 		if (this.toolBar != null)

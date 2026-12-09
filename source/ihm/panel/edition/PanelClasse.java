@@ -160,9 +160,8 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.indiceClasse = indiceClasseSelectionne;
 		this.txtNomClasse.setText(this.ctrl.getNomClasse(indiceClasseSelectionne));
 
-		Classe tmp = this.ctrl.getClasseHeriter(indiceClasseSelectionne);
-		if (tmp != null) this.txtClasseHeritee.setText(tmp.getNom());
-
+		Classe mere = this.ctrl.getClasseHeriter(indiceClasseSelectionne);
+		this.txtClasseHeritee.setText(mere == null ? "" : mere.getNom());
 
 		this.cmbNomClasseInterface.removeAllItems();
 
