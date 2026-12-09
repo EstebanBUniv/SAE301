@@ -112,7 +112,7 @@ public class Controleur
 	
 	public void setEstVisibleAttributClasse(boolean estVisible, int numClasse, int numAttribut)
 	{
-		return this.getAttribut(numClasse, numAttribut).setEstVisible(estVisible);
+		this.getAttribut(numClasse, numAttribut).setEstVisible(estVisible);
 	}
 
 	/* ============================================= */
