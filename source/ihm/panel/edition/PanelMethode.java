@@ -132,6 +132,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnAfficherMethode)
 		{
+			if (this.indiceClasse == -1) return;
 			if (this.ctrl.getEstVisibleMethode(this.indiceClasse,this.cmbMethode.getSelectedIndex()))
 			{
 				this.btnAfficherMethode.setText("-");
@@ -145,6 +146,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnAfficherParametre)
 		{
+			if (this.indiceClasse == -1) return;
 			if (this.ctrl.getEstVisibleAttributMethode(this.indiceClasse,this.cmbMethode.getSelectedIndex(), this.cmbParametre.getSelectedIndex()))
 			{
 				this.btnAfficherParametre.setText("-");
