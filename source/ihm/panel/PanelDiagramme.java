@@ -139,8 +139,40 @@ public class PanelDiagramme extends JPanel
 						points[0].x, points[0].y,
 						points[1].x, points[1].y
 					);
+					if (this.ctrl.getTypeRel(nbRel).equals("multiplicite"))
+					{
+						// Multiplicité côté classe mère : 10 % après le début
+						if (this.ctrl.getMultipliciteMereRelation(nbRel) != null)
+						{
+							int x = (int) (points[0].x * 0.9 + points[1].x * 0.1);
+							int y = (int) (points[0].y * 0.9 + points[1].y * 0.1);
+
+							g2.drawString(
+								this.ctrl.getMultipliciteMereRelation(nbRel),
+								x,
+								y
+							);
+						}
+
+						// Multiplicité côté classe fille : 10 % avant la fin
+						if (this.ctrl.getMultipliciteFilleRelation(nbRel) != null)
+						{
+							int x = (int) (points[0].x * 0.1 + points[1].x * 0.9);
+							int y = (int) (points[0].y * 0.1 + points[1].y * 0.9);
+
+							g2.drawString(
+								this.ctrl.getMultipliciteFilleRelation(nbRel),
+								x,
+								y
+							);
+						}
+					}
+					if ( this.ctrl.getTypeRel(nbRel).equals("heritage"))
+						dessinerFleche(g2, points[1], points[0]);
+					if ( this.ctrl.getTypeRel(nbRel).equals("implemente"))
+						dessinerFlechePleine(g2, points[0], points[1]);
 					
-					g2.drawString(this.ctrl.getTypeRel(nbRel), (int)((points[0].x + points[1].x)/2), (int)((points[0].y + points[1].y)/2));
+					//g2.drawString(this.ctrl.getTypeRel(nbRel), (int)((points[0].x + points[1].x)/2), (int)((points[0].y + points[1].y)/2));
 				}
 			}
 		}
@@ -181,10 +213,12 @@ public class PanelDiagramme extends JPanel
 					indiceSelectionne = i;
 					decalageX = (int) x - ctrl.getPosXClasse(i);
 					decalageY = (int) y - ctrl.getPosYClasse(i);
-					frameMere.setInfoClasse(i);
+					//frameMere.setInfoClasse(i);
 				}
 			}
-
+			
+			frameMere.setInfoClasse(indiceSelectionne);
+			
 			repaint();
 		}
 
@@ -259,6 +293,55 @@ public class PanelDiagramme extends JPanel
 
 		return new Point[] { p1, p2 };
 	}
+	
+	private void dessinerFleche(Graphics2D g2, Point debut, Point fin)
+	{
+		int taille = 10;
+		double angle = Math.atan2(fin.y - debut.y, fin.x - debut.x);
+
+		double angle1 = angle - Math.PI / 6;
+		double angle2 = angle + Math.PI / 6;
+
+		int x1 = (int) (fin.x - taille * Math.cos(angle1));
+		int y1 = (int) (fin.y - taille * Math.sin(angle1));
+
+		int x2 = (int) (fin.x - taille * Math.cos(angle2));
+		int y2 = (int) (fin.y - taille * Math.sin(angle2));
+
+		g2.drawLine(fin.x, fin.y, x1, y1);
+		g2.drawLine(fin.x, fin.y, x2, y2);
+	}
+	
+	private void dessinerFlechePleine(Graphics2D g2, Point debut, Point fin)
+	{
+		int taille = 12;
+		int largeur = 6;
+
+		double angle = Math.atan2(fin.y - debut.y, fin.x - debut.x);
+
+		// Pointe de la flèche
+		int xPointe = fin.x;
+		int yPointe = fin.y;
+
+		// Deux coins arrière du triangle
+		int x1 = (int) (fin.x - taille * Math.cos(angle) 
+		                + largeur * Math.sin(angle));
+		int y1 = (int) (fin.y - taille * Math.sin(angle) 
+		                - largeur * Math.cos(angle));
+
+		int x2 = (int) (fin.x - taille * Math.cos(angle) 
+		                - largeur * Math.sin(angle));
+		int y2 = (int) (fin.y - taille * Math.sin(angle) 
+		                + largeur * Math.cos(angle));
+
+		Polygon fleche = new Polygon(
+		    new int[] {xPointe, x1, x2},
+		    new int[] {yPointe, y1, y2},
+		    3
+		);
+
+		g2.fillPolygon(fleche);
+	}	
 
 
 }

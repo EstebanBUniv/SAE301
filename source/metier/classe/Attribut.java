@@ -2,6 +2,7 @@ package source.metier.classe;
 
 public class Attribut
 {
+	
 	/* ATTRIBUTS  */
 	private String nom;
 	private String accessibilite;
