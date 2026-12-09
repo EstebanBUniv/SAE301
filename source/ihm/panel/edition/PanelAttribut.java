@@ -18,16 +18,19 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JComboBox<String> cmbNomAttribut;
 	private JButton btnAjouterAttribut;
 	private JButton btnSupprimerAttribut;
+	private JButton btnAfficherAttribut;
 	private JTextField txtAjoutNomAttribut;
 
 	private JPanel panelModifAttribut;
 	private JPanel panelChamps;
+	private int indiceClasse;
 
 	private Controleur ctrl;
 
 	public PanelAttribut(Controleur ctrl)
 	{
 		this.ctrl = ctrl;
+		this.indiceClasse = -1;
 		this.setLayout(new BorderLayout(0, 5));
 
 		/*-------------------------*/
@@ -44,6 +47,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.cmbNomAttribut       = new JComboBox<String>();
 		this.btnAjouterAttribut   = new JButton("+");
 		this.btnSupprimerAttribut = new JButton("-");
+		this.btnAfficherAttribut = new JButton("o");
+		
 		this.txtAjoutNomAttribut  = new JTextField(10);
 
 		/*-------------------------*/
@@ -53,6 +58,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelModifAttribut.add(this.cmbNomAttribut);
 		this.panelModifAttribut.add(this.btnAjouterAttribut);
 		this.panelModifAttribut.add(this.btnSupprimerAttribut);
+		this.panelModifAttribut.add(this.btnAfficherAttribut);
 
 		this.panelChamps.add(new JLabel("Attribut :"));
 		this.panelChamps.add(this.panelModifAttribut);
@@ -70,20 +76,30 @@ public class PanelAttribut extends JPanel implements ActionListener
 		/* Activation des composants */
 		/*---------------------------*/
 
-		this.cmbVisibilite       .addActionListener(this);
-		this.txtNomModifAttribut .addActionListener(this);
-		this.txtTypeAttribut     .addActionListener(this);
+		this.cmbVisibilite.addActionListener(this);
+		this.txtNomModifAttribut.addActionListener(this);
+		this.txtTypeAttribut.addActionListener(this);
 
-		this.cmbNomAttribut      .addActionListener(this);
-		this.btnAjouterAttribut  .addActionListener(this);
+		this.cmbNomAttribut.addActionListener(this);
+		this.btnAjouterAttribut.addActionListener(this);
 		this.btnSupprimerAttribut.addActionListener(this);
-		this.txtAjoutNomAttribut .addActionListener(this);
+		this.btnAfficherAttribut.addActionListener(this);
+		this.txtAjoutNomAttribut.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
 	{
 		if (e.getSource() == this.cmbVisibilite)
 		{
+		}
+		else if (e.getSource() == this.btnAfficherAttribut)
+		{
+			int numAttribut = this.cmbNomAttribut.getSelectedIndex();
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
+
+			boolean visible = this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, numAttribut);
+			this.ctrl.setEstVisibleAttributClasse(!visible, this.indiceClasse, numAttribut);
+			this.btnAfficherAttribut.setText(visible ? "-" : "o");
 		}
 		else if (e.getSource() == this.txtNomModifAttribut)
 		{
@@ -93,6 +109,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.cmbNomAttribut)
 		{
+			this.afficherAttribut(this.cmbNomAttribut.getSelectedIndex());
 		}
 		else if (e.getSource() == this.btnAjouterAttribut)
 		{
@@ -100,6 +117,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.panelModifAttribut.add(this.txtAjoutNomAttribut);
 			this.panelModifAttribut.add(this.btnAjouterAttribut);
 			this.panelModifAttribut.add(this.btnSupprimerAttribut);
+			this.revalidate();
 			this.panelModifAttribut.repaint();
 		}
 		else if (e.getSource() == this.btnSupprimerAttribut)
@@ -119,14 +137,31 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 	}
 
-	public void setText (int indiceClasseSelectionne)
+	public void setText(int indiceClasseSelectionne)
 	{
-		this.cmbNomAttribut.removeAllItems();
+		this.indiceClasse = indiceClasseSelectionne;
 
+		this.cmbNomAttribut.removeAllItems();
 		for (String s : this.ctrl.getNomAttributsClasse(indiceClasseSelectionne))
 			this.cmbNomAttribut.addItem(s);
 
-		this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(indiceClasseSelectionne, 0));
-		this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(indiceClasseSelectionne, 0));
+		this.afficherAttribut(this.cmbNomAttribut.getSelectedIndex());
+	}
+
+	public void afficherAttribut(int numAttribut)
+	{
+		if (numAttribut == -1)
+		{
+			this.txtNomModifAttribut.setText("");
+			this.txtTypeAttribut.setText("");
+			this.btnAfficherAttribut.setText("o");
+		}
+		else
+		{
+			this.cmbVisibilite.setSelectedItem(this.ctrl.getAccessibiliteAttributsClasse(this.indiceClasse, numAttribut));
+			this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(this.indiceClasse, numAttribut));
+			this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(this.indiceClasse, numAttribut));
+			this.btnAfficherAttribut.setText(this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, numAttribut) ? "o" : "-");
+		}
 	}
 }
