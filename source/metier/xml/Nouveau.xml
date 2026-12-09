@@ -1,44 +1,213 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE diagramme SYSTEM "diagramme.dtd">
-<diagramme nom="Nouveau">
-  <classe id="Ethan" nom="Ethan" x="321" y="23">
-    <attribut nom="nom" type="String" />
-    <attribut nom="accessibilite" type="String" />
-    <attribut nom="attributs" type="Liste(Attribut)" multiplicite="0..*" />
-    <attribut nom="methodes" type="Liste(Methode)" multiplicite="0..*" />
-    <attribut nom="type" type="String" />
-    <attribut nom="herite" type="Classe" />
-    <attribut nom="implemente" type="Liste(Classe)" multiplicite="0..*" />
-    <attribut nom="coordX" type="int" />
-    <attribut nom="coordY" type="int" />
-    <methode nom="getNom" typeRenvoi="String">
+
+<!--
+  Fichier de test complet : chaque classe teste une partie de la DTD.
+
+  Forme             : interface avec stéréotype, méthodes abstraites
+  Affichable        : deuxième interface (classe qui implémente plusieurs interfaces)
+  FigureGeometrique : classe abstraite, stéréotype + prédéfini, constructeur protégé
+  Point             : les 4 visibilités, static, constante, valeur par défaut
+  Cercle            : héritage + implémentation de 2 interfaces, plus de 3 attributs
+  Rectangle         : héritage, méthode avec plusieurs paramètres
+  Couleur           : énumération (stéréotype), constantes statiques publiques
+  Dessin            : stéréotypes sur attributs et méthodes, multiplicités variées
+  Outils            : classe sans attribut, méthodes statiques, plusieurs stéréotypes
+  Vide              : classe sans attribut ni méthode, position par défaut (0, 0)
+  ClasseAuNomTresLongPourTesterLaLargeur : texte très long (largeur des boîtes)
+-->
+
+<diagramme nom="test_complet">
+
+  <!-- Interface : stéréotype + méthodes abstraites -->
+  <classe id="Forme" nom="Forme" visibilite="public" x="420" y="20">
+    <stereotype nom="interface" />
+
+    <methode nom="aire"      typeRenvoi="double" abstraite="true" />
+    <methode nom="perimetre" typeRenvoi="double" abstraite="true" />
+  </classe>
+
+  <!-- Deuxième interface -->
+  <classe id="Affichable" nom="Affichable" visibilite="public" x="760" y="20">
+    <stereotype nom="interface" />
+
+    <methode nom="afficher" abstraite="true" />
+  </classe>
+
+  <!-- Classe abstraite : stéréotype + prédéfini, constructeur protégé -->
+  <classe id="FigureGeometrique" nom="FigureGeometrique" visibilite="public" x="60" y="20">
+    <attribut nom="nom"        visibilite="protected" type="String" />
+    <attribut nom="nbFigures"  visibilite="private"   type="int" statique="true" valeurDefaut="0" />
+
+    <stereotype nom="abstract" />
+    <predefini  nom="Serializable" />
+
+    <methode nom="FigureGeometrique" visibilite="protected" constructeur="true">
       <attribut nom="nom" type="String" />
     </methode>
-    <methode nom="getAccessiblite" typeRenvoi="String">
-      <attribut nom="accessibilite" type="String" />
+    <methode nom="getNom"       typeRenvoi="String" />
+    <methode nom="getNbFigures" typeRenvoi="int" statique="true" />
+    <methode nom="dessiner"     abstraite="true" />
+  </classe>
+
+  <!-- Les 4 visibilités, static, constante, valeur par défaut -->
+  <classe id="Point" nom="Point" visibilite="public" x="60" y="300">
+    <attribut nom="x"         visibilite="public"    type="int" />
+    <attribut nom="y"         visibilite="protected" type="int" />
+    <attribut nom="etiquette" visibilite="package"   type="String" valeurDefaut="&quot;A&quot;" />
+    <attribut nom="ORIGINE"   visibilite="public"    type="Point" statique="true" constante="true" />
+    <attribut nom="nbPoints"  visibilite="private"   type="int"   statique="true" valeurDefaut="0" />
+
+    <methode nom="Point" constructeur="true" />
+    <methode nom="Point" constructeur="true">
+      <attribut nom="x" type="int" />
+      <attribut nom="y" type="int" />
+    </methode>
+    <methode nom="distance" typeRenvoi="double">
+      <attribut nom="autre" type="Point" />
+    </methode>
+    <methode nom="deplacer" visibilite="package">
+      <attribut nom="dx" type="int" />
+      <attribut nom="dy" type="int" />
+    </methode>
+    <methode nom="verifier" visibilite="private" typeRenvoi="boolean" />
+  </classe>
+
+  <!-- Héritage + 2 interfaces + plus de 3 attributs (masquage automatique) -->
+  <classe id="Cercle" nom="Cercle" visibilite="public" herite="FigureGeometrique" x="420" y="300">
+    <attribut nom="centre"   type="Point" />
+    <attribut nom="rayon"    type="double" valeurDefaut="1.0" />
+    <attribut nom="rempli"   type="boolean" valeurDefaut="false" />
+    <attribut nom="couleur"  type="Couleur" />
+    <attribut nom="epaisseur" type="int" valeurDefaut="1" />
+    <attribut nom="PI"       visibilite="public" type="double" statique="true" constante="true" valeurDefaut="3.14159" />
+
+    <implemente classe="Forme" />
+    <implemente classe="Affichable" />
+
+    <methode nom="Cercle" constructeur="true">
+      <attribut nom="centre" type="Point" />
+      <attribut nom="rayon"  type="double" />
+    </methode>
+    <methode nom="aire"      typeRenvoi="double" />
+    <methode nom="perimetre" typeRenvoi="double" />
+    <methode nom="afficher" />
+    <methode nom="dessiner" />
+    <methode nom="getRayon" typeRenvoi="double" />
+    <methode nom="setRayon">
+      <attribut nom="rayon" type="double" />
     </methode>
   </classe>
-  <classe id="Alexis" nom="Alexis" x="93" y="264">
-    <attribut nom="nom" type="String" />
-    <attribut nom="accessibilite" type="String" />
-    <attribut nom="estConstructeur" type="boolean" />
-    <attribut nom="estStatique" type="boolean" />
-    <attribut nom="estAbstraite" type="boolean" />
-    <attribut nom="typeRenvoi" type="String" />
-    <attribut nom="arguments" type="Liste(Attribut)" multiplicite="0..*" />
-    <methode nom="getNom" typeRenvoi="String">
-      <attribut nom="nom" type="String" />
+
+  <!-- Héritage, méthode avec plusieurs paramètres -->
+  <classe id="Rectangle" nom="Rectangle" visibilite="public" herite="FigureGeometrique" x="780" y="300">
+    <attribut nom="coin"    type="Point" />
+    <attribut nom="largeur" type="double" />
+    <attribut nom="hauteur" type="double" />
+
+    <implemente classe="Forme" />
+
+    <methode nom="Rectangle" constructeur="true">
+      <attribut nom="coin"    type="Point" />
+      <attribut nom="largeur" type="double" />
+      <attribut nom="hauteur" type="double" />
     </methode>
-    <methode nom="getEstConstructeur" typeRenvoi="boolean" />
-  </classe>
-  <classe id="AlexisMod" nom="AlexisMod" x="566" y="467">
-    <attribut nom="att1" type="int" />
-    <attribut nom="att2" type="char" />
-    <attribut nom="att3" type="String" />
-    <methode nom="getNom" typeRenvoi="String">
-      <attribut nom="nom" type="String" />
+    <methode nom="aire"      typeRenvoi="double" />
+    <methode nom="perimetre" typeRenvoi="double" />
+    <methode nom="dessiner" />
+    <methode nom="redimensionner">
+      <attribut nom="facteurLargeur" type="double" />
+      <attribut nom="facteurHauteur" type="double" />
+      <attribut nom="garderRatio"    type="boolean" />
     </methode>
   </classe>
-  <relation classeMere="Ethan" classeFille="Alexis" />
-  <relation classeMere="Alexis" classeFille="AlexisMod" />
+
+  <!-- Énumération : constantes statiques publiques -->
+  <classe id="Couleur" nom="Couleur" visibilite="public" x="1100" y="20">
+    <attribut nom="ROUGE" visibilite="public" type="Couleur" statique="true" constante="true" />
+    <attribut nom="VERT"  visibilite="public" type="Couleur" statique="true" constante="true" />
+    <attribut nom="BLEU"  visibilite="public" type="Couleur" statique="true" constante="true" />
+    <attribut nom="NOIR"  visibilite="public" type="Couleur" statique="true" constante="true" />
+
+    <stereotype nom="enumeration" />
+  </classe>
+
+  <!-- Stéréotypes sur attributs et méthodes, multiplicités variées -->
+  <classe id="Dessin" nom="Dessin" visibilite="public" x="420" y="700">
+    <attribut nom="titre"   type="String" />
+    <attribut nom="figures" type="Liste(FigureGeometrique)" multiplicite="0..*" />
+    <attribut nom="auteur"  type="String" multiplicite="0..1" />
+    <attribut nom="id"      type="int">
+      <stereotype nom="identifiant" />
+    </attribut>
+
+    <stereotype nom="entity" />
+
+    <methode nom="Dessin" constructeur="true">
+      <attribut nom="titre" type="String" />
+    </methode>
+    <methode nom="ajouter">
+      <attribut nom="figure" type="FigureGeometrique" />
+    </methode>
+    <methode nom="supprimer" typeRenvoi="boolean">
+      <attribut nom="figure" type="FigureGeometrique" />
+    </methode>
+    <methode nom="getFigures" typeRenvoi="Liste(FigureGeometrique)">
+      <stereotype nom="query" />
+    </methode>
+    <methode nom="exporter">
+      <attribut nom="chemin" type="String" />
+      <stereotype nom="io" />
+    </methode>
+  </classe>
+
+  <!-- Sans attribut, méthodes statiques, plusieurs stéréotypes -->
+  <classe id="Outils" nom="Outils" visibilite="public" x="60" y="700">
+    <stereotype nom="utility" />
+    <stereotype nom="singleton" />
+
+    <methode nom="Outils"    visibilite="private" constructeur="true" />
+    <methode nom="arrondir"  typeRenvoi="double" statique="true">
+      <attribut nom="valeur"   type="double" />
+      <attribut nom="decimales" type="int" />
+    </methode>
+    <methode nom="estPositif" typeRenvoi="boolean" statique="true">
+      <attribut nom="valeur" type="double" />
+    </methode>
+  </classe>
+
+  <!-- Sans attribut ni méthode, position par défaut -->
+  <classe id="Vide" nom="Vide" />
+
+  <!-- Texte très long pour tester la largeur des boîtes -->
+  <classe id="ClasseAuNomTresLongPourTesterLaLargeur" nom="ClasseAuNomTresLongPourTesterLaLargeur" visibilite="package" x="780" y="700">
+    <attribut nom="unAttributAvecUnNomVraimentTresTresLong" type="Liste(FigureGeometrique)" multiplicite="1..*" />
+
+    <methode nom="uneMethodeAvecBeaucoupDeParametres" typeRenvoi="Liste(FigureGeometrique)">
+      <attribut nom="premierParametre"   type="String" />
+      <attribut nom="deuxiemeParametre"  type="int" />
+      <attribut nom="troisiemeParametre" type="double" />
+      <attribut nom="quatriemeParametre" type="boolean" />
+    </methode>
+  </classe>
+
+  <!-- Relations : les 3 types -->
+
+  <!-- Héritage -->
+  <relation classeMere="FigureGeometrique" classeFille="Cercle"    type="heritage" />
+  <relation classeMere="FigureGeometrique" classeFille="Rectangle" type="heritage" />
+
+  <!-- Implémentation -->
+  <relation classeMere="Forme"      classeFille="Cercle"    type="implementation" />
+  <relation classeMere="Affichable" classeFille="Cercle"    type="implementation" />
+  <relation classeMere="Forme"      classeFille="Rectangle" type="implementation" />
+
+  <!-- Associations avec différentes multiplicités -->
+  <relation classeMere="Dessin" classeFille="FigureGeometrique" type="multiplicite" multipliciteClMere="1"    multipliciteClFille="0..*" />
+  <relation classeMere="Cercle" classeFille="Point"             type="multiplicite" multipliciteClMere="0..*" multipliciteClFille="1" />
+  <relation classeMere="Cercle" classeFille="Couleur"           type="multiplicite" multipliciteClMere="0..*" multipliciteClFille="0..1" />
+
+  <!-- Type par défaut (multiplicite) et sans multiplicité -->
+  <relation classeMere="Rectangle" classeFille="Point" />
+
 </diagramme>
