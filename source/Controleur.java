@@ -180,6 +180,15 @@ public class Controleur
 		this.getAttribut(numClasse, numAttribut).setEstVisible(estVisible);
 		this.frm.majIhm();
 	}
+	
+	public void setNomAttributClasse         (int numClasse, int numAttribut, String nom)          { this.getAttribut(numClasse, numAttribut).setNom(nom);                   this.frm.majIhm(); }
+	public void setTypeAttributClasse        (int numClasse, int numAttribut, String type)         { this.getAttribut(numClasse, numAttribut).setType(type);                 this.frm.majIhm(); }
+	public void setVisibiliteAttributClasse  (int numClasse, int numAttribut, String visibilite)   { this.getAttribut(numClasse, numAttribut).setVisibilite(visibilite);     this.frm.majIhm(); }
+	public void setValeurInitAttributClasse  (int numClasse, int numAttribut, String valeurInit)   { this.getAttribut(numClasse, numAttribut).setValeurInit(valeurInit);     this.frm.majIhm(); }
+	public void setMultipliciteAttributClasse(int numClasse, int numAttribut, String multiplicite) { this.getAttribut(numClasse, numAttribut).setMultiplicite(multiplicite); this.frm.majIhm(); }
+	public void setEstStatiqueAttributClasse (int numClasse, int numAttribut, boolean statique)    { this.getAttribut(numClasse, numAttribut).setStatique(statique);         this.frm.majIhm(); }
+	public void setEstConstantAttributClasse (int numClasse, int numAttribut, boolean constant)    { this.getAttribut(numClasse, numAttribut).setConstant(constant);         this.frm.majIhm(); }
+	public void addStereotypeAttributClasse  (int numClasse, int numAttribut, String stereotype)   { this.getAttribut(numClasse, numAttribut).addStereotype(stereotype);     this.frm.majIhm(); }
 
 	/* ============================================= */
 	/*Méthodes pour récupérer les infos de Méthode : */
@@ -269,7 +278,15 @@ public class Controleur
 		this.getMethode(numClasse, numMethode).setEstVisible(estVisible);
 		this.frm.majIhm();
 	}
-
+	
+	public void setNomMethode            (int numClasse, int numMethode, String nom)           { this.getMethode(numClasse, numMethode).setNom(nom);                         this.frm.majIhm(); }
+	public void setVisibiliteMethode     (int numClasse, int numMethode, String visibilite)    { this.getMethode(numClasse, numMethode).setVisibilite(visibilite);           this.frm.majIhm(); }
+	public void setTypeRenvoiMethode     (int numClasse, int numMethode, String typeRenvoi)    { this.getMethode(numClasse, numMethode).setTypeRenvoi(typeRenvoi);           this.frm.majIhm(); }
+	public void setEstStatiqueMethode    (int numClasse, int numMethode, boolean statique)     { this.getMethode(numClasse, numMethode).setEstStatique(statique);            this.frm.majIhm(); }
+	public void setEstAbstraiteMethode   (int numClasse, int numMethode, boolean abstraite)    { this.getMethode(numClasse, numMethode).setEstAbstraite(abstraite);          this.frm.majIhm(); }
+	public void setEstConstructeurMethode(int numClasse, int numMethode, boolean constructeur) { this.getMethode(numClasse, numMethode).setEstConstructeur(constructeur);     this.frm.majIhm(); }
+	public void addStereotypeMethode     (int numClasse, int numMethode, String stereotype)    { this.getMethode(numClasse, numMethode).addStereotype(stereotype);           this.frm.majIhm(); }
+	
 	/* ========================================================= */
 	/*Méthodes pour récupérer les infos de Attribut de méthode: */
 	/* ========================================================= */
@@ -300,6 +317,18 @@ public class Controleur
 	public void setEstVisibleAttributMethode(boolean estVisible, int numClasse, int numMethode, int numAttribut)
 	{
 		this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).setEstVisible(estVisible);
+		this.frm.majIhm();
+	}
+	
+	public void setNomAttributMethode(int numClasse, int numMethode, int numAttribut, String nom)
+	{
+		this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).setNom(nom);
+		this.frm.majIhm();
+	}
+
+	public void setTypeAttributMethode(int numClasse, int numMethode, int numAttribut, String type)
+	{
+		this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).setType(type);
 		this.frm.majIhm();
 	}
 
@@ -333,6 +362,10 @@ public class Controleur
 	{
 		return this.tabRelation.get(numRel).getTypeRel();
 	}
+	
+	public void setMultipliciteMereRelation (int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClMere(multiplicite);  this.frm.majIhm(); }
+	public void setMultipliciteFilleRelation(int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClFille(multiplicite); this.frm.majIhm(); }
+	public void setTypeRel                  (int numRel, String typeRel)      { this.tabRelation.get(numRel).setTypeRel(typeRel);                 this.frm.majIhm(); }
 
 	public int[] getPosRelation(int numRel)
 	{
@@ -493,6 +526,20 @@ public class Controleur
 			}
 
 		return nb;
+	}
+	
+	public void masquerToutClasse(int numClasse)
+	{
+		for (Attribut a : this.tabClasse.get(numClasse).getAttributs()) a.setEstVisible(false);
+		for (Methode  m : this.tabClasse.get(numClasse).getMethodes())  m.setEstVisible(false);
+		this.frm.majIhm();
+	}
+
+	public void afficherToutClasse(int numClasse)
+	{
+		for (Attribut a : this.tabClasse.get(numClasse).getAttributs()) a.setEstVisible(true);
+		for (Methode  m : this.tabClasse.get(numClasse).getMethodes())  m.setEstVisible(true);
+		this.frm.majIhm();
 	}
 
 	public static void main(String[] args)
