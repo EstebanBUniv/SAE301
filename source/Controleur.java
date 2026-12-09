@@ -60,10 +60,17 @@ public class Controleur
 
 	public ArrayList<String> getAttributsClasse(int numClasse)
 	{
+		boolean toutAfficher = true;
 		ArrayList<String> lst = new ArrayList<String>();
 		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
 			if ( a.getEstVisible() )
 				lst.add(a.toString());
+			else
+				toutAfficher = false;
+			
+		if (!toutAfficher)
+			lst.add("...");
+		
 		return lst;
 	}
 
@@ -286,10 +293,16 @@ public class Controleur
 
 	public ArrayList<String> getMethodes(int numClasse)
 	{
+		boolean toutAfficher = true;
 		ArrayList<String> lst = new ArrayList<String>();
 		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
 			if ( m.getEstVisible() )
 				lst.add(m.toString());
+			else
+				toutAfficher = false;
+			
+		if(!toutAfficher)
+			lst.add("...");
 		return lst;
 	}
 
@@ -336,6 +349,11 @@ public class Controleur
 	{
 		this.tabClasse = Lecture.lireXML(nomFichier);
 		this.tabRelation = Lecture.lireXMLRelation(nomFichier, this.tabClasse);
+		
+		for (int numClasse = 0; numClasse < this.tabClasse.size(); numClasse++)
+			for (int numAttribut = 0; numAttribut < this.tabClasse.get(numClasse).getNbAttributs(); numAttribut++)
+				this.setEstVisibleAttributClasse(numAttribut < 3, numClasse, numAttribut);
+		
 		this.frm.majIhm();
 	}
 
