@@ -4,6 +4,7 @@ import source.Controleur;
 import source.ihm.panel.*;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 
@@ -18,6 +19,9 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	private PanelModif     panelModif;
 	private PanelStyle     panelStyle;
 	private PanelXML       panelXML;
+
+	private JSplitPane splitGauche;
+	private JSplitPane splitDroite;
 
 	private ToolBar     toolBar;
 	private JScrollPane scroll;
@@ -43,9 +47,22 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.panelModif = new PanelModif(this.ctrl);
 		this.panelStyle = new PanelStyle();
-		this.panelXML   = new PanelXML(this,this.ctrl);
+		this.panelXML   = new PanelXML(this, this.ctrl);
 
 		this.toolBar = new ToolBar(this.ctrl, this);
+
+		this.splitGauche = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, this.panelXML, this.scroll);
+		this.splitDroite = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, this.splitGauche, this.panelModif);
+
+		this.splitGauche.setContinuousLayout(true);
+		this.splitDroite.setContinuousLayout(true);
+
+		this.splitGauche.setResizeWeight(0.0);
+		this.splitDroite.setResizeWeight(1.0);
+
+		this.panelXML  .setMinimumSize(new Dimension(40, 0));
+		this.scroll    .setMinimumSize(new Dimension(200, 0));
+		this.panelModif.setMinimumSize(new Dimension(150, 0));
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -53,13 +70,11 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.setJMenuBar(this.toolBar);
 
-		this.add(this.scroll     , BorderLayout.CENTER);
+		this.add(this.splitDroite, BorderLayout.CENTER);
 		this.add(this.panelInfos , BorderLayout.SOUTH );
-		this.add(this.panelModif , BorderLayout.EAST  );
-		this.panelModif.setVisible(false);
-
 		this.add(this.panelStyle , BorderLayout.NORTH );
-		this.add(this.panelXML   , BorderLayout.WEST  );
+
+		this.panelModif.setVisible(false);
 
 		/*---------------------------*/
 		/* Activation des composants */
@@ -77,6 +92,10 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		e.consume();
 	}
 
+	/*-------------------------*/
+	/* Sélection               */
+	/*-------------------------*/
+
 	public void setInfoClasse(int indice)
 	{
 		boolean selection = indice >= 0 && indice < this.ctrl.getNbClasses();
@@ -87,9 +106,29 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 			this.panelModif.setText(indice);
 		}
 
-		this.panelModif.setVisible(selection);
+		if (selection && !this.panelModif.isVisible())
+		{
+			this.panelModif.setVisible(true);
+			this.splitDroite.setDividerLocation(this.splitDroite.getWidth() - this.panelModif.getPreferredSize().width);
+		}
+		else if (!selection)
+		{
+			this.panelModif.setVisible(false);
+		}
+
 		this.majIhm();
 	}
+
+	public void majCoordClasse(int indice)
+	{
+		if (indice < 0 || indice >= this.ctrl.getNbClasses()) return;
+
+		this.panelInfos.setCoord(this.ctrl.getPosXClasse(indice), this.ctrl.getPosYClasse(indice));
+	}
+
+	/*-------------------------*/
+	/* Zoom                    */
+	/*-------------------------*/
 
 	public void setZoom(int zoom)
 	{
@@ -100,6 +139,10 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.panelInfos.modifierZoom(valeur);
 	}
+
+	/*-------------------------*/
+	/* Divers                  */
+	/*-------------------------*/
 
 	public void majIhm()
 	{
@@ -128,5 +171,16 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		if (this.toolBar != null)
 			return this.toolBar.getFichier();
 		return null;
+	}
+	
+	public void positionnerAutomatiquement()
+	{
+		this.ctrl.positionnerSansCroisement(this.panelDiagramme.getLargeurMax() + 80,
+		                                    this.panelDiagramme.getHauteurMax() + 80);
+	}
+	
+	public void majTaillePanelXML()
+	{
+		this.splitGauche.setDividerLocation(this.panelXML.getPreferredSize().width);
 	}
 }
