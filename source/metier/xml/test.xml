@@ -40,6 +40,5 @@
     </methode>
   </classe>
   <relation classeMere="Ethan" classeFille="Alexis" type="multiplicite" multipliciteClMere="*." multipliciteClFille=".1" />
-  <relation classeMere="Alexis" classeFille="AlexisMod" type="multiplicite" />
   <relation classeMere="AlexisMod" classeFille="Alexis" type="heritage" />
 </diagramme>

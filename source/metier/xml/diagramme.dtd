@@ -4,11 +4,11 @@
     nom  CDATA  #REQUIRED>
 
 <!-- Classe / abstraite / interface / énumération -->
-<!ELEMENT classe (attribut*, methode*)>
+<!ELEMENT classe (attribut*, methode*, stereotype*, implemente*)>
 <!ATTLIST classe
     id                ID                                         #REQUIRED
     nom               CDATA                                      #REQUIRED
-    accessibilite (public|private|protected|package)             "private"
+    accessibilite     (public|private|protected|package)         "private"
     type              (classe|abstraite|interface|enumeration)   "classe"
     herite            IDREF                                      #IMPLIED
     implemente        IDREF                                      #IMPLIED
@@ -16,8 +16,18 @@
     x                 CDATA                                      "0"
     y                 CDATA                                      "0">
 
+<!-- Stereotype -->
+<!ELEMENT stereotype EMPTY>
+<!ATTLIST stereotype
+   nom (abstraite|interface|enumeration) #REQUIRED>
+
+<!-- implemente -->
+<!ELEMENT implemente EMPTY>
+<!ATTLIST implemente
+   classe IDREF #REQUIRED>
+
 <!-- Attribut -->
-<!ELEMENT attribut EMPTY>
+<!ELEMENT attribut (stereotype*)>
 <!ATTLIST attribut
     nom           CDATA                                 #REQUIRED
     accessibilite (public|private|protected|package)    "private"
@@ -29,7 +39,7 @@
     multiplicite  CDATA                                 #IMPLIED>
 
 <!-- Méthode -->
-<!ELEMENT methode (attribut*)>
+<!ELEMENT methode (attribut*, stereotype*)>
 <!ATTLIST methode
     nom           CDATA                                 #REQUIRED
     accessibilite (public|private|protected|package)    "public"
