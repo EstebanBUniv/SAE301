@@ -6,7 +6,6 @@ import source.Controleur;
 import source.ihm.panel.edition.PanelAttribut;
 import source.ihm.panel.edition.PanelClasse;
 import source.ihm.panel.edition.PanelMethode;
-import source.ihm.panel.edition.PanelStereotype;
 
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -18,14 +17,13 @@ public class PanelModif extends JPanel implements ActionListener
 	private PanelClasse     panelClasse;
 	private PanelAttribut   panelAttribut;
 	private PanelMethode    panelMethode;
-	private PanelStereotype panelStereotype;
 
 	private Controleur ctrl;
 
 	public PanelModif(Controleur ctrl)
 	{
 
-		this.setLayout(new GridLayout(4, 1));
+		this.setLayout(new GridLayout(3, 1));
 
 		this.ctrl = ctrl;
 
@@ -36,7 +34,6 @@ public class PanelModif extends JPanel implements ActionListener
 		this.panelClasse     = new PanelClasse(this.ctrl);
 		this.panelAttribut   = new PanelAttribut(this.ctrl);
 		this.panelMethode    = new PanelMethode(this.ctrl);
-		this.panelStereotype = new PanelStereotype();
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -45,7 +42,6 @@ public class PanelModif extends JPanel implements ActionListener
 		this.add(this.panelClasse);
 		this.add(this.panelAttribut);
 		this.add(this.panelMethode);
-		this.add(this.panelStereotype);
 
 
 		/*---------------------------*/

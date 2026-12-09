@@ -21,6 +21,11 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JButton btnAfficherAttribut;
 	private JTextField txtAjoutNomAttribut;
 
+	private JComboBox<String> cmbAttributStereotype;
+	private JButton btnAjouterStereotype;
+	private JButton btnSupprimerStereotype;
+
+	private JPanel panelAttributStereotype;
 	private JPanel panelModifAttribut;
 	private JPanel panelChamps;
 	private int indiceClasse;
@@ -39,8 +44,9 @@ public class PanelAttribut extends JPanel implements ActionListener
 		/* Création des composants */
 		/*-------------------------*/
 
-		this.panelChamps        = new JPanel(new GridLayout(0, 2, 5, 5));
-		this.panelModifAttribut = new JPanel();
+		this.panelChamps             = new JPanel(new GridLayout(0, 2, 5, 5));
+		this.panelModifAttribut      = new JPanel();
+		this.panelAttributStereotype = new JPanel();
 
 		this.cmbVisibilite       = new JComboBox<String>(this.visibilites);
 		this.txtNomModifAttribut = new JTextField();
@@ -53,6 +59,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 		this.txtAjoutNomAttribut  = new JTextField(10);
 
+		this.cmbAttributStereotype  = new JComboBox<String>();
+		this.btnAjouterStereotype   = new JButton("+");
+		this.btnSupprimerStereotype = new JButton("-");
+
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
@@ -62,6 +72,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelModifAttribut.add(this.btnSupprimerAttribut);
 		this.panelModifAttribut.add(this.btnAfficherAttribut);
 
+		this.panelAttributStereotype.add(this.cmbAttributStereotype);
+		this.panelAttributStereotype.add(this.btnAjouterStereotype);
+		this.panelAttributStereotype.add(this.btnSupprimerStereotype);
+
 		this.panelChamps.add(new JLabel("Attribut :"));
 		this.panelChamps.add(this.panelModifAttribut);
 		this.panelChamps.add(new JLabel("Visibilité :"));
@@ -70,6 +84,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelChamps.add(this.txtNomModifAttribut);
 		this.panelChamps.add(new JLabel("Type :"));
 		this.panelChamps.add(this.txtTypeAttribut);
+		this.panelChamps.add(new JLabel("Stéréotype :"));
+		this.panelChamps.add(this.panelAttributStereotype);
 
 		this.add(this.panelChamps, BorderLayout.CENTER);
 		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);
@@ -141,6 +157,18 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.panelModifAttribut.add(this.btnAfficherAttribut);
 			this.panelModifAttribut.revalidate();
 			this.panelModifAttribut.repaint();
+		}
+				else if ( e.getSource() == this.cmbAttributStereotype )
+		{
+			
+		}
+		else if ( e.getSource() == this.btnAjouterStereotype )
+		{
+
+		}
+		else if ( e.getSource() ==this.btnSupprimerStereotype )
+		{
+
 		}
 	}
 

@@ -22,9 +22,14 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JButton btnAjouterClasseMultiplicite;
 	private JButton btnSupprimerClasseMultiplicite;
 
+	private JComboBox<String> cmbNomClasseStereotype;
+	private JButton btnAjouterStereotype;
+	private JButton btnSupprimerStereotype;
+
 	private JPanel panelInterface;
 	private JPanel panelMultiplicite;
 	private JPanel panelChamps;
+	private JPanel panelStereotype;
 
 	private int indiceClasse = -1;
 
@@ -43,6 +48,7 @@ public class PanelClasse extends JPanel implements ActionListener
 
 		this.panelInterface    = new JPanel();
 		this.panelMultiplicite = new JPanel();
+		this.panelStereotype   = new JPanel();
 
 		this.txtNomClasse     = new JTextField();
 		this.txtClasseHeritee = new JTextField();
@@ -54,6 +60,10 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbNomClasseInterface       = new JComboBox<String>();
 		this.btnAjouterClasseInterface   = new JButton("+");
 		this.btnSupprimerClasseInterface = new JButton("-");
+
+		this.cmbNomClasseStereotype = new JComboBox<String>();
+		this.btnAjouterStereotype   = new JButton("+");
+		this.btnSupprimerStereotype = new JButton("-");
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -67,6 +77,10 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelMultiplicite.add(this.btnAjouterClasseMultiplicite);
 		this.panelMultiplicite.add(this.btnSupprimerClasseMultiplicite);
 
+		this.panelStereotype.add(this.cmbNomClasseStereotype);
+		this.panelStereotype.add(this.btnAjouterStereotype);
+		this.panelStereotype.add(this.btnSupprimerStereotype);
+
 		this.panelChamps.add(new JLabel("Nom de la classe :"));
 		this.panelChamps.add(this.txtNomClasse);
 		this.panelChamps.add(new JLabel("Classe héritée :"));
@@ -75,6 +89,8 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelChamps.add(this.panelInterface);
 		this.panelChamps.add(new JLabel("Multiplicité :"));
 		this.panelChamps.add(this.panelMultiplicite);
+		this.panelChamps.add( new JLabel("Stéréotype :"));
+		this.panelChamps.add( this.panelStereotype );
 
 		this.add(this.panelChamps, BorderLayout.CENTER);
 		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);
@@ -93,6 +109,10 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbNomClasseMultiplicite      .addActionListener(this);
 		this.btnAjouterClasseMultiplicite  .addActionListener(this);
 		this.btnSupprimerClasseMultiplicite.addActionListener(this);
+		
+		this.cmbNomClasseStereotype.addActionListener(this);
+		this.btnAjouterStereotype  .addActionListener(this);
+		this.btnSupprimerStereotype.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -140,6 +160,18 @@ public class PanelClasse extends JPanel implements ActionListener
 		else if (e.getSource() == this.btnAjouterClasseInterface)
 		{
 			this.demanderRelation("interface");
+		}
+		else if ( e.getSource() == this.cmbNomClasseStereotype )
+		{
+			
+		}
+		else if ( e.getSource() == this.btnAjouterStereotype )
+		{
+
+		}
+		else if ( e.getSource() ==this.btnSupprimerStereotype )
+		{
+
 		}
 	}
 

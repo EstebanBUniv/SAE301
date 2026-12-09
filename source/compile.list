@@ -16,6 +16,5 @@
 ./source/ihm/panel/PanelInfos.java
 ./source/ihm/panel/edition/PanelMethode.java
 ./source/ihm/panel/PanelModif.java
-./source/ihm/panel/edition/PanelStereotype.java
 ./source/ihm/panel/PanelStyle.java
 ./source/ihm/panel/PanelXML.java
