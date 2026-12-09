@@ -67,10 +67,10 @@ public class Controleur
 				lst.add(a.toString());
 			else
 				toutAfficher = false;
-			
+
 		if (!toutAfficher)
 			lst.add("...");
-		
+
 		return lst;
 	}
 
@@ -111,12 +111,12 @@ public class Controleur
 	{
 		return this.getAttribut(numClasse, numAttribut).getStereotype();
 	}
-	
+
 	public boolean getEstVisibleAttributClasse(int numClasse, int numAttribut)
 	{
 		return this.getAttribut(numClasse, numAttribut).getEstVisible();
 	}
-	
+
 	public void setEstVisibleAttributClasse(boolean estVisible, int numClasse, int numAttribut)
 	{
 		this.getAttribut(numClasse, numAttribut).setEstVisible(estVisible);
@@ -131,12 +131,12 @@ public class Controleur
 	{
 		return this.tabClasse.get(numClasse).getMethode(numMethode);
 	}
-	
+
 	public boolean getEstVisibleMethode(int numClasse, int numMethode)
 	{
 		return this.getMethode(numClasse, numMethode).getEstVisible();
 	}
-	
+
 	public void setEstVisibleMethode(boolean estVisible, int numClasse, int numMethode)
 	{
 		this.getMethode(numClasse, numMethode).setEstVisible(estVisible);
@@ -183,12 +183,12 @@ public class Controleur
 	{
 		return this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).getNom();
 	}
-	
+
 	public boolean getEstVisibleAttributMethode(int numClasse, int numMethode, int numAttribut)
 	{
 		return this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).getEstVisible();
 	}
-	
+
 	public void setEstVisibleAttributMethode(boolean estVisible, int numClasse, int numMethode, int numAttribut)
 	{
 		this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).setEstVisible(estVisible);
@@ -300,7 +300,7 @@ public class Controleur
 				lst.add(m.toString());
 			else
 				toutAfficher = false;
-			
+
 		if(!toutAfficher)
 			lst.add("...");
 		return lst;
@@ -349,11 +349,17 @@ public class Controleur
 	{
 		this.tabClasse = Lecture.lireXML(nomFichier);
 		this.tabRelation = Lecture.lireXMLRelation(nomFichier, this.tabClasse);
-		
+
 		for (int numClasse = 0; numClasse < this.tabClasse.size(); numClasse++)
 			for (int numAttribut = 0; numAttribut < this.tabClasse.get(numClasse).getNbAttributs(); numAttribut++)
 				this.setEstVisibleAttributClasse(numAttribut < 3, numClasse, numAttribut);
-		
+
+				for (Relation r : this.tabRelation)
+				{
+					if ("heritage".equals(r.getTypeRel()) && r.getClasseFille() != null && r.getClasseMere() != null)
+						r.getClasseFille().setHeriter(r.getClasseMere());
+				}
+
 		this.frm.majIhm();
 	}
 
