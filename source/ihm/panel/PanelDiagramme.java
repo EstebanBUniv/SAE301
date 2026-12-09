@@ -106,7 +106,7 @@ public class PanelDiagramme extends JPanel
 			if (i == this.indiceSelectionne)
 			{
 				g2.setStroke(new BasicStroke(3));
-				this.frameMere.setInfoClasse(this.indiceSelectionne);
+				//this.frameMere.setInfoClasse(this.indiceSelectionne);
 			}
 			g2.drawRect(r.x, r.y, r.width, r.height);
 			g2.setStroke(new BasicStroke(1));
@@ -181,6 +181,7 @@ public class PanelDiagramme extends JPanel
 					indiceSelectionne = i;
 					decalageX = (int) x - ctrl.getPosXClasse(i);
 					decalageY = (int) y - ctrl.getPosYClasse(i);
+					frameMere.setInfoClasse(i);
 				}
 			}
 
