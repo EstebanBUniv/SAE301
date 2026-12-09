@@ -51,6 +51,9 @@ public class PanelXML extends JPanel implements ActionListener
 
 		
 		this.scrollFichier = new JScrollPane(this.txtFichier);
+		
+		this.add(this.scrollFichier, BorderLayout.CENTER);
+		
 		this.add(this.btnOuvrirXML, BorderLayout.EAST);
 		
 		this.btnOuvrirXML.addActionListener(this);
@@ -65,7 +68,7 @@ public class PanelXML extends JPanel implements ActionListener
 
 			if (this.afficher)
 			{
-				this.remove(this.scrollFichier);
+				this.scrollFichier.setPreferredSize(new java.awt.Dimension(0, 0));
 				this.btnOuvrirXML.setText(">");
 			}
 			else
@@ -77,13 +80,14 @@ public class PanelXML extends JPanel implements ActionListener
 				catch(IOException ex){ this.txtFichier.setText("Erreur"); }
 
 				this.txtFichier.setCaretPosition(0);
-				this.add(this.scrollFichier, BorderLayout.CENTER);
 				this.btnOuvrirXML.setText("<");
+				this.scrollFichier.setPreferredSize(new java.awt.Dimension(350, 0));
 			}
 
 			this.afficher = !this.afficher;
 			this.revalidate();
 			this.repaint();
+			this.frameMere.majTaillePanelXML();
 		}
 	}
 	

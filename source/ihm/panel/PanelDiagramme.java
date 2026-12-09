@@ -134,12 +134,7 @@ public class PanelDiagramme extends JPanel
 			{
 				Point[] points = calculerExtremites(r1, r2);
 				if ( points != null )
-				{
-					g2.drawLine(
-						points[0].x, points[0].y,
-						points[1].x, points[1].y
-					);
-
+				{					
 					if (this.ctrl.getTypeRel(nbRel).equals("multiplicite"))
 					{
 						// Multiplicité côté classe mère : 10 % après le début
@@ -153,6 +148,12 @@ public class PanelDiagramme extends JPanel
 								x,
 								y
 							);
+							
+							g2.drawLine(
+								points[0].x, points[0].y,
+								points[1].x, points[1].y
+							);
+	
 						}
 
 						// Multiplicité côté classe fille : 10 % avant la fin
@@ -168,12 +169,34 @@ public class PanelDiagramme extends JPanel
 							);
 						}
 					}
-					if ( this.ctrl.getTypeRel(nbRel).equals("heritage"))
-						dessinerFleche(g2, points[1], points[0]);
-					if ( this.ctrl.getTypeRel(nbRel).equals("implemente"))
-						dessinerFlechePleine(g2, points[0], points[1]);
-					
-					//g2.drawString(this.ctrl.getTypeRel(nbRel), (int)((points[0].x + points[1].x)/2), (int)((points[0].y + points[1].y)/2));
+					else
+					{
+						dessinerFlechePleine(g2, points[1], points[0]);
+						
+						if ( this.ctrl.getTypeRel(nbRel).equals("heritage"))
+						{
+							g2.drawLine(
+								points[0].x, points[0].y,
+								points[1].x, points[1].y
+							);
+						}
+						if ( this.ctrl.getTypeRel(nbRel).equals("implementation"))
+						{
+							Stroke ancienStroke = g2.getStroke();
+
+							// Stroke pointillé
+							g2.setStroke(new BasicStroke(2f, BasicStroke.CAP_BUTT,
+									BasicStroke.JOIN_MITER, 10f, new float[]{5f, 5f}, 0f));
+
+							// Dessin
+							g2.drawLine(
+								points[0].x, points[0].y,
+								points[1].x, points[1].y
+							);
+							// Restaurer le stroke précédent
+							g2.setStroke(ancienStroke);
+						}
+					}
 				}
 			}
 		}
@@ -245,6 +268,37 @@ public class PanelDiagramme extends JPanel
 		this.revalidate();
 		repaint();
 	}
+	
+	public int getLargeurMax()
+	{
+		FontMetrics fm  = this.getFontMetrics(this.getFont());
+		int         max = 0;
+
+		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
+		{
+			int largeur = fm.stringWidth(this.ctrl.getNomClasse(i));
+			for (String a : this.ctrl.getAttributsClasse(i)) largeur = Math.max(largeur, fm.stringWidth(a));
+			for (String m : this.ctrl.getMethodes(i))        largeur = Math.max(largeur, fm.stringWidth(m));
+
+			max = Math.max(max, largeur + 20);
+		}
+		return max;
+	}
+
+	public int getHauteurMax()
+	{
+		int max = 0;
+
+		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
+		{
+			int nbLignes = this.ctrl.getAttributsClasse(i).size()
+			             + this.ctrl.getMethodes(i).size()
+			             + this.ctrl.getStereotypesClasse(i).size();
+
+			max = Math.max(max, 30 + 20 * nbLignes);
+		}
+		return max;
+	}
 
 
 
@@ -295,24 +349,6 @@ public class PanelDiagramme extends JPanel
 		return new Point[] { p1, p2 };
 	}
 	
-	private void dessinerFleche(Graphics2D g2, Point debut, Point fin)
-	{
-		int taille = 10;
-		double angle = Math.atan2(fin.y - debut.y, fin.x - debut.x);
-
-		double angle1 = angle - Math.PI / 6;
-		double angle2 = angle + Math.PI / 6;
-
-		int x1 = (int) (fin.x - taille * Math.cos(angle1));
-		int y1 = (int) (fin.y - taille * Math.sin(angle1));
-
-		int x2 = (int) (fin.x - taille * Math.cos(angle2));
-		int y2 = (int) (fin.y - taille * Math.sin(angle2));
-
-		g2.drawLine(fin.x, fin.y, x1, y1);
-		g2.drawLine(fin.x, fin.y, x2, y2);
-	}
-	
 	private void dessinerFlechePleine(Graphics2D g2, Point debut, Point fin)
 	{
 		int taille = 12;
@@ -340,8 +376,8 @@ public class PanelDiagramme extends JPanel
 		    new int[] {yPointe, y1, y2},
 		    3
 		);
-
-		g2.fillPolygon(fleche);
+		
+		g2.drawPolygon(fleche);
 	}	
 
 
