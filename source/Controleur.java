@@ -4,6 +4,7 @@ import source.metier.classe.*;
 import source.ihm.FramePrincipale;
 import source.metier.lectureEcriture.Lecture;
 import source.metier.lectureEcriture.Ecriture;
+import java.awt.geom.Line2D;
 import java.util.*;
 
 public class Controleur
@@ -419,6 +420,79 @@ public class Controleur
 	public void Enregistrer(String nomFichier)
 	{
 		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation);
+	}
+	
+		public void positionnerSansCroisement(int largeurCase, int hauteurCase)
+	{
+		int nbClasses = this.tabClasse.size();
+		if (nbClasses == 0) return;
+
+		int nbColonnes = (int) Math.ceil(Math.sqrt(nbClasses));
+
+		/* place[i] = numéro de la case de la grille occupée par la classe i */
+		int[] place = new int[nbClasses];
+		for (int i = 0; i < nbClasses; i++)
+			place[i] = i;
+
+		int     meilleur     = this.compterCroisements(place, nbColonnes);
+		boolean amelioration = true;
+
+		while (amelioration && meilleur > 0)
+		{
+			amelioration = false;
+
+			for (int a = 0; a < nbClasses; a++)
+				for (int b = a + 1; b < nbClasses; b++)
+				{
+					int tmp = place[a]; place[a] = place[b]; place[b] = tmp;      // on essaie d'échanger
+
+					int nb = this.compterCroisements(place, nbColonnes);
+					if (nb < meilleur)
+					{
+						meilleur     = nb;
+						amelioration = true;
+					}
+					else
+					{
+						tmp = place[a]; place[a] = place[b]; place[b] = tmp;      // pas mieux : on annule
+					}
+				}
+		}
+
+		for (int i = 0; i < nbClasses; i++)
+		{
+			this.tabClasse.get(i).setPosX(50 + (place[i] % nbColonnes) * largeurCase);
+			this.tabClasse.get(i).setPosY(50 + (place[i] / nbColonnes) * hauteurCase);
+		}
+
+		this.frm.majIhm();
+	}
+
+	private int compterCroisements(int[] place, int nbColonnes)
+	{
+		int nb = 0;
+
+		for (int r1 = 0; r1 < this.tabRelation.size(); r1++)
+			for (int r2 = r1 + 1; r2 < this.tabRelation.size(); r2++)
+			{
+				int a = this.tabClasse.indexOf(this.tabRelation.get(r1).getClasseMere());
+				int b = this.tabClasse.indexOf(this.tabRelation.get(r1).getClasseFille());
+				int c = this.tabClasse.indexOf(this.tabRelation.get(r2).getClasseMere());
+				int d = this.tabClasse.indexOf(this.tabRelation.get(r2).getClasseFille());
+
+				if (a < 0 || b < 0 || c < 0 || d < 0) continue;
+
+				/* Deux liens qui partent de la même classe ne se "croisent" pas */
+				if (a == c || a == d || b == c || b == d) continue;
+
+				if (Line2D.linesIntersect(place[a] % nbColonnes, place[a] / nbColonnes,
+				                          place[b] % nbColonnes, place[b] / nbColonnes,
+				                          place[c] % nbColonnes, place[c] / nbColonnes,
+				                          place[d] % nbColonnes, place[d] / nbColonnes))
+					nb++;
+			}
+
+		return nb;
 	}
 
 	public static void main(String[] args)

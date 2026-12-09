@@ -268,6 +268,37 @@ public class PanelDiagramme extends JPanel
 		this.revalidate();
 		repaint();
 	}
+	
+	public int getLargeurMax()
+	{
+		FontMetrics fm  = this.getFontMetrics(this.getFont());
+		int         max = 0;
+
+		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
+		{
+			int largeur = fm.stringWidth(this.ctrl.getNomClasse(i));
+			for (String a : this.ctrl.getAttributsClasse(i)) largeur = Math.max(largeur, fm.stringWidth(a));
+			for (String m : this.ctrl.getMethodes(i))        largeur = Math.max(largeur, fm.stringWidth(m));
+
+			max = Math.max(max, largeur + 20);
+		}
+		return max;
+	}
+
+	public int getHauteurMax()
+	{
+		int max = 0;
+
+		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
+		{
+			int nbLignes = this.ctrl.getAttributsClasse(i).size()
+			             + this.ctrl.getMethodes(i).size()
+			             + this.ctrl.getStereotypesClasse(i).size();
+
+			max = Math.max(max, 30 + 20 * nbLignes);
+		}
+		return max;
+	}
 
 
 

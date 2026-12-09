@@ -157,6 +157,12 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		return null;
 	}
 	
+	public void positionnerAutomatiquement()
+	{
+		this.ctrl.positionnerSansCroisement(this.panelDiagramme.getLargeurMax() + 80,
+		                                    this.panelDiagramme.getHauteurMax() + 80);
+	}
+	
 	public void majTaillePanelXML()
 	{
 		this.splitGauche.setDividerLocation(this.panelXML.getPreferredSize().width);
