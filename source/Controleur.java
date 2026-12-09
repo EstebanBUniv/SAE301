@@ -104,6 +104,16 @@ public class Controleur
 	{
 		return this.getAttribut(numClasse, numAttribut).getStereotype();
 	}
+	
+	public boolean getEstVisibleAttributClasse(int numClasse, int numAttribut)
+	{
+		return this.getAttribut(numClasse, numAttribut).getEstVisible();
+	}
+	
+	public void setEstVisibleAttributClasse(boolean estVisible, int numClasse, int numAttribut)
+	{
+		return this.getAttribut(numClasse, numAttribut).setEstVisible(estVisible);
+	}
 
 	/* ============================================= */
 	/*Méthodes pour récupérer les infos de Méthode : */
