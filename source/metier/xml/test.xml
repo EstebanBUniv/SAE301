@@ -2,8 +2,8 @@
 <!DOCTYPE diagramme SYSTEM "diagramme.dtd">
 <diagramme nom="test">
   <classe id="Ethan" nom="Ethan" x="432" y="421">
-    <attribut nom="nom" type="String" />
-    <attribut nom="accessibilite" type="String" />
+    <attribut nom="nom" accessibilite="public" type="String" />
+    <attribut nom="accessibilite" type="String"  />
     <attribut nom="attributs" type="Liste(Attribut)" multiplicite="0..*" />
     <attribut nom="methodes" type="Liste(Methode)" multiplicite="0..*" />
     <attribut nom="type" type="String" />
@@ -18,7 +18,7 @@
       <attribut nom="accessibilite" type="String" />
     </methode>
   </classe>
-  <classe id="Alexis" nom="Alexis" x="165" y="77">
+  <classe id="Alexis" nom="Alexis" herite="AlexisMod" x="165" y="77">
     <attribut nom="nom" type="String" />
     <attribut nom="accessibilite" type="String" />
     <attribut nom="estConstructeur" type="boolean" />
@@ -31,7 +31,7 @@
     </methode>
     <methode nom="getEstConstructeur" typeRenvoi="boolean" />
   </classe>
-  <classe id="AlexisMod" nom="AlexisMod" x="112" y="477">
+  <classe id="AlexisMod" nom="AlexisMod" x="113" y="478">
     <attribut nom="att1" type="int" />
     <attribut nom="att2" type="char" />
     <attribut nom="att3" type="String" />
@@ -39,7 +39,7 @@
       <attribut nom="nom" type="String" />
     </methode>
   </classe>
-
-  <relation classeMere="Ethan" classeFille="Alexis" multipliciteClMere="*." multipliciteClFille=".1"/>
-  <relation classeMere="Alexis" classeFille="AlexisMod" type="heritage"/>
+  <relation classeMere="Ethan" classeFille="Alexis" type="multiplicite" multipliciteClMere="*." multipliciteClFille=".1" />
+  <relation classeMere="Alexis" classeFille="AlexisMod" type="multiplicite" />
+  <relation classeMere="AlexisMod" classeFille="Alexis" type="heritage" />
 </diagramme>
