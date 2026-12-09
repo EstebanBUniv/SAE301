@@ -34,7 +34,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 	private JMenuItem itemRechercher;
 	private JMenuItem itemVueXML;
 
-	private JMenuItem itemRemplacer;
 	private JMenuItem itemCreer;
 	private JMenuItem itemSupprimer;
 	private JMenuItem itemCopier;
@@ -73,7 +72,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemRechercher = new JMenuItem("Rechercher");
 		this.itemVueXML     = new JMenuItem("Vue XML");
 
-		this.itemRemplacer     = new JMenuItem("Remplacer");
 		this.itemCreer         = new JMenuItem("Créer");
 		this.itemSupprimer     = new JMenuItem("Supprimer");
 		this.itemCopier        = new JMenuItem("Copier");
@@ -100,12 +98,11 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.menuAffichage.add(this.itemRechercher);
 		this.menuAffichage.add(this.itemVueXML);
 
-		this.menuEditer.add(this.itemRemplacer);
 		this.menuEditer.add(this.itemCreer);
 		this.menuEditer.add(this.itemSupprimer);
-		this.menuEditer.add(this.itemCopier);
-		this.menuEditer.add(this.itemColler);
-		this.menuEditer.add(this.itemCouper);
+		//this.menuEditer.add(this.itemCopier);
+		//this.menuEditer.add(this.itemColler);
+		//this.menuEditer.add(this.itemCouper);
 
 		this.menuAide.add(this.itemManuelUtilisateur);
 		this.menuAide.add(this.itemManuelRaccourci);
@@ -131,7 +128,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemRechercher.addActionListener(this);
 		this.itemVueXML    .addActionListener(this);
 
-		this.itemRemplacer    .addActionListener(this);
 		this.itemCreer        .addActionListener(this);
 		this.itemSupprimer    .addActionListener(this);
 		this.itemCopier       .addActionListener(this);
@@ -154,12 +150,11 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemVueXML    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
 
 		// Espace Éditer
-		this.itemRemplacer.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_R       , InputEvent.CTRL_DOWN_MASK                              ) );
 		this.itemCreer    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_N       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
 		this.itemSupprimer.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_DELETE  , 0                                                      ) );
-		this.itemCopier   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_C       , InputEvent.CTRL_DOWN_MASK                              ) );
-		this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
-		this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
+		//this.itemCopier   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_C       , InputEvent.CTRL_DOWN_MASK                              ) );
+		//this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
+		//this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
 
 	}
 
@@ -210,6 +205,27 @@ public class ToolBar extends JMenuBar implements ActionListener
 				this.nomFichier = chemin;
 				this.ctrl.Enregistrer(this.nomFichier);
 			}
+		}
+		else if (e.getSource() == this.itemRechercher)
+		{
+			String nom = JOptionPane.showInputDialog(this.frame, "Nom de la classe :");
+			if (nom == null || nom.isBlank()) return;
+
+			nom = nom.strip();
+			for (int i = 0; i < this.ctrl.getNbClasses(); i++)
+			{
+				if (this.ctrl.getNomClasse(i).equalsIgnoreCase(nom))
+				{
+					this.frame.selectionnerClasse(i);
+					return;
+				}
+			}
+
+			JOptionPane.showMessageDialog(this.frame, "Aucune classe trouvée.");
+		}
+		else if (e.getSource() == this.itemVueXML)
+		{
+			this.frame.basculerVueXML();
 		}
 	}
 

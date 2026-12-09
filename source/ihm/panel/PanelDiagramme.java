@@ -172,7 +172,7 @@ public class PanelDiagramme extends JPanel
 					else
 					{
 						dessinerFlechePleine(g2, points[1], points[0]);
-						
+
 						if ( this.ctrl.getTypeRel(nbRel).equals("heritage"))
 						{
 							g2.drawLine(
@@ -240,9 +240,9 @@ public class PanelDiagramme extends JPanel
 					//frameMere.setInfoClasse(i);
 				}
 			}
-			
+
 			frameMere.setInfoClasse(indiceSelectionne);
-			
+
 			repaint();
 		}
 
@@ -348,7 +348,6 @@ public class PanelDiagramme extends JPanel
 
 		return new Point[] { p1, p2 };
 	}
-	
 	private void dessinerFlechePleine(Graphics2D g2, Point debut, Point fin)
 	{
 		int taille = 12;
@@ -361,14 +360,14 @@ public class PanelDiagramme extends JPanel
 		int yPointe = fin.y;
 
 		// Deux coins arrière du triangle
-		int x1 = (int) (fin.x - taille * Math.cos(angle) 
+		int x1 = (int) (fin.x - taille * Math.cos(angle)
 		                + largeur * Math.sin(angle));
-		int y1 = (int) (fin.y - taille * Math.sin(angle) 
+		int y1 = (int) (fin.y - taille * Math.sin(angle)
 		                - largeur * Math.cos(angle));
 
-		int x2 = (int) (fin.x - taille * Math.cos(angle) 
+		int x2 = (int) (fin.x - taille * Math.cos(angle)
 		                - largeur * Math.sin(angle));
-		int y2 = (int) (fin.y - taille * Math.sin(angle) 
+		int y2 = (int) (fin.y - taille * Math.sin(angle)
 		                + largeur * Math.cos(angle));
 
 		Polygon fleche = new Polygon(
@@ -380,5 +379,10 @@ public class PanelDiagramme extends JPanel
 		g2.drawPolygon(fleche);
 	}	
 
+	public void setIndiceSelectionne(int indice)
+	{
+		this.indiceSelectionne = indice;
+		this.repaint();
+	}
 
 }
