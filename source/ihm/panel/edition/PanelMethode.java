@@ -20,11 +20,13 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JComboBox<String> cmbMethode;
 	private JButton           btnAjouterMethode;
 	private JButton           btnSupprimerMethode;
+	private JButton           btnAfficherMethode;
 	private JTextField        txtAjoutNomMethode;
 
 	private  JComboBox<String> cmbParametre;
 	private JButton            btnAjouterParametre;
 	private JButton            btnSupprimerParametre;
+	private JButton            btnAfficherParametre;
 	private JTextField         txtAjoutNomParametre;
 
 	private JPanel panelModifMethode;
@@ -38,7 +40,7 @@ public class PanelMethode extends JPanel implements ActionListener
 	{
 		this.ctrl = ctrl;
 		this.indiceClasse = -1;
-		this.setLayout(new GridLayout(0, 2, 5, 5));
+		this.setLayout(new GridLayout(0, 2, 10, 10));
 
 		/*-------------------------*/
 		/* Création des composants */
@@ -56,12 +58,14 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.cmbMethode          = new JComboBox<String>();
 		this.btnAjouterMethode   = new JButton("+");
 		this.btnSupprimerMethode = new JButton("-");
+		this.btnAfficherMethode  = new JButton("o");
 		this.txtAjoutNomMethode  = new JTextField(10);
 
 		this.txtAjoutNomParametre = new JTextField(10);
 		this.cmbParametre		   = new JComboBox<String>();
 		this.btnAjouterParametre   = new JButton("+");
 		this.btnSupprimerParametre = new JButton("-");
+		this.btnAfficherParametre  = new JButton("o");
 
 		this.cmbTypeRetour = new JComboBox<String>();
 
@@ -72,10 +76,12 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelModifMethode.add(this.cmbMethode);
 		this.panelModifMethode.add(this.btnAjouterMethode);
 		this.panelModifMethode.add(this.btnSupprimerMethode);
+		this.panelModifMethode.add(this.btnAfficherMethode);
 
 		this.panelModifParametre.add(this.cmbParametre);
 		this.panelModifParametre.add(this.btnAjouterParametre);
 		this.panelModifParametre.add(this.btnSupprimerParametre);
+		this.panelModifParametre.add(this.btnAfficherParametre);
 
 		this.add( new JLabel("Méthodes :"));
 		this.add( this.panelModifMethode );
@@ -105,11 +111,13 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.cmbMethode         .addActionListener(this);
 		this.btnAjouterMethode  .addActionListener(this);
 		this.btnSupprimerMethode.addActionListener(this);
+		this.btnAfficherMethode .addActionListener(this);
 		this.txtAjoutNomMethode .addActionListener(this);
 
 		this.cmbParametre         .addActionListener(this);
 		this.btnAjouterParametre  .addActionListener(this);
 		this.btnSupprimerParametre.addActionListener(this);
+		this.btnAfficherParametre .addActionListener(this);
 		this.txtAjoutNomParametre .addActionListener(this);
 
 		this.cmbTypeRetour.addActionListener(this);
@@ -121,6 +129,32 @@ public class PanelMethode extends JPanel implements ActionListener
 		if (e.getSource() == this.txtVisibiliteMethode)
 		{
 
+		}
+		else if (e.getSource() == this.btnAfficherMethode)
+		{
+			if (this.ctrl.getEstVisibleMethode(this.indiceClasse,this.cmbMethode.getSelectedIndex()))
+			{
+				this.btnAfficherMethode.setText("-");
+				this.ctrl.setEstVisibleMethode(false,this.indiceClasse, this.cmbMethode.getSelectedIndex());
+			}
+			else
+			{
+				this.btnAfficherMethode.setText("o");
+				this.ctrl.setEstVisibleMethode(true,this.indiceClasse, this.cmbMethode.getSelectedIndex());
+			}
+		}
+		else if (e.getSource() == this.btnAfficherParametre)
+		{
+			if (this.ctrl.getEstVisibleAttributMethode(this.indiceClasse,this.cmbMethode.getSelectedIndex(), this.cmbParametre.getSelectedIndex()))
+			{
+				this.btnAfficherParametre.setText("-");
+				this.ctrl.setEstVisibleAttributMethode(false,this.indiceClasse, this.cmbMethode.getSelectedIndex(), this.cmbParametre.getSelectedIndex());
+			}
+			else
+			{
+				this.btnAfficherParametre.setText("o");
+				this.ctrl.setEstVisibleAttributMethode(true, this.indiceClasse,this.cmbMethode.getSelectedIndex(), this.cmbParametre.getSelectedIndex());
+			}
 		}
 		else if (e.getSource() == this.txtNomModifMethode)
 		{
@@ -241,6 +275,7 @@ public class PanelMethode extends JPanel implements ActionListener
 			for(String s : this.ctrl.getNomsAttributsMethode(this.indiceClasse, numMethode))
 				this.cmbParametre.addItem(s);
 			
+			this.btnAfficherMethode.setText(this.ctrl.getEstVisibleMethode(this.indiceClasse, numMethode) ? "o" : "-");
 			this.afficherParametre(numMethode, this.cmbParametre.getSelectedIndex());
 		}
 	}
@@ -256,6 +291,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			this.txtNomModifParametre.setText(this.ctrl.getNomAttributMethode(this.indiceClasse, numMethode, numParametre));
 			this.txtNomModifParametre.setText(this.ctrl.getTypeAttributMethode(this.indiceClasse, numMethode, numParametre));
+			this.btnAfficherParametre.setText(this.ctrl.getEstVisibleAttributMethode(this.indiceClasse, numMethode, numParametre) ? "o" : "-");
 		}
 	}
 }

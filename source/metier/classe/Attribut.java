@@ -11,6 +11,7 @@ public class Attribut
 	private String valeurInit;
 	private String multiplicite;
 	private String stereotype;
+	private boolean estVisible;
 	
 	
 	/* METHODES  */
@@ -24,6 +25,7 @@ public class Attribut
 		this.valeurInit    = valeurInit;
 		this.multiplicite  = multiplicite;
 		this.stereotype    = stereotype;
+		this.estVisible    = true;
 	}
 	
 	public String  getNom()           { return this.nom;           }
@@ -34,6 +36,7 @@ public class Attribut
 	public String  getValeurInit()    { return this.valeurInit;    }
 	public String  getMultiplicite()  { return this.multiplicite;  }
 	public String  getStereotype()    { return this.stereotype;    }
+	public boolean getEstVisible()    { return this.estVisible;    }
 	
 	public void  setNom(String nom)                     { this.nom           = nom;           }
 	public void  setAccessibilite(String accessibilite) { this.accessibilite = accessibilite; }
@@ -42,6 +45,7 @@ public class Attribut
 	public void  setConstant(boolean constant)          { this.estConstant   = constant;      }
 	public void  setMultiplicite(String multiplicite)   { this.multiplicite  = multiplicite;  }
 	public void  setStereotype(String stereotype)       { this.stereotype    = stereotype;    }
+	public void  setEstVisible(boolean estVisible)      { this.estVisible    = estVisible;    }
 	
 	public String toString()
 	{
