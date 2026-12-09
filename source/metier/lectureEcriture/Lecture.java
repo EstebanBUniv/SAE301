@@ -1,151 +1,319 @@
+
 package source.metier.lectureEcriture;
 
 import source.metier.classe.*;
+
 import java.io.*;
 import java.util.*;
+
 import org.jdom2.*;
 import org.jdom2.input.*;
 import org.jdom2.input.sax.XMLReaders;
 
 public class Lecture
 {
-	public static ArrayList<Classe> lireXML(String nomFichier)
-	{
-		String              nomClasse;
-		String              accessibiliteClasse;
-		String              typeClasse;
-		Classe              heriteClasse;
-		ArrayList<Classe>   implementeClasse = new ArrayList<Classe>();
-		String              stereotypeClasse;
-		int                 coordX;
-		int                 coordY;
-		ArrayList<Attribut> argumentsClasse = new ArrayList<Attribut>();
+    // LECTURE DES CLASSES
 
-		ArrayList<Classe>   tabClasse = new ArrayList<Classe>();
+    public static ArrayList<Classe> lireXML(String nomFichier)
+    {
+        ArrayList<Classe> lstClasses = new ArrayList<Classe>();
 
-		String              stereotypeMethode;
-		String              nomMethode;
-		String              accessibiliteMethode;
-		boolean             estConstructeurMethode;
-		boolean             estStatiqueMethode;
-		boolean             estAbstraiteMethode;
-		String              typeRenvoiMethode;
-		ArrayList<Attribut> argumentsMethode = new ArrayList<Attribut>();
+        try
+        {
+            SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
+            Document document = builder.build(new File(nomFichier));
 
-		try
-		{
+            Element racine = document.getRootElement();
 
-			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File(nomFichier));
+            // PREMIERE ETAPE : CREATION DES CLASSES
 
-			Element racine = doc.getRootElement();
-			for (Element classe : racine.getChildren("classe"))
-			{
-				nomClasse           = classe.getAttributeValue("nom");
-				accessibiliteClasse = classe.getAttributeValue("accessibilite");
-				typeClasse          = classe.getAttributeValue("type");
-				heriteClasse        = null;
-				stereotypeClasse    = classe.getAttributeValue("stereotype");
-				coordX              = Integer.parseInt(classe.getAttributeValue("x"));
-				coordY              = Integer.parseInt(classe.getAttributeValue("y"));
+            for (Element classe : racine.getChildren("classe"))
+            {
+                String nomClasse = classe.getAttributeValue("nom");
+                String visibiliteClasse = classe.getAttributeValue("visibilite");
 
-				argumentsClasse = creerAttribut(classe);
-				
-				ArrayList<Methode>  tabMethode = new ArrayList<Methode>();
-				for(Element methode : classe.getChildren("methode"))
-				{
-					
-					nomMethode              = methode.getAttributeValue("nom");
-					accessibiliteMethode    = methode.getAttributeValue("accessibilite");
-					estConstructeurMethode  = typeBool(methode.getAttributeValue("constructeur"));
-					estStatiqueMethode      = typeBool(methode.getAttributeValue("statique"));
-					estAbstraiteMethode     = typeBool(methode.getAttributeValue("abstraite"));
-					typeRenvoiMethode       = methode.getAttributeValue("typeRenvoi");
-					stereotypeMethode       = methode.getAttributeValue("stereotype");
+                int coordX = Integer.parseInt(classe.getAttributeValue("x"));
+                int coordY = Integer.parseInt(classe.getAttributeValue("y"));
 
-					argumentsMethode = creerAttribut(methode);
+                // ATTRIBUTS DE LA CLASSE
 
-					tabMethode.add(new Methode(nomMethode, accessibiliteMethode,
-					estConstructeurMethode, estStatiqueMethode,estAbstraiteMethode, typeRenvoiMethode, argumentsMethode, stereotypeMethode));
-				}
-	
-				tabClasse.add(new Classe(nomClasse, accessibiliteClasse, argumentsClasse, tabMethode, typeClasse, heriteClasse, implementeClasse, stereotypeClasse, coordX, coordY));
-			}
+                ArrayList<Attribut> lstAttributsClasse = creerAttribut(classe);
 
-		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
-		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
+                // STEREOTYPES DE LA CLASSE
 
-		return tabClasse;
-	}
+                ArrayList<String> lstStereotypesClasse = new ArrayList<String>();
 
-	public static ArrayList<Relation> lireXMLRelation( String nomFichier, ArrayList<Classe> tabClasse )
-	{
-		ArrayList<Relation> tabRelation = new ArrayList<Relation>();
+                for (Element stereotype : classe.getChildren("stereotype"))
+                {
+                    lstStereotypesClasse.add(stereotype.getAttributeValue("nom"));
+                }
 
-		try
-		{
-			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   doc     = builder.build(new File(nomFichier));
+                // ELEMENTS PREDEFINIS
 
-			String nomClasseMere;
-			String nomClasseFille;
-			String multiMere;
-			String multiFille;
-			String typeRel;
-			Classe clMere = null;
-			Classe clFille = null;
+                ArrayList<String> lstPredefinisClasse = new ArrayList<String>();
 
-			Element racine = doc.getRootElement();
-			for (Element relation : racine.getChildren("relation"))
-			{
+                for (Element predefini : classe.getChildren("predefini"))
+                {
+                    lstPredefinisClasse.add(predefini.getAttributeValue("nom"));
+                }
 
-				nomClasseMere  = relation.getAttributeValue("classeMere");
-				nomClasseFille = relation.getAttributeValue("classeFille");
-				multiMere      = relation.getAttributeValue("multipliciteClMere");
-				multiFille     = relation.getAttributeValue("multipliciteClFille");
-				typeRel        = relation.getAttributeValue("type");
+                // METHODES DE LA CLASSE
+
+                ArrayList<Methode> lstMethodesClasse = new ArrayList<Methode>();
+
+                for (Element methode : classe.getChildren("methode"))
+                {
+                    String nomMethode = methode.getAttributeValue("nom");
+                    String visibiliteMethode = methode.getAttributeValue("visibilite");
+
+                    boolean estConstructeurMethode =
+                        typeBool(methode.getAttributeValue("constructeur"));
+
+                    boolean estStatiqueMethode =
+                        typeBool(methode.getAttributeValue("statique"));
+
+                    boolean estAbstraiteMethode =
+                        typeBool(methode.getAttributeValue("abstraite"));
+
+                    String typeRenvoiMethode =
+                        methode.getAttributeValue("typeRenvoi");
+
+                    // ATTRIBUTS DE LA METHODE (ARGUMENTS)
+
+                    ArrayList<Attribut> lstAttributsMethode = creerAttribut(methode);
+
+                    // STEREOTYPES DE LA METHODE
+
+                    ArrayList<String> lstStereotypesMethode = new ArrayList<String>();
+
+                    for (Element stereotype : methode.getChildren("stereotype"))
+                    {
+                        lstStereotypesMethode.add(stereotype.getAttributeValue("nom"));
+                    }
+
+                    // CREATION DE LA METHODE
+
+                    lstMethodesClasse.add(new Methode(
+                        nomMethode,
+                        visibiliteMethode,
+                        estConstructeurMethode,
+                        estStatiqueMethode,
+                        estAbstraiteMethode,
+                        typeRenvoiMethode,
+                        lstAttributsMethode,
+                        lstStereotypesMethode
+                    ));
+                }
+
+                // CREATION DE LA CLASSE
+
+                Classe nouvelleClasse = new Classe(
+                    nomClasse,
+                    visibiliteClasse,
+                    lstAttributsClasse,
+                    lstMethodesClasse,
+                    null,
+                    new ArrayList<Classe>(),
+                    lstStereotypesClasse,
+                    lstPredefinisClasse,
+                    coordX,
+                    coordY
+                );
+
+                lstClasses.add(nouvelleClasse);
+            }
+
+            // DEUXIEME ETAPE :
+            // HERITAGE ET IMPLEMENTATIONS
+
+            List<Element> lstElementsClasse = racine.getChildren("classe");
+
+            for (int i = 0; i < lstElementsClasse.size(); i++)
+            {
+                Element elementClasse = lstElementsClasse.get(i);
+                Classe classeActuelle = lstClasses.get(i);
+
+                // HERITAGE
+
+                String idClasseMere = elementClasse.getAttributeValue("herite");
+
+                if (idClasseMere != null)
+                {
+                    for (int j = 0; j < lstElementsClasse.size(); j++)
+                    {
+                        String idClasse = lstElementsClasse.get(j).getAttributeValue("id");
+
+                        if (idClasse.equals(idClasseMere))
+                        {
+                            classeActuelle.setHeriter(lstClasses.get(j));
+                            break;
+                        }
+                    }
+                }
+
+                // IMPLEMENTATIONS
+
+                for (Element implemente : elementClasse.getChildren("implemente"))
+                {
+                    String idClasseImplemente = implemente.getAttributeValue("classe");
+
+                    for (int j = 0; j < lstElementsClasse.size(); j++)
+                    {
+                        String idClasse = lstElementsClasse.get(j).getAttributeValue("id");
+
+                        if (idClasse.equals(idClasseImplemente))
+                        {
+                            classeActuelle.addImplemente(lstClasses.get(j));
+                            break;
+                        }
+                    }
+                }
+            }
+
+        }
+        catch (JDOMException e)
+        {
+            System.out.println("Erreur de la JDOM (XML non conforme)");
+        }
+        catch (IOException e)
+        {
+            System.out.println("Erreur sur le fichier");
+        }
+        catch (NumberFormatException e)
+        {
+            System.out.println("Erreur de conversion des coordonnées");
+        }
+
+        return lstClasses;
+    }
 
 
-				for ( Classe c : tabClasse )
-				{
+    // LECTURE DES RELATIONS
 
-					if (c.getNom().equals( nomClasseMere ) )
-					{
-						clMere = c;
-					}
-					if (c.getNom().equals( nomClasseFille ) )
-					{
-						clFille = c;
-					}
-				}
-				tabRelation.add(new Relation( clMere, clFille, multiMere, multiFille, typeRel ) );
-			}
-		} catch(JDOMException e){System.out.println("erreur de la JDOM (XML non conforme)");}
-		  catch(IOException   e){System.out.println("Erreur sur le fichier");}
+    public static ArrayList<Relation> lireXMLRelation(
+        String nomFichier, ArrayList<Classe> lstClasses)
+    {
+        ArrayList<Relation> lstRelations = new ArrayList<Relation>();
+
+        try
+        {
+            SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
+            Document document = builder.build(new File(nomFichier));
+
+            Element racine = document.getRootElement();
+
+            List<Element> lstElementsClasse = racine.getChildren("classe");
+
+            for (Element relation : racine.getChildren("relation"))
+            {
+                String idClasseMere = relation.getAttributeValue("classeMere");
+                String idClasseFille = relation.getAttributeValue("classeFille");
+
+                String multipliciteClasseMere =
+                    relation.getAttributeValue("multipliciteClMere");
+
+                String multipliciteClasseFille =
+                    relation.getAttributeValue("multipliciteClFille");
+
+                String typeRelation = relation.getAttributeValue("type");
+
+                Classe classeMere = null;
+                Classe classeFille = null;
+
+                // RECHERCHE DE LA CLASSE MERE
+
+                for (int i = 0; i < lstElementsClasse.size(); i++)
+                {
+                    String idClasse = lstElementsClasse.get(i).getAttributeValue("id");
+
+                    if (idClasse.equals(idClasseMere))
+                    {
+                        classeMere = lstClasses.get(i);
+                        break;
+                    }
+                }
+
+                // RECHERCHE DE LA CLASSE FILLE
+
+                for (int i = 0; i < lstElementsClasse.size(); i++)
+                {
+                    String idClasse = lstElementsClasse.get(i).getAttributeValue("id");
+
+                    if (idClasse.equals(idClasseFille))
+                    {
+                        classeFille = lstClasses.get(i);
+                        break;
+                    }
+                }
+
+                // CREATION DE LA RELATION
+
+                if (classeMere != null && classeFille != null)
+                {
+                    lstRelations.add(new Relation(
+                        classeMere,
+                        classeFille,
+                        multipliciteClasseMere,
+                        multipliciteClasseFille,
+                        typeRelation
+                    ));
+                }
+            }
+
+        }
+        catch (JDOMException e)
+        {
+            System.out.println("Erreur de la JDOM (XML non conforme)");
+        }
+        catch (IOException e)
+        {
+            System.out.println("Erreur sur le fichier");
+        }
+
+        return lstRelations;
+    }
 
 
-		return tabRelation;
-	}
+    // CONVERSION D'UNE CHAINE EN BOOLEAN
 
-	private static boolean typeBool (String type)
-	{
-		return (type.equals("true") ? true : false);
-	}
+    private static boolean typeBool(String valeur)
+    {
+        return Boolean.parseBoolean(valeur);
+    }
 
-	private static ArrayList<Attribut> creerAttribut(Element e)
-	{
-		ArrayList<Attribut> tabAtribut = new ArrayList<Attribut>();
-		for(Element attribut : e.getChildren("attribut"))
-				{
-					tabAtribut.add(new Attribut(attribut.getAttributeValue("nom"),
-					attribut.getAttributeValue("accessibilite"),
-					attribut.getAttributeValue("type"),
-					typeBool(attribut.getAttributeValue("statique")),
-					typeBool(attribut.getAttributeValue("constante")),
-					attribut.getAttributeValue("valeurDefaut"),
-					attribut.getAttributeValue("multiplicite"),
-					attribut.getAttributeValue("stereotype")));
-				}
-			return tabAtribut;
-	}
+
+    // CREATION DES ATTRIBUTS
+
+    private static ArrayList<Attribut> creerAttribut(Element element)
+    {
+        ArrayList<Attribut> lstAttributs = new ArrayList<Attribut>();
+
+        for (Element attribut : element.getChildren("attribut"))
+        {
+            // STEREOTYPES DE L'ATTRIBUT
+
+            ArrayList<String> lstStereotypesAttribut = new ArrayList<String>();
+
+            for (Element stereotype : attribut.getChildren("stereotype"))
+            {
+                lstStereotypesAttribut.add(stereotype.getAttributeValue("nom"));
+            }
+
+            // CREATION DE L'ATTRIBUT
+
+            lstAttributs.add(new Attribut(
+                attribut.getAttributeValue("nom"),
+                attribut.getAttributeValue("visibilite"),
+                attribut.getAttributeValue("type"),
+                typeBool(attribut.getAttributeValue("statique")),
+                typeBool(attribut.getAttributeValue("constante")),
+                attribut.getAttributeValue("valeurDefaut"),
+                attribut.getAttributeValue("multiplicite"),
+                lstStereotypesAttribut
+            ));
+        }
+
+        return lstAttributs;
+    }
 }
+
