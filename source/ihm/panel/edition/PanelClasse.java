@@ -3,7 +3,6 @@ package source.ihm.panel.edition;
 import javax.swing.*;
 
 import source.Controleur;
-import source.metier.classe.Classe;
 
 import java.awt.event.ActionListener;
 import java.awt.BorderLayout;
@@ -18,12 +17,10 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JComboBox<String> cmbNomClasseInterface;
 	private JButton btnAjouterClasseInterface;
 	private JButton btnSupprimerClasseInterface;
-	private JTextField txtAjoutNomAttributInterface;
 
 	private JComboBox<String> cmbNomClasseMultiplicite;
 	private JButton btnAjouterClasseMultiplicite;
 	private JButton btnSupprimerClasseMultiplicite;
-	private JTextField txtAjoutNomAttributMultiplicite;
 
 	private JPanel panelInterface;
 	private JPanel panelMultiplicite;
@@ -102,11 +99,31 @@ public class PanelClasse extends JPanel implements ActionListener
 	{
 		if (e.getSource() == this.txtNomClasse)
 		{
-			this.ctrl.setNomClasse(this.indiceClasse, this.txtNomClasse.getText());
+			if (this.indiceClasse == -1) return;
+
+			String nom = this.txtNomClasse.getText().trim();
+			if (nom.isEmpty())
+			{
+				JOptionPane.showMessageDialog(this, "Le nom de la classe ne peut pas être vide.");
+				this.txtNomClasse.setText(this.ctrl.getNomClasse(this.indiceClasse));
+				return;
+			}
+
+			this.ctrl.setNomClasse(this.indiceClasse, nom);
 		}
 		else if (e.getSource() == this.txtClasseHeritee)
 		{
-			this.ctrl.setClasseHeriter(this.indiceClasse, this.ctrl.getClasseParNom(this.txtClasseHeritee.getText()));
+			if (this.indiceClasse == -1) return;
+
+			String nomMere = this.txtClasseHeritee.getText().trim();
+			if (nomMere.isEmpty()) return;
+
+			this.ctrl.setClasseHeritee(this.indiceClasse, nomMere);
+
+			if (!nomMere.equals(this.ctrl.getNomClasseHeritee(this.indiceClasse)))
+				JOptionPane.showMessageDialog(this, "Impossible d'hériter de " + nomMere + " (classe introuvable ou héritage circulaire).");
+
+			this.setText(this.indiceClasse);
 		}
 		else if (e.getSource() == this.cmbNomClasseMultiplicite)
 		{
@@ -115,11 +132,6 @@ public class PanelClasse extends JPanel implements ActionListener
 		else if (e.getSource() == this.btnSupprimerClasseMultiplicite)
 		{
 			System.out.println("Bouton 'Supprimer' cliqué");
-		}
-		else if (e.getSource() == this.txtAjoutNomAttributMultiplicite)
-		{
-			String nomAttribut = this.txtAjoutNomAttributMultiplicite.getText();
-			System.out.println("Nom de la classe à ajouter : " + nomAttribut);
 		}
 		else if (e.getSource() == this.btnAjouterClasseMultiplicite)
 		{
@@ -156,27 +168,18 @@ public class PanelClasse extends JPanel implements ActionListener
 
 	public void setText(int indiceClasseSelectionne)
 	{
-
 		this.indiceClasse = indiceClasseSelectionne;
 		this.txtNomClasse.setText(this.ctrl.getNomClasse(indiceClasseSelectionne));
 
-		Classe mere = this.ctrl.getClasseHeriter(indiceClasseSelectionne);
-		this.txtClasseHeritee.setText(mere == null ? "" : mere.getNom());
+		String mere = this.ctrl.getNomClasseHeritee(indiceClasseSelectionne);
+		this.txtClasseHeritee.setText(mere == null ? "" : mere);
 
 		this.cmbNomClasseInterface.removeAllItems();
-
-		for (String  s : this.ctrl.getNomInterface(indiceClasseSelectionne))
-		{
+		for (String s : this.ctrl.getNomInterface(indiceClasseSelectionne))
 			this.cmbNomClasseInterface.addItem(s);
-		}
 
 		this.cmbNomClasseMultiplicite.removeAllItems();
-
-		for (String  s : this.ctrl.getNomMultiplicite(indiceClasseSelectionne))
-		{
+		for (String s : this.ctrl.getNomMultiplicite(indiceClasseSelectionne))
 			this.cmbNomClasseMultiplicite.addItem(s);
-		}
-
-		//this.ctrl.getInterface(numClasse)
 	}
 }

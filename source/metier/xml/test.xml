@@ -1,45 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE diagramme SYSTEM "diagramme.dtd">
 <diagramme nom="test">
+
   <classe id="Ethan" nom="Ethan" x="432" y="421">
-    <attribut nom="nom" accessibilite="public" type="String" />
-    <attribut nom="accessibilite" type="String"  />
-    <attribut nom="attributs" type="Liste(Attribut)" multiplicite="0..*" />
-    <attribut nom="methodes" type="Liste(Methode)" multiplicite="0..*" />
-    <attribut nom="type" type="String" />
-    <attribut nom="herite" type="Classe" />
-    <attribut nom="implemente" type="Liste(Classe)" multiplicite="0..*" />
-    <attribut nom="coordX" type="int" />
-    <attribut nom="coordY" type="int" />
+    <attribut nom="nom"           visibilite="public" type="String" />
+    <attribut nom="accessibilite" type="String" />
+    <attribut nom="attributs"     type="Liste(Attribut)" multiplicite="0..*" />
+    <attribut nom="methodes"      type="Liste(Methode)"  multiplicite="0..*" />
+    <attribut nom="type"          type="String" />
+    <attribut nom="herite"        type="Classe" />
+    <attribut nom="implemente"    type="Liste(Classe)"   multiplicite="0..*" />
+    <attribut nom="coordX"        type="int" />
+    <attribut nom="coordY"        type="int" />
+
     <methode nom="getNom" typeRenvoi="String">
       <attribut nom="nom" type="String" />
     </methode>
-    <methode nom="getAccessiblite" accessibilite="private" typeRenvoi="String">
+
+    <methode nom="getAccessiblite" visibilite="private" typeRenvoi="String">
       <attribut nom="accessibilite" type="String" />
     </methode>
   </classe>
+
   <classe id="Alexis" nom="Alexis" herite="AlexisMod" x="165" y="77">
-    <attribut nom="nom" type="String" />
-    <attribut nom="accessibilite" type="String" />
+    <attribut nom="nom"             type="String" />
+    <attribut nom="accessibilite"   type="String" />
     <attribut nom="estConstructeur" type="boolean" />
-    <attribut nom="estStatique" type="boolean" />
-    <attribut nom="estAbstraite" type="boolean" />
-    <attribut nom="typeRenvoi" type="String" />
-    <attribut nom="arguments" type="Liste(Attribut)" multiplicite="0..*" />
+    <attribut nom="estStatique"     type="boolean" />
+    <attribut nom="estAbstraite"    type="boolean" />
+    <attribut nom="typeRenvoi"      type="String" />
+    <attribut nom="arguments"       type="Liste(Attribut)" multiplicite="0..*" />
+
     <methode nom="getNom" typeRenvoi="String">
       <attribut nom="nom" type="String" />
     </methode>
     <methode nom="getEstConstructeur" typeRenvoi="boolean" />
   </classe>
+
   <classe id="AlexisMod" nom="AlexisMod" x="113" y="478">
     <attribut nom="att1" type="int" />
     <attribut nom="att2" type="char" />
     <attribut nom="att3" type="String" />
+
     <methode nom="getNom" typeRenvoi="String">
       <attribut nom="nom" type="String" />
     </methode>
   </classe>
-  <relation classeMere="Ethan" classeFille="Alexis" type="multiplicite" multipliciteClMere="*." multipliciteClFille=".1" />
-  <relation classeMere="Alexis" classeFille="AlexisMod" type="multiplicite" />
+
+  <relation classeMere="Ethan"     classeFille="Alexis" type="multiplicite" multipliciteClMere="0..*" multipliciteClFille="1" />
   <relation classeMere="AlexisMod" classeFille="Alexis" type="heritage" />
+
 </diagramme>

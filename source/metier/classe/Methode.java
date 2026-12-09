@@ -5,73 +5,79 @@ import java.util.*;
 public class Methode
 {
 	/* ATTRIBUTS */
-	private String nom;
-	private String accessibilite;
-	private boolean estConstructeur, estStatique, estAbstraite;
-	private String typeRenvoi;
+	private String              nom;
+	private String              visibilite;
+	private boolean             estConstructeur, estStatique, estAbstraite;
+	private String              typeRenvoi;
 	private ArrayList<Attribut> arguments;
-	private String stereotype;
-	private boolean estVisible;
-	
+	private ArrayList<String>   stereotype;
+	private boolean             estVisible;
+
 	/* METHODES  */
-	public Methode( String nom, String accessibilite, boolean estConstructeur, boolean estStatique, boolean estAbstraite, String typeRenvoi, ArrayList<Attribut> arguments, String stereotype)
+	public Methode( String nom, String visibilite, boolean estConstructeur, boolean estStatique, boolean estAbstraite, String typeRenvoi, ArrayList<Attribut> arguments, ArrayList<String> stereotype)
 	{
 		this.nom             = nom;
-		this.accessibilite   = accessibilite;
+		this.visibilite      = visibilite;
 		this.estConstructeur = estConstructeur;
 		this.estStatique     = estStatique;
 		this.estAbstraite    = estAbstraite;
 		this.typeRenvoi      = typeRenvoi;
-		this.arguments       = arguments;
-		this.stereotype      = stereotype;
+		this.arguments       = (arguments  != null) ? arguments  : new ArrayList<Attribut>();
+		this.stereotype      = (stereotype != null) ? stereotype : new ArrayList<String>();
 		this.estVisible      = true;
-	}	
-		
+	}
+
 	public String              getNom()             { return this.nom;              }
-	public String              getAccessibilite()   { return this.accessibilite;    }
+	public String              getVisibilite()      { return this.visibilite;       }
 	public boolean             getEstConstructeur() { return this.estConstructeur;  }
 	public boolean             getEstStatique()     { return this.estStatique;      }
 	public boolean             getEstAbstraite()    { return this.estAbstraite;     }
 	public String              getTypeRenvoi()      { return this.typeRenvoi;       }
 	public ArrayList<Attribut> getArguments()       { return this.arguments;        }
 	public int                 getNbArguments()     { return this.arguments.size(); }
-	public String              getStereotype()      { return this.stereotype;       }
+	public ArrayList<String>   getStereotype()      { return this.stereotype;       }
 	public boolean             getEstVisible()      { return this.estVisible;       }
-	
-	
+
+
 	public void setNom            ( String nom )                    { this.nom             = nom;             }
-	public void setAccessibilite  ( String accessibilite )          { this.accessibilite   = accessibilite;   }
+	public void setVisibilite     ( String visibilite )             { this.visibilite      = visibilite;      }
 	public void setEstConstructeur( boolean estConstructeur )       { this.estConstructeur = estConstructeur; }
 	public void setEstStatique    ( boolean estStatique )           { this.estStatique     = estStatique;     }
 	public void setEstAbstraite   ( boolean estAbstraite )          { this.estAbstraite    = estAbstraite;    }
 	public void setTypeRenvoi     ( String typeRenvoi )             { this.typeRenvoi      = typeRenvoi;      }
 	public void setArguments      ( ArrayList<Attribut> arguments ) { this.arguments       = arguments;       }
-	public void setStereotype     (String stereotype)               { this.stereotype      = stereotype;      }
-	public void setEstVisible     (boolean estVisible)              { this.estVisible      = estVisible;      }
-	
+	public void addArgument       ( Attribut argument )             { this.arguments.add(argument);           }
+	public void addStereotype     ( String stereotype )             { this.stereotype.add(stereotype);        }
+	public void setEstVisible     ( boolean estVisible )            { this.estVisible      = estVisible;      }
+
 	public String toString()
 	{
-		String sArgs = "";
+		String  sArgs     = "";
+		boolean argMasque = false;
 
-		if ( arguments != null )
-			for ( int cpt = 0; cpt < arguments.size(); cpt++ )
-			{
-				if ( cpt > 0 ) sArgs += ", ";
-				sArgs += arguments.get(cpt).getType() + " " + arguments.get(cpt).getNom();
-			}
-		String sRet="";
-		switch ( accessibilite )
+		for ( Attribut a : arguments )
 		{
-			case "private" ->   { sRet+="-";break;}
-			case "public" ->    { sRet+="+";break;}
-			case "protected" -> { sRet+="#";break;}
-			default ->          { sRet+="-";break;}
+			if ( !a.getEstVisible() )
+			{
+				argMasque = true;
+				continue;
+			}
+			if ( !sArgs.isEmpty() ) sArgs += ", ";
+			sArgs += a.getType() + " " + a.getNom();
 		}
-		
+		if ( argMasque ) sArgs += sArgs.isEmpty() ? "..." : ", ...";
+
+		String sRet = "";
+
+		if      ( "public"   .equals(visibilite) ) sRet += "+";
+		else if ( "protected".equals(visibilite) ) sRet += "#";
+		else if ( "package"  .equals(visibilite) ) sRet += "~";
+		else                                       sRet += "-";
+
 		return sRet + " "
-			 + (estStatique     ? "static "   : "")
-			 + (estAbstraite    ? "abstract " : "")
-			 + (estConstructeur ? ""          : typeRenvoi + " ")
-			 + nom + "(" + sArgs + ")";
+		     + (estStatique     ? "static "   : "")
+		     + (estAbstraite    ? "abstract " : "")
+		     + (estConstructeur ? ""          : typeRenvoi + " ")
+		     + nom + "(" + sArgs + ")";
 	}
 }
