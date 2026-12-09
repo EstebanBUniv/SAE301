@@ -47,14 +47,14 @@ public class PanelDiagramme extends JPanel
 
 
 		this.setVisible(true);
-		
+
 
 	}
 
 	protected void paintComponent(Graphics g)
 	{
 		super.paintComponent(g);
-		
+
 		Graphics2D g2 = (Graphics2D) g.create();
 		g2.scale( this.zoom / 100.0, this.zoom / 100.0 );
 
@@ -111,7 +111,7 @@ public class PanelDiagramme extends JPanel
 			g2.drawRect(r.x, r.y, r.width, r.height);
 			g2.setStroke(new BasicStroke(1));
 		}
-		
+
 		// Dessine les liaisons entre les classes
 		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
 		{
@@ -134,12 +134,12 @@ public class PanelDiagramme extends JPanel
 			{
 				Point[] points = calculerExtremites(r1, r2);
 				if ( points != null )
-				{	
+				{
 					g2.drawLine(
 						points[0].x, points[0].y,
 						points[1].x, points[1].y
 					);
-					
+
 					g2.drawString(this.ctrl.getTypeRel(nbRel), (int)((points[0].x + points[1].x)/2), (int)((points[0].y + points[1].y)/2));
 				}
 			}
@@ -147,13 +147,13 @@ public class PanelDiagramme extends JPanel
 
 		int maxX = 0;
 		int maxY = 0;
-		
+
 		for (Rectangle r : this.rectangles)
 		{
 			maxX = Math.max(maxX, r.x + r.width );
 			maxY = Math.max(maxY, r.y + r.height);
 		}
-		
+
 		Dimension nouvelle = new Dimension((int)((maxX+50)*this.zoom/100.0),
 		                                   (int)((maxY+50)*this.zoom/100.0));
 		if (!nouvelle.equals(this.getPreferredSize()))
@@ -181,9 +181,11 @@ public class PanelDiagramme extends JPanel
 					indiceSelectionne = i;
 					decalageX = (int) x - ctrl.getPosXClasse(i);
 					decalageY = (int) y - ctrl.getPosYClasse(i);
-					frameMere.setInfoClasse(i);
+					//frameMere.setInfoClasse(i);
 				}
 			}
+
+			frameMere.setInfoClasse(indiceSelectionne);
 
 			repaint();
 		}
@@ -210,9 +212,9 @@ public class PanelDiagramme extends JPanel
 		this.revalidate();
 		repaint();
 	}
-	
-	
-	
+
+
+
 	private Point[] calculerExtremites(Rectangle r1, Rectangle r2)
 	{
 		double cx1 = r1.getCenterX();

@@ -48,7 +48,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnAjouterAttribut   = new JButton("+");
 		this.btnSupprimerAttribut = new JButton("-");
 		this.btnAfficherAttribut = new JButton("o");
-		
+
 		this.txtAjoutNomAttribut  = new JTextField(10);
 
 		/*-------------------------*/

@@ -40,14 +40,14 @@ public class Controleur
 	/*Méthodes pour attribuer des valeurs de Classe : */
 	/* ============================================ */
 
-	public void setNomClasse          (int numClasse, String nom)           { this.tabClasse.get(numClasse).setNom(nom);                     }
-	public void setAccessibiliteClasse(int numClasse, String accessibilite) { this.tabClasse.get(numClasse).setAccessibilite(accessibilite); }
-	public void setTypeClasse         (int numClasse, String type)          { this.tabClasse.get(numClasse).setType(type);                   }
-	public void setInterface          (int numClasse, Classe classe)        { this.tabClasse.get(numClasse).addImplemente(classe);           }
-	public void setClasseHeriter      (int numClasse, Classe classe)        { this.tabClasse.get(numClasse).setHeriter(classe);              }
-	public void setStereotype         (int numClasse, String stereotype)    { this.tabClasse.get(numClasse).setStereotype(stereotype);       }
-	public void setPosXClasse         (int numClasse, int posX)             { this.tabClasse.get(numClasse).setPosX(posX);                   }
-	public void setPosYClasse         (int numClasse, int posY)             { this.tabClasse.get(numClasse).setPosY(posY);                   }
+	public void setNomClasse          (int numClasse, String nom)           { this.tabClasse.get(numClasse).setNom(nom);                     this.frm.majIhm(); }
+	public void setAccessibiliteClasse(int numClasse, String accessibilite) { this.tabClasse.get(numClasse).setAccessibilite(accessibilite); this.frm.majIhm(); }
+	public void setTypeClasse         (int numClasse, String type)          { this.tabClasse.get(numClasse).setType(type);                   this.frm.majIhm(); }
+	public void setInterface          (int numClasse, Classe classe)        { this.tabClasse.get(numClasse).addImplemente(classe);           this.frm.majIhm(); }
+	public void setClasseHeriter      (int numClasse, Classe classe)        { this.tabClasse.get(numClasse).setHeriter(classe);              this.frm.majIhm(); }
+	public void setStereotype         (int numClasse, String stereotype)    { this.tabClasse.get(numClasse).setStereotype(stereotype);       this.frm.majIhm(); }
+	public void setPosXClasse         (int numClasse, int posX)             { this.tabClasse.get(numClasse).setPosX(posX);                   this.frm.majIhm(); }
+	public void setPosYClasse         (int numClasse, int posY)             { this.tabClasse.get(numClasse).setPosY(posY);                   this.frm.majIhm(); }
 
 	/* ====================================================== */
 	/*Méthodes pour récupérer les infos d'Attribut de classe: */
