@@ -3,23 +3,26 @@
 <!ATTLIST diagramme
     nom  CDATA  #REQUIRED>
 
-<!-- Classe / abstraite / interface / énumération -->
+<!-- Classe -->
 <!ELEMENT classe (attribut*, methode*, stereotype*, implemente*)>
 <!ATTLIST classe
     id                ID                                         #REQUIRED
     nom               CDATA                                      #REQUIRED
-    accessibilite     (public|private|protected|package)         "private"
-    type              (classe|abstraite|interface|enumeration)   "classe"
+    visibilite        (public|private|protected|package)         "private"
     herite            IDREF                                      #IMPLIED
-    implemente        IDREF                                      #IMPLIED
-    stereotype        CDATA                                      #IMPLIED
     x                 CDATA                                      "0"
     y                 CDATA                                      "0">
 
 <!-- Stereotype -->
 <!ELEMENT stereotype EMPTY>
 <!ATTLIST stereotype
-   nom (abstraite|interface|enumeration) #REQUIRED>
+   nom CDATA #REQUIRED>
+
+<!-- predefini -->
+<!ELEMENT predefini EMPTY>
+<!ATTLIST predefini
+   nom CDATA #REQUIRED>
+
 
 <!-- implemente -->
 <!ELEMENT implemente EMPTY>
@@ -30,23 +33,21 @@
 <!ELEMENT attribut (stereotype*)>
 <!ATTLIST attribut
     nom           CDATA                                 #REQUIRED
-    accessibilite (public|private|protected|package)    "private"
+    visibilite    (public|private|protected|package)    "private"
     type          CDATA                                 #REQUIRED
     statique      (true|false)                          "false"
     constante     (true|false)                          "false"
     valeurDefaut  CDATA                                 #IMPLIED
-    stereotype    CDATA                                 #IMPLIED
     multiplicite  CDATA                                 #IMPLIED>
 
 <!-- Méthode -->
 <!ELEMENT methode (attribut*, stereotype*)>
 <!ATTLIST methode
     nom           CDATA                                 #REQUIRED
-    accessibilite (public|private|protected|package)    "public"
+    visibilite    (public|private|protected|package)    "public"
     constructeur  (true|false)                          "false"
     statique      (true|false)                          "false"
     abstraite     (true|false)                          "false"
-    stereotype    CDATA                                 #IMPLIED
     typeRenvoi    CDATA                                 "void">
 
 
