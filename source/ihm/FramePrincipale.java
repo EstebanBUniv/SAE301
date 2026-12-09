@@ -107,6 +107,22 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.repaint();
 	}
 
+	public void basculerVueXML()
+	{
+		this.panelXML.basculerVueXML();
+	}
+
+	public int getClasseSelectionnee()
+	{
+		return this.panelDiagramme.getIndiceSelectionne();
+	}
+
+	public void selectionnerClasse(int indice)
+	{
+		this.panelDiagramme.setIndiceSelectionne(indice);
+		this.setInfoClasse(indice);
+	}
+
 	public String getFichier()
 	{
 		if (this.toolBar != null)

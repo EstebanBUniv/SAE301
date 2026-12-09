@@ -26,7 +26,7 @@ public class PanelXML extends JPanel implements ActionListener
 	private Controleur ctrl;
 	private FramePrincipale frameMere;
 	private JScrollPane scrollFichier;
-	
+
 	public PanelXML(FramePrincipale frameMere, Controleur ctrl)
 	{
 		this.setLayout(new BorderLayout());
@@ -42,21 +42,22 @@ public class PanelXML extends JPanel implements ActionListener
 		this.btnOuvrirXML = new JButton(">");
 		this.txtFichier = new JTextArea();
 		this.afficher = false;
-		
-		
-		
+
+
+
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-		
+
 		this.scrollFichier = new JScrollPane(this.txtFichier);
 		this.add(this.btnOuvrirXML, BorderLayout.EAST);
-		
+
 		this.btnOuvrirXML.addActionListener(this);
 
 		this.setVisible(true);
 	}
+
 	public void actionPerformed(ActionEvent e)
 	{
 		if (e.getSource() == this.btnOuvrirXML)
@@ -86,7 +87,12 @@ public class PanelXML extends JPanel implements ActionListener
 			this.repaint();
 		}
 	}
-	
+
+	public void basculerVueXML()
+	{
+		this.btnOuvrirXML.doClick(0);
+	}
+
 	/*
 public String getFichier()
 	{

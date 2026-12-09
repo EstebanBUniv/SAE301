@@ -211,6 +211,27 @@ public class ToolBar extends JMenuBar implements ActionListener
 				this.ctrl.Enregistrer(this.nomFichier);
 			}
 		}
+		else if (e.getSource() == this.itemRechercher)
+		{
+			String nom = JOptionPane.showInputDialog(this.frame, "Nom de la classe :");
+			if (nom == null || nom.isBlank()) return;
+
+			nom = nom.strip();
+			for (int i = 0; i < this.ctrl.getNbClasses(); i++)
+			{
+				if (this.ctrl.getNomClasse(i).equalsIgnoreCase(nom))
+				{
+					this.frame.selectionnerClasse(i);
+					return;
+				}
+			}
+
+			JOptionPane.showMessageDialog(this.frame, "Aucune classe trouvée.");
+		}
+		else if (e.getSource() == this.itemVueXML)
+		{
+			this.frame.basculerVueXML();
+		}
 	}
 
 	public String getFichier()
