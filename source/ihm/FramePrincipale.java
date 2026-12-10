@@ -102,7 +102,18 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		if (selection)
 		{
+			int nbMethodes=0;
+			int nbClasses = this.ctrl.getNbClasses();
+			
 			this.panelInfos.setCoord(this.ctrl.getPosXClasse(indice), this.ctrl.getPosYClasse(indice));
+			
+			this.panelInfos.setNbClasses(nbClasses);
+			for ( int i = 0; i < nbClasses; i++)
+			{
+				nbMethodes += this.ctrl.getNbMethodesClasse(i);
+			}
+			
+			this.panelInfos.setNbMethodes(nbMethodes);
 			this.panelModif.setText(indice);
 		}
 
