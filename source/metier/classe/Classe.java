@@ -64,6 +64,11 @@ public class Classe
 		this.stereotype.add(nom);
 	}
 	
+	public void supprimerStereotype(int stereotype)
+	{
+		this.stereotype.remove(stereotype);
+	}
+	
 	public String toString()
 	{
 		String sRet = "===== " + visibilite + " " + nom;

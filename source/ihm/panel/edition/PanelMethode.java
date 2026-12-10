@@ -291,11 +291,16 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() == this.btnAjouterMethodeStereotype )
 		{
-
+			this.ajouterStereotype(numMethode);
 		}
 		else if ( e.getSource() ==this.btnSupprimerMethodeStereotype )
 		{
-
+			if (this.cmbMethodeStereotype.getSelectedIndex() == -1) return;
+			this.ctrl.supprimerStereotypeMethode(this.indiceClasse, numMethode, this.cmbMethodeStereotype.getSelectedIndex());
+			
+			this.cmbMethodeStereotype.removeAllItems();
+			for (String s : this.ctrl.getStereotypesMethode(this.indiceClasse,numMethode))
+				this.cmbMethodeStereotype.addItem(s);
 		}
 	}
 
@@ -333,6 +338,26 @@ public class PanelMethode extends JPanel implements ActionListener
 
 			this.afficherParametre(numMethode, this.cmbParametre.getSelectedIndex());
 		}
+	}
+	
+	private void ajouterStereotype(int numMethode)
+	{
+		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
+		{
+			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
+			return;
+		}
+
+		String stereotype = JOptionPane.showInputDialog(this, "Nom du stéréotype :");
+
+		if (stereotype == null || stereotype.trim().isEmpty()) return;
+
+		this.ctrl.ajouterStereotypeMethode(this.indiceClasse,numMethode, stereotype);
+		
+		this.cmbMethodeStereotype.removeAllItems();
+		for (String s : this.ctrl.getStereotypesMethode(this.indiceClasse, numMethode))
+			this.cmbMethodeStereotype.addItem(s);
+
 	}
 
 	public void afficherParametre(int numMethode, int numParametre)

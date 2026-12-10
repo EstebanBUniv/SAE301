@@ -171,7 +171,12 @@ public class PanelClasse extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() ==this.btnSupprimerStereotype )
 		{
-
+			if (this.cmbNomClasseStereotype.getSelectedIndex() == -1) return;
+			this.ctrl.supprimerStereotypeClasse(this.indiceClasse, this.cmbNomClasseStereotype.getSelectedIndex());
+			
+			this.cmbNomClasseStereotype.removeAllItems();
+			for (String s : this.ctrl.getStereotypesClasse(this.indiceClasse))
+				this.cmbNomClasseStereotype.addItem(s);
 		}
 	}
 

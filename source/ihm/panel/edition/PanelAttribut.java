@@ -107,6 +107,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnAfficherAttribut.addActionListener(this);
 		this.btnAfficherTout.addActionListener(this);
 		this.txtAjoutNomAttribut.addActionListener(this);
+		this.btnAjouterStereotype.addActionListener(this);
+		this.btnSupprimerStereotype.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -202,11 +204,16 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() == this.btnAjouterStereotype )
 		{
-
+			this.ajouterStereotype(numAttribut);
 		}
 		else if ( e.getSource() ==this.btnSupprimerStereotype )
 		{
-
+			if (this.cmbAttributStereotype.getSelectedIndex() == -1) return;
+			this.ctrl.supprimerStereotypeAttributClasse(this.indiceClasse, numAttribut, this.cmbAttributStereotype.getSelectedIndex());
+			
+			this.cmbAttributStereotype.removeAllItems();
+			for (String s : this.ctrl.getStereotypesAttributClasse(this.indiceClasse, numAttribut))
+				this.cmbAttributStereotype.addItem(s);
 		}
 	}
 
@@ -219,6 +226,26 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.cmbNomAttribut.addItem(s);
 
 		this.afficherAttribut(this.cmbNomAttribut.getSelectedIndex());
+	}
+	
+	private void ajouterStereotype(int numAttribut)
+	{
+		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
+		{
+			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
+			return;
+		}
+
+		String stereotype = JOptionPane.showInputDialog(this, "Nom du stéréotype :");
+
+		if (stereotype == null || stereotype.trim().isEmpty()) return;
+
+		this.ctrl.ajouterStereotypeAttributClasse(this.indiceClasse,numAttribut, stereotype);
+		
+		this.cmbAttributStereotype.removeAllItems();
+		for (String s : this.ctrl.getStereotypesAttributClasse(this.indiceClasse, numAttribut))
+			this.cmbAttributStereotype.addItem(s);
+
 	}
 
 	public void afficherAttribut(int numAttribut)
