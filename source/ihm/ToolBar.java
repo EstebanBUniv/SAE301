@@ -41,7 +41,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 	private JMenuItem itemCouper;
 
 	private JMenuItem itemManuelUtilisateur;
-	private JMenuItem itemManuelRaccourci;
+	private JMenuItem itemManuelRaccourcis;
 
 	private String nomFichier;
 
@@ -79,7 +79,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemCouper        = new JMenuItem("Couper");
 
 		this.itemManuelUtilisateur = new JMenuItem("Manuel Utilisateur");
-		this.itemManuelRaccourci    = new JMenuItem("Manuel Raccourci");
+		this.itemManuelRaccourcis    = new JMenuItem("Manuel Raccourcis");
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -100,12 +100,12 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 		this.menuEditer.add(this.itemCreer);
 		this.menuEditer.add(this.itemSupprimer);
-		//this.menuEditer.add(this.itemCopier);
-		//this.menuEditer.add(this.itemColler);
-		//this.menuEditer.add(this.itemCouper);
+		this.menuEditer.add(this.itemCopier);
+		this.menuEditer.add(this.itemColler);
+		this.menuEditer.add(this.itemCouper);
 
 		this.menuAide.add(this.itemManuelUtilisateur);
-		this.menuAide.add(this.itemManuelRaccourci);
+		this.menuAide.add(this.itemManuelRaccourcis);
 
 		this.add(this.menuFichier);
 		this.add(this.menuAffichage);
@@ -135,7 +135,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemCouper       .addActionListener(this);
 
 		this.itemManuelUtilisateur.addActionListener(this);
-		this.itemManuelRaccourci  .addActionListener(this);
+		this.itemManuelRaccourcis  .addActionListener(this);
 
 
 		// Espace fichier
@@ -152,9 +152,9 @@ public class ToolBar extends JMenuBar implements ActionListener
 		// Espace Éditer
 		this.itemCreer    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_N       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
 		this.itemSupprimer.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_DELETE  , 0                                                      ) );
-		//this.itemCopier   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_C       , InputEvent.CTRL_DOWN_MASK                              ) );
-		//this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
-		//this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemCopier   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_C       , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
 
 	}
 
@@ -175,6 +175,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 				this.nomFichier = chemin.toString();
 				this.ctrl.ouvrirFichier(nomFichier);
+
+				this.frame.setVisibiliteModif(false);
 			}
 		}
 		else if (e.getSource() == this.itemZoomPlus)
@@ -226,6 +228,37 @@ public class ToolBar extends JMenuBar implements ActionListener
 		else if (e.getSource() == this.itemVueXML)
 		{
 			this.frame.basculerVueXML();
+		}
+		else if (e.getSource() == this.itemManuelRaccourcis)
+		{
+			new FrameRaccourcis(new JMenuItem[] {
+				this.itemOuvrir,
+				this.itemEnregistrer,
+				this.itemEnregistrerSous,
+				this.itemZoomPlus,
+				this.itemZoomMoins,
+				this.itemRechercher,
+				this.itemVueXML,
+				this.itemCreer,
+				this.itemSupprimer,
+				this.itemCopier,
+				this.itemColler,
+				this.itemCouper
+			},
+			new String[] {
+				"Ouvrir un fichier UML",
+				"Enregistrer le diagramme actuel",
+				"Enregistrer le diagramme sous un autre nom",
+				"Zoomer Plus",
+				"Zoomer Moins",
+				"Faire une recherche",
+				"Accéder à la vue XML",
+				"Créer une classe",
+				"Supprimer une classe",
+				"Copier une classe",
+				"Coller une classe",
+				"Couper une classe"
+			});
 		}
 	}
 
