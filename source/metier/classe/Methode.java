@@ -49,7 +49,12 @@ public class Methode
 	public void addArgument       ( Attribut argument )             { this.arguments.add(argument);           }
 	public void addStereotype     ( String stereotype )             { this.stereotype.add(stereotype);        }
 	public void setEstVisible     ( boolean estVisible )            { this.estVisible      = estVisible;      }
-
+	
+	public void ajouterStereotype(String nom)
+	{
+		this.stereotype.add(nom);
+	}
+	
 	public String toString()
 	{
 		String  sArgs     = "";

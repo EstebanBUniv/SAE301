@@ -167,7 +167,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() == this.btnAjouterStereotype )
 		{
-			this.ajouterStereotype("stereotype");
+			this.ajouterStereotype();
 		}
 		else if ( e.getSource() ==this.btnSupprimerStereotype )
 		{
@@ -198,27 +198,24 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.setText(indice);
 	}
 	
-	private void ajouterStereotype(String stereotype)
+	private void ajouterStereotype()
 	{
-		int indice = this.indiceClasse;
-		if (indice < 0 || indice >= this.ctrl.getNbClasses())
+		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
 		{
 			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
 			return;
 		}
 
-		String nom = JOptionPane.showInputDialog(this, "Nom du stéréotype :");
+		String stereotype = JOptionPane.showInputDialog(this, "Nom du stéréotype :");
 
-		if (nom == null || nom.trim().isEmpty()) return;
+		if (stereotype == null || stereotype.trim().isEmpty()) return;
 
-		String erreur = this.ctrl.ajouterStereotype(indice, nom.trim(), stereotype);
-		if (erreur != null)
-		{
-			JOptionPane.showMessageDialog(this, erreur);
-			return;
-		}
+		this.ctrl.ajouterStereotypeClasse(this.indiceClasse, stereotype);
+		
+		this.cmbNomClasseStereotype.removeAllItems();
+		for (String s : this.ctrl.getStereotypesClasse(this.indiceClasse))
+			this.cmbNomClasseStereotype.addItem(s);
 
-		this.setText(indice);
 	}
 
 	public void setText(int indiceClasseSelectionne)
