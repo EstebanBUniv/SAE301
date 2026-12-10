@@ -19,6 +19,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JButton btnAjouterAttribut;
 	private JButton btnSupprimerAttribut;
 	private JButton btnAfficherAttribut;
+	private JButton btnAfficherTout;
 	private JTextField txtAjoutNomAttribut;
 
 	private JComboBox<String> cmbAttributStereotype;
@@ -56,6 +57,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnAjouterAttribut   = new JButton("+");
 		this.btnSupprimerAttribut = new JButton("-");
 		this.btnAfficherAttribut  = new JButton("o");
+		this.btnAfficherTout      = new JButton("T");
 
 		this.txtAjoutNomAttribut  = new JTextField(10);
 
@@ -71,6 +73,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelModifAttribut.add(this.btnAjouterAttribut);
 		this.panelModifAttribut.add(this.btnSupprimerAttribut);
 		this.panelModifAttribut.add(this.btnAfficherAttribut);
+		this.panelModifAttribut.add(this.btnAfficherTout);
 
 		this.panelAttributStereotype.add(this.cmbAttributStereotype);
 		this.panelAttributStereotype.add(this.btnAjouterStereotype);
@@ -102,6 +105,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnAjouterAttribut.addActionListener(this);
 		this.btnSupprimerAttribut.addActionListener(this);
 		this.btnAfficherAttribut.addActionListener(this);
+		this.btnAfficherTout.addActionListener(this);
 		this.txtAjoutNomAttribut.addActionListener(this);
 	}
 
@@ -119,6 +123,27 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.ctrl.setEstVisibleAttributClasse(!visible, this.indiceClasse, numAttribut);
 			this.btnAfficherAttribut.setText(visible ? "-" : "o");
 		}
+		else if ( e.getSource() == this.btnAfficherTout )
+		{
+			boolean mettreToutATrue = false;
+			for ( int i = 0; i < this.ctrl.getNbAttributsClasse(this.indiceClasse); i++)
+			{
+				if ( !this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, i ) )
+				{
+					mettreToutATrue = true;
+					break;
+				}
+				this.ctrl.setEstVisibleAttributClasse(false, this.indiceClasse, i);
+			}
+			
+			if ( mettreToutATrue )
+			{
+				for ( int i = 0; i < this.ctrl.getNbAttributsClasse(this.indiceClasse); i++)
+				{
+					this.ctrl.setEstVisibleAttributClasse(true, this.indiceClasse, i);
+				}
+			}
+		}
 		else if (e.getSource() == this.txtNomModifAttribut)
 		{
 			if (this.indiceClasse == -1 || numAttribut == -1) return;
@@ -130,7 +155,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 				this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(this.indiceClasse, numAttribut));
 				return;
 			}
-
 			this.ctrl.setNomAttributClasse(this.indiceClasse, numAttribut, nom);
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
