@@ -167,7 +167,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() == this.btnAjouterStereotype )
 		{
-
+			this.ajouterStereotype();
 		}
 		else if ( e.getSource() ==this.btnSupprimerStereotype )
 		{
@@ -196,6 +196,26 @@ public class PanelClasse extends JPanel implements ActionListener
 		}
 
 		this.setText(indice);
+	}
+	
+	private void ajouterStereotype()
+	{
+		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
+		{
+			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
+			return;
+		}
+
+		String stereotype = JOptionPane.showInputDialog(this, "Nom du stéréotype :");
+
+		if (stereotype == null || stereotype.trim().isEmpty()) return;
+
+		this.ctrl.ajouterStereotypeClasse(this.indiceClasse, stereotype);
+		
+		this.cmbNomClasseStereotype.removeAllItems();
+		for (String s : this.ctrl.getStereotypesClasse(this.indiceClasse))
+			this.cmbNomClasseStereotype.addItem(s);
+
 	}
 
 	public void setText(int indiceClasseSelectionne)

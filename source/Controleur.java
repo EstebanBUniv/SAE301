@@ -420,6 +420,26 @@ public class Controleur
 		this.frm.majIhm();
 		return null;
 	}
+	
+	public void ajouterStereotypeClasse(int indiceClasse, String stereotype)
+	{
+		this.tabClasse.get(indiceClasse).ajouterStereotype(stereotype);
+	}
+	
+	public void ajouterStereotypeMethode(int indiceClasse,int numMethode, String stereotype)
+	{
+		this.getMethode(indiceClasse, numMethode).ajouterStereotype(stereotype);
+	}
+	
+	public void ajouterStereotypeAttributClasse(int indiceClasse,int numAttribut, String stereotype)
+	{
+		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).ajouterStereotype(stereotype);
+	}
+	
+	public void ajouterStereotypeAttributMethode(int indiceClasse,int numMethode, int numAttribut, String stereotype)
+	{
+		this.getMethode(indiceClasse, numMethode).getArguments().get(numAttribut).ajouterStereotype(stereotype);
+	}
 
 	/* ============================================== */
 	/*Fichier                                         */
