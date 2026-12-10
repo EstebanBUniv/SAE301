@@ -10,28 +10,6 @@ import javax.swing.KeyStroke;
 
 public class FrameRaccourcis extends JFrame
 {
-	private JLabel lblFichier;
-
-	private JLabel lblOuvrir;
-	private JLabel lblEnregistrer;
-	private JLabel lblEnregistrerSous;
-
-
-	private JLabel lblAffichage;
-
-	private JLabel lblZoomPlus;
-	private JLabel lblZoomMoins;
-	private JLabel lblRecherche;
-	private JLabel lblVueXML;
-
-
-	private JLabel lblEdition;
-
-	private JLabel lblCreer;
-	private JLabel lblSupprimer;
-	private JLabel lblCopier;
-	private JLabel lblColler;
-	private JLabel lblCouper;
 
 	public FrameRaccourcis(JMenuItem[] items, String[] libelles)
 	{
