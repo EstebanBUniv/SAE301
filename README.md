@@ -10,14 +10,17 @@ Le fichier XML décrit un diagramme de classes UML. Il doit respecter la DTD `di
 
 <diagramme nom="NomDuDiagramme">
 
-	<classe ...>
-		<attribut .../>
-		<methode ...>
-			<attribut .../>
-		</methode>
-	</classe>
+    <classe ...>
+        <attribut .../>
+        <stereotype .../>
+        <implemente .../>
+        <predefini .../>
+        <methode ...>
+            <attribut .../>
+        </methode>
+    </classe>
 
-	<relation .../>
+    <relation .../>
 
 </diagramme>
 ```
@@ -25,7 +28,9 @@ Le fichier XML décrit un diagramme de classes UML. Il doit respecter la DTD `di
 L'ordre est imposé :
 
 - dans `diagramme` : toutes les classes, puis toutes les relations ;
-- dans `classe` : tous les attributs, puis toutes les méthodes.
+- dans `classe` : tous les attributs, puis tous les stéréotypes, puis toutes les implémentations, puis tous les éléments prédéfinis, puis toutes les méthodes ;
+- dans `attribut` : tous les stéréotypes ;
+- dans `methode` : tous les paramètres, puis tous les stéréotypes.
 
 Pour chaque classe, on donne ses attributs et ses méthodes. Pour chaque méthode, on donne ses paramètres, écrits avec la balise `attribut`.
 
@@ -35,22 +40,19 @@ Pour chaque classe, on donne ses attributs et ses méthodes. Pour chaque méthod
 
 ## classe
 
-- `id` (obligatoire) : identifiant unique, utilisé par `herite`, `implemente` et `relation`. Pas d'espace, ne commence pas par un chiffre. Le plus simple est de reprendre le nom de la classe.
+- `id` (obligatoire) : identifiant unique, utilisé par `herite`, `implemente` et `relation`. Il doit respecter les règles des identifiants XML.
 - `nom` (obligatoire) : nom de la classe.
-- `accessibilite` : `public`, `private`, `protected` ou `package`. Par défaut `private`.
-- `type` : `classe`, `abstraite`, `interface` ou `enumeration`. Par défaut `classe`.
+- `visibilite` : `public`, `private`, `protected` ou `package`. Par défaut `private`.
 - `herite` : id de la classe mère.
-- `implemente` : id de l'interface implémentée.
-- `stereotype` : texte libre, par exemple `entity` ou `controller`.
 - `x`, `y` : position dans le diagramme, en pixels. Par défaut `0`.
 
 ## attribut
 
-Directement dans une classe, c'est un attribut de la classe. Dans une méthode, c'est un paramètre de la méthode. La balise est vide et se ferme avec `/>`.
+Directement dans une classe, c'est un attribut de la classe. Dans une méthode, c'est un paramètre de la méthode. La balise peut contenir des stéréotypes.
 
 - `nom` (obligatoire)
 - `type` (obligatoire) : `int`, `String`, `Liste(Attribut)`...
-- `accessibilite` : par défaut `private`.
+- `visibilite` : par défaut `private`.
 - `statique` : `true` ou `false`. Par défaut `false`.
 - `constante` : `true` ou `false`. Par défaut `false`.
 - `valeurDefaut` : valeur initiale.
@@ -60,18 +62,61 @@ Les caractères `<` et `>` ne sont pas autorisés dans une valeur : écrire `&lt
 
 ```xml
 <attribut nom="nbRoues" type="int" valeurDefaut="4"/>
-<attribut nom="MAX" type="int" accessibilite="public" statique="true" constante="true"/>
+<attribut nom="MAX" type="int" visibilite="public" statique="true" constante="true"/>
 <attribut nom="options" type="Liste(Option)" multiplicite="0..*"/>
+```
+
+Un attribut peut également contenir des stéréotypes :
+
+```xml
+<attribut nom="id" type="int">
+    <stereotype nom="primaryKey"/>
+</attribut>
+```
+
+## stereotype
+
+Permet d'ajouter un stéréotype à une classe, un attribut ou une méthode.
+
+- `nom` (obligatoire) : nom du stéréotype.
+
+```xml
+<stereotype nom="entity"/>
+<stereotype nom="controller"/>
+<stereotype nom="repository"/>
+```
+
+## implemente
+
+Permet d'indiquer qu'une classe implémente une interface.
+
+- `classe` (obligatoire) : id de la classe représentant l'interface implémentée.
+
+Une classe peut implémenter plusieurs interfaces.
+
+```xml
+<implemente classe="Serializable"/>
+<implemente classe="Comparable"/>
+```
+
+## predefini
+
+Permet d'ajouter un élément prédéfini à une classe.
+
+- `nom` (obligatoire) : nom de l'élément prédéfini.
+
+```xml
+<predefini nom="Serializable"/>
 ```
 
 ## methode
 
 - `nom` (obligatoire)
-- `accessibilite` : par défaut `public`.
-- `typeRenvoi` : par défaut `void`.
+- `visibilite` : par défaut `public`.
 - `constructeur` : `true` ou `false`. Par défaut `false`.
 - `statique` : `true` ou `false`. Par défaut `false`.
 - `abstraite` : `true` ou `false`. Par défaut `false`.
+- `typeRenvoi` : type de retour de la méthode. Par défaut `void`.
 
 Une méthode sans paramètre peut se fermer directement avec `/>`.
 
@@ -79,12 +124,20 @@ Une méthode sans paramètre peut se fermer directement avec `/>`.
 <methode nom="getNom" typeRenvoi="String"/>
 
 <methode nom="setNom">
-	<attribut nom="nom" type="String"/>
+    <attribut nom="nom" type="String"/>
 </methode>
 
-<methode nom="Voiture" constructeur="true">
-	<attribut nom="marque" type="String"/>
-	<attribut nom="nbRoues" type="int"/>
+<methode nom="Personne" constructeur="true">
+    <attribut nom="nom" type="String"/>
+    <attribut nom="age" type="int"/>
+</methode>
+```
+
+Une méthode peut également contenir des stéréotypes :
+
+```xml
+<methode nom="getNom" typeRenvoi="String">
+    <stereotype nom="getter"/>
 </methode>
 ```
 
@@ -96,11 +149,26 @@ Relie deux classes déjà déclarées. La balise est vide.
 - `classeFille` (obligatoire) : id de la seconde classe.
 - `multipliciteClMere` : multiplicité côté classe mère.
 - `multipliciteClFille` : multiplicité côté classe fille.
+- `type` : type de relation. Par défaut `multiplicite`.
 
-Les id doivent correspondre exactement à ceux des classes, majuscules comprises.
+Les types de relations possibles sont :
+
+- `multiplicite` : relation classique entre deux classes.
+- `implementation` : relation d'implémentation.
+- `heritage` : relation d'héritage.
+
+Les multiplicités peuvent être `1`, `0..1`, `0..*`, `1..*`, etc.
 
 ```xml
-<relation classeMere="Garage" classeFille="Voiture" multipliciteClMere="1" multipliciteClFille="0..*"/>
+<relation classeMere="Garage" classeFille="Voiture" multipliciteClMere="1" multipliciteClFille="0..*" type="multiplicite"/>
+```
+
+```xml
+<relation classeMere="Animal" classeFille="Chien" type="heritage"/>
+```
+
+```xml
+<relation classeMere="Serializable" classeFille="Personne" type="implementation"/>
 ```
 
 ## Exemple complet
@@ -111,28 +179,34 @@ Les id doivent correspondre exactement à ceux des classes, majuscules comprises
 
 <diagramme nom="SAE301">
 
-	<classe id="ClasseMere" nom="ClasseMere" type="classe" x="0" y="0">
-		<attribut nom="nom" type="String"/>
-		<attribut nom="accessibilite" type="String"/>
+    <classe id="Personne" nom="Personne" visibilite="public" x="0" y="0">
+        <attribut nom="nom" type="String"/>
+        <attribut nom="age" type="int"/>
 
-		<methode nom="ClasseMere" constructeur="true">
-			<attribut nom="nom" type="String"/>
-		</methode>
-		<methode nom="getNom" typeRenvoi="String"/>
-		<methode nom="getAccessibilite" typeRenvoi="String"/>
-		<methode nom="setNom">
-			<attribut nom="nom" type="String"/>
-		</methode>
-	</classe>
+        <stereotype nom="entity"/>
+        <implemente classe="Serializable"/>
+        <predefini nom="Comparable"/>
 
-	<classe id="ClasseFille" nom="ClasseFille" type="classe" herite="ClasseMere" x="500" y="100">
-		<attribut nom="prenom" type="String"/>
+        <methode nom="Personne" constructeur="true">
+            <attribut nom="nom" type="String"/>
+            <attribut nom="age" type="int"/>
+        </methode>
+        <methode nom="getNom" typeRenvoi="String"/>
+        <methode nom="setNom">
+            <attribut nom="nom" type="String"/>
+        </methode>
+    </classe>
 
-		<methode nom="getPrenom" typeRenvoi="String"/>
-		<methode nom="getEstConstructeur" typeRenvoi="boolean"/>
-	</classe>
+    <classe id="Etudiant" nom="Etudiant" herite="Personne" x="500" y="100">
+        <attribut nom="numeroEtudiant" type="int"/>
 
-	<relation classeMere="ClasseMere" classeFille="ClasseFille" multipliciteClMere="0..*" multipliciteClFille="1"/>
+        <methode nom="getNumeroEtudiant" typeRenvoi="int"/>
+    </classe>
+
+    <classe id="Serializable" nom="Serializable"/>
+
+    <relation classeMere="Personne" classeFille="Etudiant" type="heritage"/>
+    <relation classeMere="Serializable" classeFille="Personne" type="implementation"/>
 
 </diagramme>
 ```
@@ -143,4 +217,6 @@ Les id doivent correspondre exactement à ceux des classes, majuscules comprises
 xmllint --valid --noout mon_fichier.xml
 ```
 
-Si la commande n'affiche rien, le fichier est valide. Sinon, elle indique la ligne et la nature de l'erreur. Un fichier invalide ne sera pas affiché par l'application.
+Si la commande n'affiche rien, le fichier est valide. Sinon, elle indique la ligne et la nature de l'erreur.
+
+Un fichier invalide ne sera pas affiché par l'application.
