@@ -121,6 +121,17 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtNomModifAttribut)
 		{
+			if (this.indiceClasse == -1) return;
+
+			String nom = this.txtNomModifAttribut.getText().trim();
+			if (nom.isEmpty())
+			{
+				JOptionPane.showMessageDialog(this, "Le nom de l'attribut ne peut pas être vide.");
+				this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(this.indiceClasse, this.cmbNomAttribut.getSelectedIndex()));
+				return;
+			}
+
+			//this.ctrl.setNomAttributClasse(nom, this.indiceClasse, this.cmbNomAttribut.getSelectedIndex()); TODO : à décommenter quand la méthode sera implémentée
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
 		{
