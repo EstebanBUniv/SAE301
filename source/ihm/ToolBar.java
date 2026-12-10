@@ -176,6 +176,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 				this.nomFichier = chemin.toString();
 				this.ctrl.ouvrirFichier(nomFichier);
 
+				// Lorsque qu'on change de diagramme donc fichier
+				// le panel de modification deviens plus visible
 				this.frame.setVisibiliteModif(false);
 			}
 		}
