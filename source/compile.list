@@ -18,3 +18,4 @@
 ./source/ihm/panel/PanelModif.java
 ./source/ihm/panel/PanelStyle.java
 ./source/ihm/panel/PanelXML.java
+./source/ihm/FrameRaccourcis.java
