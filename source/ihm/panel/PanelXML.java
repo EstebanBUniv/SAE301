@@ -20,6 +20,8 @@ import java.io.IOException;
 
 public class PanelXML extends JPanel implements ActionListener
 {
+	private boolean visibiliteViaRaccourcis = false;
+
 	private JButton btnOuvrirXML;
 	private JTextArea txtFichier;
 	private boolean afficher;
@@ -90,7 +92,16 @@ public class PanelXML extends JPanel implements ActionListener
 
 	public void basculerVueXML()
 	{
-		this.btnOuvrirXML.doClick(0);
+		if (this.visibiliteViaRaccourcis == false)
+		{
+			this.btnOuvrirXML.doClick(0);
+			this.visibiliteViaRaccourcis = true;
+		}
+		else
+		{
+			this.btnOuvrirXML.doClick(1);
+			this.visibiliteViaRaccourcis = false;
+		}
 	}
 
 	/*

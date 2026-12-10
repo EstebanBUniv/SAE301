@@ -96,6 +96,11 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.panelDiagramme.setZoom(zoom);
 	}
 
+	public void setVisibiliteModif(boolean value)
+	{
+		this.panelModif.setVisible(value);
+	}
+
 	public void modifierZoom(int valeur)
 	{
 		this.panelInfos.modifierZoom(valeur);
