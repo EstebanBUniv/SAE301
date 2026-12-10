@@ -19,6 +19,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JButton btnAjouterAttribut;
 	private JButton btnSupprimerAttribut;
 	private JButton btnAfficherAttribut;
+	private JButton btnAfficherTout;
 	private JTextField txtAjoutNomAttribut;
 
 	private JComboBox<String> cmbAttributStereotype;
@@ -56,6 +57,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnAjouterAttribut   = new JButton("+");
 		this.btnSupprimerAttribut = new JButton("-");
 		this.btnAfficherAttribut  = new JButton("o");
+		this.btnAfficherTout      = new JButton("T");
 
 		this.txtAjoutNomAttribut  = new JTextField(10);
 
@@ -71,6 +73,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelModifAttribut.add(this.btnAjouterAttribut);
 		this.panelModifAttribut.add(this.btnSupprimerAttribut);
 		this.panelModifAttribut.add(this.btnAfficherAttribut);
+		this.panelModifAttribut.add(this.btnAfficherTout);
 
 		this.panelAttributStereotype.add(this.cmbAttributStereotype);
 		this.panelAttributStereotype.add(this.btnAjouterStereotype);
@@ -102,39 +105,63 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnAjouterAttribut.addActionListener(this);
 		this.btnSupprimerAttribut.addActionListener(this);
 		this.btnAfficherAttribut.addActionListener(this);
+		this.btnAfficherTout.addActionListener(this);
 		this.txtAjoutNomAttribut.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
 	{
+		int numAttribut = this.cmbNomAttribut.getSelectedIndex();
 		if (e.getSource() == this.cmbVisibilite)
 		{
 		}
 		else if (e.getSource() == this.btnAfficherAttribut)
 		{
-			int numAttribut = this.cmbNomAttribut.getSelectedIndex();
 			if (this.indiceClasse == -1 || numAttribut == -1) return;
 
 			boolean visible = this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, numAttribut);
 			this.ctrl.setEstVisibleAttributClasse(!visible, this.indiceClasse, numAttribut);
 			this.btnAfficherAttribut.setText(visible ? "-" : "o");
 		}
+		else if ( e.getSource() == this.btnAfficherTout )
+		{
+			boolean mettreToutATrue = false;
+			for ( int i = 0; i < this.ctrl.getNbAttributsClasse(this.indiceClasse); i++)
+			{
+				if ( !this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, i ) )
+				{
+					mettreToutATrue = true;
+					break;
+				}
+				this.ctrl.setEstVisibleAttributClasse(false, this.indiceClasse, i);
+			}
+			
+			if ( mettreToutATrue )
+			{
+				for ( int i = 0; i < this.ctrl.getNbAttributsClasse(this.indiceClasse); i++)
+				{
+					this.ctrl.setEstVisibleAttributClasse(true, this.indiceClasse, i);
+				}
+			}
+		}
 		else if (e.getSource() == this.txtNomModifAttribut)
 		{
-			if (this.indiceClasse == -1) return;
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
 
 			String nom = this.txtNomModifAttribut.getText().trim();
 			if (nom.isEmpty())
 			{
 				JOptionPane.showMessageDialog(this, "Le nom de l'attribut ne peut pas être vide.");
-				this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(this.indiceClasse, this.cmbNomAttribut.getSelectedIndex()));
+				this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(this.indiceClasse, numAttribut));
 				return;
 			}
-
-			//this.ctrl.setNomAttributClasse(nom, this.indiceClasse, this.cmbNomAttribut.getSelectedIndex()); TODO : à décommenter quand la méthode sera implémentée
+			this.ctrl.setNomAttributClasse(this.indiceClasse, numAttribut, nom);
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
 		{
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
+			
+			this.ctrl.setTypeAttributClasse(this.indiceClasse, numAttribut, this.txtTypeAttribut.getText());
 		}
 		else if (e.getSource() == this.cmbNomAttribut)
 		{
@@ -169,7 +196,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.panelModifAttribut.revalidate();
 			this.panelModifAttribut.repaint();
 		}
-				else if ( e.getSource() == this.cmbAttributStereotype )
+		else if ( e.getSource() == this.cmbAttributStereotype )
 		{
 			
 		}
