@@ -436,10 +436,21 @@ public class Controleur
 		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).ajouterStereotype(stereotype);
 	}
 	
-	public void ajouterStereotypeAttributMethode(int indiceClasse,int numMethode, int numAttribut, String stereotype)
+	public void supprimerStereotypeClasse(int indiceClasse, int stereotype)
 	{
-		this.getMethode(indiceClasse, numMethode).getArguments().get(numAttribut).ajouterStereotype(stereotype);
+		this.tabClasse.get(indiceClasse).supprimerStereotype(stereotype);
 	}
+	
+	public void supprimerStereotypeMethode(int indiceClasse,int numMethode, int stereotype)
+	{
+		this.getMethode(indiceClasse, numMethode).supprimerStereotype(stereotype);
+	}
+	
+	public void supprimerStereotypeAttributClasse(int indiceClasse,int numAttribut, int stereotype)
+	{
+		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).supprimerStereotype(stereotype);
+	}
+	
 
 	/* ============================================== */
 	/*Fichier                                         */
