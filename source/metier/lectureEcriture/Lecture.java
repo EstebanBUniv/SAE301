@@ -32,8 +32,20 @@ public class Lecture
                 String nomClasse = classe.getAttributeValue("nom");
                 String visibiliteClasse = classe.getAttributeValue("visibilite");
 
-                int coordX = Integer.parseInt(classe.getAttributeValue("x"));
-                int coordY = Integer.parseInt(classe.getAttributeValue("y"));
+                int coordX = 0;
+                int coordY = 0;
+
+                // Coordoné de la classe
+                if (Integer.parseInt(classe.getAttributeValue("x")) > 0 && Integer.parseInt(classe.getAttributeValue("y")) > 0)
+                {
+                    coordX = Integer.parseInt(classe.getAttributeValue("x"));
+                    coordY = Integer.parseInt(classe.getAttributeValue("y"));
+                }
+                else 
+                {
+                    coordX = 0;
+                    coordY = 0;
+                }
 
                 // ATTRIBUTS DE LA CLASSE
 
