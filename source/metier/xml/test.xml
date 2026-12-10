@@ -2,7 +2,7 @@
 <!DOCTYPE diagramme SYSTEM "diagramme.dtd">
 <diagramme nom="test">
 
-  <classe id="Ethan" nom="Ethan" x="432" y="421">
+  <classe id="Ethan" nom="Ethan" x="-50" y="421">
     <attribut nom="nom"           visibilite="public" type="String" />
     <attribut nom="accessibilite" type="String" />
     <attribut nom="attributs"     type="Liste(Attribut)" multiplicite="0..*" />

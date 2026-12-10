@@ -163,7 +163,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() == this.cmbNomClasseStereotype )
 		{
-			
+
 		}
 		else if ( e.getSource() == this.btnAjouterStereotype )
 		{
