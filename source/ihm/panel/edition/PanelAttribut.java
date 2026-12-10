@@ -107,12 +107,12 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 	public void actionPerformed( ActionEvent e )
 	{
+		int numAttribut = this.cmbNomAttribut.getSelectedIndex();
 		if (e.getSource() == this.cmbVisibilite)
 		{
 		}
 		else if (e.getSource() == this.btnAfficherAttribut)
 		{
-			int numAttribut = this.cmbNomAttribut.getSelectedIndex();
 			if (this.indiceClasse == -1 || numAttribut == -1) return;
 
 			boolean visible = this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, numAttribut);
@@ -121,9 +121,15 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtNomModifAttribut)
 		{
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
+			
+			this.ctrl.setNomAttributClasse(this.indiceClasse, numAttribut, this.txtNomModifAttribut.getText());
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
 		{
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
+			
+			this.ctrl.setTypeAttributClasse(this.indiceClasse, numAttribut, this.txtTypeAttribut.getText());
 		}
 		else if (e.getSource() == this.cmbNomAttribut)
 		{
@@ -158,7 +164,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.panelModifAttribut.revalidate();
 			this.panelModifAttribut.repaint();
 		}
-				else if ( e.getSource() == this.cmbAttributStereotype )
+		else if ( e.getSource() == this.cmbAttributStereotype )
 		{
 			
 		}

@@ -42,6 +42,7 @@ public class PanelMethode extends JPanel implements ActionListener
 	private Controleur ctrl;
 
 	private int indiceClasse;
+	private int indiceMethode;
 
 	public PanelMethode(Controleur ctrl)
 	{
@@ -171,15 +172,23 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtNomModifMethode)
 		{
-
+			if (this.indiceClasse == -1 || numMethode == -1) return;
+			
+			this.ctrl.setNomMethode(this.indiceClasse, numMethode, this.txtNomModifMethode.getText());
+			this.setText(this.indiceClasse);
 		}
 		else if (e.getSource() == this.txtNomModifParametre)
 		{
-
+			if (this.indiceClasse == -1 || numMethode == -1 || numParametre == -1) return;
+			
+			this.ctrl.setNomAttributMethode(this.indiceClasse, numMethode, numParametre, this.txtNomModifParametre.getText());
+			this.setText(this.indiceClasse);
 		}
 		else if (e.getSource() == this.txtTypeParametre)
 		{
-
+			if (this.indiceClasse == -1 || numMethode == -1 || numParametre == -1) return;
+			
+			this.ctrl.setTypeAttributMethode(this.indiceClasse, numMethode, numParametre, this.txtTypeParametre.getText());
 		}
 		else if (e.getSource() == this.cmbMethode)
 		{
