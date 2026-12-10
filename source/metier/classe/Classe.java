@@ -58,7 +58,12 @@ public class Classe
 	public void addPredefini(String predefini)              { this.predefini.add(predefini);   }
 	public void setPosX(int x)                              { this.coordX = x;              }
 	public void setPosY(int y)                              { this.coordY = y;              }
-
+	
+	public void ajouterStereotype(String nom)
+	{
+		this.stereotype.add(nom);
+	}
+	
 	public String toString()
 	{
 		String sRet = "===== " + visibilite + " " + nom;
