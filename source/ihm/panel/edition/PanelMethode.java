@@ -20,6 +20,7 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JButton           btnAjouterMethode;
 	private JButton           btnSupprimerMethode;
 	private JButton           btnAfficherMethode;
+	private JButton           btnAfficherTout;
 	private JTextField        txtAjoutNomMethode;
 
 	private JComboBox<String> cmbParametre;
@@ -67,6 +68,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.btnAjouterMethode   = new JButton("+");
 		this.btnSupprimerMethode = new JButton("-");
 		this.btnAfficherMethode  = new JButton("o");
+		this.btnAfficherTout     = new JButton("T");
 		this.txtAjoutNomMethode  = new JTextField(10);
 
 		this.cmbParametre          = new JComboBox<String>();
@@ -90,6 +92,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelModifMethode.add(this.btnAjouterMethode);
 		this.panelModifMethode.add(this.btnSupprimerMethode);
 		this.panelModifMethode.add(this.btnAfficherMethode);
+		this.panelModifMethode.add(this.btnAfficherTout);
 
 		this.panelModifParametre.add(this.cmbParametre);
 		this.panelModifParametre.add(this.btnAjouterParametre);
@@ -130,6 +133,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.btnAjouterMethode  .addActionListener(this);
 		this.btnSupprimerMethode.addActionListener(this);
 		this.btnAfficherMethode .addActionListener(this);
+		this.btnAfficherTout    .addActionListener(this);
 		this.txtAjoutNomMethode .addActionListener(this);
 
 		this.cmbParametre         .addActionListener(this);
@@ -161,6 +165,27 @@ public class PanelMethode extends JPanel implements ActionListener
 			boolean visible = this.ctrl.getEstVisibleMethode(this.indiceClasse, numMethode);
 			this.ctrl.setEstVisibleMethode(!visible, this.indiceClasse, numMethode);
 			this.btnAfficherMethode.setText(visible ? "-" : "o");
+		}
+		else if ( e.getSource() == this.btnAfficherTout )
+		{
+			boolean mettreToutATrue = false;
+			for ( int i = 0; i < this.ctrl.getNbMethodesClasse(this.indiceClasse); i++)
+			{
+				if ( !this.ctrl.getEstVisibleMethode(this.indiceClasse, i ) )
+				{
+					mettreToutATrue = true;
+					break;
+				}
+				this.ctrl.setEstVisibleMethode(false, this.indiceClasse, i);
+			}
+			
+			if ( mettreToutATrue )
+			{
+				for ( int i = 0; i < this.ctrl.getNbMethodesClasse(this.indiceClasse); i++)
+				{
+					this.ctrl.setEstVisibleMethode(true, this.indiceClasse, i);
+				}
+			}
 		}
 		else if (e.getSource() == this.btnAfficherParametre)
 		{
