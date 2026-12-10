@@ -287,6 +287,42 @@ public class Controleur
 	public void setEstConstructeurMethode(int numClasse, int numMethode, boolean constructeur) { this.getMethode(numClasse, numMethode).setEstConstructeur(constructeur);     this.frm.majIhm(); }
 	public void addStereotypeMethode     (int numClasse, int numMethode, String stereotype)    { this.getMethode(numClasse, numMethode).addStereotype(stereotype);           this.frm.majIhm(); }
 	
+	public void supprimerAttributClasse(int numClasse, int numAttribut)
+	{
+		this.tabClasse.get(numClasse).supprimerAttribut(numAttribut);
+		this.frm.majIhm();
+	}
+	
+	public void ajouterAttributClasse(int numClasse, String nomAttribut)
+	{
+		this.tabClasse.get(numClasse).ajouterAttribut(nomAttribut);
+		this.frm.majIhm();
+	}
+	
+	public void supprimerAttributMethode(int numClasse, int numMethode, int numAttribut)
+	{
+		this.getMethode(numClasse, numMethode).supprimerAttribut(numAttribut);
+		this.frm.majIhm();
+	}
+	
+	public void ajouterAttributMethode(int numClasse, int numMethode, String nomAttribut)
+	{
+		this.getMethode(numClasse, numMethode).ajouterAttribut(nomAttribut);
+		this.frm.majIhm();
+	}
+	
+	public void ajouterMethode(int numClasse, String nomMethode)
+	{
+		this.tabClasse.get(numClasse).ajouterMethode(nomMethode);
+		this.frm.majIhm();
+	}
+	
+	public void supprimerMethode(int numClasse, int numMethode)
+	{
+		this.tabClasse.get(numClasse).supprimerMethode(numMethode);
+		this.frm.majIhm();
+	}
+	
 	/* ========================================================= */
 	/*Méthodes pour récupérer les infos de Attribut de méthode: */
 	/* ========================================================= */
@@ -449,6 +485,23 @@ public class Controleur
 	public void supprimerStereotypeAttributClasse(int indiceClasse,int numAttribut, int stereotype)
 	{
 		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).supprimerStereotype(stereotype);
+	}
+	
+	public void supprimerRelation(int numClasse, String nomAutreClasse)
+	{
+		Classe classe = this.tabClasse.get(numClasse);
+
+		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
+		{
+			Relation r = this.tabRelation.get(i);
+
+			if ("multiplicite".equals(r.getTypeRel())
+			    && ((r.getClasseMere() == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
+			     || (r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))))
+				this.tabRelation.remove(i);
+		}
+
+		this.frm.majIhm();
 	}
 	
 

@@ -116,6 +116,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		int numAttribut = this.cmbNomAttribut.getSelectedIndex();
 		if (e.getSource() == this.cmbVisibilite)
 		{
+			this.ctrl.setVisibiliteAttributClasse(this.indiceClasse, numAttribut, visibilites[this.cmbVisibilite.getSelectedIndex()]);
 		}
 		else if (e.getSource() == this.btnAfficherAttribut)
 		{
@@ -178,16 +179,23 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.panelModifAttribut.add(this.btnAjouterAttribut);
 			this.panelModifAttribut.add(this.btnSupprimerAttribut);
 			this.panelModifAttribut.add(this.btnAfficherAttribut);
+			this.panelModifAttribut.add(this.btnAfficherTout);
 			this.panelModifAttribut.revalidate();
 			this.panelModifAttribut.repaint();
 		}
 		else if (e.getSource() == this.btnSupprimerAttribut)
 		{
-			System.out.println("Bouton 'Supprimer' cliqué");
+			if (numAttribut == -1 || this.indiceClasse == -1) return;
+			
+			this.ctrl.supprimerAttributClasse(this.indiceClasse, numAttribut);
+			this.setText(this.indiceClasse);
 		}
 		else if (e.getSource() == this.txtAjoutNomAttribut)
 		{
-			String nomAttribut = this.txtAjoutNomAttribut.getText();
+			String nomAttribut = this.txtAjoutNomAttribut.getText().trim();
+
+			if (this.indiceClasse != -1 && !nomAttribut.isEmpty())
+				this.ctrl.ajouterAttributClasse(this.indiceClasse, nomAttribut);
 
 			this.txtAjoutNomAttribut.setText("");
 			this.panelModifAttribut.removeAll();
@@ -195,12 +203,15 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.panelModifAttribut.add(this.btnAjouterAttribut);
 			this.panelModifAttribut.add(this.btnSupprimerAttribut);
 			this.panelModifAttribut.add(this.btnAfficherAttribut);
+			this.panelModifAttribut.add(this.btnAfficherTout);
 			this.panelModifAttribut.revalidate();
 			this.panelModifAttribut.repaint();
-		}
-		else if ( e.getSource() == this.cmbAttributStereotype )
-		{
-			
+
+			if (this.indiceClasse != -1)
+			{
+				this.setText(this.indiceClasse);
+				this.cmbNomAttribut.setSelectedIndex(this.cmbNomAttribut.getItemCount() - 1);
+			}
 		}
 		else if ( e.getSource() == this.btnAjouterStereotype )
 		{

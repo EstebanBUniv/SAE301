@@ -59,6 +59,26 @@ public class Classe
 	public void setPosX(int x)                              { this.coordX = x;              }
 	public void setPosY(int y)                              { this.coordY = y;              }
 	
+	public void supprimerAttribut(int numAttribut)
+	{
+		this.attributs.remove(numAttribut);
+	}
+	
+	public void supprimerMethode(int numAttribut)
+	{
+		this.methodes.remove(numAttribut);
+	}
+	
+	public void ajouterMethode(String nomMethode)
+	{
+		this.methodes.add(new Methode(nomMethode));
+	}
+	
+	public void ajouterAttribut(String nomAttribut)
+	{
+		this.attributs.add(new Attribut(nomAttribut));
+	}
+	
 	public void ajouterStereotype(String nom)
 	{
 		this.stereotype.add(nom);

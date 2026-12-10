@@ -147,11 +147,23 @@ public class PanelClasse extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.cmbNomClasseMultiplicite)
 		{
-
+			
 		}
 		else if (e.getSource() == this.btnSupprimerClasseMultiplicite)
 		{
-			System.out.println("Bouton 'Supprimer' cliqué");
+			String nom = (String) this.cmbNomClasseMultiplicite.getSelectedItem();
+			if (this.indiceClasse == -1 || nom == null) return;
+
+			this.ctrl.supprimerRelation(this.indiceClasse, nom);
+			this.setText(this.indiceClasse);
+		}
+		else if (e.getSource() == this.btnSupprimerClasseInterface)
+		{
+			String nom = (String) this.cmbNomClasseInterface.getSelectedItem();
+			if (this.indiceClasse == -1 || nom == null) return;
+
+			this.ctrl.supprimerRelation(this.indiceClasse, nom);
+			this.setText(this.indiceClasse);
 		}
 		else if (e.getSource() == this.btnAjouterClasseMultiplicite)
 		{

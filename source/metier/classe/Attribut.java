@@ -29,6 +29,11 @@ public class Attribut
 		this.stereotype   = (stereotype != null) ? stereotype : new ArrayList<String>();
 		this.estVisible   = true;
 	}
+	
+	public Attribut(String nom)
+	{
+		this(nom, "public", "int",false,false,null,null,null);
+	}
 
 	public String            getNom()          { return this.nom;          }
 	public String            getVisibilite()   { return this.visibilite;   }

@@ -26,6 +26,11 @@ public class Methode
 		this.stereotype      = (stereotype != null) ? stereotype : new ArrayList<String>();
 		this.estVisible      = true;
 	}
+	
+	public Methode (String nom)
+	{
+		this(nom, "public", false, false, false, "void",null,null);
+	}
 
 	public String              getNom()             { return this.nom;              }
 	public String              getVisibilite()      { return this.visibilite;       }
@@ -58,6 +63,16 @@ public class Methode
 	public void supprimerStereotype(int stereotype)
 	{
 		this.stereotype.remove(stereotype);
+	}
+	
+	public void supprimerAttribut(int numAttribut)
+	{
+		this.arguments.remove(numAttribut);
+	}
+	
+	public void ajouterAttribut(String nomAttribut)
+	{
+		this.arguments.add(new Attribut(nomAttribut));
 	}
 	
 	public String toString()
