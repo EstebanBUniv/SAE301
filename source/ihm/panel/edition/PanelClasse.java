@@ -121,7 +121,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1) return;
 
-			String nom = this.txtNomClasse.getText().trim();
+			String nom = this.txtNomClasse.getText();
 			String erreur = this.ctrl.validerNomClasse(this.indiceClasse, nom);
 			if (erreur != null)
 			{
