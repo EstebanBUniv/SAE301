@@ -122,9 +122,10 @@ public class PanelClasse extends JPanel implements ActionListener
 			if (this.indiceClasse == -1) return;
 
 			String nom = this.txtNomClasse.getText().trim();
-			if (nom.isEmpty())
+			String erreur = this.ctrl.validerNomClasse(this.indiceClasse, nom);
+			if (erreur != null)
 			{
-				JOptionPane.showMessageDialog(this, "Le nom de la classe ne peut pas être vide.");
+				JOptionPane.showMessageDialog(this, erreur);
 				this.txtNomClasse.setText(this.ctrl.getNomClasse(this.indiceClasse));
 				return;
 			}

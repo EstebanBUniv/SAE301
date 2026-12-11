@@ -152,9 +152,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 			if (this.indiceClasse == -1 || numAttribut == -1) return;
 
 			String nom = this.txtNomModifAttribut.getText().trim();
-			if (nom.isEmpty())
+			String erreur = this.ctrl.validerNomAttributClasse(this.indiceClasse, numAttribut, nom);
+			if (erreur != null)
 			{
-				JOptionPane.showMessageDialog(this, "Le nom de l'attribut ne peut pas être vide.");
+				JOptionPane.showMessageDialog(this, erreur);
 				this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(this.indiceClasse, numAttribut));
 				return;
 			}
@@ -192,10 +193,17 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtAjoutNomAttribut)
 		{
-			String nomAttribut = this.txtAjoutNomAttribut.getText().trim();
+			if (this.indiceClasse == -1) return;
 
-			if (this.indiceClasse != -1 && !nomAttribut.isEmpty())
-				this.ctrl.ajouterAttributClasse(this.indiceClasse, nomAttribut);
+			String nomAttribut = this.txtAjoutNomAttribut.getText().trim();
+			String erreur = this.ctrl.validerNomAttributClasse(this.indiceClasse, -1, nomAttribut);
+			if (erreur != null)
+			{
+				JOptionPane.showMessageDialog(this, erreur);
+				return;
+			}
+
+			this.ctrl.ajouterAttributClasse(this.indiceClasse, nomAttribut);
 
 			this.txtAjoutNomAttribut.setText("");
 			this.panelModifAttribut.removeAll();

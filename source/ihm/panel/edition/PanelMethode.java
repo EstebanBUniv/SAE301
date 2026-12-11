@@ -208,9 +208,10 @@ public class PanelMethode extends JPanel implements ActionListener
 			if (this.indiceClasse == -1 || numMethode == -1) return;
 
 			String nom = this.txtNomModifMethode.getText().trim();
-			if (nom.isEmpty())
+			String erreur = this.ctrl.validerNomMethode(this.indiceClasse, numMethode, nom);
+			if (erreur != null)
 			{
-				JOptionPane.showMessageDialog(this, "Le nom de la méthode ne peut pas être vide.");
+				JOptionPane.showMessageDialog(this, erreur);
 				this.txtNomModifMethode.setText(this.ctrl.getNomMethode(this.indiceClasse, numMethode));
 				return;
 			}
@@ -239,7 +240,16 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1 || numMethode == -1 || numParametre == -1) return;
 
-			this.ctrl.setTypeAttributMethode(this.indiceClasse, numMethode, numParametre, this.txtTypeParametre.getText());
+			String type = this.txtTypeParametre.getText().trim();
+			String erreur = this.ctrl.validerTypeParametreMethode(this.indiceClasse, numMethode, numParametre, type);
+			if (erreur != null)
+			{
+				JOptionPane.showMessageDialog(this, erreur);
+				this.txtTypeParametre.setText(this.ctrl.getTypeAttributMethode(this.indiceClasse, numMethode, numParametre));
+				return;
+			}
+
+			this.ctrl.setTypeAttributMethode(this.indiceClasse, numMethode, numParametre, type);
 		}
 		else if (e.getSource() == this.cmbMethode)
 		{
@@ -267,10 +277,17 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtAjoutNomMethode)
 		{
-			String nomMethode = this.txtAjoutNomMethode.getText().trim();
+			if (this.indiceClasse == -1) return;
 
-			if (this.indiceClasse != -1 && !nomMethode.isEmpty())
-				this.ctrl.ajouterMethode(this.indiceClasse, nomMethode);
+			String nomMethode = this.txtAjoutNomMethode.getText().trim();
+			String erreur = this.ctrl.validerNomMethode(this.indiceClasse, -1, nomMethode);
+			if (erreur != null)
+			{
+				JOptionPane.showMessageDialog(this, erreur);
+				return;
+			}
+
+			this.ctrl.ajouterMethode(this.indiceClasse, nomMethode);
 
 			this.txtAjoutNomMethode.setText("");
 			this.panelModifMethode.removeAll();
@@ -312,10 +329,19 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtAjoutNomParametre)
 		{
-			String nomParametre = this.txtAjoutNomParametre.getText().trim();
+			if (this.indiceClasse == -1 || numMethode == -1) return;
 
-			if (this.indiceClasse != -1 && numMethode != -1 && !nomParametre.isEmpty())
-				this.ctrl.ajouterAttributMethode(this.indiceClasse, numMethode, nomParametre);
+			String nomParametre = this.txtAjoutNomParametre.getText().trim();
+			if (nomParametre.isEmpty()) return;
+
+			String erreur = this.ctrl.validerAjoutParametreMethode(this.indiceClasse, numMethode);
+			if (erreur != null)
+			{
+				JOptionPane.showMessageDialog(this, erreur);
+				return;
+			}
+
+			this.ctrl.ajouterAttributMethode(this.indiceClasse, numMethode, nomParametre);
 
 			this.txtAjoutNomParametre.setText("");
 			this.panelModifParametre.removeAll();
