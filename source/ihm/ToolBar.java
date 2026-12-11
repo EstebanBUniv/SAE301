@@ -179,8 +179,14 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 				Path chemin = Path.of("").toAbsolutePath().relativize(fichier.toPath().toAbsolutePath());
 
-				this.nomFichier = chemin.toString();
-				this.ctrl.ouvrirFichier(nomFichier);
+				String nouveauNomFichier = chemin.toString();
+				if (!this.ctrl.ouvrirFichier(nouveauNomFichier))
+				{
+					JOptionPane.showMessageDialog(this.frame, "Impossible de lire ce fichier XML.");
+					return;
+				}
+
+				this.nomFichier = nouveauNomFichier;
 
 				// Lorsque qu'on change de diagramme donc fichier
 				// le panel de modification deviens plus visible
