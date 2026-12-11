@@ -78,6 +78,11 @@ public class PanelDiagramme extends JPanel
 			for (String m : methodes ) largeur = Math.max(largeur, fm.stringWidth(m));
 			largeur += 20;
 
+			for ( int nbStere = 0; nbStere < this.ctrl.getStereotypesClasse(i).size(); nbStere++)
+			{
+				nom += " <<" + this.ctrl.getStereotypesClasse(i).get(nbStere) + ">>";
+			}
+
 			y += 15;
 			g2.drawString(nom, x + 10, y);
 			y += 5;
@@ -171,8 +176,6 @@ public class PanelDiagramme extends JPanel
 					}
 					else
 					{
-						dessinerFlechePleine(g2, points[1], points[0]);
-
 						if ( this.ctrl.getTypeRel(nbRel).equals("heritage"))
 						{
 							g2.drawLine(
@@ -196,6 +199,8 @@ public class PanelDiagramme extends JPanel
 							// Restaurer le stroke précédent
 							g2.setStroke(ancienStroke);
 						}
+						
+						dessinerFlechePleine(g2, points[1], points[0]);
 					}
 				}
 			}
@@ -376,6 +381,9 @@ public class PanelDiagramme extends JPanel
 		    3
 		);
 		
+		g2.setColor(Color.WHITE);
+		g2.fillPolygon(fleche);
+		g2.setColor(Color.BLACK);
 		g2.drawPolygon(fleche);
 	}	
 
