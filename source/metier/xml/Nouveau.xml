@@ -4,64 +4,85 @@
 <!--
   Fichier de test complet : chaque classe teste une partie de la DTD.
 
-  Forme             : interface avec stéréotype, méthodes abstraites
+  Forme             : interface (stéréotype), méthodes {abstract}
   Affichable        : deuxième interface (classe qui implémente plusieurs interfaces)
-  FigureGeometrique : classe abstraite, stéréotype + prédéfini, constructeur protégé
-  Point             : les 4 visibilités, static, constante, valeur par défaut
+  FigureGeometrique : stéréotype + prédéfini, constructeur «create» protégé
+  Point             : les 4 visibilités, {static}, {gelé}, valeur par défaut
   Cercle            : héritage + implémentation de 2 interfaces, plus de 3 attributs
   Rectangle         : héritage, méthode avec plusieurs paramètres
-  Couleur           : énumération (stéréotype), constantes statiques publiques
+  Couleur           : énumération (stéréotype), constantes {static, gelé}
   Dessin            : stéréotypes sur attributs et méthodes, multiplicités variées
-  Outils            : classe sans attribut, méthodes statiques, plusieurs stéréotypes
+  Outils            : classe sans attribut, méthodes {static}, plusieurs stéréotypes
   Vide              : classe sans attribut ni méthode, position par défaut (0, 0)
   ClasseAuNomTresLongPourTesterLaLargeur : texte très long (largeur des boîtes)
 -->
 
-<diagramme nom="test_complet">
+<diagramme nom="Nouveau">
 
   <!-- Interface : stéréotype + méthodes abstraites -->
   <classe id="Forme" nom="Forme" visibilite="public" x="420" y="20">
     <stereotype nom="interface" />
 
-    <methode nom="aire"      typeRenvoi="double" abstraite="true" />
-    <methode nom="perimetre" typeRenvoi="double" abstraite="true" />
+    <methode nom="aire" typeRenvoi="double">
+      <predefini nom="abstract" />
+    </methode>
+    <methode nom="perimetre" typeRenvoi="double">
+      <predefini nom="abstract" />
+    </methode>
   </classe>
 
   <!-- Deuxième interface -->
   <classe id="Affichable" nom="Affichable" visibilite="public" x="760" y="20">
     <stereotype nom="interface" />
 
-    <methode nom="afficher" abstraite="true" />
+    <methode nom="afficher">
+      <predefini nom="abstract" />
+    </methode>
   </classe>
 
-  <!-- Classe abstraite : stéréotype + prédéfini, constructeur protégé -->
+  <!-- Stéréotype + prédéfini, constructeur protégé -->
   <classe id="FigureGeometrique" nom="FigureGeometrique" visibilite="public" x="60" y="20">
-    <attribut nom="nom"        visibilite="protected" type="String" />
-    <attribut nom="nbFigures"  visibilite="private"   type="int" statique="true" valeurDefaut="0" />
+    <attribut nom="nom"       visibilite="protected" type="String" />
+    <attribut nom="nbFigures" visibilite="private"   type="int" valeurDefaut="0">
+      <predefini nom="static" />
+    </attribut>
 
     <stereotype nom="abstract" />
     <predefini  nom="Serializable" />
 
-    <methode nom="FigureGeometrique" visibilite="protected" constructeur="true">
+    <methode nom="FigureGeometrique" visibilite="protected">
       <attribut nom="nom" type="String" />
+      <stereotype nom="create" />
     </methode>
-    <methode nom="getNom"       typeRenvoi="String" />
-    <methode nom="getNbFigures" typeRenvoi="int" statique="true" />
-    <methode nom="dessiner"     abstraite="true" />
+    <methode nom="getNom" typeRenvoi="String" />
+    <methode nom="getNbFigures" typeRenvoi="int">
+      <predefini nom="static" />
+    </methode>
+    <methode nom="dessiner">
+      <predefini nom="abstract" />
+    </methode>
   </classe>
 
-  <!-- Les 4 visibilités, static, constante, valeur par défaut -->
+  <!-- Les 4 visibilités, static, gelé, valeur par défaut -->
   <classe id="Point" nom="Point" visibilite="public" x="60" y="300">
     <attribut nom="x"         visibilite="public"    type="int" />
     <attribut nom="y"         visibilite="protected" type="int" />
     <attribut nom="etiquette" visibilite="package"   type="String" valeurDefaut="&quot;A&quot;" />
-    <attribut nom="ORIGINE"   visibilite="public"    type="Point" statique="true" constante="true" />
-    <attribut nom="nbPoints"  visibilite="private"   type="int"   statique="true" valeurDefaut="0" />
+    <attribut nom="ORIGINE"   visibilite="public"    type="Point">
+      <predefini nom="static" />
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="nbPoints"  visibilite="private"   type="int" valeurDefaut="0">
+      <predefini nom="static" />
+    </attribut>
 
-    <methode nom="Point" constructeur="true" />
-    <methode nom="Point" constructeur="true">
+    <methode nom="Point">
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="Point">
       <attribut nom="x" type="int" />
       <attribut nom="y" type="int" />
+      <stereotype nom="create" />
     </methode>
     <methode nom="distance" typeRenvoi="double">
       <attribut nom="autre" type="Point" />
@@ -75,19 +96,23 @@
 
   <!-- Héritage + 2 interfaces + plus de 3 attributs (masquage automatique) -->
   <classe id="Cercle" nom="Cercle" visibilite="public" herite="FigureGeometrique" x="420" y="300">
-    <attribut nom="centre"   type="Point" />
-    <attribut nom="rayon"    type="double" valeurDefaut="1.0" />
-    <attribut nom="rempli"   type="boolean" valeurDefaut="false" />
-    <attribut nom="couleur"  type="Couleur" />
-    <attribut nom="epaisseur" type="int" valeurDefaut="1" />
-    <attribut nom="PI"       visibilite="public" type="double" statique="true" constante="true" valeurDefaut="3.14159" />
+    <attribut nom="centre"    type="Point" />
+    <attribut nom="rayon"     type="double"  valeurDefaut="1.0" />
+    <attribut nom="rempli"    type="boolean" valeurDefaut="false" />
+    <attribut nom="couleur"   type="Couleur" />
+    <attribut nom="epaisseur" type="int"     valeurDefaut="1" />
+    <attribut nom="PI"        visibilite="public" type="double" valeurDefaut="3.14159">
+      <predefini nom="static" />
+      <predefini nom="gelé" />
+    </attribut>
 
     <implemente classe="Forme" />
     <implemente classe="Affichable" />
 
-    <methode nom="Cercle" constructeur="true">
+    <methode nom="Cercle">
       <attribut nom="centre" type="Point" />
       <attribut nom="rayon"  type="double" />
+      <stereotype nom="create" />
     </methode>
     <methode nom="aire"      typeRenvoi="double" />
     <methode nom="perimetre" typeRenvoi="double" />
@@ -107,10 +132,11 @@
 
     <implemente classe="Forme" />
 
-    <methode nom="Rectangle" constructeur="true">
+    <methode nom="Rectangle">
       <attribut nom="coin"    type="Point" />
       <attribut nom="largeur" type="double" />
       <attribut nom="hauteur" type="double" />
+      <stereotype nom="create" />
     </methode>
     <methode nom="aire"      typeRenvoi="double" />
     <methode nom="perimetre" typeRenvoi="double" />
@@ -124,10 +150,22 @@
 
   <!-- Énumération : constantes statiques publiques -->
   <classe id="Couleur" nom="Couleur" visibilite="public" x="1100" y="20">
-    <attribut nom="ROUGE" visibilite="public" type="Couleur" statique="true" constante="true" />
-    <attribut nom="VERT"  visibilite="public" type="Couleur" statique="true" constante="true" />
-    <attribut nom="BLEU"  visibilite="public" type="Couleur" statique="true" constante="true" />
-    <attribut nom="NOIR"  visibilite="public" type="Couleur" statique="true" constante="true" />
+    <attribut nom="ROUGE" visibilite="public" type="Couleur">
+      <predefini nom="static" />
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="VERT" visibilite="public" type="Couleur">
+      <predefini nom="static" />
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="BLEU" visibilite="public" type="Couleur">
+      <predefini nom="static" />
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="NOIR" visibilite="public" type="Couleur">
+      <predefini nom="static" />
+      <predefini nom="gelé" />
+    </attribut>
 
     <stereotype nom="enumeration" />
   </classe>
@@ -143,8 +181,9 @@
 
     <stereotype nom="entity" />
 
-    <methode nom="Dessin" constructeur="true">
+    <methode nom="Dessin">
       <attribut nom="titre" type="String" />
+      <stereotype nom="create" />
     </methode>
     <methode nom="ajouter">
       <attribut nom="figure" type="FigureGeometrique" />
@@ -166,13 +205,17 @@
     <stereotype nom="utility" />
     <stereotype nom="singleton" />
 
-    <methode nom="Outils"    visibilite="private" constructeur="true" />
-    <methode nom="arrondir"  typeRenvoi="double" statique="true">
-      <attribut nom="valeur"   type="double" />
-      <attribut nom="decimales" type="int" />
+    <methode nom="Outils" visibilite="private">
+      <stereotype nom="create" />
     </methode>
-    <methode nom="estPositif" typeRenvoi="boolean" statique="true">
+    <methode nom="arrondir" typeRenvoi="double">
+      <attribut nom="valeur"    type="double" />
+      <attribut nom="decimales" type="int" />
+      <predefini nom="static" />
+    </methode>
+    <methode nom="estPositif" typeRenvoi="boolean">
       <attribut nom="valeur" type="double" />
+      <predefini nom="static" />
     </methode>
   </classe>
 

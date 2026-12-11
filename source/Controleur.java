@@ -4,6 +4,7 @@ import source.metier.classe.*;
 import source.ihm.FramePrincipale;
 import source.metier.lectureEcriture.Lecture;
 import source.metier.lectureEcriture.Ecriture;
+import source.metier.lectureEcriture.EcriturePDF;
 import java.io.IOException;
 import java.awt.geom.Line2D;
 import java.util.*;
@@ -813,6 +814,14 @@ public class Controleur
 	public void sauvegarde(String nomFichier)
 	{
 		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation, false);
+	}
+	
+	/* Exporte l'image du diagramme (fournie par l'IHM) dans un fichier PDF. */
+	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur.     */
+	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage, int[] pixels,
+	                          int largeurPage, int hauteurPage)
+	{
+		return EcriturePDF.ecrirePDF(nomFichier, largeurImage, hauteurImage, pixels, largeurPage, hauteurPage);
 	}
 
 	public static void main(String[] args)

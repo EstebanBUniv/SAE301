@@ -281,6 +281,19 @@ public class ToolBar extends JMenuBar implements ActionListener
 		{
 			this.frame.positionnerAutomatiquement();
 		}
+				else if (e.getSource() == this.itemExporterPDF)
+		{
+			JFileChooser explorateur = new JFileChooser(new File("./../"));
+			explorateur.setFileFilter(new FileNameExtensionFilter("Fichier PDF", "pdf"));
+
+			if (explorateur.showSaveDialog(this.frame) == JFileChooser.APPROVE_OPTION)
+			{
+				String chemin = explorateur.getSelectedFile().getPath();
+				if (!chemin.endsWith(".pdf")) chemin += ".pdf";
+
+				this.frame.exporterPDF(chemin);
+			}
+		}
 	}
 
 	public String getFichier()

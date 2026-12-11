@@ -8,6 +8,13 @@ import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
+import org.apache.pdfbox.pdmodel.*;
+import org.apache.pdfbox.pdmodel.common.PDRectangle;
+
+import org.apache.pdfbox.pdmodel.graphics.image.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
 import javax.swing.*;
 
@@ -223,5 +230,28 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.ctrl.deplacerClasse(indice, x, y);
 		this.majIhm();
+	}
+	
+	public void exporterPDF(String chemin)
+	{
+		BufferedImage img = this.panelDiagramme.creerImage();
+
+		try (PDDocument doc = new PDDocument())
+		{
+			PDPage page = new PDPage(new PDRectangle(img.getWidth(), img.getHeight()));
+			doc.addPage(page);
+
+			PDImageXObject image = LosslessFactory.createFromImage(doc, img);
+			try (PDPageContentStream contenu = new PDPageContentStream(doc, page))
+			{
+				contenu.drawImage(image, 0, 0);
+			}
+
+			doc.save(new File(chemin));
+		}
+		catch (IOException e)
+		{
+			JOptionPane.showMessageDialog(this, "Erreur lors de l'export PDF : " + e.getMessage());
+		}
 	}
 }
