@@ -15,11 +15,10 @@ public class Lecture
     // LECTURE DES CLASSES
 
     public static ArrayList<Classe> lireXML(String nomFichier)
+        throws JDOMException, IOException
     {
         ArrayList<Classe> lstClasses = new ArrayList<Classe>();
 
-        try
-        {
             SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
             Document document = builder.build(new File(nomFichier));
 
@@ -182,20 +181,6 @@ public class Lecture
                 }
             }
 
-        }
-        catch (JDOMException e)
-        {
-            System.out.println("Erreur de la JDOM (XML non conforme)");
-        }
-        catch (IOException e)
-        {
-            System.out.println("Erreur sur le fichier");
-        }
-        catch (NumberFormatException e)
-        {
-            System.out.println("Erreur de conversion des coordonnées");
-        }
-
         return lstClasses;
     }
 
@@ -204,11 +189,10 @@ public class Lecture
 
     public static ArrayList<Relation> lireXMLRelation(
         String nomFichier, ArrayList<Classe> lstClasses)
+        throws JDOMException, IOException
     {
         ArrayList<Relation> lstRelations = new ArrayList<Relation>();
 
-        try
-        {
             SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
             Document document = builder.build(new File(nomFichier));
 
@@ -271,16 +255,6 @@ public class Lecture
                     ));
                 }
             }
-
-        }
-        catch (JDOMException e)
-        {
-            System.out.println("Erreur de la JDOM (XML non conforme)");
-        }
-        catch (IOException e)
-        {
-            System.out.println("Erreur sur le fichier");
-        }
 
         return lstRelations;
     }

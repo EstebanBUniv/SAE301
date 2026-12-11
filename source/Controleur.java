@@ -4,8 +4,10 @@ import source.metier.classe.*;
 import source.ihm.FramePrincipale;
 import source.metier.lectureEcriture.Lecture;
 import source.metier.lectureEcriture.Ecriture;
+import java.io.IOException;
 import java.awt.geom.Line2D;
 import java.util.*;
+import org.jdom2.JDOMException;
 
 public class Controleur
 {
@@ -653,23 +655,37 @@ public class Controleur
 	/*Fichier                                         */
 	/* ============================================== */
 
-	public void ouvrirFichier(String nomFichier)
+	public boolean ouvrirFichier(String nomFichier)
 	{
-		this.tabClasse   = Lecture.lireXML(nomFichier);
-		this.tabRelation = Lecture.lireXMLRelation(nomFichier, this.tabClasse);
+		ArrayList<Classe> nouvellesClasses;
+		ArrayList<Relation> nouvellesRelations;
 
-		/* Seuls les 3 premiers attributs de chaque classe sont visibles */
-		for (int numClasse = 0; numClasse < this.tabClasse.size(); numClasse++)
-			for (int numAttribut = 0; numAttribut < this.tabClasse.get(numClasse).getNbAttributs(); numAttribut++)
-				this.getAttribut(numClasse, numAttribut).setEstVisible(numAttribut < 3);
-
-		for (Relation r : this.tabRelation)
+		try
 		{
-			if ("heritage".equals(r.getTypeRel()) && r.getClasseFille() != null && r.getClasseMere() != null)
-				r.getClasseFille().setHeriter(r.getClasseMere());
+			nouvellesClasses = Lecture.lireXML(nomFichier);
+			nouvellesRelations = Lecture.lireXMLRelation(nomFichier, nouvellesClasses);
+
+			/* Seuls les 3 premiers attributs de chaque classe sont visibles */
+			for (Classe classe : nouvellesClasses)
+				for (int numAttribut = 0; numAttribut < classe.getNbAttributs(); numAttribut++)
+					classe.getAttribut(numAttribut).setEstVisible(numAttribut < 3);
+
+			for (Relation r : nouvellesRelations)
+			{
+				if ("heritage".equals(r.getTypeRel()) && r.getClasseFille() != null && r.getClasseMere() != null)
+					r.getClasseFille().setHeriter(r.getClasseMere());
+			}
+		}
+		catch (JDOMException | IOException | RuntimeException e)
+		{
+			return false;
 		}
 
+		this.tabClasse = nouvellesClasses;
+		this.tabRelation = nouvellesRelations;
+
 		this.frm.majIhm();
+		return true;
 	}
 
 	public void deplacerClasse(int i, int x, int y)
