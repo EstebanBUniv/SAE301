@@ -671,7 +671,7 @@ public class Controleur
 		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation);
 	}
 	
-		public void positionnerSansCroisement(int largeurCase, int hauteurCase)
+	public void positionnerSansCroisement(int largeurCase, int hauteurCase)
 	{
 		int nbClasses = this.tabClasse.size();
 		if (nbClasses == 0) return;
