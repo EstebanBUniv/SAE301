@@ -4,6 +4,7 @@ import source.metier.classe.*;
 import source.ihm.FramePrincipale;
 import source.metier.lectureEcriture.Lecture;
 import source.metier.lectureEcriture.Ecriture;
+import source.metier.lectureEcriture.EcriturePDF;
 import java.io.IOException;
 import java.awt.geom.Line2D;
 import java.util.*;
@@ -15,6 +16,8 @@ public class Controleur
 	private ArrayList<Classe>   tabClasse;
 	private ArrayList<Relation> tabRelation;
 	private ArrayList<String>   tabHistorique;
+	private int                 cptHistorique;
+	private String              nomFichier;
 
 	public Controleur()
 	{
@@ -22,6 +25,8 @@ public class Controleur
 		this.tabRelation   = new ArrayList<Relation>();
 		this.frm           = new FramePrincipale(this);
 		this.tabHistorique = new ArrayList<String>();
+		this.cptHistorique = 0;
+		this.nomFichier    = null;
 	}
 
 	/* ============================================ */
@@ -86,12 +91,12 @@ public class Controleur
 	/*Méthodes pour attribuer des valeurs de Classe : */
 	/* ============================================== */
 
-	public void setNomClasse        (int numClasse, String nom)        { this.tabClasse.get(numClasse).setNom(nom);               this.frm.majIhm(); }
-	public void setVisibiliteClasse (int numClasse, String visibilite) { this.tabClasse.get(numClasse).setVisibilite(visibilite); this.frm.majIhm(); }
-	public void ajouterPredefiniClasse  (int numClasse, String predefini)  { this.tabClasse.get(numClasse).ajouterPredefini(predefini); this.frm.majIhm(); }
-	public void supprimerPredefiniClasse(int numClasse, int numPredefini)  { this.tabClasse.get(numClasse).supprimerPredefini(numPredefini); this.frm.majIhm(); }
-	public void setPosXClasse       (int numClasse, int posX)          { this.tabClasse.get(numClasse).setPosX(posX);             this.frm.majIhm(); }
-	public void setPosYClasse       (int numClasse, int posY)          { this.tabClasse.get(numClasse).setPosY(posY);             this.frm.majIhm(); }
+	public void setNomClasse        (int numClasse, String nom)        { this.tabClasse.get(numClasse).setNom(nom);               this.modifie(); }
+	public void setVisibiliteClasse (int numClasse, String visibilite) { this.tabClasse.get(numClasse).setVisibilite(visibilite); this.modifie(); }
+	public void ajouterPredefiniClasse  (int numClasse, String predefini)  { this.tabClasse.get(numClasse).ajouterPredefini(predefini); this.modifie(); }
+	public void supprimerPredefiniClasse(int numClasse, int numPredefini)  { this.tabClasse.get(numClasse).supprimerPredefini(numPredefini); this.modifie(); }
+	public void setPosXClasse       (int numClasse, int posX)          { this.tabClasse.get(numClasse).setPosX(posX);             this.modifie(); }
+	public void setPosYClasse       (int numClasse, int posY)          { this.tabClasse.get(numClasse).setPosY(posY);             this.modifie(); }
 
 	public void setClasseHeritee(int numClasse, String nomMere)
 	{
@@ -116,7 +121,7 @@ public class Controleur
 
 		fille.setHeriter(mere);
 		this.tabRelation.add(new Relation(mere, fille, null, null, "heritage"));
-		this.frm.majIhm();
+		this.modifie();
 	}
 
 	/* ====================================================== */
@@ -219,13 +224,13 @@ public class Controleur
 		this.frm.majIhm();
 	}
 	
-	public void setNomAttributClasse         (int numClasse, int numAttribut, String nom)          { this.getAttribut(numClasse, numAttribut).setNom(nom);                   this.frm.majIhm(); }
-	public void setTypeAttributClasse        (int numClasse, int numAttribut, String type)         { this.getAttribut(numClasse, numAttribut).setType(type);                 this.frm.majIhm(); }
-	public void setVisibiliteAttributClasse  (int numClasse, int numAttribut, String visibilite)   { this.getAttribut(numClasse, numAttribut).setVisibilite(visibilite);     this.frm.majIhm(); }
-	public void setValeurInitAttributClasse  (int numClasse, int numAttribut, String valeurInit)   { this.getAttribut(numClasse, numAttribut).setValeurInit(valeurInit);     this.frm.majIhm(); }
-	public void setMultipliciteAttributClasse(int numClasse, int numAttribut, String multiplicite) { this.getAttribut(numClasse, numAttribut).setMultiplicite(multiplicite); this.frm.majIhm(); }
-	public void ajouterPredefiniAttributClasse  (int numClasse, int numAttribut, String predefini)  { this.getAttribut(numClasse, numAttribut).ajouterPredefini(predefini);      this.frm.majIhm(); }
-	public void supprimerPredefiniAttributClasse(int numClasse, int numAttribut, int numPredefini)  { this.getAttribut(numClasse, numAttribut).supprimerPredefini(numPredefini); this.frm.majIhm(); }
+	public void setNomAttributClasse         (int numClasse, int numAttribut, String nom)          { this.getAttribut(numClasse, numAttribut).setNom(nom);                   this.modifie(); }
+	public void setTypeAttributClasse        (int numClasse, int numAttribut, String type)         { this.getAttribut(numClasse, numAttribut).setType(type);                 this.modifie(); }
+	public void setVisibiliteAttributClasse  (int numClasse, int numAttribut, String visibilite)   { this.getAttribut(numClasse, numAttribut).setVisibilite(visibilite);     this.modifie(); }
+	public void setValeurInitAttributClasse  (int numClasse, int numAttribut, String valeurInit)   { this.getAttribut(numClasse, numAttribut).setValeurInit(valeurInit);     this.modifie(); }
+	public void setMultipliciteAttributClasse(int numClasse, int numAttribut, String multiplicite) { this.getAttribut(numClasse, numAttribut).setMultiplicite(multiplicite); this.modifie(); }
+	public void ajouterPredefiniAttributClasse  (int numClasse, int numAttribut, String predefini)  { this.getAttribut(numClasse, numAttribut).ajouterPredefini(predefini);      this.modifie(); }
+	public void supprimerPredefiniAttributClasse(int numClasse, int numAttribut, int numPredefini)  { this.getAttribut(numClasse, numAttribut).supprimerPredefini(numPredefini); this.modifie(); }
 
 	/* ============================================= */
 	/*Méthodes pour récupérer les infos de Méthode : */
@@ -405,46 +410,46 @@ public class Controleur
 		this.frm.majIhm();
 	}
 	
-	public void setNomMethode            (int numClasse, int numMethode, String nom)           { this.getMethode(numClasse, numMethode).setNom(nom);                         this.frm.majIhm(); }
-	public void setVisibiliteMethode     (int numClasse, int numMethode, String visibilite)    { this.getMethode(numClasse, numMethode).setVisibilite(visibilite);           this.frm.majIhm(); }
-	public void setTypeRenvoiMethode     (int numClasse, int numMethode, String typeRenvoi)    { this.getMethode(numClasse, numMethode).setTypeRenvoi(typeRenvoi);           this.frm.majIhm(); }
-	public void ajouterPredefiniMethode  (int numClasse, int numMethode, String predefini)  { this.getMethode(numClasse, numMethode).ajouterPredefini(predefini);      this.frm.majIhm(); }
-	public void supprimerPredefiniMethode(int numClasse, int numMethode, int numPredefini)  { this.getMethode(numClasse, numMethode).supprimerPredefini(numPredefini); this.frm.majIhm(); }
+	public void setNomMethode            (int numClasse, int numMethode, String nom)           { this.getMethode(numClasse, numMethode).setNom(nom);                         this.modifie(); }
+	public void setVisibiliteMethode     (int numClasse, int numMethode, String visibilite)    { this.getMethode(numClasse, numMethode).setVisibilite(visibilite);           this.modifie(); }
+	public void setTypeRenvoiMethode     (int numClasse, int numMethode, String typeRenvoi)    { this.getMethode(numClasse, numMethode).setTypeRenvoi(typeRenvoi);           this.modifie(); }
+	public void ajouterPredefiniMethode  (int numClasse, int numMethode, String predefini)  { this.getMethode(numClasse, numMethode).ajouterPredefini(predefini);      this.modifie(); }
+	public void supprimerPredefiniMethode(int numClasse, int numMethode, int numPredefini)  { this.getMethode(numClasse, numMethode).supprimerPredefini(numPredefini); this.modifie(); }
 	
 	public void supprimerAttributClasse(int numClasse, int numAttribut)
 	{
 		this.tabClasse.get(numClasse).supprimerAttribut(numAttribut);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	public void ajouterAttributClasse(int numClasse, String nomAttribut)
 	{
 		this.tabClasse.get(numClasse).ajouterAttribut(nomAttribut);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	public void supprimerAttributMethode(int numClasse, int numMethode, int numAttribut)
 	{
 		this.getMethode(numClasse, numMethode).supprimerAttribut(numAttribut);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	public void ajouterAttributMethode(int numClasse, int numMethode, String nomAttribut)
 	{
 		this.getMethode(numClasse, numMethode).ajouterAttribut(nomAttribut);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	public void ajouterMethode(int numClasse, String nomMethode)
 	{
 		this.tabClasse.get(numClasse).ajouterMethode(nomMethode);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	public void supprimerMethode(int numClasse, int numMethode)
 	{
 		this.tabClasse.get(numClasse).supprimerMethode(numMethode);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	/* ========================================================= */
@@ -483,13 +488,13 @@ public class Controleur
 	public void setNomAttributMethode(int numClasse, int numMethode, int numAttribut, String nom)
 	{
 		this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).setNom(nom);
-		this.frm.majIhm();
+		this.modifie();
 	}
 
 	public void setTypeAttributMethode(int numClasse, int numMethode, int numAttribut, String type)
 	{
 		this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).setType(type);
-		this.frm.majIhm();
+		this.modifie();
 	}
 
 	/* ============================================== */
@@ -523,9 +528,9 @@ public class Controleur
 		return this.tabRelation.get(numRel).getTypeRel();
 	}
 	
-	public void setMultipliciteMereRelation (int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClMere(multiplicite);  this.frm.majIhm(); }
-	public void setMultipliciteFilleRelation(int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClFille(multiplicite); this.frm.majIhm(); }
-	public void setTypeRel                  (int numRel, String typeRel)      { this.tabRelation.get(numRel).setTypeRel(typeRel);                 this.frm.majIhm(); }
+	public void setMultipliciteMereRelation (int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClMere(multiplicite);  this.modifie(); }
+	public void setMultipliciteFilleRelation(int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClFille(multiplicite); this.modifie(); }
+	public void setTypeRel                  (int numRel, String typeRel)      { this.tabRelation.get(numRel).setTypeRel(typeRel);                 this.modifie(); }
 
 	public int[] getPosRelation(int numRel)
 	{
@@ -577,38 +582,44 @@ public class Controleur
 			this.tabRelation.add(new Relation(source, cible, "1", "1", "multiplicite"));
 		}
 
-		this.frm.majIhm();
+		this.modifie();
 		return null;
 	}
 	
 	public void ajouterStereotypeClasse(int indiceClasse, String stereotype)
 	{
 		this.tabClasse.get(indiceClasse).ajouterStereotype(stereotype);
+		this.modifie();
 	}
 	
 	public void ajouterStereotypeMethode(int indiceClasse,int numMethode, String stereotype)
 	{
 		this.getMethode(indiceClasse, numMethode).ajouterStereotype(stereotype);
+		this.modifie();
 	}
 	
 	public void ajouterStereotypeAttributClasse(int indiceClasse,int numAttribut, String stereotype)
 	{
 		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).ajouterStereotype(stereotype);
+		this.modifie();
 	}
 	
 	public void supprimerStereotypeClasse(int indiceClasse, int stereotype)
 	{
 		this.tabClasse.get(indiceClasse).supprimerStereotype(stereotype);
+		this.modifie();
 	}
 	
 	public void supprimerStereotypeMethode(int indiceClasse,int numMethode, int stereotype)
 	{
 		this.getMethode(indiceClasse, numMethode).supprimerStereotype(stereotype);
+		this.modifie();
 	}
 	
 	public void supprimerStereotypeAttributClasse(int indiceClasse,int numAttribut, int stereotype)
 	{
 		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).supprimerStereotype(stereotype);
+		this.modifie();
 	}
 	
 	public void supprimerHeritage(int numClasse)
@@ -625,7 +636,7 @@ public class Controleur
 				this.tabRelation.remove(i);
 		}
 
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	
@@ -646,7 +657,7 @@ public class Controleur
 		for (int i = classe.getImplemente().size() - 1; i >= 0; i--)
 			if (classe.getImplemente().get(i).getNom().equals(nomAutreClasse))
 				classe.getImplemente().remove(i);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 
@@ -682,8 +693,13 @@ public class Controleur
 
 		this.tabClasse = nouvellesClasses;
 		this.tabRelation = nouvellesRelations;
-
-		this.frm.majIhm();
+		
+		this.nomFichier = nomFichier;
+		
+		this.tabHistorique.clear();
+		this.cptHistorique = -1;
+		
+		this.modifie();
 		return true;
 	}
 
@@ -741,7 +757,7 @@ public class Controleur
 			this.tabClasse.get(i).setPosY(50 + (place[i] / nbColonnes) * hauteurCase);
 		}
 
-		this.frm.majIhm();
+		this.modifie();
 	}
 
 	private int compterCroisements(int[] place, int nbColonnes)
@@ -798,21 +814,100 @@ public class Controleur
 			sRep += (derniereClasse ? "└── " : "├── ") + c.getNom() + "\n";
 
 			String decalage = derniereClasse ? "    " : "│   ";
-
+			
+			sRep += decalage + "Attributs\n";
 			for (int j = 0; j < c.getAttributs().size(); j++)
 			{
 				boolean dernierAttribut = (j == c.getAttributs().size() - 1);
 
 				sRep += decalage + (dernierAttribut ? "└── " : "├── ") + c.getAttributs().get(j).getNom() + "\n";
 			}
+
+			sRep += decalage + "Methodes\n";
+			for (int k = 0; k < c.getMethodes().size(); k++)
+			{
+				boolean derniereMethode = (k == c.getMethodes().size()-1);
+				sRep += decalage + (derniereMethode ? "└── " : "├── ") + c.getMethodes().get(k).getNom() + "\n";
+			}
 		}
 
 		return sRep;
 	}
 	
-	public void sauvegarde(String nomFichier)
+	public void sauvegarde()
 	{
-		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation, false);
+		// Une nouvelle modification efface les états qu'on pouvait rétablir avec Ctrl+Y
+		while (this.tabHistorique.size() > this.cptHistorique + 1)
+			this.tabHistorique.remove(this.tabHistorique.size() - 1);
+
+		this.tabHistorique.add(Ecriture.ecrireXML(this.nomFichier, this.tabClasse, this.tabRelation, false));
+		this.cptHistorique = this.tabHistorique.size() - 1;
+	}
+
+	public void retour()
+	{
+		if (this.cptHistorique > 0)
+		{
+			this.cptHistorique--;
+			this.chargerFichier();
+		}
+	}
+
+	public void avance()
+	{
+		if (this.cptHistorique < this.tabHistorique.size() - 1)
+		{
+			this.cptHistorique++;
+			this.chargerFichier();
+		}
+	}
+	
+	public boolean chargerFichier()
+	{
+		ArrayList<Classe>   nouvellesClasses;
+		ArrayList<Relation> nouvellesRelations;
+
+		String xml = this.tabHistorique.get(this.cptHistorique);
+
+		try
+		{
+			nouvellesClasses   = Lecture.lireHistoriqueClasses  (xml, this.nomFichier);
+			nouvellesRelations = Lecture.lireHistoriqueRelations(xml, this.nomFichier, nouvellesClasses);
+
+			for (Relation r : nouvellesRelations)
+			{
+				if ("heritage".equals(r.getTypeRel()) && r.getClasseFille() != null && r.getClasseMere() != null)
+					r.getClasseFille().setHeriter(r.getClasseMere());
+			}
+		}
+		catch (JDOMException | IOException | RuntimeException e)
+		{
+			return false;
+		}
+
+		this.tabClasse   = nouvellesClasses;
+		this.tabRelation = nouvellesRelations;
+
+		// La classe sélectionnée n'existe peut-être plus : on ferme le Cadre Paramétrage
+		this.frm.setVisibiliteModif(false);
+
+		this.frm.majIhm();
+		return true;
+	}
+	
+	/* Exporte l'image du diagramme (fournie par l'IHM) dans un fichier PDF. */
+	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur.     */
+	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage, int[] pixels,
+	                          int largeurPage, int hauteurPage)
+	{
+		return EcriturePDF.ecrirePDF(nomFichier, largeurImage, hauteurImage, pixels, largeurPage, hauteurPage);
+	}
+	
+	/* A appeler après chaque modification du diagramme */
+	private void modifie()
+	{
+		this.sauvegarde();
+		this.frm.majIhm();
 	}
 
 	public static void main(String[] args)

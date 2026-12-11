@@ -106,7 +106,7 @@ public class Methode
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
 
-		sRet += " " + (this.getEstConstructeur() ? "" : typeRenvoi + " ") + nom + "(" + sArgs + ")";
+		sRet += " " + nom + "(" + sArgs + ")   :" + (this.getEstConstructeur() ? "" : typeRenvoi + " ");
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
 

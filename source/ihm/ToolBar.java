@@ -39,10 +39,13 @@ public class ToolBar extends JMenuBar implements ActionListener
 	private JMenuItem itemCopier;
 	private JMenuItem itemColler;
 	private JMenuItem itemCouper;
-	private JMenuItem itemDispositionAuto; 
+	private JMenuItem itemDispositionAuto;
+	private JMenuItem itemAnnuler;
+	private JMenuItem itemRetablir;
 
 	private JMenuItem itemManuelUtilisateur;
 	private JMenuItem itemManuelRaccourcis;
+
 
 	private String nomFichier;
 
@@ -72,6 +75,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemZoomMoins  = new JMenuItem("Zoom -");
 		this.itemRechercher = new JMenuItem("Rechercher");
 		this.itemVueXML     = new JMenuItem("Vue XML");
+		this.itemAnnuler  = new JMenuItem("Annuler");
+		this.itemRetablir = new JMenuItem("Rétablir");
 
 		this.itemCreer         = new JMenuItem("Créer");
 		this.itemSupprimer     = new JMenuItem("Supprimer");
@@ -102,6 +107,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.menuAffichage.add(this.itemRechercher);
 		this.menuAffichage.add(this.itemVueXML);
 		this.menuAffichage.add(this.itemDispositionAuto);
+		this.menuEditer.add(this.itemAnnuler);
+		this.menuEditer.add(this.itemRetablir);
 
 		this.menuEditer.add(this.itemCreer);
 		this.menuEditer.add(this.itemSupprimer);
@@ -132,6 +139,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemZoomMoins .addActionListener(this);
 		this.itemRechercher.addActionListener(this);
 		this.itemVueXML    .addActionListener(this);
+		
 
 		this.itemCreer        .addActionListener(this);
 		this.itemSupprimer    .addActionListener(this);
@@ -139,6 +147,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemColler       .addActionListener(this);
 		this.itemCouper       .addActionListener(this);
 		this.itemDispositionAuto.addActionListener(this);
+		this.itemAnnuler .addActionListener(this);
+		this.itemRetablir.addActionListener(this);
 		
 		this.itemManuelUtilisateur.addActionListener(this);
 		this.itemManuelRaccourcis  .addActionListener(this);
@@ -162,6 +172,9 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
 		this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
 		this.itemDispositionAuto.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.CTRL_DOWN_MASK));
+		this.itemAnnuler .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Z, InputEvent.CTRL_DOWN_MASK ) );
+		this.itemRetablir.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Y, InputEvent.CTRL_DOWN_MASK ) );
+	
 	}
 
 	public void actionPerformed(ActionEvent e)
@@ -281,10 +294,60 @@ public class ToolBar extends JMenuBar implements ActionListener
 		{
 			this.frame.positionnerAutomatiquement();
 		}
+		else if (e.getSource() == this.itemExporterPDF)
+		{
+			this.exporterPDF();
+		}
+		else if (e.getSource() == this.itemAnnuler)
+		{
+			this.ctrl.retour();
+		}
+		else if (e.getSource() == this.itemRetablir)
+		{
+			this.ctrl.avance();
+		}
 	}
 
 	public String getFichier()
 	{
 		return this.nomFichier;
+	}
+	
+	private void exporterPDF()
+	{
+		if (this.ctrl.getNbClasses() == 0)
+		{
+			JOptionPane.showMessageDialog(this.frame, "Aucun diagramme à exporter.");
+			return;
+		}
+
+		JFileChooser explorateur = new JFileChooser(new File("./../"));
+		explorateur.setAcceptAllFileFilterUsed(false);
+		explorateur.setFileFilter(new FileNameExtensionFilter("Fichier PDF", "pdf"));
+
+		if (explorateur.showSaveDialog(this.frame) != JFileChooser.APPROVE_OPTION) return;
+
+		String chemin = explorateur.getSelectedFile().getAbsolutePath();
+
+		if (!chemin.toLowerCase(Locale.ROOT).endsWith(".pdf"))
+			chemin += ".pdf";
+
+		File fichier = new File(chemin);
+
+		if (fichier.exists())
+		{
+			int reponse = JOptionPane.showConfirmDialog(this.frame,
+			                                            fichier.getName() + " existe déjà. Voulez-vous le remplacer ?",
+			                                            "Exporter en PDF",
+			                                            JOptionPane.YES_NO_OPTION);
+			if (reponse != JOptionPane.YES_OPTION) return;
+		}
+
+		String erreur = this.frame.exporterPDF(chemin);
+
+		if (erreur == null)
+			JOptionPane.showMessageDialog(this.frame, "Diagramme exporté dans " + fichier.getName());
+		else
+			JOptionPane.showMessageDialog(this.frame, erreur, "Exporter en PDF", JOptionPane.ERROR_MESSAGE);
 	}
 }

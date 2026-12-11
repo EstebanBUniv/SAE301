@@ -9,6 +9,11 @@ import java.awt.Rectangle;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.awt.image.BufferedImage;
+
 import javax.swing.*;
 
 public class FramePrincipale extends JFrame implements MouseWheelListener
@@ -223,5 +228,22 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.ctrl.deplacerClasse(indice, x, y);
 		this.majIhm();
+	}
+	
+	/* Exporte le diagramme entier en PDF.                                */
+	/* L'IHM dessine l'image, le contrôleur la fait écrire par le métier. */
+	public String exporterPDF(String nomFichier)
+	{
+		int[] taille = this.panelDiagramme.getTailleDiagramme();
+
+		// Image deux fois plus fine pour un PDF net, sauf pour un très grand diagramme
+		int echelle = (taille[0] * taille[1] <= 4_000_000) ? 2 : 1;
+
+		BufferedImage image   = this.panelDiagramme.genererImage(echelle);
+		int           largeur = image.getWidth();
+		int           hauteur = image.getHeight();
+		int[]         pixels  = image.getRGB(0, 0, largeur, hauteur, null, 0, largeur);
+
+		return this.ctrl.exporterPDF(nomFichier, largeur, hauteur, pixels, taille[0], taille[1]);
 	}
 }
