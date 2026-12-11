@@ -34,6 +34,8 @@ public class PanelDiagramme extends JPanel
 		GereSouris gs = new GereSouris();
 		this.addMouseListener      (gs);
 		this.addMouseMotionListener(gs);
+		// AJOUT : enregistre GereSouris pour écouter les événements de la molette
+		this.addMouseWheelListener (gs);
 
 		/*-------------------------*/
 		/* Création des composants */
@@ -303,6 +305,76 @@ public class PanelDiagramme extends JPanel
 					sourisY = e.getYOnScreen();
 				}
 			}
+		}
+
+		// AJOUT : gestion du zoom à la molette centré sur la position du curseur
+		public void mouseWheelMoved(MouseWheelEvent e)
+		{
+			int ancienZoom  = zoom;
+			int pas         = 10; // Variation du zoom en % par cran de molette
+			// Molette vers le haut (rotation < 0) => zoom avant ; vers le bas => zoom arrière
+			int delta       = (e.getWheelRotation() < 0) ? pas : -pas;
+			// Borne le zoom entre 25 % et 400 %
+			int nouveauZoom = Math.max(25, Math.min(400, ancienZoom + delta));
+
+			// Aucun changement si le zoom est déjà à sa limite min ou max
+			if (nouveauZoom == ancienZoom)
+				return;
+
+			// Récupère le JScrollPane parent pour pouvoir déplacer la zone visible (viewport)
+			JScrollPane scroll = (JScrollPane) SwingUtilities.getAncestorOfClass(
+				JScrollPane.class, PanelDiagramme.this
+			);
+
+			double ancienFacteur = ancienZoom / 100.0;
+			double sourisPanelX  = e.getX(); // Position X de la souris dans le panneau
+			double sourisPanelY  = e.getY(); // Position Y de la souris dans le panneau
+
+			// Convertit la position de la souris en coordonnée "monde" (échelle 100 %)
+			// Ce point est la référence qui doit rester sous le curseur après le zoom
+			double mondeX = sourisPanelX / ancienFacteur;
+			double mondeY = sourisPanelY / ancienFacteur;
+
+			// Calcule la position relative de la souris à l'intérieur de la zone visible (viewport)
+			int vueX = 0;
+			int vueY = 0;
+			if (scroll != null)
+			{
+				Point posVue = scroll.getViewport().getViewPosition();
+				vueX = (int) Math.round(sourisPanelX - posVue.x);
+				vueY = (int) Math.round(sourisPanelY - posVue.y);
+			}
+
+			// Applique le nouveau zoom et recalcule la taille préférée du panneau
+			zoom = nouveauZoom;
+			mettreAJourTaillePreferee();
+
+			if (scroll != null)
+			{
+				// Force la mise à jour des dimensions réelles du panneau avant de borner le défilement
+				scroll.validate();
+				JViewport viewport = scroll.getViewport();
+
+				// Nouvelle position du point visé dans le panneau mis à l'échelle
+				double nouveauFacteur = zoom / 100.0;
+				double nouvPanelX     = mondeX * nouveauFacteur;
+				double nouvPanelY     = mondeY * nouveauFacteur;
+
+				// Nouvelle position de défilement pour garder le point sous (vueX, vueY)
+				int nouvViewX = (int) Math.round(nouvPanelX - vueX);
+				int nouvViewY = (int) Math.round(nouvPanelY - vueY);
+
+				// Empêche de sortir des limites du panneau (évite les zones vides hors bornes)
+				int maxX = Math.max(0, getWidth() - viewport.getWidth());
+				int maxY = Math.max(0, getHeight() - viewport.getHeight());
+
+				nouvViewX = Math.max(0, Math.min(nouvViewX, maxX));
+				nouvViewY = Math.max(0, Math.min(nouvViewY, maxY));
+
+				viewport.setViewPosition(new Point(nouvViewX, nouvViewY));
+			}
+
+			repaint();
 		}
 	}
 
