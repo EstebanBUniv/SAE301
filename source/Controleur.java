@@ -799,12 +799,20 @@ public class Controleur
 			sRep += (derniereClasse ? "└── " : "├── ") + c.getNom() + "\n";
 
 			String decalage = derniereClasse ? "    " : "│   ";
-
+			
+			sRep += decalage + "Attributs\n";
 			for (int j = 0; j < c.getAttributs().size(); j++)
 			{
 				boolean dernierAttribut = (j == c.getAttributs().size() - 1);
 
 				sRep += decalage + (dernierAttribut ? "└── " : "├── ") + c.getAttributs().get(j).getNom() + "\n";
+			}
+
+			sRep += decalage + "Methodes\n";
+			for (int k = 0; k < c.getMethodes().size(); k++)
+			{
+				boolean derniereMethode = (k == c.getMethodes().size()-1);
+				sRep += decalage + (derniereMethode ? "└── " : "├── ") + c.getMethodes().get(k).getNom() + "\n";
 			}
 		}
 
