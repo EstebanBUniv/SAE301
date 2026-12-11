@@ -207,7 +207,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1 || numMethode == -1) return;
 
-			String nom = this.txtNomModifMethode.getText().trim();
+			String nom = this.txtNomModifMethode.getText();
 			String erreur = this.ctrl.validerNomMethode(this.indiceClasse, numMethode, nom);
 			if (erreur != null)
 			{
@@ -224,10 +224,11 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1 || numMethode == -1 || numParametre == -1) return;
 
-			String nom = this.txtNomModifParametre.getText().trim();
-			if (nom.isEmpty())
+			String nom = this.txtNomModifParametre.getText();
+			String erreur = this.ctrl.validerNomParametreMethode(this.indiceClasse, numMethode, numParametre, nom);
+			if (erreur != null)
 			{
-				JOptionPane.showMessageDialog(this, "Le nom du paramètre ne peut pas être vide.");
+				JOptionPane.showMessageDialog(this, erreur);
 				this.txtNomModifParametre.setText(this.ctrl.getNomAttributMethode(this.indiceClasse, numMethode, numParametre));
 				return;
 			}
@@ -279,7 +280,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1) return;
 
-			String nomMethode = this.txtAjoutNomMethode.getText().trim();
+			String nomMethode = this.txtAjoutNomMethode.getText();
 			String erreur = this.ctrl.validerNomMethode(this.indiceClasse, -1, nomMethode);
 			if (erreur != null)
 			{
@@ -331,8 +332,13 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1 || numMethode == -1) return;
 
-			String nomParametre = this.txtAjoutNomParametre.getText().trim();
-			if (nomParametre.isEmpty()) return;
+			String nomParametre = this.txtAjoutNomParametre.getText();
+			String erreurNom = this.ctrl.validerNomParametreMethode(this.indiceClasse, numMethode, -1, nomParametre);
+			if (erreurNom != null)
+			{
+				JOptionPane.showMessageDialog(this, erreurNom);
+				return;
+			}
 
 			String erreur = this.ctrl.validerAjoutParametreMethode(this.indiceClasse, numMethode);
 			if (erreur != null)
