@@ -151,7 +151,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1 || numAttribut == -1) return;
 
-			String nom = this.txtNomModifAttribut.getText().trim();
+			String nom = this.txtNomModifAttribut.getText();
 			String erreur = this.ctrl.validerNomAttributClasse(this.indiceClasse, numAttribut, nom);
 			if (erreur != null)
 			{
@@ -196,7 +196,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1) return;
 
-			String nomAttribut = this.txtAjoutNomAttribut.getText().trim();
+			String nomAttribut = this.txtAjoutNomAttribut.getText();
 			String erreur = this.ctrl.validerNomAttributClasse(this.indiceClasse, -1, nomAttribut);
 			if (erreur != null)
 			{
