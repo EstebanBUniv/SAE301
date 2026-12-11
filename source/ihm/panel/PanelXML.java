@@ -103,7 +103,7 @@ public class PanelXML extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnChangerMod)
 		{
-
+			if(this.ctrl.getArbo() == null) return;
 			this.modeArbre = !this.modeArbre;
 
 			if (this.modeArbre)
@@ -115,6 +115,7 @@ public class PanelXML extends JPanel implements ActionListener
 			{
 				try
 				{
+					if (this.frameMere.getFichier() == null) return;
 					this.txtFichier.setText(Files.readString(Path.of(this.frameMere.getFichier())));
 				}
 				catch(IOException ex){ this.txtFichier.setText("Erreur"); }

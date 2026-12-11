@@ -53,47 +53,59 @@ public class Classe
 	public void setAttributs(ArrayList<Attribut> attributs) { this.attributs = attributs;   }
 	public void setMethodes(ArrayList<Methode> methodes)    { this.methodes = methodes;     }
 	public void setHeriter(Classe classe)                   { this.herite = classe;         }
-	public void addImplemente(Classe classe)                { this.implemente.add(classe);  }
-	public void addStereotype(String stereotype)            { this.stereotype.add(stereotype); }
-	public void addPredefini(String predefini)              { this.predefini.add(predefini);   }
 	public void setPosX(int x)                              { this.coordX = x;              }
 	public void setPosY(int y)                              { this.coordY = y;              }
-	
-	public void supprimerAttribut(int numAttribut)
-	{
-		this.attributs.remove(numAttribut);
-	}
-	
-	public void supprimerMethode(int numAttribut)
-	{
-		this.methodes.remove(numAttribut);
-	}
-	
-	public void supprimerHeritage()
-	{
-		this.herite = null;
-	}
-	
-	public void ajouterMethode(String nomMethode)
-	{
-		this.methodes.add(new Methode(nomMethode));
-	}
-	
+
 	public void ajouterAttribut(String nomAttribut)
 	{
 		this.attributs.add(new Attribut(nomAttribut));
 	}
-	
+
+	public void supprimerAttribut(int numAttribut)
+	{
+		this.attributs.remove(numAttribut);
+	}
+
+	public void ajouterMethode(String nomMethode)
+	{
+		this.methodes.add(new Methode(nomMethode));
+	}
+
+	public void supprimerMethode(int numMethode)
+	{
+		this.methodes.remove(numMethode);
+	}
+
+	public void ajouterImplemente(Classe classe)
+	{
+		this.implemente.add(classe);
+	}
+
+	public void supprimerHeritage()
+	{
+		this.herite = null;
+	}
+
 	public void ajouterStereotype(String nom)
 	{
 		this.stereotype.add(nom);
 	}
-	
+
 	public void supprimerStereotype(int stereotype)
 	{
 		this.stereotype.remove(stereotype);
 	}
-	
+
+	public void ajouterPredefini(String nom)
+	{
+		this.predefini.add(nom);
+	}
+
+	public void supprimerPredefini(int predefini)
+	{
+		this.predefini.remove(predefini);
+	}
+
 	public String toString()
 	{
 		String sRet = "===== " + visibilite + " " + nom;

@@ -8,7 +8,7 @@ import org.jdom2.output.*;
 
 public class Ecriture
 {
-	public static void ecrireXML(String nomFichier, ArrayList<Classe> tabClasse, ArrayList<Relation> tabRelation)
+	public static String ecrireXML(String nomFichier, ArrayList<Classe> tabClasse, ArrayList<Relation> tabRelation, boolean sauvegarde)
 	{
 		Element racine = new Element("diagramme");
 
@@ -27,21 +27,13 @@ public class Ecriture
 				classe.setAttribute("x", String.valueOf(c.getPosX()));
 			if (c.getPosY() != 0)
 				classe.setAttribute("y", String.valueOf(c.getPosY()));
-			
+
 			if (c.getAttributs() != null)
 				for (Attribut a : c.getAttributs())
 					creerAttribut(a,classe);
-			
-			if(c.getStereotype() != null)
-			{
-				for (String s : c.getStereotype())
-				{
-					Element stereotype = new Element("stereotype");
-					stereotype.setAttribute("nom", s);
-					classe.addContent(stereotype);
-				}
-			}
-			
+
+			ecrireStereotypes(c.getStereotype(), classe);
+
 			if(c.getImplemente() != null)
 			{
 				for (Classe i : c.getImplemente())
@@ -51,18 +43,8 @@ public class Ecriture
 					classe.addContent(implemente);
 				}
 			}
-			
-			if(c.getPredefini() != null)
-			{
-				for (String s : c.getPredefini())
-				{
-					Element predefini = new Element("predefini");
-					predefini.setAttribute("nom", s);
-					classe.addContent(predefini);
-				}
-			}
 
-			
+			ecrirePredefinis(c.getPredefini(), classe);
 
 			racine.addContent(classe);
 
@@ -73,31 +55,16 @@ public class Ecriture
 				methode.setAttribute("nom", m.getNom());
 				if(!m.getVisibilite().equals("public"))
 					methode.setAttribute("visibilite", m.getVisibilite());
-
-				if (m.getEstConstructeur())
-					methode.setAttribute("constructeur", setBool(m.getEstConstructeur()));
-				if (m.getEstStatique())
-					methode.setAttribute("statique", setBool(m.getEstStatique()));
-				if (m.getEstAbstraite())
-					methode.setAttribute("abstraite", setBool(m.getEstAbstraite()));
 				if (!m.getTypeRenvoi().equals("void"))
 					methode.setAttribute("typeRenvoi", m.getTypeRenvoi());
 
 				for (Attribut a : m.getArguments())
 					creerAttribut(a, methode);
-				
-				if(m.getStereotype() != null)
-				{
-					for (String s : m.getStereotype())
-					{
-						Element stereotype = new Element("stereotype");
-						stereotype.setAttribute("nom", s);
-						methode.addContent(stereotype);
-					}
-				}
-				
-				classe.addContent(methode);
 
+				ecrireStereotypes(m.getStereotype(), methode);
+				ecrirePredefinis (m.getPredefini(),  methode);
+
+				classe.addContent(methode);
 			}
 		}
 
@@ -118,12 +85,21 @@ public class Ecriture
 
 		Document doc = new Document(racine, new DocType("diagramme", "diagramme.dtd"));
 
-		try (FileOutputStream fos = new FileOutputStream(nomFichier))
+		if(sauvegarde)
 		{
-			XMLOutputter sortie = new XMLOutputter(Format.getPrettyFormat());
-			sortie.output(doc, fos);
+			try (FileOutputStream fos = new FileOutputStream(nomFichier))
+			{
+				XMLOutputter sortie = new XMLOutputter(Format.getPrettyFormat());
+				sortie.output(doc, fos);
+				return null;
+			}
+			catch(IOException e){System.out.println("Erreur sur le fichier : " + e.getMessage());}
 		}
-		catch(IOException e){System.out.println("Erreur sur le fichier : " + e.getMessage());}
+		else
+		{
+			return new XMLOutputter(Format.getPrettyFormat()).outputString(doc);
+		}
+		return null;
 	}
 
 	private static void creerAttribut(Attribut a, Element e)
@@ -133,30 +109,38 @@ public class Ecriture
 		if(!a.getVisibilite().equals("private"))
 			attribut.setAttribute("visibilite", a.getVisibilite());
 		attribut.setAttribute("type", a.getType());
-		if (a.getEstStatique())
-			attribut.setAttribute("statique", setBool(a.getEstStatique()));
-		if (a.getEstConstant())
-			attribut.setAttribute("constante", setBool(a.getEstConstant()));
 		if (a.getValeurInit() != null)
 			attribut.setAttribute("valeurDefaut", a.getValeurInit());
 		if(a.getMultiplicite() != null)
 			attribut.setAttribute("multiplicite", a.getMultiplicite());
-		
-		if(a.getStereotype() != null)
-		{
-			for (String s : a.getStereotype())
-			{
-				Element stereotype = new Element("stereotype");
-				stereotype.setAttribute("nom", s);
-				attribut.addContent(stereotype);
-			}
-		}
-		
+
+		ecrireStereotypes(a.getStereotype(), attribut);
+		ecrirePredefinis (a.getPredefini(),  attribut);
+
 		e.addContent(attribut);
 	}
 
-	private static String setBool(boolean b)
+	private static void ecrireStereotypes(ArrayList<String> lstStereotypes, Element e)
 	{
-		return (b ? "true" : "false");
+		if (lstStereotypes == null) return;
+
+		for (String s : lstStereotypes)
+		{
+			Element stereotype = new Element("stereotype");
+			stereotype.setAttribute("nom", s);
+			e.addContent(stereotype);
+		}
+	}
+
+	private static void ecrirePredefinis(ArrayList<String> lstPredefinis, Element e)
+	{
+		if (lstPredefinis == null) return;
+
+		for (String s : lstPredefinis)
+		{
+			Element predefini = new Element("predefini");
+			predefini.setAttribute("nom", s);
+			e.addContent(predefini);
+		}
 	}
 }
