@@ -266,6 +266,25 @@ public class PanelDiagramme extends JPanel
 
 	public int getIndiceSelectionne() {return this.indiceSelectionne;}
 
+	public int getZoom() { return this.zoom; }
+
+	public int getLargeurClasse(int indice)
+	{
+		FontMetrics fm = this.getFontMetrics(this.getFont());
+		int largeur = fm.stringWidth(this.ctrl.getNomClasse(indice));
+		for (String attribut : this.ctrl.getAttributsClasse(indice))
+			largeur = Math.max(largeur, fm.stringWidth(attribut));
+		for (String methode : this.ctrl.getMethodes(indice))
+			largeur = Math.max(largeur, fm.stringWidth(methode));
+		return largeur + 20;
+	}
+
+	public int getHauteurClasse(int indice)
+	{
+		return 30 + 20 * (this.ctrl.getAttributsClasse(indice).size()
+			+ this.ctrl.getMethodes(indice).size());
+	}
+
 	public void setZoom(int zoom)
 	{
 		this.zoom = zoom;
