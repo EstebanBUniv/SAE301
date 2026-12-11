@@ -171,6 +171,9 @@ public class ToolBar extends JMenuBar implements ActionListener
 			JFileChooser.setDefaultLocale(Locale.FRANCE);
 			JFileChooser explorateur = new JFileChooser(new File("./../"));
 
+			explorateur.setAcceptAllFileFilterUsed(false);
+			explorateur.setFileFilter(new FileNameExtensionFilter("Fichier XML", "xml"));
+
 			int resultat = explorateur.showOpenDialog(this.frame);
 
 			if (resultat == JFileChooser.APPROVE_OPTION)
