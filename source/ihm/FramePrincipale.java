@@ -8,13 +8,11 @@ import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
-import org.apache.pdfbox.pdmodel.*;
-import org.apache.pdfbox.pdmodel.common.PDRectangle;
 
-import org.apache.pdfbox.pdmodel.graphics.image.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.awt.image.BufferedImage;
 
 import javax.swing.*;
 
@@ -232,26 +230,20 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.majIhm();
 	}
 	
-	public void exporterPDF(String chemin)
+	/* Exporte le diagramme entier en PDF.                                */
+	/* L'IHM dessine l'image, le contrôleur la fait écrire par le métier. */
+	public String exporterPDF(String nomFichier)
 	{
-		BufferedImage img = this.panelDiagramme.creerImage();
+		int[] taille = this.panelDiagramme.getTailleDiagramme();
 
-		try (PDDocument doc = new PDDocument())
-		{
-			PDPage page = new PDPage(new PDRectangle(img.getWidth(), img.getHeight()));
-			doc.addPage(page);
+		// Image deux fois plus fine pour un PDF net, sauf pour un très grand diagramme
+		int echelle = (taille[0] * taille[1] <= 4_000_000) ? 2 : 1;
 
-			PDImageXObject image = LosslessFactory.createFromImage(doc, img);
-			try (PDPageContentStream contenu = new PDPageContentStream(doc, page))
-			{
-				contenu.drawImage(image, 0, 0);
-			}
+		BufferedImage image   = this.panelDiagramme.genererImage(echelle);
+		int           largeur = image.getWidth();
+		int           hauteur = image.getHeight();
+		int[]         pixels  = image.getRGB(0, 0, largeur, hauteur, null, 0, largeur);
 
-			doc.save(new File(chemin));
-		}
-		catch (IOException e)
-		{
-			JOptionPane.showMessageDialog(this, "Erreur lors de l'export PDF : " + e.getMessage());
-		}
+		return this.ctrl.exporterPDF(nomFichier, largeur, hauteur, pixels, taille[0], taille[1]);
 	}
 }

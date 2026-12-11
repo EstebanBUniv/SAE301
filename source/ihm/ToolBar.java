@@ -281,23 +281,52 @@ public class ToolBar extends JMenuBar implements ActionListener
 		{
 			this.frame.positionnerAutomatiquement();
 		}
-				else if (e.getSource() == this.itemExporterPDF)
+		else if (e.getSource() == this.itemExporterPDF)
 		{
-			JFileChooser explorateur = new JFileChooser(new File("./../"));
-			explorateur.setFileFilter(new FileNameExtensionFilter("Fichier PDF", "pdf"));
-
-			if (explorateur.showSaveDialog(this.frame) == JFileChooser.APPROVE_OPTION)
-			{
-				String chemin = explorateur.getSelectedFile().getPath();
-				if (!chemin.endsWith(".pdf")) chemin += ".pdf";
-
-				this.frame.exporterPDF(chemin);
-			}
+			this.exporterPDF();
 		}
 	}
 
 	public String getFichier()
 	{
 		return this.nomFichier;
+	}
+	
+	private void exporterPDF()
+	{
+		if (this.ctrl.getNbClasses() == 0)
+		{
+			JOptionPane.showMessageDialog(this.frame, "Aucun diagramme à exporter.");
+			return;
+		}
+
+		JFileChooser explorateur = new JFileChooser(new File("./../"));
+		explorateur.setAcceptAllFileFilterUsed(false);
+		explorateur.setFileFilter(new FileNameExtensionFilter("Fichier PDF", "pdf"));
+
+		if (explorateur.showSaveDialog(this.frame) != JFileChooser.APPROVE_OPTION) return;
+
+		String chemin = explorateur.getSelectedFile().getAbsolutePath();
+
+		if (!chemin.toLowerCase(Locale.ROOT).endsWith(".pdf"))
+			chemin += ".pdf";
+
+		File fichier = new File(chemin);
+
+		if (fichier.exists())
+		{
+			int reponse = JOptionPane.showConfirmDialog(this.frame,
+			                                            fichier.getName() + " existe déjà. Voulez-vous le remplacer ?",
+			                                            "Exporter en PDF",
+			                                            JOptionPane.YES_NO_OPTION);
+			if (reponse != JOptionPane.YES_OPTION) return;
+		}
+
+		String erreur = this.frame.exporterPDF(chemin);
+
+		if (erreur == null)
+			JOptionPane.showMessageDialog(this.frame, "Diagramme exporté dans " + fichier.getName());
+		else
+			JOptionPane.showMessageDialog(this.frame, erreur, "Exporter en PDF", JOptionPane.ERROR_MESSAGE);
 	}
 }

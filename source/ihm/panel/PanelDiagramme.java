@@ -8,6 +8,8 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
 
+import java.awt.image.BufferedImage;
+
 public class PanelDiagramme extends JPanel
 {
 	private Controleur ctrl;
@@ -450,6 +452,84 @@ public class PanelDiagramme extends JPanel
 	{
 		this.indiceSelectionne = indice;
 		this.repaint();
+	}
+	
+		/*-------------------------------------------------*/
+	/* Export : image de l'ensemble du diagramme       */
+	/*-------------------------------------------------*/
+
+	private static final int MARGE_EXPORT = 20;
+
+	/* Taille du diagramme entier à 100 %, marges comprises : { largeur, hauteur } */
+	public int[] getTailleDiagramme()
+	{
+		int       ancienZoom     = this.zoom;
+		Dimension ancienneTaille = this.getPreferredSize();
+
+		this.zoom = 100;
+
+		// Un premier dessin dans une image vide sert à calculer les rectangles des classes
+		BufferedImage essai = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB);
+		Graphics2D    g     = essai.createGraphics();
+		g.setFont(this.getFont());
+		this.paintComponent(g);
+		g.dispose();
+
+		int largeur = 1;
+		int hauteur = 1;
+
+		for (Rectangle r : this.rectangles)
+		{
+			largeur = Math.max(largeur, r.x + r.width );
+			hauteur = Math.max(hauteur, r.y + r.height);
+		}
+
+		// paintComponent a modifié la taille préférée : on remet celle de l'affichage
+		this.zoom = ancienZoom;
+		this.setPreferredSize(ancienneTaille);
+		this.revalidate();
+		this.repaint();
+
+		return new int[] { largeur + 2 * MARGE_EXPORT, hauteur + 2 * MARGE_EXPORT };
+	}
+
+	/* Image du diagramme entier, à 100 % multiplié par echelle, sans la sélection */
+	public BufferedImage genererImage(int echelle)
+	{
+		int[]     taille            = this.getTailleDiagramme();
+		int       ancienZoom        = this.zoom;
+		int       ancienneSelection = this.indiceSelectionne;
+		Dimension ancienneTaille    = this.getPreferredSize();
+
+		this.zoom              = 100;
+		this.indiceSelectionne = -1;
+
+		BufferedImage image = new BufferedImage(taille[0] * echelle, taille[1] * echelle, BufferedImage.TYPE_INT_RGB);
+		Graphics2D    g     = image.createGraphics();
+
+		g.setColor(Color.WHITE);
+		g.fillRect(0, 0, image.getWidth(), image.getHeight());
+
+		// paintComponent dessine avec la couleur et la police du Graphics reçu :
+		// on lui donne les mêmes qu'à l'écran
+		g.setColor(this.getForeground());
+		g.setFont(this.getFont());
+
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,      RenderingHints.VALUE_ANTIALIAS_ON);
+		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+		g.scale(echelle, echelle);
+		g.translate(MARGE_EXPORT, MARGE_EXPORT);
+
+		this.paintComponent(g);
+		g.dispose();
+
+		this.zoom              = ancienZoom;
+		this.indiceSelectionne = ancienneSelection;
+		this.setPreferredSize(ancienneTaille);
+		this.revalidate();
+		this.repaint();
+
+		return image;
 	}
 
 }
