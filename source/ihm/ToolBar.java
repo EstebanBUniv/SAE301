@@ -78,7 +78,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemAnnuler  = new JMenuItem("Annuler");
 		this.itemRetablir = new JMenuItem("Rétablir");
 
-		this.itemCreer         = new JMenuItem("Créer");
+		this.itemCreer         = new JMenuItem("Créer une classe");
 		this.itemSupprimer     = new JMenuItem("Supprimer");
 		this.itemCopier        = new JMenuItem("Copier");
 		this.itemColler        = new JMenuItem("Coller");
@@ -206,8 +206,17 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 				// Lorsque qu'on change de diagramme donc fichier
 				// le panel de modification deviens plus visible
-				this.frame.setVisibiliteModif(false);
+				this.frame.deselectionnerClasse();
 			}
+		}
+		else if (e.getSource() == this.itemCreer)
+		{
+			String nom = JOptionPane.showInputDialog(this.frame, "Nom de la nouvelle classe :");
+			if (nom == null) return;
+
+			String erreur = this.ctrl.ajouterClasse(nom.strip());
+			if (erreur != null)
+				JOptionPane.showMessageDialog(this.frame, erreur);
 		}
 		else if (e.getSource() == this.itemZoomPlus)
 		{

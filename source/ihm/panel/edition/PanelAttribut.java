@@ -242,6 +242,14 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.indiceClasse = indiceClasseSelectionne;
 
 		this.cmbNomAttribut.removeAllItems();
+		if (indiceClasseSelectionne < 0 || indiceClasseSelectionne >= this.ctrl.getNbClasses())
+		{
+			this.cmbAttributStereotype.removeAllItems();
+			this.txtNomModifAttribut.setText("");
+			this.txtTypeAttribut.setText("");
+			return;
+		}
+
 		for (String s : this.ctrl.getNomAttributsClasse(indiceClasseSelectionne))
 			this.cmbNomAttribut.addItem(s);
 

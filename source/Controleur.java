@@ -65,6 +65,76 @@ public class Controleur
 		return null;
 	}
 
+	public String validerNouveauNomClasse(String nom)
+	{
+		if (!this.nomValide(nom))
+			return "Le nom doit contenir uniquement des lettres et des chiffres, sans espaces ni caractères spéciaux.";
+
+		for (Classe classe : this.tabClasse)
+			if (classe.getNom().equalsIgnoreCase(nom))
+				return "Une classe porte déjà ce nom.";
+
+		return null;
+	}
+
+	public String ajouterClasse(String nom)
+	{
+		String erreur = this.validerNouveauNomClasse(nom);
+		if (erreur != null) return erreur;
+
+		int indice = 0;
+		int x;
+		int y;
+		boolean positionOccupee;
+		do
+		{
+			x = 50 + (indice % 4) * 180;
+			y = 50 + (indice / 4) * 150;
+			positionOccupee = false;
+			for (Classe classe : this.tabClasse)
+				if (classe.getPosX() == x && classe.getPosY() == y)
+				{
+					positionOccupee = true;
+					indice++;
+					break;
+				}
+		}
+		while (positionOccupee);
+
+		Classe nouvelleClasse = new Classe(nom);
+		nouvelleClasse.setPosX(x);
+		nouvelleClasse.setPosY(y);
+		this.tabClasse.add(nouvelleClasse);
+		this.frm.selectionnerClasse(this.tabClasse.size() - 1);
+		return null;
+	}
+
+	public void supprimerClasse(int indice)
+	{
+		if (indice < 0 || indice >= this.tabClasse.size()) return;
+
+		Classe classeASupprimer = this.tabClasse.get(indice);
+
+		for (Classe classe : this.tabClasse)
+		{
+			if (classe.getHerite() == classeASupprimer)
+				classe.supprimerHeritage();
+
+			classe.getImplemente().remove(classeASupprimer);
+		}
+
+		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
+		{
+			Relation relation = this.tabRelation.get(i);
+			if (relation.getClasseMere() == classeASupprimer
+			 || relation.getClasseFille() == classeASupprimer)
+				this.tabRelation.remove(i);
+		}
+
+		this.tabClasse.remove(indice);
+		this.frm.deselectionnerClasse();
+	}
+
 	public String getNomClasseHeritee(int numClasse)
 	{
 		Classe mere = this.tabClasse.get(numClasse).getHerite();
