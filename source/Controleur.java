@@ -646,6 +646,30 @@ public class Controleur
 		for (Methode  m : this.tabClasse.get(numClasse).getMethodes())  m.setEstVisible(true);
 		this.frm.majIhm();
 	}
+	
+	public String getArbo()
+	{
+		String sRep = "diagramme\n";
+
+		for (int i = 0; i < this.tabClasse.size(); i++)
+		{
+			Classe  c              = this.tabClasse.get(i);
+			boolean derniereClasse = (i == this.tabClasse.size() - 1);
+
+			sRep += (derniereClasse ? "└── " : "├── ") + c.getNom() + "\n";
+
+			String decalage = derniereClasse ? "    " : "│   ";
+
+			for (int j = 0; j < c.getAttributs().size(); j++)
+			{
+				boolean dernierAttribut = (j == c.getAttributs().size() - 1);
+
+				sRep += decalage + (dernierAttribut ? "└── " : "├── ") + c.getAttributs().get(j).getNom() + "\n";
+			}
+		}
+
+		return sRep;
+	}
 
 	public static void main(String[] args)
 	{
