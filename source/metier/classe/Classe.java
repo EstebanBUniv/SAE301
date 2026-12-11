@@ -32,6 +32,11 @@ public class Classe
 		this.coordY     = y;
 	}
 
+	public Classe(String nom)
+	{
+		this(nom, "public", null, null, null, null, null, null, 0, 0);
+	}
+
 	public String              getNom()           { return this.nom;              }
 	public String              getVisibilite()    { return this.visibilite;       }
 	public ArrayList<Attribut> getAttributs()     { return this.attributs;        }

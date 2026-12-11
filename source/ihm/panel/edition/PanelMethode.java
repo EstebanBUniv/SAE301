@@ -394,6 +394,12 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.indiceClasse = indiceClasseSelectionne;
 
 		this.cmbMethode.removeAllItems();
+		if (indiceClasseSelectionne < 0 || indiceClasseSelectionne >= this.ctrl.getNbClasses())
+		{
+			this.afficherMethode(-1);
+			return;
+		}
+
 		for (String s : this.ctrl.getNomMethodes(indiceClasseSelectionne))
 			this.cmbMethode.addItem(s);
 

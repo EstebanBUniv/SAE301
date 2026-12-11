@@ -85,6 +85,9 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.scroll.addMouseWheelListener(this);
 
 		this.setVisible(true);
+		this.splitDroite.setDividerLocation(
+			this.splitDroite.getWidth() - this.panelModif.getPreferredSize().width
+		);
 	}
 
 	public void mouseWheelMoved(MouseWheelEvent e)
@@ -125,6 +128,13 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		}
 		else if (!selection)
 		{
+			this.panelModif.deselectionner();
+			this.panelInfos.setCoord(0, 0);
+			this.panelInfos.setNbClasses(this.ctrl.getNbClasses());
+			int nbMethodes = 0;
+			for (int i = 0; i < this.ctrl.getNbClasses(); i++)
+				nbMethodes += this.ctrl.getNbMethodesClasse(i);
+			this.panelInfos.setNbMethodes(nbMethodes);
 			this.panelModif.setVisible(false);
 		}
 
@@ -191,6 +201,12 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 			Math.max(1, this.panelDiagramme.getLargeurClasse(indice) * zoom / 100),
 			Math.max(1, this.panelDiagramme.getHauteurClasse(indice) * zoom / 100));
 		this.panelDiagramme.scrollRectToVisible(zoneClasse);
+	}
+
+	public void deselectionnerClasse()
+	{
+		this.panelDiagramme.setIndiceSelectionne(-1);
+		this.setInfoClasse(-1);
 	}
 
 	public String getFichier()
