@@ -153,20 +153,6 @@ public class Lecture
 				}
 			}
 
-		}
-		catch (JDOMException e)
-		{
-			System.out.println("Erreur de la JDOM (XML non conforme)");
-		}
-		catch (IOException e)
-		{
-			System.out.println("Erreur sur le fichier");
-		}
-		catch (NumberFormatException e)
-		{
-			System.out.println("Erreur de conversion des coordonnées");
-		}
-
 		return lstClasses;
 	}
 
