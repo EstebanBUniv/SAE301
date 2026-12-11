@@ -97,6 +97,8 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 
 		this.btnMoins.addActionListener(this);
 		this.btnPlus.addActionListener(this);
+		this.txtCoordX.addActionListener(this);
+		this.txtCoordY.addActionListener(this);
 		this.sliderZoom.addChangeListener(this);
 
 		this.setVisible(true);
@@ -137,6 +139,19 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 		if (e.getSource() == this.btnPlus)
 		{
 			this.sliderZoom.setValue(sliderZoom.getValue() + 25);
+		}
+		if (e.getSource() == this.txtCoordX || e.getSource() == this.txtCoordY)
+		{
+			try
+			{
+				int x = Integer.parseInt(this.txtCoordX.getText().trim());
+				int y = Integer.parseInt(this.txtCoordY.getText().trim());
+				this.frame.deplacerClasse(x, y);
+			}
+			catch (NumberFormatException ex)
+			{
+				JOptionPane.showMessageDialog(this, "Les coordonnées doivent être des nombres entiers.");
+			}
 		}
 	}
 
