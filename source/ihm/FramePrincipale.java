@@ -5,6 +5,7 @@ import source.ihm.panel.*;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Rectangle;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 
@@ -178,8 +179,18 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 	public void selectionnerClasse(int indice)
 	{
+		if (indice < 0 || indice >= this.ctrl.getNbClasses()) return;
+
 		this.panelDiagramme.setIndiceSelectionne(indice);
 		this.setInfoClasse(indice);
+
+		int zoom = this.panelDiagramme.getZoom();
+		int x = this.ctrl.getPosXClasse(indice) * zoom / 100;
+		int y = this.ctrl.getPosYClasse(indice) * zoom / 100;
+		Rectangle zoneClasse = new Rectangle(x, y,
+			Math.max(1, this.panelDiagramme.getLargeurClasse(indice) * zoom / 100),
+			Math.max(1, this.panelDiagramme.getHauteurClasse(indice) * zoom / 100));
+		this.panelDiagramme.scrollRectToVisible(zoneClasse);
 	}
 
 	public String getFichier()

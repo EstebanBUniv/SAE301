@@ -33,6 +33,26 @@ public class Controleur
 	public int               getPosXClasse       (int numClasse) { return this.tabClasse.get(numClasse).getPosX();                   }
 	public int               getPosYClasse       (int numClasse) { return this.tabClasse.get(numClasse).getPosY();                   }
 
+	public String validerNomClasse(int indice, String nom)
+	{
+		if (indice < 0 || indice >= this.tabClasse.size())
+			return "Classe invalide.";
+
+		if (nom == null || nom.isBlank())
+			return "Le nom de la classe ne peut pas être vide.";
+
+		if (nom.contains("(") || nom.contains(")"))
+			return "Le nom de la classe ne peut pas contenir de parenthèses.";
+
+		for (int i = 0; i < this.tabClasse.size(); i++)
+		{
+			if (i != indice && this.tabClasse.get(i).getNom().equalsIgnoreCase(nom))
+				return "Une classe porte déjà ce nom.";
+		}
+
+		return null;
+	}
+
 	public String getNomClasseHeritee(int numClasse)
 	{
 		Classe mere = this.tabClasse.get(numClasse).getHerite();
@@ -140,6 +160,24 @@ public class Controleur
 		return this.getAttribut(numClasse, numAttribut).getType();
 	}
 
+	public String validerNomAttributClasse(int numClasse, int numAttribut, String nom)
+	{
+		if (numClasse < 0 || numClasse >= this.tabClasse.size())
+			return "Classe invalide.";
+		if (numAttribut < -1 || numAttribut >= this.getNbAttributsClasse(numClasse))
+			return "Attribut invalide.";
+		if (nom == null || nom.isBlank())
+			return "Le nom de l'attribut ne peut pas être vide.";
+		if (nom.contains("(") || nom.contains(")"))
+			return "Le nom de l'attribut ne peut pas contenir de parenthèses.";
+
+		for (int i = 0; i < this.getNbAttributsClasse(numClasse); i++)
+			if (i != numAttribut && this.getNomAttributClasse(numClasse, i).equalsIgnoreCase(nom))
+				return "Un attribut de cette classe porte déjà ce nom.";
+
+		return null;
+	}
+
 	public String getVisibiliteAttributClasse(int numClasse, int numAttribut)
 	{
 		return this.getAttribut(numClasse, numAttribut).getVisibilite();
@@ -231,6 +269,79 @@ public class Controleur
 	public String getNomMethode(int numClasse, int numMethode)
 	{
 		return this.getMethode(numClasse, numMethode).getNom();
+	}
+
+	public String validerNomMethode(int numClasse, int numMethode, String nom)
+	{
+		if (numClasse < 0 || numClasse >= this.tabClasse.size())
+			return "Classe invalide.";
+		if (numMethode < -1 || numMethode >= this.getNbMethodesClasse(numClasse))
+			return "Méthode invalide.";
+		if (nom == null || nom.isBlank())
+			return "Le nom de la méthode ne peut pas être vide.";
+		if (nom.contains("(") || nom.contains(")"))
+			return "Le nom de la méthode ne peut pas contenir de parenthèses.";
+
+		ArrayList<String> types = new ArrayList<String>();
+		if (numMethode >= 0)
+			for (Attribut argument : this.getMethode(numClasse, numMethode).getArguments())
+				types.add(argument.getType());
+
+		return this.validerSignatureMethode(numClasse, numMethode, nom, types);
+	}
+
+	private String validerSignatureMethode(int numClasse, int numMethode, String nom, ArrayList<String> types)
+	{
+		for (int i = 0; i < this.getNbMethodesClasse(numClasse); i++)
+		{
+			if (i == numMethode) continue;
+
+			Methode autre = this.getMethode(numClasse, i);
+			if (!autre.getNom().equalsIgnoreCase(nom) || autre.getNbArguments() != types.size()) continue;
+
+			boolean memesTypes = true;
+			for (int j = 0; j < types.size(); j++)
+				if (!autre.getArguments().get(j).getType().equalsIgnoreCase(types.get(j)))
+				{
+					memesTypes = false;
+					break;
+				}
+
+			if (memesTypes)
+				return "Une méthode de cette classe possède déjà ce nom et ces types de paramètres.";
+		}
+
+		return null;
+	}
+
+	public String validerAjoutParametreMethode(int numClasse, int numMethode)
+	{
+		if (numClasse < 0 || numClasse >= this.tabClasse.size()
+		 || numMethode < 0 || numMethode >= this.getNbMethodesClasse(numClasse))
+			return "Méthode invalide.";
+
+		ArrayList<String> types = new ArrayList<String>();
+		for (Attribut argument : this.getMethode(numClasse, numMethode).getArguments())
+			types.add(argument.getType());
+		types.add("int");
+
+		return this.validerSignatureMethode(numClasse, numMethode,
+			this.getNomMethode(numClasse, numMethode), types);
+	}
+
+	public String validerTypeParametreMethode(int numClasse, int numMethode, int numParametre, String type)
+	{
+		if (numClasse < 0 || numClasse >= this.tabClasse.size()
+		 || numMethode < 0 || numMethode >= this.getNbMethodesClasse(numClasse)
+		 || numParametre < 0 || numParametre >= this.getNbArgumentsMethode(numClasse, numMethode))
+			return "Paramètre invalide.";
+
+		ArrayList<String> types = new ArrayList<String>();
+		for (int i = 0; i < this.getNbArgumentsMethode(numClasse, numMethode); i++)
+			types.add(i == numParametre ? type : this.getTypeAttributMethode(numClasse, numMethode, i));
+
+		return this.validerSignatureMethode(numClasse, numMethode,
+			this.getNomMethode(numClasse, numMethode), types);
 	}
 
 	public String getVisibiliteMethode(int numClasse, int numMethode)
