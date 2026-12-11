@@ -136,7 +136,12 @@ public class PanelClasse extends JPanel implements ActionListener
 			if (this.indiceClasse == -1) return;
 
 			String nomMere = this.txtClasseHeritee.getText().trim();
-			if (nomMere.isEmpty()) return;
+			if (nomMere.isEmpty())
+			{
+				this.ctrl.supprimerHeritage(this.indiceClasse);
+				this.setText(this.indiceClasse);
+				return;
+			}
 
 			this.ctrl.setClasseHeritee(this.indiceClasse, nomMere);
 

@@ -487,20 +487,41 @@ public class Controleur
 		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).supprimerStereotype(stereotype);
 	}
 	
-	public void supprimerRelation(int numClasse, String nomAutreClasse)
+	public void supprimerHeritage(int numClasse)
 	{
-		Classe classe = this.tabClasse.get(numClasse);
+		Classe fille = this.tabClasse.get(numClasse);
+
+		fille.supprimerHeritage();
 
 		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
 		{
 			Relation r = this.tabRelation.get(i);
 
-			if ("multiplicite".equals(r.getTypeRel())
-			    && ((r.getClasseMere() == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
-			     || (r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))))
+			if ("heritage".equals(r.getTypeRel()) && r.getClasseFille() == fille)
 				this.tabRelation.remove(i);
 		}
 
+		this.frm.majIhm();
+	}
+	
+	
+	public void supprimerRelation(int numClasse, String nomAutreClasse)
+	{
+		Classe classe = this.tabClasse.get(numClasse);
+		
+		
+		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
+		{
+			Relation r = this.tabRelation.get(i);
+
+			if (((r.getClasseMere() == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
+			     || (r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))))
+				this.tabRelation.remove(i);
+		}
+		
+		for (int i = classe.getImplemente().size() - 1; i >= 0; i--)
+			if (classe.getImplemente().get(i).getNom().equals(nomAutreClasse))
+				classe.getImplemente().remove(i);
 		this.frm.majIhm();
 	}
 	
