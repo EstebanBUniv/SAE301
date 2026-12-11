@@ -21,6 +21,7 @@ import java.io.IOException;
 public class PanelXML extends JPanel implements ActionListener
 {
 	private boolean visibiliteViaRaccourcis = false;
+	private boolean modeArbre               = false;
 
 	private JButton btnOuvrirXML;
 	private JTextArea txtFichier;
@@ -28,6 +29,9 @@ public class PanelXML extends JPanel implements ActionListener
 	private Controleur ctrl;
 	private FramePrincipale frameMere;
 	private JScrollPane scrollFichier;
+	private JScrollPane scrollArbo;
+	private JButton     btnChangerMod;
+	private JTextArea txtArbo;
 
 	public PanelXML(FramePrincipale frameMere, Controleur ctrl)
 	{
@@ -42,7 +46,9 @@ public class PanelXML extends JPanel implements ActionListener
 		/*-------------------------*/
 
 		this.btnOuvrirXML = new JButton(">");
+		this.btnChangerMod = new JButton("Vue Arbo");
 		this.txtFichier = new JTextArea();
+		this.txtArbo    = new JTextArea(this.ctrl.getArbo());
 		this.afficher = false;
 
 
@@ -53,12 +59,15 @@ public class PanelXML extends JPanel implements ActionListener
 
 
 		this.scrollFichier = new JScrollPane(this.txtFichier);
+		this.scrollArbo    = new JScrollPane(this.txtArbo);
 		
 		this.add(this.scrollFichier, BorderLayout.CENTER);
+		this.add(this.btnChangerMod, BorderLayout.NORTH);
 		
 		this.add(this.btnOuvrirXML, BorderLayout.EAST);
 
 		this.btnOuvrirXML.addActionListener(this);
+		this.btnChangerMod.addActionListener(this);
 
 		this.setVisible(true);
 	}
@@ -91,6 +100,28 @@ public class PanelXML extends JPanel implements ActionListener
 			this.revalidate();
 			this.repaint();
 			this.frameMere.majTaillePanelXML();
+		}
+		else if (e.getSource() == this.btnChangerMod)
+		{
+
+			this.modeArbre = !this.modeArbre;
+
+			if (this.modeArbre)
+			{
+				this.txtFichier.setText(this.ctrl.getArbo());
+				this.btnChangerMod.setText("Vue XML");
+			}
+			else
+			{
+				try
+				{
+					this.txtFichier.setText(Files.readString(Path.of(this.frameMere.getFichier())));
+				}
+				catch(IOException ex){ this.txtFichier.setText("Erreur"); }
+				this.btnChangerMod.setText("arborescence");
+			}
+
+			this.txtFichier.setCaretPosition(0);
 		}
 	}
 
