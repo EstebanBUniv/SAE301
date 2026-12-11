@@ -5,10 +5,8 @@ import source.ihm.FramePrincipale;
 import java.util.*;
 
 import javax.swing.*;
-
 import java.awt.event.*;
 import java.awt.*;
-
 
 public class PanelDiagramme extends JPanel
 {
@@ -18,6 +16,10 @@ public class PanelDiagramme extends JPanel
 	private int decalageX, decalageY;
 	private int zoom = 100;
 	private FramePrincipale frameMere;
+	private int decalageVueX = 0;
+	private int decalageVueY = 0;
+	private int sourisX, sourisY;
+	private boolean deplacementVue = false;
 
 	public PanelDiagramme(Controleur ctrl, FramePrincipale frameMere)
 	{
@@ -29,7 +31,6 @@ public class PanelDiagramme extends JPanel
 
 		this.setBackground(Color.WHITE);
 		this.setPreferredSize(new Dimension(1500, 1000));
-
 		GereSouris gs = new GereSouris();
 		this.addMouseListener      (gs);
 		this.addMouseMotionListener(gs);
@@ -77,6 +78,11 @@ public class PanelDiagramme extends JPanel
 			for (String a : attributs) largeur = Math.max(largeur, fm.stringWidth(a));
 			for (String m : methodes ) largeur = Math.max(largeur, fm.stringWidth(m));
 			largeur += 20;
+
+			for ( int nbStere = 0; nbStere < this.ctrl.getStereotypesClasse(i).size(); nbStere++)
+			{
+				nom += " <<" + this.ctrl.getStereotypesClasse(i).get(nbStere) + ">>";
+			}
 
 			y += 15;
 			g2.drawString(nom, x + 10, y);
@@ -134,7 +140,7 @@ public class PanelDiagramme extends JPanel
 			{
 				Point[] points = calculerExtremites(r1, r2);
 				if ( points != null )
-				{					
+				{
 					if (this.ctrl.getTypeRel(nbRel).equals("multiplicite"))
 					{
 						// Multiplicité côté classe mère : 10 % après le début
@@ -148,12 +154,12 @@ public class PanelDiagramme extends JPanel
 								x,
 								y
 							);
-							
+
 							g2.drawLine(
 								points[0].x, points[0].y,
 								points[1].x, points[1].y
 							);
-	
+
 						}
 
 						// Multiplicité côté classe fille : 10 % avant la fin
@@ -171,8 +177,6 @@ public class PanelDiagramme extends JPanel
 					}
 					else
 					{
-						dessinerFlechePleine(g2, points[1], points[0]);
-
 						if ( this.ctrl.getTypeRel(nbRel).equals("heritage"))
 						{
 							g2.drawLine(
@@ -196,6 +200,8 @@ public class PanelDiagramme extends JPanel
 							// Restaurer le stroke précédent
 							g2.setStroke(ancienStroke);
 						}
+
+						dessinerFlechePleine(g2, points[1], points[0]);
 					}
 				}
 			}
@@ -238,24 +244,63 @@ public class PanelDiagramme extends JPanel
 					decalageX = (int) x - ctrl.getPosXClasse(i);
 					decalageY = (int) y - ctrl.getPosYClasse(i);
 					//frameMere.setInfoClasse(i);
+					break;
 				}
 			}
 
-			frameMere.setInfoClasse(indiceSelectionne);
+			if (indiceSelectionne == -1)
+			{
+				deplacementVue = true;
+				sourisX = e.getXOnScreen();
+				sourisY = e.getYOnScreen();
+			}
 
+			frameMere.setInfoClasse(indiceSelectionne);
 			repaint();
 		}
 
 		public void mouseDragged( MouseEvent e )
 		{
-			if ( indiceSelectionne == -1 ) return;
+			if ( indiceSelectionne != -1 )
+			{
+				double facteur = zoom / 100.0;
+				int    nouvX   = (int) Math.round( e.getX() / facteur - decalageX );
+				int    nouvY   = (int) Math.round( e.getY() / facteur - decalageY );
 
-			double facteur = zoom / 100.0;
-			int    nouvX   = (int) Math.round( e.getX() / facteur - decalageX );
-			int    nouvY   = (int) Math.round( e.getY() / facteur - decalageY );
-			repaint();
+				repaint();
+				ctrl.deplacerClasse(indiceSelectionne, nouvX, nouvY);
+				frameMere.majCoordClasse(indiceSelectionne);
 
-			ctrl.deplacerClasse(indiceSelectionne, nouvX, nouvY);
+			}
+			 else if (deplacementVue)
+			{
+				// Déplacement de la vue
+				JScrollPane scroll = (JScrollPane) SwingUtilities.getAncestorOfClass(JScrollPane.class, PanelDiagramme.this);
+
+				if (scroll != null)
+				{
+				    JViewport viewport = scroll.getViewport();
+				    Point position = viewport.getViewPosition();
+
+				    int dx = e.getXOnScreen() - sourisX;
+				    int dy = e.getYOnScreen() - sourisY;
+
+				    position.translate(-dx, -dy);
+
+				    int maxX = Math.max(0,
+				        getWidth() - viewport.getWidth());
+				    int maxY = Math.max(0,
+				        getHeight() - viewport.getHeight());
+
+				    position.x = Math.max(0, Math.min(position.x, maxX));
+				    position.y = Math.max(0, Math.min(position.y, maxY));
+
+				    viewport.setViewPosition(position);
+
+				    sourisX = e.getXOnScreen();
+				    sourisY = e.getYOnScreen();
+				}
+			}
 		}
 	}
 
@@ -287,7 +332,7 @@ public class PanelDiagramme extends JPanel
 		this.revalidate();
 		repaint();
 	}
-	
+
 	public int getLargeurMax()
 	{
 		FontMetrics fm  = this.getFontMetrics(this.getFont());
@@ -394,9 +439,12 @@ public class PanelDiagramme extends JPanel
 		    new int[] {yPointe, y1, y2},
 		    3
 		);
-		
+
+		g2.setColor(Color.WHITE);
+		g2.fillPolygon(fleche);
+		g2.setColor(Color.BLACK);
 		g2.drawPolygon(fleche);
-	}	
+	}
 
 	public void setIndiceSelectionne(int indice)
 	{

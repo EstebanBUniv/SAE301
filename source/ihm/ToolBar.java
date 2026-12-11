@@ -39,6 +39,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 	private JMenuItem itemCopier;
 	private JMenuItem itemColler;
 	private JMenuItem itemCouper;
+	private JMenuItem itemDispositionAuto; 
 
 	private JMenuItem itemManuelUtilisateur;
 	private JMenuItem itemManuelRaccourcis;
@@ -77,6 +78,9 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemCopier        = new JMenuItem("Copier");
 		this.itemColler        = new JMenuItem("Coller");
 		this.itemCouper        = new JMenuItem("Couper");
+		this.itemDispositionAuto = new JMenuItem("Disposition automatique");
+
+
 
 		this.itemManuelUtilisateur = new JMenuItem("Manuel Utilisateur");
 		this.itemManuelRaccourcis    = new JMenuItem("Manuel Raccourcis");
@@ -97,6 +101,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.menuAffichage.add(this.itemZoomMoins);
 		this.menuAffichage.add(this.itemRechercher);
 		this.menuAffichage.add(this.itemVueXML);
+		this.menuAffichage.add(this.itemDispositionAuto);
 
 		this.menuEditer.add(this.itemCreer);
 		this.menuEditer.add(this.itemSupprimer);
@@ -133,7 +138,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemCopier       .addActionListener(this);
 		this.itemColler       .addActionListener(this);
 		this.itemCouper       .addActionListener(this);
-
+		this.itemDispositionAuto.addActionListener(this);
+		
 		this.itemManuelUtilisateur.addActionListener(this);
 		this.itemManuelRaccourcis  .addActionListener(this);
 
@@ -155,7 +161,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemCopier   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_C       , InputEvent.CTRL_DOWN_MASK                              ) );
 		this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
 		this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
-
+		this.itemDispositionAuto.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.CTRL_DOWN_MASK));
 	}
 
 	public void actionPerformed(ActionEvent e)
@@ -261,6 +267,10 @@ public class ToolBar extends JMenuBar implements ActionListener
 				"Coller une classe",
 				"Couper une classe"
 			});
+		}
+		else if (e.getSource() == this.itemDispositionAuto)
+		{
+			this.frame.positionnerAutomatiquement();
 		}
 	}
 

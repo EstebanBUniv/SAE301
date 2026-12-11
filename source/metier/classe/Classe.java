@@ -69,6 +69,11 @@ public class Classe
 		this.methodes.remove(numAttribut);
 	}
 	
+	public void supprimerHeritage()
+	{
+		this.herite = null;
+	}
+	
 	public void ajouterMethode(String nomMethode)
 	{
 		this.methodes.add(new Methode(nomMethode));
