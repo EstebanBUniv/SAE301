@@ -210,4 +210,18 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.splitGauche.setDividerLocation(this.panelXML.getPreferredSize().width);
 	}
+	
+	public int getIndiceSelectionne()
+	{
+		return this.panelDiagramme.getIndiceSelectionne();
+	}
+
+	public void deplacerClasse(int x, int y)
+	{
+		int indice = this.panelDiagramme.getIndiceSelectionne();
+		if (indice == -1) return;
+
+		this.ctrl.deplacerClasse(indice, x, y);
+		this.majIhm();
+	}
 }

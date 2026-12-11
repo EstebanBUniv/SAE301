@@ -30,24 +30,19 @@
    classe IDREF #REQUIRED>
 
 <!-- Attribut -->
-<!ELEMENT attribut (stereotype*)>
+<!ELEMENT attribut (stereotype*, predefini*)>
 <!ATTLIST attribut
     nom           CDATA                                 #REQUIRED
     visibilite    (public|private|protected|package)    "private"
     type          CDATA                                 #REQUIRED
-    statique      (true|false)                          "false"
-    constante     (true|false)                          "false"
     valeurDefaut  CDATA                                 #IMPLIED
     multiplicite  CDATA                                 #IMPLIED>
 
 <!-- Méthode -->
-<!ELEMENT methode (attribut*, stereotype*)>
+<!ELEMENT methode (attribut*, stereotype*, predefini*)>
 <!ATTLIST methode
     nom           CDATA                                 #REQUIRED
     visibilite    (public|private|protected|package)    "public"
-    constructeur  (true|false)                          "false"
-    statique      (true|false)                          "false"
-    abstraite     (true|false)                          "false"
     typeRenvoi    CDATA                                 "void">
 
 
