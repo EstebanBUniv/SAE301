@@ -45,6 +45,7 @@ public class Controleur
 	private boolean nomValide(String nom)
 	{
 		return nom != null && !nom.isEmpty()
+			&& Character.isLetter(nom.codePointAt(0))
 			&& nom.codePoints().allMatch(Character::isLetterOrDigit);
 	}
 
@@ -105,6 +106,7 @@ public class Controleur
 		nouvelleClasse.setPosX(x);
 		nouvelleClasse.setPosY(y);
 		this.tabClasse.add(nouvelleClasse);
+		this.modifie();
 		this.frm.selectionnerClasse(this.tabClasse.size() - 1);
 		return null;
 	}
@@ -132,6 +134,7 @@ public class Controleur
 		}
 
 		this.tabClasse.remove(indice);
+		this.modifie();
 		this.frm.deselectionnerClasse();
 	}
 
@@ -176,6 +179,7 @@ public class Controleur
 		Classe fille = this.tabClasse.get(numClasse);
 
 		if (mere == null) return;
+		if (mere.getStereotype().contains("interface")) return;
 
 		// Refuse un héritage circulaire.
 		for (Classe c = mere; c != null; c = c.getHerite())
@@ -368,7 +372,11 @@ public class Controleur
 		 || numMethode < 0 || numMethode >= this.getNbMethodesClasse(numClasse)
 		 || numParametre < -1 || numParametre >= this.getNbArgumentsMethode(numClasse, numMethode))
 			return "Paramètre invalide.";
-
+		
+		for (int i = 0; i < this.getNbArgumentsMethode(numClasse, numMethode); i++)
+			if (i != numParametre && this.getNomAttributMethode(numClasse, numMethode, i).equalsIgnoreCase(nom))
+				return "Un paramètre de cette méthode porte déjà ce nom.";
+			
 		if (!this.nomValide(nom))
 			return "Le nom doit contenir uniquement des lettres et des chiffres, sans espaces ni caractères spéciaux.";
 
@@ -649,6 +657,12 @@ public class Controleur
 		}
 		else
 		{
+			for (Relation r : this.tabRelation)
+				if ("multiplicite".equals(r.getTypeRel())
+				 && ((r.getClasseMere() == source && r.getClasseFille() == cible)
+				  || (r.getClasseMere() == cible  && r.getClasseFille() == source)))
+					return "Ces deux classes sont déjà associées.";
+				
 			this.tabRelation.add(new Relation(source, cible, "1", "1", "multiplicite"));
 		}
 
@@ -719,7 +733,7 @@ public class Controleur
 		{
 			Relation r = this.tabRelation.get(i);
 
-			if (((r.getClasseMere() == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
+			if (!"heritage".equals(r.getTypeRel()) && ((r.getClasseMere() == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
 			     || (r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))))
 				this.tabRelation.remove(i);
 		}
@@ -906,7 +920,8 @@ public class Controleur
 	
 	public void sauvegarde()
 	{
-		// Une nouvelle modification efface les états qu'on pouvait rétablir avec Ctrl+Y
+		if (this.nomFichier == null) return;
+		
 		while (this.tabHistorique.size() > this.cptHistorique + 1)
 			this.tabHistorique.remove(this.tabHistorique.size() - 1);
 
@@ -958,22 +973,18 @@ public class Controleur
 		this.tabClasse   = nouvellesClasses;
 		this.tabRelation = nouvellesRelations;
 
-		// La classe sélectionnée n'existe peut-être plus : on ferme le Cadre Paramétrage
-		this.frm.setVisibiliteModif(false);
+		this.frm.deselectionnerClasse();
 
 		this.frm.majIhm();
 		return true;
 	}
 	
-	/* Exporte l'image du diagramme (fournie par l'IHM) dans un fichier PDF. */
-	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur.     */
 	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage, int[] pixels,
 	                          int largeurPage, int hauteurPage)
 	{
 		return EcriturePDF.ecrirePDF(nomFichier, largeurImage, hauteurImage, pixels, largeurPage, hauteurPage);
 	}
 	
-	/* A appeler après chaque modification du diagramme */
 	private void modifie()
 	{
 		this.sauvegarde();
