@@ -232,6 +232,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() ==this.btnSupprimerStereotype )
 		{
+			if (this.indiceClasse ==-1 || numAttribut == -1) return;
 			if (this.cmbAttributStereotype.getSelectedIndex() == -1) return;
 			this.ctrl.supprimerStereotypeAttributClasse(this.indiceClasse, numAttribut, this.cmbAttributStereotype.getSelectedIndex());
 			
@@ -282,6 +283,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 	public void afficherAttribut(int numAttribut)
 	{
+		this.enRemplissage = true;
+		
 		if (numAttribut == -1)
 		{
 			this.txtNomModifAttribut.setText("");
@@ -295,5 +298,13 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(this.indiceClasse, numAttribut));
 			this.btnAfficherAttribut.setText(this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, numAttribut) ? "o" : "-");
 		}
+		
+		this.cmbAttributStereotype.removeAllItems();
+		
+		if(this.indiceClasse != -1 && numAttribut != -1)
+			for(String s : this.ctrl.getStereotypesAttributClasse(this.indiceClasse, numAttribut))
+				this.cmbAttributStereotype.addItem(s);
+		
+		this.enRemplissage = false;
 	}
 }
