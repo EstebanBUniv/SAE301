@@ -181,14 +181,14 @@ public class Controleur
 	/*Méthodes pour attribuer des valeurs de Classe : */
 	/* ============================================== */
 
-	public void setNomClasse             (int numClasse, String nom)        { this.tabClasse.get(numClasse).setNom(nom);               this.modifie(); }
-	public void setVisibiliteClasse      (int numClasse, String visibilite) { this.tabClasse.get(numClasse).setVisibilite(visibilite); this.modifie(); }
-	public void ajouterPredefiniClasse   (int numClasse, String predefini)  { this.tabClasse.get(numClasse).ajouterPredefini(predefini); this.modifie(); }
-	public void supprimerPredefiniClasse (int numClasse, int numPredefini)  { this.tabClasse.get(numClasse).supprimerPredefini(numPredefini); this.modifie(); }
-	public void setPosXClasse            (int numClasse, int posX)          { this.tabClasse.get(numClasse).setPosX(posX);             this.modifie(); }
-	public void setPosYClasse            (int numClasse, int posY)          { this.tabClasse.get(numClasse).setPosY(posY);             this.modifie(); }
-	public void setAfficheAttributsClasse(int numClasse, boolean affiche)   { this.tabClasse.get(numClasse).setAfficheAttributs(affiche); this.modifie(); }
-	public void setAfficheMethodesClasse (int numClasse, boolean affiche)   { this.tabClasse.get(numClasse).setAfficheMethodes (affiche); this.modifie(); }
+	public void setNomClasse        (int numClasse, String nom)        { this.tabClasse.get(numClasse).setNom(nom);               this.modifie(); }
+	public void setVisibiliteClasse (int numClasse, String visibilite) { this.tabClasse.get(numClasse).setVisibilite(visibilite); this.modifie(); }
+	public void ajouterPredefiniClasse  (int numClasse, String predefini)  { this.tabClasse.get(numClasse).ajouterPredefini(predefini); this.modifie(); }
+	public void supprimerPredefiniClasse(int numClasse, int numPredefini)  { this.tabClasse.get(numClasse).supprimerPredefini(numPredefini); this.modifie(); }
+	public void setPosXClasse       (int numClasse, int posX)          { this.tabClasse.get(numClasse).setPosX(posX);             this.modifie(); }
+	public void setPosYClasse       (int numClasse, int posY)          { this.tabClasse.get(numClasse).setPosY(posY);             this.modifie(); }
+	public void setAfficheAttributsClasse(int numClasse, boolean affiche) { this.tabClasse.get(numClasse).setAfficheAttributs(affiche); this.modifie(); }
+	public void setAfficheMethodesClasse (int numClasse, boolean affiche) { this.tabClasse.get(numClasse).setAfficheMethodes (affiche); this.modifie(); }
 
 	public void setClasseHeritee(int numClasse, String nomMere)
 	{
@@ -212,7 +212,7 @@ public class Controleur
 				this.tabRelation.remove(i);
 		}
 
-		this.tabRelation.add(new Relation(mere, fille, null, null, "heritage"));
+		this.tabRelation.add(new Relation(mere, fille, "heritage"));
 		this.modifie();
 	}
 
@@ -810,7 +810,7 @@ public class Controleur
 			if (this.getInterfaces(source).contains(cible))
 				return "Cette interface est déjà implémentée.";
 
-			this.tabRelation.add(new Relation(cible, source, null, null, "implementation"));
+			this.tabRelation.add(new Relation(cible, source, "implementation"));
 		}
 		else
 		{
@@ -820,7 +820,7 @@ public class Controleur
 				  || (r.getClasseMere() == cible  && r.getClasseFille() == source)))
 					return "Ces deux classes sont déjà associées.";
 				
-			this.tabRelation.add(new Relation(source, cible, "1", "1", "association"));
+			this.tabRelation.add(new Relation(source, cible, "1", "1", null, null, "association", "bidirectionnel", null));
 		}
 
 		this.modifie();

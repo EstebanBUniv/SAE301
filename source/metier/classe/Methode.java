@@ -4,185 +4,120 @@ import java.util.*;
 
 public class Methode
 {
-    /* ATTRIBUTS */
+	/* ATTRIBUTS */
+	private String              nom;
+	private String              visibilite;
+	private String              portee;
+	private boolean             estVisible;
+	private String              typeRenvoi;
+	private ArrayList<Attribut> arguments;
+	private ArrayList<String>   stereotype;
+	private ArrayList<String>   predefini;
 
-    private String nom;
-    private String visibilite;
-    private String typeRenvoi;
-    private String portee;
+	/* METHODES  */
 
-    private ArrayList<Attribut> arguments;
-    private ArrayList<String> stereotype;
-    private ArrayList<String> predefini;
+	/* Paramètres dans l'ordre de la DTD : attributs XML puis éléments fils */
+	public Methode( String nom, String visibilite, String portee, boolean estVisible, String typeRenvoi,
+	                ArrayList<Attribut> arguments, ArrayList<String> stereotype, ArrayList<String> predefini )
+	{
+		this.nom        = nom;
+		this.visibilite = visibilite;
+		this.portee     = portee;
+		this.estVisible = estVisible;
+		this.typeRenvoi = typeRenvoi;
+		this.arguments  = (arguments  != null) ? arguments  : new ArrayList<Attribut>();
+		this.stereotype = (stereotype != null) ? stereotype : new ArrayList<String>();
+		this.predefini  = (predefini  != null) ? predefini  : new ArrayList<String>();
+	}
 
-    private boolean estVisible;
+	/* Valeurs par défaut de la DTD */
+	public Methode(String nom)
+	{
+		this(nom, "public", "instance", true, "void", null, null, null);
+	}
 
-
-    /* CONSTRUCTEURS */
-
-    public Methode(String nom, String visibilite, String typeRenvoi,
-                   String portee, boolean estVisible,
-                   ArrayList<Attribut> arguments,
-                   ArrayList<String> stereotype,
-                   ArrayList<String> predefini)
-    {
-        this.nom = nom;
-        this.visibilite = visibilite;
-        this.typeRenvoi = typeRenvoi;
-        this.portee = portee;
-        this.estVisible = estVisible;
-
-        this.arguments = arguments != null
-            ? arguments : new ArrayList<Attribut>();
-
-        this.stereotype = stereotype != null
-            ? stereotype : new ArrayList<String>();
-
-        this.predefini = predefini != null
-            ? predefini : new ArrayList<String>();
-    }
-
-    public Methode(String nom)
-    {
-        this(nom, "public", "void", "instance",
-             true, null, null, null);
-    }
-
-
-    /* GETTERS */
-
-    public String getNom() { return nom; }
-    public String getVisibilite() { return visibilite; }
-    public String getTypeRenvoi() { return typeRenvoi; }
-    public String getPortee() { return portee; }
-
-    public ArrayList<Attribut> getArguments() { return arguments; }
-
-    public int getNbArguments() { return arguments.size(); }
-
-    public ArrayList<String> getStereotype() { return stereotype; }
-    public ArrayList<String> getPredefini() { return predefini; }
-
-    public boolean getEstVisible() { return estVisible; }
-
-    public boolean getEstConstructeur()
-    {
-        return stereotype.contains("create");
-    }
-
-    public boolean getEstStatique()
-    {
-        return "classe".equals(portee)
-            || predefini.contains("static");
-    }
-
-    public boolean getEstAbstraite()
-    {
-        return predefini.contains("abstract");
-    }
+	public String              getNom()             { return this.nom;                            }
+	public String              getVisibilite()      { return this.visibilite;                     }
+	public String              getPortee()          { return this.portee;                         }
+	public boolean             getEstVisible()      { return this.estVisible;                     }
+	public String              getTypeRenvoi()      { return this.typeRenvoi;                     }
+	public ArrayList<Attribut> getArguments()       { return this.arguments;                      }
+	public int                 getNbArguments()     { return this.arguments.size();               }
+	public ArrayList<String>   getStereotype()      { return this.stereotype;                     }
+	public ArrayList<String>   getPredefini()       { return this.predefini;                      }
+	public boolean             getEstConstructeur() { return this.stereotype.contains("create");  }
+	public boolean             getEstStatique()     { return "classe".equals(this.portee);        }
+	public boolean             getEstAbstraite()    { return this.predefini.contains("abstract"); }
 
 
-    /* SETTERS */
+	public void setNom       ( String nom )                    { this.nom        = nom;        }
+	public void setVisibilite( String visibilite )             { this.visibilite = visibilite; }
+	public void setPortee    ( String portee )                 { this.portee     = portee;     }
+	public void setEstVisible( boolean estVisible )            { this.estVisible = estVisible; }
+	public void setTypeRenvoi( String typeRenvoi )             { this.typeRenvoi = typeRenvoi; }
+	public void setArguments ( ArrayList<Attribut> arguments ) { this.arguments  = arguments;  }
 
-    public void setNom(String nom) { this.nom = nom; }
-    public void setVisibilite(String v) { visibilite = v; }
-    public void setTypeRenvoi(String t) { typeRenvoi = t; }
-    public void setPortee(String p) { portee = p; }
+	public void ajouterAttribut(String nomAttribut)
+	{
+		this.arguments.add(new Attribut(nomAttribut));
+	}
 
-    public void setArguments(ArrayList<Attribut> a)
-    {
-        arguments = a;
-    }
+	public void supprimerAttribut(int numAttribut)
+	{
+		this.arguments.remove(numAttribut);
+	}
 
-    public void setEstVisible(boolean visible)
-    {
-        estVisible = visible;
-    }
+	public void ajouterStereotype(String nom)
+	{
+		this.stereotype.add(nom);
+	}
 
+	public void supprimerStereotype(int stereotype)
+	{
+		this.stereotype.remove(stereotype);
+	}
 
-    /* GESTION DES ARGUMENTS */
+	public void ajouterPredefini(String nom)
+	{
+		this.predefini.add(nom);
+	}
 
-    public void ajouterAttribut(String nomAttribut)
-    {
-        arguments.add(new Attribut(nomAttribut));
-    }
+	public void supprimerPredefini(int predefini)
+	{
+		this.predefini.remove(predefini);
+	}
 
-    public void supprimerAttribut(int index)
-    {
-        arguments.remove(index);
-    }
+	public String toString()
+	{
+		String  sArgs     = "";
+		boolean argMasque = false;
 
+		for ( Attribut a : arguments )
+		{
+			if ( !a.getEstVisible() )
+			{
+				argMasque = true;
+				continue;
+			}
+			if ( !sArgs.isEmpty() ) sArgs += ", ";
+			sArgs += a.getType() + " " + a.getNom();
+		}
+		if ( argMasque ) sArgs += sArgs.isEmpty() ? "..." : ", ...";
 
-    /* GESTION DES STEREOTYPES */
+		String sRet = "";
 
-    public void ajouterStereotype(String nom)
-    {
-        stereotype.add(nom);
-    }
+		for (String s : stereotype)
+			sRet += "«" + s + "» ";
 
-    public void supprimerStereotype(int index)
-    {
-        stereotype.remove(index);
-    }
+		if      ( "public"   .equals(visibilite) ) sRet += "+";
+		else if ( "protected".equals(visibilite) ) sRet += "#";
+		else if ( "package"  .equals(visibilite) ) sRet += "~";
+		else                                       sRet += "-";
 
+		sRet += " " + nom + "(" + sArgs + ")   :" + (this.getEstConstructeur() ? "" : typeRenvoi + " ");
 
-    /* GESTION DES PREDEFINIS */
+		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
 
-    public void ajouterPredefini(String nom)
-    {
-        predefini.add(nom);
-    }
-
-    public void supprimerPredefini(int index)
-    {
-        predefini.remove(index);
-    }
-
-
-    /* AFFICHAGE */
-
-    @Override
-    public String toString()
-    {
-        String sArgs = "";
-        boolean argMasque = false;
-
-        for (Attribut a : arguments)
-        {
-            if (!a.getEstVisible())
-            {
-                argMasque = true;
-                continue;
-            }
-
-            if (!sArgs.isEmpty())
-                sArgs += ", ";
-
-            sArgs += a.getType() + " " + a.getNom();
-        }
-
-        if (argMasque)
-            sArgs += sArgs.isEmpty() ? "..." : ", ...";
-
-        String sRet = "";
-
-        for (String s : stereotype)
-            sRet += "«" + s + "» ";
-
-        if ("public".equals(visibilite)) sRet += "+";
-        else if ("protected".equals(visibilite)) sRet += "#";
-        else if ("package".equals(visibilite)) sRet += "~";
-        else sRet += "-";
-
-        sRet += " " + nom + "(" + sArgs + ") :";
-
-        if (!getEstConstructeur())
-            sRet += " " + typeRenvoi;
-
-        if (!predefini.isEmpty())
-            sRet += " {" + String.join(", ", predefini) + "}";
-
-        return sRet;
-    }
+		return sRet;
+	}
 }
-

@@ -111,21 +111,18 @@ public class Lecture
 
 			// CREATION DE LA CLASSE
 
-			Classe nouvelleClasse = new Classe(
+			lstClasses.add(new Classe(
 				classe.getAttributeValue("nom"),
 				classe.getAttributeValue("visibilite"),
+				coordX,
+				coordY,
+				"true".equals(classe.getAttributeValue("afficheAttributs")),
+				"true".equals(classe.getAttributeValue("afficheMethodes")),
 				Lecture.creerAttribut(classe),
-				lstMethodes,
 				Lecture.lireStereotypes(classe),
 				Lecture.lirePredefinis(classe),
-				coordX,
-				coordY
-			);
-
-			nouvelleClasse.setAfficheAttributs("true".equals(classe.getAttributeValue("afficheAttributs")));
-			nouvelleClasse.setAfficheMethodes ("true".equals(classe.getAttributeValue("afficheMethodes" )));
-
-			lstClasses.add(nouvelleClasse);
+				lstMethodes
+			));
 		}
 
 		return lstClasses;
@@ -153,20 +150,17 @@ public class Lecture
 
 			// CREATION DE LA RELATION
 
-			Relation nouvelleRelation = new Relation(
+			lstRelations.add(new Relation(
 				classeMere,
 				classeFille,
 				relation.getAttributeValue("multipliciteClMere"),
 				relation.getAttributeValue("multipliciteClFille"),
-				relation.getAttributeValue("type")
-			);
-
-			nouvelleRelation.setRoleClMere       (relation.getAttributeValue("roleClMere"));
-			nouvelleRelation.setRoleClFille      (relation.getAttributeValue("roleClFille"));
-			nouvelleRelation.setSens             (relation.getAttributeValue("sens"));
-			nouvelleRelation.setClasseAssociation(classeAsso);
-
-			lstRelations.add(nouvelleRelation);
+				relation.getAttributeValue("roleClMere"),
+				relation.getAttributeValue("roleClFille"),
+				relation.getAttributeValue("type"),
+				relation.getAttributeValue("sens"),
+				classeAsso
+			));
 		}
 
 		return lstRelations;
@@ -192,19 +186,16 @@ public class Lecture
 
 	private static Methode creerMethode(Element methode)
 	{
-		Methode nouvelleMethode = new Methode(
+		return new Methode(
 			methode.getAttributeValue("nom"),
 			methode.getAttributeValue("visibilite"),
+			methode.getAttributeValue("portee"),
+			"true".equals(methode.getAttributeValue("affiche")),
 			methode.getAttributeValue("typeRenvoi"),
 			Lecture.creerAttribut(methode),
 			Lecture.lireStereotypes(methode),
 			Lecture.lirePredefinis(methode)
 		);
-
-		nouvelleMethode.setPortee    (methode.getAttributeValue("portee"));
-		nouvelleMethode.setEstVisible("true".equals(methode.getAttributeValue("affiche")));
-
-		return nouvelleMethode;
 	}
 
 
@@ -218,20 +209,17 @@ public class Lecture
 
 		for (Element attribut : element.getChildren("attribut"))
 		{
-			Attribut nouvelAttribut = new Attribut(
+			lstAttributs.add(new Attribut(
 				attribut.getAttributeValue("nom"),
 				attribut.getAttributeValue("visibilite"),
 				attribut.getAttributeValue("type"),
+				attribut.getAttributeValue("portee"),
+				"true".equals(attribut.getAttributeValue("affiche")),
 				attribut.getAttributeValue("valeurDefaut"),
 				attribut.getAttributeValue("multiplicite"),
 				Lecture.lireStereotypes(attribut),
 				Lecture.lirePredefinis(attribut)
-			);
-
-			nouvelAttribut.setPortee    (attribut.getAttributeValue("portee"));
-			nouvelAttribut.setEstVisible("true".equals(attribut.getAttributeValue("affiche")));
-
-			lstAttributs.add(nouvelAttribut);
+			));
 		}
 
 		return lstAttributs;
