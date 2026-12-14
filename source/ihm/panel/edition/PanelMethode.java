@@ -32,10 +32,15 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JComboBox<String> cmbMethodeStereotype;
 	private JButton btnAjouterMethodeStereotype;
 	private JButton btnSupprimerMethodeStereotype;
+	
+	private JComboBox<String> cmbMethodePredefini;
+	private JButton btnAjouterPredefini;
+	private JButton btnSupprimerPredefini;
 
 	private JPanel panelMethodeStereotype;
 	private JPanel panelModifMethode;
 	private JPanel panelModifParametre;
+	private JPanel panelPredefini;
 
 	private String[] visibilites = {"public", "protected", "private", "package"};
 	private String[] types       = {"void", "int", "double", "boolean", "char", "String"};
@@ -59,6 +64,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelModifMethode   = new JPanel();
 		this.panelModifParametre = new JPanel();
 		this.panelMethodeStereotype = new JPanel();
+		this.panelPredefini = new JPanel();
 
 		this.cmbVisibilite        = new JComboBox<String>(this.visibilites);
 		this.txtNomModifMethode   = new JTextField();
@@ -81,6 +87,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.cmbMethodeStereotype          = new JComboBox<String>();
 		this.btnAjouterMethodeStereotype   = new JButton ("+");
 		this.btnSupprimerMethodeStereotype = new JButton("-");
+		
+		this.cmbMethodePredefini = new JComboBox<String>();
+		this.btnAjouterPredefini = new JButton("+");
+		this.btnSupprimerPredefini = new JButton("-");
 
 		this.cmbTypeRetour = new JComboBox<String>(this.types);
 		this.cmbTypeRetour.setEditable(true);
@@ -103,6 +113,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelMethodeStereotype.add(this.cmbMethodeStereotype);
 		this.panelMethodeStereotype.add(this.btnAjouterMethodeStereotype);
 		this.panelMethodeStereotype.add(this.btnSupprimerMethodeStereotype);
+		
+		this.panelPredefini.add(this.cmbMethodePredefini);
+		this.panelPredefini.add(this.btnAjouterPredefini);
+		this.panelPredefini.add(this.btnSupprimerPredefini);
 
 		this.add( new JLabel("Méthodes :"));
 		this.add( this.panelModifMethode );
@@ -118,8 +132,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.add( this.txtTypeParametre );
 		this.add( new JLabel("Type de retour :"));
 		this.add( this.cmbTypeRetour );
-		this.add(new JLabel("Stéréotype :"));
+		this.add( new JLabel("Stéréotype :"));
 		this.add( this.panelMethodeStereotype );
+		this.add( new JLabel("Predefini :"));
+		this.add( this.panelPredefini);
 
 		/*---------------------------*/
 		/* Activation des composants */
@@ -146,6 +162,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.cmbMethodeStereotype         .addActionListener(this);
 		this.btnAjouterMethodeStereotype  .addActionListener(this);
 		this.btnSupprimerMethodeStereotype.addActionListener(this);
+		
+		this.cmbMethodePredefini.addActionListener(this);
+		this.btnAjouterPredefini.addActionListener(this);
+		this.btnSupprimerPredefini.addActionListener(this);
 
 		this.cmbTypeRetour.addActionListener(this);
 	}
@@ -387,6 +407,21 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.ctrl.supprimerStereotypeMethode(this.indiceClasse, numMethode, this.cmbMethodeStereotype.getSelectedIndex());
 			this.afficherStereotypes(numMethode);
 		}
+		else if ( e.getSource() == this.btnAjouterPredefini )
+		{
+			if (numMethode == -1) return;
+
+			this.ajouterPredefini(numMethode);
+		}
+		else if ( e.getSource() == this.btnSupprimerPredefini )
+		{
+			if (this.indiceClasse == -1 || numMethode == -1) return;
+			if (this.cmbMethodePredefini.getSelectedIndex() == -1) return;
+			
+			this.ctrl.supprimerPredefiniMethode(this.indiceClasse, numMethode, this.cmbMethodePredefini.getSelectedIndex());
+			this.afficherPredefinis(numMethode);
+			
+		}
 	}
 
 	public void setText(int indiceClasseSelectionne)
@@ -462,6 +497,33 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.ctrl.ajouterStereotypeMethode(this.indiceClasse, numMethode, stereotype.trim());
 		this.afficherStereotypes(numMethode);
 	}
+	
+	private void afficherPredefinis(int numMethode)
+	{
+		this.cmbMethodePredefini.removeAllItems();
+
+		if (this.indiceClasse == -1 || numMethode == -1) return;
+
+		for (String s : this.ctrl.getPredefinisMethode(this.indiceClasse, numMethode))
+			this.cmbMethodePredefini.addItem(s);
+	}
+	
+	private void ajouterPredefini(int numMethode)
+	{
+		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
+		{
+			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
+			return;
+		}
+
+		String predefini = JOptionPane.showInputDialog(this, "Nom du prédéfini :");
+
+		if (predefini == null || predefini.trim().isEmpty()) return;
+
+		this.ctrl.ajouterPredefiniMethode(this.indiceClasse, numMethode, predefini.trim());
+		this.afficherPredefinis(numMethode);
+	}
+
 
 	public void afficherParametre(int numMethode, int numParametre)
 	{
