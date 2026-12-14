@@ -392,4 +392,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 		
 		this.enRemplissage = false;
 	}
+	
+	public void selectionner(int num)
+	{
+		if (num < this.cmbNomAttribut.getItemCount())
+			this.cmbNomAttribut.setSelectedIndex(num);
+	}
 }

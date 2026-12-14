@@ -570,4 +570,10 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.btnAfficherParametre.setText(this.ctrl.getEstVisibleAttributMethode(this.indiceClasse, numMethode, numParametre) ? "o" : "-");
 		}
 	}
+	
+	public void selectionner(int num)
+	{
+		if (num < this.cmbMethode.getItemCount())
+			this.cmbMethode.setSelectedIndex(num);
+	}
 }
