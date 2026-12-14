@@ -206,6 +206,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 				// Lorsque qu'on change de diagramme donc fichier
 				// le panel de modification deviens plus visible
+				this.frame.reinitialiserTailles();
 				this.frame.deselectionnerClasse();
 			}
 		}
@@ -314,6 +315,10 @@ public class ToolBar extends JMenuBar implements ActionListener
 		else if (e.getSource() == this.itemRetablir)
 		{
 			this.ctrl.avance();
+		}
+		else if (e.getSource() == this.itemSupprimer)
+		{
+		
 		}
 	}
 
