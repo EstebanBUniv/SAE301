@@ -58,7 +58,7 @@ public class PanelModif extends JPanel implements ActionListener
 		this.deselectionner();
 
 		this.modifierTailleTexte(this, 12f);
-		this.modifierTailleComposants(this, 12f);
+		this.modifierTailleComposants(this, 0.9f);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -106,25 +106,22 @@ public class PanelModif extends JPanel implements ActionListener
 		}
 	}
 
-	public void modifierTailleComposants(Container panel, float tailleTexte)
+	public void modifierTailleComposants(Container panel, float zoom)
 	{
 		if (panel.getLayout() instanceof FlowLayout)
 		{
-			FlowLayout layout = (FlowLayout) panel.getLayout();
-
-			layout.setHgap(0);
-			layout.setVgap(2);
+			panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
 		}
 
 		for (Component c : panel.getComponents())
 		{
 			if (c instanceof JPanel)
 			{
-				this.modifierTailleComposants((Container) c, tailleTexte);
+				this.modifierTailleComposants((Container) c, zoom);
 			}
 			else if (!(c instanceof JSeparator))
 			{
-				c.setFont(c.getFont().deriveFont(tailleTexte));
+				c.setFont(c.getFont().deriveFont(12f * zoom));
 
 				if (c instanceof JButton)
 				{
@@ -132,11 +129,15 @@ public class PanelModif extends JPanel implements ActionListener
 
 					btn.setMargin(new Insets(0, 0, 0, 0));
 					btn.setPreferredSize(new Dimension(25, 25));
+					btn.setMinimumSize(new Dimension(25, 25));
+					btn.setMaximumSize(new Dimension(25, 25));
 				}
-				else if (c instanceof JComboBox)
-					c.setPreferredSize(new Dimension(60, 25));
-				else if (c instanceof JTextField)
-					c.setPreferredSize(new Dimension(75, 25));
+				else if (c instanceof JComboBox || c instanceof JTextField)
+				{
+					c.setPreferredSize(new Dimension(130, 25));
+					c.setMinimumSize(new Dimension(40, 25));
+					c.setMaximumSize(new Dimension(Integer.MAX_VALUE, 25));
+				}
 			}
 		}
 	}
