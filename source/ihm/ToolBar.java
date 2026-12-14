@@ -296,7 +296,11 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 		else if (e.getSource() == this.itemSupprimer)
 		{
+<<<<<<< HEAD
 
+=======
+			this.frame.supprimerClasse();
+>>>>>>> 50b02e8b7f1992e6badccbcecf47a6ad009ba7b3
 		}
 	}
 

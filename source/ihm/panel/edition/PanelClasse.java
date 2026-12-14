@@ -188,16 +188,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnSupprimerClasse)
 		{
-			if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses()) return;
-
-			int choix = JOptionPane.showConfirmDialog(
-				this,
-				"Supprimer la classe " + this.ctrl.getNomClasse(this.indiceClasse) + " ?",
-				"Confirmation",
-				JOptionPane.YES_NO_OPTION
-			);
-			if (choix == JOptionPane.YES_OPTION)
-				this.ctrl.supprimerClasse(this.indiceClasse);
+			supprimerClasse();
 		}
 		else if (e.getSource() == this.txtNomClasse)
 		{
@@ -394,5 +385,25 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbNomClasseMultiplicite.removeAllItems();
 		for (String s : this.ctrl.getNomMultiplicite(indiceClasseSelectionne))
 			this.cmbNomClasseMultiplicite.addItem(s);
+	}
+	
+	public void selectionnerRelation(String nomAutreClasse)
+	{
+		this.cmbNomClasseInterface.setSelectedItem(nomAutreClasse);
+		this.cmbNomClasseMultiplicite.setSelectedItem(nomAutreClasse);
+	}
+	
+	public void supprimerClasse()
+	{
+		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses()) return;
+
+			int choix = JOptionPane.showConfirmDialog(
+				this,
+				"Supprimer la classe " + this.ctrl.getNomClasse(this.indiceClasse) + " ?",
+				"Confirmation",
+				JOptionPane.YES_NO_OPTION
+			);
+			if (choix == JOptionPane.YES_OPTION)
+				this.ctrl.supprimerClasse(this.indiceClasse);
 	}
 }

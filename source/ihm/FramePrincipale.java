@@ -263,6 +263,34 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.panelDiagramme.reinitialiserTailles();
 	}
 	
+	public void selectionnerRelation(int numRel)
+	{
+		int mere  = this.ctrl.getIndiceClasseMereRelation (numRel);
+		int fille = this.ctrl.getIndiceClasseFilleRelation(numRel);
+
+		if (this.ctrl.getTypeRel(numRel).equals("association"))
+		{
+			this.setInfoClasse(mere);
+			this.panelModif.selectionnerRelation(this.ctrl.getNomClasse(fille));
+		}
+		else
+		{
+			this.setInfoClasse(fille);
+			this.panelModif.selectionnerRelation(this.ctrl.getNomClasse(mere));
+		}
+	}
+	
+	public void supprimerClasse()
+	{
+		if (this.panelModif != null)
+			this.panelModif.supprimerClasse();
+	}
+	
+	public void selectionnerMembre(int type, int num) 
+	{
+		this.panelModif.selectionnerMembre(type, num);
+	}
+	
 	public void majZoom(int zoom)
 	{
 		this.panelInfos.setZoom(zoom);
