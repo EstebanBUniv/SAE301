@@ -800,7 +800,7 @@ public class Controleur
 		Classe cible  = this.getClasseParNom(nom);
 
 		if (cible == null)   return "Classe introuvable : " + nom;
-		if (cible == source) return "Choisis une autre classe.";
+		if (cible == source && implementation.equals("interface")) return "Choisis une autre classe.";
 
 		if (implementation.equals("interface"))
 		{
@@ -1160,5 +1160,20 @@ public class Controleur
 	public static void main(String[] args)
 	{
 		new Controleur();
+	}
+	
+	public int getNumMembreAffiche(int numClasse, boolean attribut, int ligne)
+	{
+		Classe classe = this.tabClasse.get(numClasse);
+		int    cpt    = 0;
+		int    nb     = attribut ? classe.getAttributs().size() : classe.getMethodes().size();
+
+		for (int i = 0; i < nb; i++)
+		{
+			boolean visible = attribut ? classe.getAttributs().get(i).getEstVisible()
+			                           : classe.getMethodes ().get(i).getEstVisible();
+			if (visible && cpt++ == ligne) return i;
+		}
+		return -1;
 	}
 }

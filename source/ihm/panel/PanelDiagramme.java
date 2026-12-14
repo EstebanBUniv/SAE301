@@ -4,6 +4,8 @@ import source.Controleur;
 import source.ihm.FramePrincipale;
 import java.util.*;
 
+import java.awt.geom.Line2D;
+
 import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
@@ -23,6 +25,7 @@ public class PanelDiagramme extends JPanel
 	private int                  sourisX, sourisY;
 	private boolean              deplacementVue = false;
 	private ArrayList<Dimension> tailles = new ArrayList<Dimension>();
+	private int                  relationSelectionnee = -1;
 
 	public PanelDiagramme(Controleur ctrl, FramePrincipale frameMere)
 	{
@@ -153,7 +156,8 @@ public class PanelDiagramme extends JPanel
 		// Dessine les liaisons entre les classes
 		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
 		{
-
+			g2.setStroke(nbRel == this.relationSelectionnee ? new BasicStroke(3) : new BasicStroke(1));
+			
 			int iMere  = this.ctrl.getIndiceClasseMereRelation (nbRel);
 			int iFille = this.ctrl.getIndiceClasseFilleRelation(nbRel);
 
@@ -275,6 +279,7 @@ public class PanelDiagramme extends JPanel
 		public void mousePressed(MouseEvent e)
 		{
 			indiceSelectionne = -1;
+			relationSelectionnee = -1;
 			deplacementVue = false;
 
 			double facteur = zoom / 100.0;
@@ -294,7 +299,8 @@ public class PanelDiagramme extends JPanel
 					return;
 				}
 			}
-
+			int[] membreClique = null;
+			
 			for (int i = 0; i < rectangles.size(); i++)
 			{
 				if (rectangles.get(i).contains(x, y))
@@ -302,18 +308,48 @@ public class PanelDiagramme extends JPanel
 					indiceSelectionne = i;
 					decalageX = (int) Math.round(x - ctrl.getPosXClasse(i));
 					decalageY = (int) Math.round(y - ctrl.getPosYClasse(i));
+					int nbStereo  = ctrl.getStereotypesClasse(i).size();
+					int nbAttr    = ctrl.getAttributsClasse(i).size();
+					int ligneAttr = (int) (y - ctrl.getPosYClasse(i) - 15 * nbStereo - 20) / 20;
+					int ligneMeth = (int) (y - ctrl.getPosYClasse(i) - 15 * nbStereo - 25 - 20 * nbAttr) / 20;
+
+					if (ligneAttr >= 0 && ligneAttr < nbAttr)
+						membreClique = new int[] { 0, ctrl.getNumMembreAffiche(i, true,  ligneAttr) };
+					else if (ligneMeth >= 0)
+						membreClique = new int[] { 1, ctrl.getNumMembreAffiche(i, false, ligneMeth) };
 					break;
 				}
 			}
 
 			if (indiceSelectionne == -1)
 			{
+				for (int k = 0; k < ctrl.getNbRelation(); k++)
+				{
+					int m = ctrl.getIndiceClasseMereRelation(k), f = ctrl.getIndiceClasseFilleRelation(k);
+					if (m < 0 || f < 0 || m == f) continue;
+
+					Point[] p = calculerExtremites(rectangles.get(m), rectangles.get(f));
+					if (p != null && Line2D.ptSegDist(p[0].x, p[0].y, p[1].x, p[1].y, x, y) <= 5)
+						relationSelectionnee = k;
+				}
+				
+				if (relationSelectionnee != -1)
+				{
+					frameMere.selectionnerRelation(relationSelectionnee);
+					repaint();
+					return;
+				}
+				
 				deplacementVue = true;
 				sourisX = e.getXOnScreen();
 				sourisY = e.getYOnScreen();
 			}
 
 			frameMere.setInfoClasse(indiceSelectionne);
+			
+			if (membreClique != null && membreClique[1] != -1)
+				frameMere.selectionnerMembre(membreClique[0], membreClique[1]);
+			
 			repaint();
 		}
 
@@ -681,6 +717,7 @@ public class PanelDiagramme extends JPanel
 
 		this.zoom              = 100;
 		this.indiceSelectionne = -1;
+		this.relationSelectionnee = -1;
 
 		BufferedImage image = new BufferedImage(taille[0] * echelle, taille[1] * echelle, BufferedImage.TYPE_INT_RGB);
 		Graphics2D    g     = image.createGraphics();
