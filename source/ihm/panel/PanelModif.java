@@ -14,6 +14,7 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Insets;
 
 
 public class PanelModif extends JPanel implements ActionListener
@@ -126,7 +127,12 @@ public class PanelModif extends JPanel implements ActionListener
 				c.setFont(c.getFont().deriveFont(tailleTexte));
 
 				if (c instanceof JButton)
-					c.setPreferredSize(new Dimension(25, 25));
+				{
+					JButton btn = (JButton) c;
+
+					btn.setMargin(new Insets(0, 0, 0, 0));
+					btn.setPreferredSize(new Dimension(25, 25));
+				}
 				else if (c instanceof JComboBox)
 					c.setPreferredSize(new Dimension(60, 25));
 				else if (c instanceof JTextField)
