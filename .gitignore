@@ -1,2 +1,3 @@
 *.class
 .zed/settings.json
+.DS_Store
