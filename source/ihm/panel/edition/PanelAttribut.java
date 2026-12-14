@@ -29,11 +29,15 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JComboBox<String> cmbAttributStereotype;
 	private JButton btnAjouterStereotype;
 	private JButton btnSupprimerStereotype;
+	
+	private JRadioButton rbStatique;
+	private JRadioButton rbInstance;
 
 	private JPanel panelAttributStereotype;
 	private JPanel panelModifAttribut;
 	private JPanel panelChamps;
 	private JPanel panelAttributPredefini;
+	private JPanel panelPortee;
 	private int indiceClasse;
 	
 	private boolean enRemplissage;
@@ -56,6 +60,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelModifAttribut      = new JPanel();
 		this.panelAttributStereotype = new JPanel();
 		this.panelAttributPredefini  = new JPanel();
+		this.panelPortee             = new JPanel();
 
 		this.cmbVisibilite       = new JComboBox<String>(this.visibilites);
 		this.txtNomModifAttribut = new JTextField();
@@ -76,6 +81,9 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.cmbAttributPredefini  = new JComboBox<String>();
 		this.btnAjouterPredefini   = new JButton("+");
 		this.btnSupprimerPredefini = new JButton("-");
+		
+		this.rbStatique = new JRadioButton("statique");
+		this.rbInstance = new JRadioButton("instance");
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -94,6 +102,13 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelAttributStereotype.add(this.cmbAttributStereotype);
 		this.panelAttributStereotype.add(this.btnAjouterStereotype);
 		this.panelAttributStereotype.add(this.btnSupprimerStereotype);
+		
+		ButtonGroup bGroupe = new ButtonGroup();
+		bGroupe.add(this.rbStatique);
+		bGroupe.add(this.rbInstance);
+		
+		this.panelPortee.add(this.rbStatique);
+		this.panelPortee.add(this.rbInstance);
 
 		this.panelChamps.add(new JLabel("Attribut :"));
 		this.panelChamps.add(this.panelModifAttribut);
@@ -107,6 +122,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelChamps.add(this.panelAttributStereotype);
 		this.panelChamps.add(new JLabel("Predefini :"));
 		this.panelChamps.add(this.panelAttributPredefini);
+		this.panelChamps.add(new JLabel("Portée :"));
+		this.panelChamps.add(this.panelPortee);
 
 		this.add(this.panelChamps, BorderLayout.CENTER);
 		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);
@@ -131,6 +148,9 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.btnSupprimerPredefini.addActionListener(this);
 		this.btnAjouterPredefini.addActionListener(this);
 		this.cmbAttributPredefini.addActionListener(this);
+		
+		this.rbStatique.addActionListener(this);
+		this.rbInstance.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -274,6 +294,16 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.cmbAttributPredefini.removeAllItems();
 			for (String s : this.ctrl.getPredefinisAttributClasse(this.indiceClasse, numAttribut))
 				this.cmbAttributPredefini.addItem(s);
+		}
+		else if ( e.getSource() == this.rbStatique )
+		{
+			if (this.indiceClasse == -1 || numAttribut == -1 ) return;
+			this.ctrl.setPorteeAttributClasse(this.indiceClasse, numAttribut, "classe");
+		}
+		else if ( e.getSource() == this.rbInstance )
+		{
+			if (this.indiceClasse == -1 || numAttribut == -1 ) return;
+			this.ctrl.setPorteeAttributClasse(this.indiceClasse, numAttribut, "instance");
 		}
 	}
 

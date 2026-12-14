@@ -36,11 +36,15 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JComboBox<String> cmbMethodePredefini;
 	private JButton btnAjouterPredefini;
 	private JButton btnSupprimerPredefini;
+	
+	private JRadioButton rbStatique;
+	private JRadioButton rbInstance;
 
 	private JPanel panelMethodeStereotype;
 	private JPanel panelModifMethode;
 	private JPanel panelModifParametre;
 	private JPanel panelPredefini;
+	private JPanel panelPortee;
 
 	private String[] visibilites = {"public", "protected", "private", "package"};
 	private String[] types       = {"void", "int", "double", "boolean", "char", "String"};
@@ -65,6 +69,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelModifParametre = new JPanel();
 		this.panelMethodeStereotype = new JPanel();
 		this.panelPredefini = new JPanel();
+		this.panelPortee             = new JPanel();
 
 		this.cmbVisibilite        = new JComboBox<String>(this.visibilites);
 		this.txtNomModifMethode   = new JTextField();
@@ -91,6 +96,9 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.cmbMethodePredefini = new JComboBox<String>();
 		this.btnAjouterPredefini = new JButton("+");
 		this.btnSupprimerPredefini = new JButton("-");
+		
+		this.rbStatique = new JRadioButton("statique");
+		this.rbInstance = new JRadioButton("instance");
 
 		this.cmbTypeRetour = new JComboBox<String>(this.types);
 		this.cmbTypeRetour.setEditable(true);
@@ -114,6 +122,13 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelMethodeStereotype.add(this.btnAjouterMethodeStereotype);
 		this.panelMethodeStereotype.add(this.btnSupprimerMethodeStereotype);
 		
+		ButtonGroup bGroupe = new ButtonGroup();
+		bGroupe.add(this.rbStatique);
+		bGroupe.add(this.rbInstance);
+		
+		this.panelPortee.add(this.rbStatique);
+		this.panelPortee.add(this.rbInstance);
+		
 		this.panelPredefini.add(this.cmbMethodePredefini);
 		this.panelPredefini.add(this.btnAjouterPredefini);
 		this.panelPredefini.add(this.btnSupprimerPredefini);
@@ -136,6 +151,8 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.add( this.panelMethodeStereotype );
 		this.add( new JLabel("Predefini :"));
 		this.add( this.panelPredefini);
+		this.add(new JLabel("Portée :"));
+		this.add(this.panelPortee);
 
 		/*---------------------------*/
 		/* Activation des composants */
@@ -166,6 +183,9 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.cmbMethodePredefini.addActionListener(this);
 		this.btnAjouterPredefini.addActionListener(this);
 		this.btnSupprimerPredefini.addActionListener(this);
+		
+		this.rbStatique.addActionListener(this);
+		this.rbInstance.addActionListener(this);
 
 		this.cmbTypeRetour.addActionListener(this);
 	}
@@ -421,6 +441,16 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.ctrl.supprimerPredefiniMethode(this.indiceClasse, numMethode, this.cmbMethodePredefini.getSelectedIndex());
 			this.afficherPredefinis(numMethode);
 			
+		}
+		else if ( e.getSource() == this.rbStatique )
+		{
+			if (this.indiceClasse == -1 || numMethode == -1 ) return;
+			this.ctrl.setPorteeMethode(this.indiceClasse, numMethode, "classe");
+		}
+		else if ( e.getSource() == this.rbInstance )
+		{
+			if (this.indiceClasse == -1 || numMethode == -1 ) return;
+			this.ctrl.setPorteeMethode(this.indiceClasse, numMethode, "instance");
 		}
 	}
 
