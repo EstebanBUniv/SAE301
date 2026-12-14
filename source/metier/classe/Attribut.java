@@ -13,6 +13,7 @@ public class Attribut
 	private ArrayList<String> stereotype;
 	private ArrayList<String> predefini;
 	private boolean           estVisible;
+	private String            portee;
 
 
 	/* METHODES  */

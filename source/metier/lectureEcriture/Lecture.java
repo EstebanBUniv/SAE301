@@ -13,13 +13,12 @@ public class Lecture
 {
 	// LECTURE DES CLASSES
 
-    public static ArrayList<Classe> lireXML(String nomFichier)
-        throws JDOMException, IOException
-    {
-        ArrayList<Classe> lstClasses = new ArrayList<Classe>();
+	public static ArrayList<Classe> lireXML(String nomFichier) throws JDOMException, IOException
+	{
+		ArrayList<Classe> lstClasses = new ArrayList<Classe>();
 
-            SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-            Document document = builder.build(new File(nomFichier));
+			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
+			Document document = builder.build(new File(nomFichier));
 
 			Element racine = document.getRootElement();
 
