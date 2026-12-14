@@ -27,7 +27,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 	private JMenuItem itemEnregistrerSous;
 	private JMenu     sousMenuExporter;
 	private JMenuItem itemExporterPDF;
-	private JMenuItem itemExporterXML;
 
 	private JMenuItem itemZoomPlus;
 	private JMenuItem itemZoomMoins;
@@ -36,9 +35,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 	private JMenuItem itemCreer;
 	private JMenuItem itemSupprimer;
-	private JMenuItem itemCopier;
-	private JMenuItem itemColler;
-	private JMenuItem itemCouper;
 	private JMenuItem itemDispositionAuto;
 	private JMenuItem itemAnnuler;
 	private JMenuItem itemRetablir;
@@ -69,33 +65,28 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 		this.sousMenuExporter = new JMenu("Exporter");
 		this.itemExporterPDF  = new JMenuItem("PDF");
-		this.itemExporterXML  = new JMenuItem("XML");
 
 		this.itemZoomPlus   = new JMenuItem("Zoom +");
 		this.itemZoomMoins  = new JMenuItem("Zoom -");
 		this.itemRechercher = new JMenuItem("Rechercher");
 		this.itemVueXML     = new JMenuItem("Vue XML");
-		this.itemAnnuler  = new JMenuItem("Annuler");
-		this.itemRetablir = new JMenuItem("Rétablir");
+		this.itemAnnuler    = new JMenuItem("Annuler");
+		this.itemRetablir   = new JMenuItem("Rétablir");
 
-		this.itemCreer         = new JMenuItem("Créer une classe");
-		this.itemSupprimer     = new JMenuItem("Supprimer");
-		this.itemCopier        = new JMenuItem("Copier");
-		this.itemColler        = new JMenuItem("Coller");
-		this.itemCouper        = new JMenuItem("Couper");
+		this.itemCreer           = new JMenuItem("Créer une classe");
+		this.itemSupprimer       = new JMenuItem("Supprimer");
 		this.itemDispositionAuto = new JMenuItem("Disposition automatique");
 
 
 
 		this.itemManuelUtilisateur = new JMenuItem("Manuel Utilisateur");
-		this.itemManuelRaccourcis    = new JMenuItem("Manuel Raccourcis");
+		this.itemManuelRaccourcis  = new JMenuItem("Manuel Raccourcis");
 
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
 		this.sousMenuExporter.add(this.itemExporterPDF);
-		this.sousMenuExporter.add(this.itemExporterXML);
 
 		this.menuFichier.add(this.itemOuvrir);
 		this.menuFichier.add(this.itemEnregistrer);
@@ -112,9 +103,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 		this.menuEditer.add(this.itemCreer);
 		this.menuEditer.add(this.itemSupprimer);
-		this.menuEditer.add(this.itemCopier);
-		this.menuEditer.add(this.itemColler);
-		this.menuEditer.add(this.itemCouper);
 
 		this.menuAide.add(this.itemManuelUtilisateur);
 		this.menuAide.add(this.itemManuelRaccourcis);
@@ -133,23 +121,19 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemEnregistrerSous.addActionListener(this);
 
 		this.itemExporterPDF.addActionListener(this);
-		this.itemExporterXML.addActionListener(this);
 
 		this.itemZoomPlus  .addActionListener(this);
 		this.itemZoomMoins .addActionListener(this);
 		this.itemRechercher.addActionListener(this);
 		this.itemVueXML    .addActionListener(this);
-		
+
 
 		this.itemCreer        .addActionListener(this);
 		this.itemSupprimer    .addActionListener(this);
-		this.itemCopier       .addActionListener(this);
-		this.itemColler       .addActionListener(this);
-		this.itemCouper       .addActionListener(this);
 		this.itemDispositionAuto.addActionListener(this);
 		this.itemAnnuler .addActionListener(this);
 		this.itemRetablir.addActionListener(this);
-		
+
 		this.itemManuelUtilisateur.addActionListener(this);
 		this.itemManuelRaccourcis  .addActionListener(this);
 
@@ -166,15 +150,12 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemVueXML    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
 
 		// Espace Éditer
-		this.itemCreer    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_N       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
-		this.itemSupprimer.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_DELETE  , 0                                                      ) );
-		this.itemCopier   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_C       , InputEvent.CTRL_DOWN_MASK                              ) );
-		this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
-		this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
-		this.itemDispositionAuto.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.CTRL_DOWN_MASK));
-		this.itemAnnuler .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Z, InputEvent.CTRL_DOWN_MASK ) );
-		this.itemRetablir.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Y, InputEvent.CTRL_DOWN_MASK ) );
-	
+		this.itemCreer          .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_N     , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
+		this.itemSupprimer      .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_DELETE, 0                                                      ) );
+		this.itemDispositionAuto.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_L     , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemAnnuler        .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Z     , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemRetablir       .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Y     , InputEvent.CTRL_DOWN_MASK                              ) );
+
 	}
 
 	public void actionPerformed(ActionEvent e)
@@ -281,9 +262,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 				this.itemVueXML,
 				this.itemCreer,
 				this.itemSupprimer,
-				this.itemCopier,
-				this.itemColler,
-				this.itemCouper
 			},
 			new String[] {
 				"Ouvrir un fichier UML",
@@ -318,7 +296,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 		else if (e.getSource() == this.itemSupprimer)
 		{
-		
+
 		}
 	}
 
@@ -326,7 +304,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 	{
 		return this.nomFichier;
 	}
-	
+
 	private void exporterPDF()
 	{
 		if (this.ctrl.getNbClasses() == 0)
