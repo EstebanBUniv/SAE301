@@ -119,7 +119,7 @@ public class PanelModif extends JPanel implements ActionListener
 			{
 				this.modifierTailleComposants((Container) c, zoom);
 			}
-			else if (!(c instanceof JSeparator))
+			else if (false == (c instanceof JSeparator))
 			{
 				c.setFont(c.getFont().deriveFont(12f * zoom));
 
@@ -137,6 +137,14 @@ public class PanelModif extends JPanel implements ActionListener
 					c.setPreferredSize(new Dimension(130, 25));
 					c.setMinimumSize(new Dimension(40, 25));
 					c.setMaximumSize(new Dimension(Integer.MAX_VALUE, 25));
+				}
+				else if (c instanceof JLabel && panel.getLayout() instanceof BoxLayout)
+				{
+					int largeur = this.getPreferredSize().width / 2;
+
+					c.setPreferredSize(new Dimension(largeur, 25));
+					c.setMinimumSize(new Dimension(largeur, 25));
+					c.setMaximumSize(new Dimension(largeur, 25));
 				}
 			}
 		}
