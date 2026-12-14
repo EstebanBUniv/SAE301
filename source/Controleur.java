@@ -939,6 +939,36 @@ public class Controleur
 	{
 		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation, true);
 	}
+
+	public String getXmlEdition()
+	{
+		if (this.nomFichier == null) return null;
+	
+		return Ecriture.ecrireXML(this.nomFichier, this.tabClasse, this.tabRelation, false);
+	}
+	
+	public String appliquerXml(String xml)
+	{
+		if (this.nomFichier == null) return "Ouvre d’abord un fichier XML.";
+	
+		ArrayList<Classe> classes = new ArrayList<>();
+		ArrayList<Relation> relations = new ArrayList<>();
+	
+		try
+		{
+			Lecture.lireEdition(xml, this.nomFichier, classes, relations);
+		}
+		catch (JDOMException | IOException | RuntimeException e)
+		{
+			return "Impossible d’appliquer le XML : " + e.getMessage();
+		}
+	
+		this.tabClasse = classes;
+		this.tabRelation = relations;
+		this.modifie();
+		this.frm.deselectionnerClasse();
+		return null;
+	}
 	
 	public void positionnerSansCroisement(int largeurCase, int hauteurCase)
 	{

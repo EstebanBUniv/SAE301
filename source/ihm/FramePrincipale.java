@@ -10,9 +10,6 @@ import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.awt.image.BufferedImage;
 
 import javax.swing.*;
 
@@ -113,15 +110,15 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		{
 			int nbMethodes=0;
 			int nbClasses = this.ctrl.getNbClasses();
-			
+
 			this.panelInfos.setCoord(this.ctrl.getPosXClasse(indice), this.ctrl.getPosYClasse(indice));
-			
+
 			this.panelInfos.setNbClasses(nbClasses);
 			for ( int i = 0; i < nbClasses; i++)
 			{
 				nbMethodes += this.ctrl.getNbMethodesClasse(i);
 			}
-			
+
 			this.panelInfos.setNbMethodes(nbMethodes);
 			this.panelModif.setText(indice);
 		}
@@ -178,6 +175,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 	public void majIhm()
 	{
+		this.panelXML.rafraichir();
 		this.revalidate();
 		this.repaint();
 	}
@@ -220,18 +218,18 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 			return this.toolBar.getFichier();
 		return null;
 	}
-	
+
 	public void positionnerAutomatiquement()
 	{
 		this.ctrl.positionnerSansCroisement(this.panelDiagramme.getLargeurMax() + 80,
 		                                    this.panelDiagramme.getHauteurMax() + 80);
 	}
-	
+
 	public void majTaillePanelXML()
 	{
 		this.splitGauche.setDividerLocation(this.panelXML.getPreferredSize().width);
 	}
-	
+
 	public int getIndiceSelectionne()
 	{
 		return this.panelDiagramme.getIndiceSelectionne();
@@ -245,7 +243,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.ctrl.deplacerClasse(indice, x, y);
 		this.majIhm();
 	}
-	
+
 	/* Exporte le diagramme entier en PDF.                                */
 	/* L'IHM dessine l'image, le contrôleur la fait écrire par le métier. */
 	public String exporterPDF(String nomFichier)
