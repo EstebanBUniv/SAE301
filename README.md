@@ -10,17 +10,27 @@ Le fichier XML décrit un diagramme de classes UML. Il doit respecter la DTD `di
 
 <diagramme nom="NomDuDiagramme">
 
-    <classe ...>
+    <!-- Définition d'une classe -->
+    <classe id="C1" nom="NomClasse" ...>
+
+        <!-- Attributs de la classe -->
         <attribut .../>
+
+        <!-- Stéréotypes et propriétés prédéfinies -->
         <stereotype .../>
-        <implemente .../>
         <predefini .../>
+
+        <!-- Méthode et ses paramètres -->
         <methode ...>
             <attribut .../>
+            <stereotype .../>
+            <predefini .../>
         </methode>
+
     </classe>
 
-    <relation .../>
+    <!-- Relations entre les classes -->
+    <relation classeMere="C1" classeFille="C2" .../>
 
 </diagramme>
 ```
