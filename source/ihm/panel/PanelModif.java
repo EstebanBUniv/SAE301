@@ -11,6 +11,8 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.Component;
 import java.awt.Container;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 
 
@@ -25,7 +27,8 @@ public class PanelModif extends JPanel implements ActionListener
 	public PanelModif(Controleur ctrl)
 	{
 
-		this.setLayout(new GridLayout(3, 1));
+		this.setPreferredSize(new Dimension(400, 200));
+		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
 		this.ctrl = ctrl;
 
@@ -52,6 +55,9 @@ public class PanelModif extends JPanel implements ActionListener
 
 		this.setVisible(true);
 		this.deselectionner();
+
+		this.modifierTailleTexte(this, 12f);
+		this.modifierTailleComposants(this, 12f);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -85,6 +91,47 @@ public class PanelModif extends JPanel implements ActionListener
 			composant.setEnabled(actif);
 			if (composant instanceof Container)
 				this.setPanelEnabled((Container) composant, actif);
+		}
+	}
+
+	public void modifierTailleTexte(Container panel, float taille)
+	{
+		for (Component c : panel.getComponents())
+		{
+			c.setFont(c.getFont().deriveFont(taille));
+
+			if (c instanceof Container)
+				this.modifierTailleTexte((Container) c, taille);
+		}
+	}
+
+	public void modifierTailleComposants(Container panel, float tailleTexte)
+	{
+		if (panel.getLayout() instanceof FlowLayout)
+		{
+			FlowLayout layout = (FlowLayout) panel.getLayout();
+
+			layout.setHgap(0);
+			layout.setVgap(2);
+		}
+
+		for (Component c : panel.getComponents())
+		{
+			if (c instanceof JPanel)
+			{
+				this.modifierTailleComposants((Container) c, tailleTexte);
+			}
+			else if (!(c instanceof JSeparator))
+			{
+				c.setFont(c.getFont().deriveFont(tailleTexte));
+
+				if (c instanceof JButton)
+					c.setPreferredSize(new Dimension(25, 25));
+				else if (c instanceof JComboBox)
+					c.setPreferredSize(new Dimension(60, 25));
+				else if (c instanceof JTextField)
+					c.setPreferredSize(new Dimension(75, 25));
+			}
 		}
 	}
 }

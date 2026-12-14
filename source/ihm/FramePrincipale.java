@@ -20,7 +20,6 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	private PanelDiagramme panelDiagramme;
 	private PanelInfos     panelInfos;
 	private PanelModif     panelModif;
-	private PanelStyle     panelStyle;
 	private PanelXML       panelXML;
 
 	private JSplitPane splitGauche;
@@ -49,7 +48,6 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.panelInfos     = new PanelInfos(this);
 
 		this.panelModif = new PanelModif(this.ctrl);
-		this.panelStyle = new PanelStyle();
 		this.panelXML   = new PanelXML(this, this.ctrl);
 
 		this.toolBar = new ToolBar(this.ctrl, this);
@@ -75,7 +73,6 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.add(this.splitDroite, BorderLayout.CENTER);
 		this.add(this.panelInfos , BorderLayout.SOUTH );
-		this.add(this.panelStyle , BorderLayout.NORTH );
 
 		this.panelModif.setVisible(false);
 
