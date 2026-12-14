@@ -11,365 +11,20 @@ import org.jdom2.input.sax.XMLReaders;
 
 public class Lecture
 {
-	// LECTURE DES CLASSES
+	/* ================================================= */
+	/* LECTURE DEPUIS UN FICHIER                          */
+	/* ================================================= */
 
 	public static ArrayList<Classe> lireXML(String nomFichier) throws JDOMException, IOException
 	{
-		ArrayList<Classe> lstClasses = new ArrayList<Classe>();
-
-			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document document = builder.build(new File(nomFichier));
-
-			Element racine = document.getRootElement();
-
-			// PREMIERE ETAPE : CREATION DES CLASSES
-
-			for (Element classe : racine.getChildren("classe"))
-			{
-				String nomClasse = classe.getAttributeValue("nom");
-				String visibiliteClasse = classe.getAttributeValue("visibilite");
-
-				int coordX = 0;
-				int coordY = 0;
-
-				// Coordoné de la classe
-				if (Integer.parseInt(classe.getAttributeValue("x")) > 0 && Integer.parseInt(classe.getAttributeValue("y")) > 0)
-				{
-					coordX = Integer.parseInt(classe.getAttributeValue("x"));
-					coordY = Integer.parseInt(classe.getAttributeValue("y"));
-				}
-				else
-				{
-					coordX = 0;
-					coordY = 0;
-				}
-
-				// ATTRIBUTS DE LA CLASSE
-
-				ArrayList<Attribut> lstAttributsClasse = creerAttribut(classe);
-
-				// STEREOTYPES DE LA CLASSE
-
-				ArrayList<String> lstStereotypesClasse = lireStereotypes(classe);
-
-				// ELEMENTS PREDEFINIS DE LA CLASSE
-
-				ArrayList<String> lstPredefinisClasse = lirePredefinis(classe);
-
-				// METHODES DE LA CLASSE
-
-				ArrayList<Methode> lstMethodesClasse = new ArrayList<Methode>();
-
-				for (Element methode : classe.getChildren("methode"))
-				{
-					String nomMethode        = methode.getAttributeValue("nom");
-					String visibiliteMethode = methode.getAttributeValue("visibilite");
-					String typeRenvoiMethode = methode.getAttributeValue("typeRenvoi");
-
-					// ATTRIBUTS DE LA METHODE (ARGUMENTS)
-
-					ArrayList<Attribut> lstAttributsMethode = creerAttribut(methode);
-
-					// STEREOTYPES ET ELEMENTS PREDEFINIS DE LA METHODE
-
-					ArrayList<String> lstStereotypesMethode = lireStereotypes(methode);
-					ArrayList<String> lstPredefinisMethode  = lirePredefinis(methode);
-
-					// CREATION DE LA METHODE
-
-					lstMethodesClasse.add(new Methode(
-						nomMethode,
-						visibiliteMethode,
-						typeRenvoiMethode,
-						lstAttributsMethode,
-						lstStereotypesMethode,
-						lstPredefinisMethode
-					));
-				}
-
-				// CREATION DE LA CLASSE
-
-				Classe nouvelleClasse = new Classe(
-					nomClasse,
-					visibiliteClasse,
-					lstAttributsClasse,
-					lstMethodesClasse,
-					null,
-					new ArrayList<Classe>(),
-					lstStereotypesClasse,
-					lstPredefinisClasse,
-					coordX,
-					coordY
-				);
-
-				lstClasses.add(nouvelleClasse);
-			}
-
-			// DEUXIEME ETAPE :
-			// HERITAGE ET IMPLEMENTATIONS
-
-			List<Element> lstElementsClasse = racine.getChildren("classe");
-
-			for (int i = 0; i < lstElementsClasse.size(); i++)
-			{
-				Element elementClasse = lstElementsClasse.get(i);
-				Classe classeActuelle = lstClasses.get(i);
-
-				// HERITAGE
-
-				String idClasseMere = elementClasse.getAttributeValue("herite");
-
-				if (idClasseMere != null)
-				{
-					for (int j = 0; j < lstElementsClasse.size(); j++)
-					{
-						String idClasse = lstElementsClasse.get(j).getAttributeValue("id");
-
-						if (idClasse.equals(idClasseMere))
-						{
-							classeActuelle.setHeriter(lstClasses.get(j));
-							break;
-						}
-					}
-				}
-
-				// IMPLEMENTATIONS
-
-				for (Element implemente : elementClasse.getChildren("implemente"))
-				{
-					String idClasseImplemente = implemente.getAttributeValue("classe");
-
-					for (int j = 0; j < lstElementsClasse.size(); j++)
-					{
-						String idClasse = lstElementsClasse.get(j).getAttributeValue("id");
-
-						if (idClasse.equals(idClasseImplemente))
-						{
-							classeActuelle.ajouterImplemente(lstClasses.get(j));
-							break;
-						}
-					}
-				}
-			}
-
-		return lstClasses;
+		return Lecture.lireClasses(Lecture.construireDocument(nomFichier));
 	}
-	
-	public static ArrayList<Classe> lireHistoriqueClasses(String fichier, String nomFichier)
-		throws JDOMException, IOException
-	{
-		ArrayList<Classe> lstClasses = new ArrayList<Classe>();
-
-		SAXBuilder builder  = new SAXBuilder(XMLReaders.DTDVALIDATING);
-		Document   document = builder.build(new StringReader(fichier), new File(nomFichier).toURI().toString());
-
-		Element racine = document.getRootElement();
-
-		// PREMIERE ETAPE : CREATION DES CLASSES
-
-			for (Element classe : racine.getChildren("classe"))
-			{
-				String nomClasse = classe.getAttributeValue("nom");
-				String visibiliteClasse = classe.getAttributeValue("visibilite");
-
-				int coordX = 0;
-				int coordY = 0;
-
-				// Coordoné de la classe
-				if (Integer.parseInt(classe.getAttributeValue("x")) > 0 && Integer.parseInt(classe.getAttributeValue("y")) > 0)
-				{
-					coordX = Integer.parseInt(classe.getAttributeValue("x"));
-					coordY = Integer.parseInt(classe.getAttributeValue("y"));
-				}
-				else
-				{
-					coordX = 0;
-					coordY = 0;
-				}
-
-				// ATTRIBUTS DE LA CLASSE
-
-				ArrayList<Attribut> lstAttributsClasse = creerAttribut(classe);
-
-				// STEREOTYPES DE LA CLASSE
-
-				ArrayList<String> lstStereotypesClasse = lireStereotypes(classe);
-
-				// ELEMENTS PREDEFINIS DE LA CLASSE
-
-				ArrayList<String> lstPredefinisClasse = lirePredefinis(classe);
-
-				// METHODES DE LA CLASSE
-
-				ArrayList<Methode> lstMethodesClasse = new ArrayList<Methode>();
-
-				for (Element methode : classe.getChildren("methode"))
-				{
-					String nomMethode        = methode.getAttributeValue("nom");
-					String visibiliteMethode = methode.getAttributeValue("visibilite");
-					String typeRenvoiMethode = methode.getAttributeValue("typeRenvoi");
-
-					// ATTRIBUTS DE LA METHODE (ARGUMENTS)
-
-					ArrayList<Attribut> lstAttributsMethode = creerAttribut(methode);
-
-					// STEREOTYPES ET ELEMENTS PREDEFINIS DE LA METHODE
-
-					ArrayList<String> lstStereotypesMethode = lireStereotypes(methode);
-					ArrayList<String> lstPredefinisMethode  = lirePredefinis(methode);
-
-					// CREATION DE LA METHODE
-
-					lstMethodesClasse.add(new Methode(
-						nomMethode,
-						visibiliteMethode,
-						typeRenvoiMethode,
-						lstAttributsMethode,
-						lstStereotypesMethode,
-						lstPredefinisMethode
-					));
-				}
-
-				// CREATION DE LA CLASSE
-
-				Classe nouvelleClasse = new Classe(
-					nomClasse,
-					visibiliteClasse,
-					lstAttributsClasse,
-					lstMethodesClasse,
-					null,
-					new ArrayList<Classe>(),
-					lstStereotypesClasse,
-					lstPredefinisClasse,
-					coordX,
-					coordY
-				);
-
-				lstClasses.add(nouvelleClasse);
-			}
-
-			// DEUXIEME ETAPE :
-			// HERITAGE ET IMPLEMENTATIONS
-
-			List<Element> lstElementsClasse = racine.getChildren("classe");
-
-			for (int i = 0; i < lstElementsClasse.size(); i++)
-			{
-				Element elementClasse = lstElementsClasse.get(i);
-				Classe classeActuelle = lstClasses.get(i);
-
-				// HERITAGE
-
-				String idClasseMere = elementClasse.getAttributeValue("herite");
-
-				if (idClasseMere != null)
-				{
-					for (int j = 0; j < lstElementsClasse.size(); j++)
-					{
-						String idClasse = lstElementsClasse.get(j).getAttributeValue("id");
-
-						if (idClasse.equals(idClasseMere))
-						{
-							classeActuelle.setHeriter(lstClasses.get(j));
-							break;
-						}
-					}
-				}
-
-				// IMPLEMENTATIONS
-
-				for (Element implemente : elementClasse.getChildren("implemente"))
-				{
-					String idClasseImplemente = implemente.getAttributeValue("classe");
-
-					for (int j = 0; j < lstElementsClasse.size(); j++)
-					{
-						String idClasse = lstElementsClasse.get(j).getAttributeValue("id");
-
-						if (idClasse.equals(idClasseImplemente))
-						{
-							classeActuelle.ajouterImplemente(lstClasses.get(j));
-							break;
-						}
-					}
-				}
-			}
-
-		return lstClasses;
-	}
-
-
-	// LECTURE DES RELATIONS
 
 	public static ArrayList<Relation> lireXMLRelation(String nomFichier, ArrayList<Classe> lstClasses)
 	{
-		ArrayList<Relation> lstRelations = new ArrayList<Relation>();
-
 		try
 		{
-			SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document document = builder.build(new File(nomFichier));
-
-			Element racine = document.getRootElement();
-
-			List<Element> lstElementsClasse = racine.getChildren("classe");
-
-			for (Element relation : racine.getChildren("relation"))
-			{
-				String idClasseMere = relation.getAttributeValue("classeMere");
-				String idClasseFille = relation.getAttributeValue("classeFille");
-
-				String multipliciteClasseMere =
-					relation.getAttributeValue("multipliciteClMere");
-
-				String multipliciteClasseFille =
-					relation.getAttributeValue("multipliciteClFille");
-
-				String typeRelation = relation.getAttributeValue("type");
-
-				Classe classeMere = null;
-				Classe classeFille = null;
-
-				// RECHERCHE DE LA CLASSE MERE
-
-				for (int i = 0; i < lstElementsClasse.size(); i++)
-				{
-					String idClasse = lstElementsClasse.get(i).getAttributeValue("id");
-
-					if (idClasse.equals(idClasseMere))
-					{
-						classeMere = lstClasses.get(i);
-						break;
-					}
-				}
-
-				// RECHERCHE DE LA CLASSE FILLE
-
-				for (int i = 0; i < lstElementsClasse.size(); i++)
-				{
-					String idClasse = lstElementsClasse.get(i).getAttributeValue("id");
-
-					if (idClasse.equals(idClasseFille))
-					{
-						classeFille = lstClasses.get(i);
-						break;
-					}
-				}
-
-				// CREATION DE LA RELATION
-
-				if (classeMere != null && classeFille != null)
-				{
-					lstRelations.add(new Relation(
-						classeMere,
-						classeFille,
-						multipliciteClasseMere,
-						multipliciteClasseFille,
-						typeRelation
-					));
-				}
-			}
-
+			return Lecture.lireRelations(Lecture.construireDocument(nomFichier), lstClasses);
 		}
 		catch (JDOMException e)
 		{
@@ -380,92 +35,212 @@ public class Lecture
 			System.out.println("Erreur sur le fichier");
 		}
 
-		return lstRelations;
+		return new ArrayList<Relation>();
 	}
-	
-	/* Lit les relations à partir du XML complet contenu dans une chaîne (historique).   */
-	/* nomFichier : fichier ouvert, sert seulement à retrouver la DTD à côté de lui.     */
-	/* lstClasses : classes déjà relues depuis la même chaîne avec lireHistoriqueClasses. */
+
+
+	/* ================================================= */
+	/* LECTURE DEPUIS UNE CHAINE (HISTORIQUE)            */
+	/* nomFichier sert seulement à retrouver la DTD.     */
+	/* ================================================= */
+
+	public static ArrayList<Classe> lireHistoriqueClasses(String fichier, String nomFichier) throws JDOMException, IOException
+	{
+		return Lecture.lireClasses(Lecture.construireDocument(fichier, nomFichier));
+	}
+
 	public static ArrayList<Relation> lireHistoriqueRelations(String fichier, String nomFichier, ArrayList<Classe> lstClasses)
+	{
+		try
+		{
+			return Lecture.lireRelations(Lecture.construireDocument(fichier, nomFichier), lstClasses);
+		}
+		catch (JDOMException e)
+		{
+			System.out.println("Erreur de la JDOM (XML non conforme)");
+		}
+		catch (IOException e)
+		{
+			System.out.println("Erreur sur le fichier");
+		}
+
+		return new ArrayList<Relation>();
+	}
+
+
+	/* ================================================= */
+	/* CONSTRUCTION DU DOCUMENT (AVEC VALIDATION DTD)    */
+	/* ================================================= */
+
+	private static Document construireDocument(String nomFichier) throws JDOMException, IOException
+	{
+		SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
+		return builder.build(new File(nomFichier));
+	}
+
+	private static Document construireDocument(String fichier, String nomFichier) throws JDOMException, IOException
+	{
+		SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
+		return builder.build(new StringReader(fichier), new File(nomFichier).toURI().toString());
+	}
+
+
+	/* ================================================= */
+	/* LECTURE DES CLASSES                               */
+	/* ================================================= */
+
+	private static ArrayList<Classe> lireClasses(Document document)
+	{
+		ArrayList<Classe> lstClasses = new ArrayList<Classe>();
+
+		Element racine = document.getRootElement();
+
+		for (Element classe : racine.getChildren("classe"))
+		{
+			// COORDONNEES DE LA CLASSE (valeur par défaut "0" dans la DTD, jamais négatives)
+
+			int coordX = Math.max(0, Integer.parseInt(classe.getAttributeValue("x").trim()));
+			int coordY = Math.max(0, Integer.parseInt(classe.getAttributeValue("y").trim()));
+
+			// METHODES DE LA CLASSE
+
+			ArrayList<Methode> lstMethodes = new ArrayList<Methode>();
+
+			for (Element methode : classe.getChildren("methode"))
+				lstMethodes.add(Lecture.creerMethode(methode));
+
+			// CREATION DE LA CLASSE
+
+			Classe nouvelleClasse = new Classe(
+				classe.getAttributeValue("nom"),
+				classe.getAttributeValue("visibilite"),
+				Lecture.creerAttribut(classe),
+				lstMethodes,
+				Lecture.lireStereotypes(classe),
+				Lecture.lirePredefinis(classe),
+				coordX,
+				coordY
+			);
+
+			nouvelleClasse.setAfficheAttributs("true".equals(classe.getAttributeValue("afficheAttributs")));
+			nouvelleClasse.setAfficheMethodes ("true".equals(classe.getAttributeValue("afficheMethodes" )));
+
+			lstClasses.add(nouvelleClasse);
+		}
+
+		return lstClasses;
+	}
+
+
+	/* ================================================= */
+	/* LECTURE DES RELATIONS                             */
+	/* ================================================= */
+
+	private static ArrayList<Relation> lireRelations(Document document, ArrayList<Classe> lstClasses)
 	{
 		ArrayList<Relation> lstRelations = new ArrayList<Relation>();
 
-		try
+		Element       racine            = document.getRootElement();
+		List<Element> lstElementsClasse = racine.getChildren("classe");
+
+		for (Element relation : racine.getChildren("relation"))
 		{
-			SAXBuilder builder  = new SAXBuilder(XMLReaders.DTDVALIDATING);
-			Document   document = builder.build(new StringReader(fichier), new File(nomFichier).toURI().toString());
+			Classe classeMere  = Lecture.trouverClasse(relation.getAttributeValue("classeMere"),        lstElementsClasse, lstClasses);
+			Classe classeFille = Lecture.trouverClasse(relation.getAttributeValue("classeFille"),       lstElementsClasse, lstClasses);
+			Classe classeAsso  = Lecture.trouverClasse(relation.getAttributeValue("classeAssociation"), lstElementsClasse, lstClasses);
 
-			Element racine = document.getRootElement();
+			if (classeMere == null || classeFille == null) continue;
 
-			List<Element> lstElementsClasse = racine.getChildren("classe");
+			// CREATION DE LA RELATION
 
-			for (Element relation : racine.getChildren("relation"))
-			{
-				String idClasseMere  = relation.getAttributeValue("classeMere");
-				String idClasseFille = relation.getAttributeValue("classeFille");
+			Relation nouvelleRelation = new Relation(
+				classeMere,
+				classeFille,
+				relation.getAttributeValue("multipliciteClMere"),
+				relation.getAttributeValue("multipliciteClFille"),
+				relation.getAttributeValue("type")
+			);
 
-				String multipliciteClasseMere  = relation.getAttributeValue("multipliciteClMere");
-				String multipliciteClasseFille = relation.getAttributeValue("multipliciteClFille");
+			nouvelleRelation.setRoleClMere       (relation.getAttributeValue("roleClMere"));
+			nouvelleRelation.setRoleClFille      (relation.getAttributeValue("roleClFille"));
+			nouvelleRelation.setSens             (relation.getAttributeValue("sens"));
+			nouvelleRelation.setClasseAssociation(classeAsso);
 
-				String typeRelation = relation.getAttributeValue("type");
-
-				Classe classeMere  = null;
-				Classe classeFille = null;
-
-				// RECHERCHE DE LA CLASSE MERE
-
-				for (int i = 0; i < lstElementsClasse.size(); i++)
-				{
-					String idClasse = lstElementsClasse.get(i).getAttributeValue("id");
-
-					if (idClasse.equals(idClasseMere))
-					{
-						classeMere = lstClasses.get(i);
-						break;
-					}
-				}
-
-				// RECHERCHE DE LA CLASSE FILLE
-
-				for (int i = 0; i < lstElementsClasse.size(); i++)
-				{
-					String idClasse = lstElementsClasse.get(i).getAttributeValue("id");
-
-					if (idClasse.equals(idClasseFille))
-					{
-						classeFille = lstClasses.get(i);
-						break;
-					}
-				}
-
-				// CREATION DE LA RELATION
-
-				if (classeMere != null && classeFille != null)
-				{
-					lstRelations.add(new Relation(
-						classeMere,
-						classeFille,
-						multipliciteClasseMere,
-						multipliciteClasseFille,
-						typeRelation
-					));
-				}
-			}
-		}
-		catch (JDOMException e)
-		{
-			System.out.println("Erreur de la JDOM (XML non conforme)");
-		}
-		catch (IOException e)
-		{
-			System.out.println("Erreur sur le fichier");
+			lstRelations.add(nouvelleRelation);
 		}
 
 		return lstRelations;
 	}
 
+	// Retourne la classe dont l'id XML est idClasse, ou null.
+	// lstClasses est dans le même ordre que lstElementsClasse.
+	private static Classe trouverClasse(String idClasse, List<Element> lstElementsClasse, ArrayList<Classe> lstClasses)
+	{
+		if (idClasse == null) return null;
 
-	// LECTURE DES STEREOTYPES D'UN ELEMENT
+		for (int i = 0; i < lstElementsClasse.size(); i++)
+			if (idClasse.equals(lstElementsClasse.get(i).getAttributeValue("id")))
+				return lstClasses.get(i);
+
+		return null;
+	}
+
+
+	/* ================================================= */
+	/* LECTURE DES METHODES                              */
+	/* ================================================= */
+
+	private static Methode creerMethode(Element methode)
+	{
+		Methode nouvelleMethode = new Methode(
+			methode.getAttributeValue("nom"),
+			methode.getAttributeValue("visibilite"),
+			methode.getAttributeValue("typeRenvoi"),
+			Lecture.creerAttribut(methode),
+			Lecture.lireStereotypes(methode),
+			Lecture.lirePredefinis(methode)
+		);
+
+		nouvelleMethode.setPortee    (methode.getAttributeValue("portee"));
+		nouvelleMethode.setEstVisible("true".equals(methode.getAttributeValue("affiche")));
+
+		return nouvelleMethode;
+	}
+
+
+	/* ================================================= */
+	/* LECTURE DES ATTRIBUTS (OU PARAMETRES)             */
+	/* ================================================= */
+
+	private static ArrayList<Attribut> creerAttribut(Element element)
+	{
+		ArrayList<Attribut> lstAttributs = new ArrayList<Attribut>();
+
+		for (Element attribut : element.getChildren("attribut"))
+		{
+			Attribut nouvelAttribut = new Attribut(
+				attribut.getAttributeValue("nom"),
+				attribut.getAttributeValue("visibilite"),
+				attribut.getAttributeValue("type"),
+				attribut.getAttributeValue("valeurDefaut"),
+				attribut.getAttributeValue("multiplicite"),
+				Lecture.lireStereotypes(attribut),
+				Lecture.lirePredefinis(attribut)
+			);
+
+			nouvelAttribut.setPortee    (attribut.getAttributeValue("portee"));
+			nouvelAttribut.setEstVisible("true".equals(attribut.getAttributeValue("affiche")));
+
+			lstAttributs.add(nouvelAttribut);
+		}
+
+		return lstAttributs;
+	}
+
+
+	/* ================================================= */
+	/* LECTURE DES STEREOTYPES ET PROPRIETES PREDEFINIES */
+	/* ================================================= */
 
 	private static ArrayList<String> lireStereotypes(Element element)
 	{
@@ -477,9 +252,6 @@ public class Lecture
 		return lstStereotypes;
 	}
 
-
-	// LECTURE DES ELEMENTS PREDEFINIS D'UN ELEMENT
-
 	private static ArrayList<String> lirePredefinis(Element element)
 	{
 		ArrayList<String> lstPredefinis = new ArrayList<String>();
@@ -488,35 +260,5 @@ public class Lecture
 			lstPredefinis.add(predefini.getAttributeValue("nom"));
 
 		return lstPredefinis;
-	}
-
-
-	// CREATION DES ATTRIBUTS
-
-	private static ArrayList<Attribut> creerAttribut(Element element)
-	{
-		ArrayList<Attribut> lstAttributs = new ArrayList<Attribut>();
-
-		for (Element attribut : element.getChildren("attribut"))
-		{
-			// STEREOTYPES ET ELEMENTS PREDEFINIS DE L'ATTRIBUT
-
-			ArrayList<String> lstStereotypesAttribut = lireStereotypes(attribut);
-			ArrayList<String> lstPredefinisAttribut  = lirePredefinis(attribut);
-
-			// CREATION DE L'ATTRIBUT
-
-			lstAttributs.add(new Attribut(
-				attribut.getAttributeValue("nom"),
-				attribut.getAttributeValue("visibilite"),
-				attribut.getAttributeValue("type"),
-				attribut.getAttributeValue("valeurDefaut"),
-				attribut.getAttributeValue("multiplicite"),
-				lstStereotypesAttribut,
-				lstPredefinisAttribut
-			));
-		}
-
-		return lstAttributs;
 	}
 }

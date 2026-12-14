@@ -38,9 +38,11 @@ public class Controleur
 	public String            getVisibiliteClasse (int numClasse) { return this.tabClasse.get(numClasse).getVisibilite();             }
 	public ArrayList<String> getStereotypesClasse(int numClasse) { return this.tabClasse.get(numClasse).getStereotype();             }
 	public ArrayList<String> getPredefinisClasse (int numClasse) { return this.tabClasse.get(numClasse).getPredefini();              }
-	public int               getNbInterfaces     (int numClasse) { return this.tabClasse.get(numClasse).getImplemente().size();      }
+	public int               getNbInterfaces     (int numClasse) { return this.getInterfaces(this.tabClasse.get(numClasse)).size();  }
 	public int               getPosXClasse       (int numClasse) { return this.tabClasse.get(numClasse).getPosX();                   }
 	public int               getPosYClasse       (int numClasse) { return this.tabClasse.get(numClasse).getPosY();                   }
+	public boolean           getAfficheAttributsClasse(int numClasse) { return this.tabClasse.get(numClasse).getAfficheAttributs();  }
+	public boolean           getAfficheMethodesClasse (int numClasse) { return this.tabClasse.get(numClasse).getAfficheMethodes();   }
 
 	private boolean nomValide(String nom)
 	{
@@ -117,20 +119,14 @@ public class Controleur
 
 		Classe classeASupprimer = this.tabClasse.get(indice);
 
-		for (Classe classe : this.tabClasse)
-		{
-			if (classe.getHerite() == classeASupprimer)
-				classe.supprimerHeritage();
-
-			classe.getImplemente().remove(classeASupprimer);
-		}
-
 		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
 		{
 			Relation relation = this.tabRelation.get(i);
 			if (relation.getClasseMere() == classeASupprimer
 			 || relation.getClasseFille() == classeASupprimer)
 				this.tabRelation.remove(i);
+			else if (relation.getClasseAssociation() == classeASupprimer)
+				relation.setClasseAssociation(null);
 		}
 
 		this.tabClasse.remove(indice);
@@ -140,15 +136,36 @@ public class Controleur
 
 	public String getNomClasseHeritee(int numClasse)
 	{
-		Classe mere = this.tabClasse.get(numClasse).getHerite();
+		Classe mere = this.getClasseMere(this.tabClasse.get(numClasse));
 		return (mere == null) ? null : mere.getNom();
 	}
 
 	public ArrayList<String> getNomInterface(int numClasse)
 	{
 		ArrayList<String> lst = new ArrayList<String>();
-		for (Classe c : this.tabClasse.get(numClasse).getImplemente())
+		for (Classe c : this.getInterfaces(this.tabClasse.get(numClasse)))
 			lst.add(c.getNom());
+		return lst;
+	}
+
+	/* L'héritage et les implémentations ne sont décrits que par les relations */
+
+	private Classe getClasseMere(Classe fille)
+	{
+		for (Relation r : this.tabRelation)
+			if ("heritage".equals(r.getTypeRel()) && r.getClasseFille() == fille)
+				return r.getClasseMere();
+
+		return null;
+	}
+
+	private ArrayList<Classe> getInterfaces(Classe classe)
+	{
+		ArrayList<Classe> lst = new ArrayList<Classe>();
+		for (Relation r : this.tabRelation)
+			if ("implementation".equals(r.getTypeRel()) && r.getClasseFille() == classe)
+				lst.add(r.getClasseMere());
+
 		return lst;
 	}
 
@@ -164,12 +181,14 @@ public class Controleur
 	/*Méthodes pour attribuer des valeurs de Classe : */
 	/* ============================================== */
 
-	public void setNomClasse        (int numClasse, String nom)        { this.tabClasse.get(numClasse).setNom(nom);               this.modifie(); }
-	public void setVisibiliteClasse (int numClasse, String visibilite) { this.tabClasse.get(numClasse).setVisibilite(visibilite); this.modifie(); }
-	public void ajouterPredefiniClasse  (int numClasse, String predefini)  { this.tabClasse.get(numClasse).ajouterPredefini(predefini); this.modifie(); }
-	public void supprimerPredefiniClasse(int numClasse, int numPredefini)  { this.tabClasse.get(numClasse).supprimerPredefini(numPredefini); this.modifie(); }
-	public void setPosXClasse       (int numClasse, int posX)          { this.tabClasse.get(numClasse).setPosX(posX);             this.modifie(); }
-	public void setPosYClasse       (int numClasse, int posY)          { this.tabClasse.get(numClasse).setPosY(posY);             this.modifie(); }
+	public void setNomClasse             (int numClasse, String nom)        { this.tabClasse.get(numClasse).setNom(nom);               this.modifie(); }
+	public void setVisibiliteClasse      (int numClasse, String visibilite) { this.tabClasse.get(numClasse).setVisibilite(visibilite); this.modifie(); }
+	public void ajouterPredefiniClasse   (int numClasse, String predefini)  { this.tabClasse.get(numClasse).ajouterPredefini(predefini); this.modifie(); }
+	public void supprimerPredefiniClasse (int numClasse, int numPredefini)  { this.tabClasse.get(numClasse).supprimerPredefini(numPredefini); this.modifie(); }
+	public void setPosXClasse            (int numClasse, int posX)          { this.tabClasse.get(numClasse).setPosX(posX);             this.modifie(); }
+	public void setPosYClasse            (int numClasse, int posY)          { this.tabClasse.get(numClasse).setPosY(posY);             this.modifie(); }
+	public void setAfficheAttributsClasse(int numClasse, boolean affiche)   { this.tabClasse.get(numClasse).setAfficheAttributs(affiche); this.modifie(); }
+	public void setAfficheMethodesClasse (int numClasse, boolean affiche)   { this.tabClasse.get(numClasse).setAfficheMethodes (affiche); this.modifie(); }
 
 	public void setClasseHeritee(int numClasse, String nomMere)
 	{
@@ -182,7 +201,7 @@ public class Controleur
 		if (mere.getStereotype().contains("interface")) return;
 
 		// Refuse un héritage circulaire.
-		for (Classe c = mere; c != null; c = c.getHerite())
+		for (Classe c = mere; c != null; c = this.getClasseMere(c))
 			if (c == fille) return;
 
 		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
@@ -193,7 +212,6 @@ public class Controleur
 				this.tabRelation.remove(i);
 		}
 
-		fille.setHeriter(mere);
 		this.tabRelation.add(new Relation(mere, fille, null, null, "heritage"));
 		this.modifie();
 	}
@@ -216,6 +234,10 @@ public class Controleur
 	{
 		boolean toutAfficher = true;
 		ArrayList<String> lst = new ArrayList<String>();
+
+		/* compartiment masqué : aucune ligne */
+		if (!this.tabClasse.get(numClasse).getAfficheAttributs()) return lst;
+
 		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
 			if (a.getEstVisible())
 				lst.add(a.toString());
@@ -295,7 +317,43 @@ public class Controleur
 	public void setEstVisibleAttributClasse(boolean estVisible, int numClasse, int numAttribut)
 	{
 		this.getAttribut(numClasse, numAttribut).setEstVisible(estVisible);
-		this.frm.majIhm();
+		this.modifie();
+	}
+
+	public String getPorteeAttributClasse(int numClasse, int numAttribut)
+	{
+		return this.getAttribut(numClasse, numAttribut).getPortee();
+	}
+
+	public boolean getEstStatiqueAttributClasse(int numClasse, int numAttribut)
+	{
+		return "classe".equals(this.getAttribut(numClasse, numAttribut).getPortee());
+	}
+
+	/* Pour chaque ligne renvoyée par getAttributsClasse : true si elle doit être soulignée (portée classe) */
+	public ArrayList<Boolean> getSoulignementAttributsClasse(int numClasse)
+	{
+		ArrayList<Boolean> lst = new ArrayList<Boolean>();
+		if (!this.tabClasse.get(numClasse).getAfficheAttributs()) return lst;
+
+		boolean toutAfficher = true;
+		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
+			if (a.getEstVisible())
+				lst.add("classe".equals(a.getPortee()));
+			else
+				toutAfficher = false;
+
+		if (!toutAfficher)
+			lst.add(false);
+
+		return lst;
+	}
+
+	public void setPorteeAttributClasse(int numClasse, int numAttribut, String portee)
+	{
+		if (!"instance".equals(portee) && !"classe".equals(portee)) return;
+		this.getAttribut(numClasse, numAttribut).setPortee(portee);
+		this.modifie();
 	}
 	
 	public void setNomAttributClasse         (int numClasse, int numAttribut, String nom)          { this.getAttribut(numClasse, numAttribut).setNom(nom);                   this.modifie(); }
@@ -324,6 +382,10 @@ public class Controleur
 	{
 		boolean toutAfficher = true;
 		ArrayList<String> lst = new ArrayList<String>();
+
+		/* compartiment masqué : aucune ligne */
+		if (!this.tabClasse.get(numClasse).getAfficheMethodes()) return lst;
+
 		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
 			if (m.getEstVisible())
 				lst.add(m.toString());
@@ -459,7 +521,38 @@ public class Controleur
 
 	public boolean getEstStatiqueMethode(int numClasse, int numMethode)
 	{
-		return this.getMethode(numClasse, numMethode).getEstStatique();
+		return "classe".equals(this.getMethode(numClasse, numMethode).getPortee());
+	}
+
+	public String getPorteeMethode(int numClasse, int numMethode)
+	{
+		return this.getMethode(numClasse, numMethode).getPortee();
+	}
+
+	public void setPorteeMethode(int numClasse, int numMethode, String portee)
+	{
+		if (!"instance".equals(portee) && !"classe".equals(portee)) return;
+		this.getMethode(numClasse, numMethode).setPortee(portee);
+		this.modifie();
+	}
+
+	/* Pour chaque ligne renvoyée par getMethodes : true si elle doit être soulignée (portée classe) */
+	public ArrayList<Boolean> getSoulignementMethodesClasse(int numClasse)
+	{
+		ArrayList<Boolean> lst = new ArrayList<Boolean>();
+		if (!this.tabClasse.get(numClasse).getAfficheMethodes()) return lst;
+
+		boolean toutAfficher = true;
+		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
+			if (m.getEstVisible())
+				lst.add("classe".equals(m.getPortee()));
+			else
+				toutAfficher = false;
+
+		if (!toutAfficher)
+			lst.add(false);
+
+		return lst;
 	}
 
 	public boolean getEstAbstraiteMethode(int numClasse, int numMethode)
@@ -485,7 +578,7 @@ public class Controleur
 	public void setEstVisibleMethode(boolean estVisible, int numClasse, int numMethode)
 	{
 		this.getMethode(numClasse, numMethode).setEstVisible(estVisible);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	public void setNomMethode            (int numClasse, int numMethode, String nom)           { this.getMethode(numClasse, numMethode).setNom(nom);                         this.modifie(); }
@@ -560,7 +653,7 @@ public class Controleur
 	public void setEstVisibleAttributMethode(boolean estVisible, int numClasse, int numMethode, int numAttribut)
 	{
 		this.getMethode(numClasse, numMethode).getArguments().get(numAttribut).setEstVisible(estVisible);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	public void setNomAttributMethode(int numClasse, int numMethode, int numAttribut, String nom)
@@ -606,9 +699,74 @@ public class Controleur
 		return this.tabRelation.get(numRel).getTypeRel();
 	}
 	
-	public void setMultipliciteMereRelation (int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClMere(multiplicite);  this.modifie(); }
-	public void setMultipliciteFilleRelation(int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClFille(multiplicite); this.modifie(); }
-	public void setTypeRel                  (int numRel, String typeRel)      { this.tabRelation.get(numRel).setTypeRel(typeRel);                 this.modifie(); }
+	public String getRoleMereRelation (int numRel) { return this.tabRelation.get(numRel).getRoleClMere();  }
+	public String getRoleFilleRelation(int numRel) { return this.tabRelation.get(numRel).getRoleClFille(); }
+	public String getSensRelation     (int numRel) { return this.tabRelation.get(numRel).getSens();        }
+
+	/* -1 si la relation n'a pas de classe-association */
+	public int getIndiceClasseAssociationRelation(int numRel)
+	{
+		return this.tabClasse.indexOf(this.tabRelation.get(numRel).getClasseAssociation());
+	}
+
+	public String getNomClasseAssociationRelation(int numRel)
+	{
+		Classe classeAsso = this.tabRelation.get(numRel).getClasseAssociation();
+		return (classeAsso == null) ? null : classeAsso.getNom();
+	}
+
+	public void setMultipliciteMereRelation (int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClMere (this.videEnNull(multiplicite)); this.modifie(); }
+	public void setMultipliciteFilleRelation(int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClFille(this.videEnNull(multiplicite)); this.modifie(); }
+	public void setRoleMereRelation         (int numRel, String role)         { this.tabRelation.get(numRel).setRoleClMere         (this.videEnNull(role));         this.modifie(); }
+	public void setRoleFilleRelation        (int numRel, String role)         { this.tabRelation.get(numRel).setRoleClFille        (this.videEnNull(role));         this.modifie(); }
+
+	public void setTypeRel(int numRel, String typeRel)
+	{
+		if (!"association".equals(typeRel) && !"implementation".equals(typeRel) && !"heritage".equals(typeRel)) return;
+		this.tabRelation.get(numRel).setTypeRel(typeRel);
+		this.modifie();
+	}
+
+	public void setSensRelation(int numRel, String sens)
+	{
+		if (!"bidirectionnel".equals(sens) && !"versMere".equals(sens) && !"versFille".equals(sens)) return;
+		this.tabRelation.get(numRel).setSens(sens);
+		this.modifie();
+	}
+
+	/* nomClasse null ou vide : retire la classe-association. Renvoie null si tout va bien, sinon le message d'erreur */
+	public String setClasseAssociationRelation(int numRel, String nomClasse)
+	{
+		if (numRel < 0 || numRel >= this.tabRelation.size())
+			return "Relation invalide.";
+
+		Relation relation = this.tabRelation.get(numRel);
+
+		if (nomClasse == null || nomClasse.trim().isEmpty())
+		{
+			relation.setClasseAssociation(null);
+			this.modifie();
+			return null;
+		}
+
+		Classe classeAsso = this.getClasseParNom(nomClasse.trim());
+
+		if (classeAsso == null)
+			return "Classe introuvable : " + nomClasse;
+		if (!"association".equals(relation.getTypeRel()))
+			return "Seule une association peut avoir une classe-association.";
+		if (classeAsso == relation.getClasseMere() || classeAsso == relation.getClasseFille())
+			return "La classe-association doit être différente des deux classes reliées.";
+
+		relation.setClasseAssociation(classeAsso);
+		this.modifie();
+		return null;
+	}
+
+	private String videEnNull(String valeur)
+	{
+		return (valeur == null || valeur.trim().isEmpty()) ? null : valeur.trim();
+	}
 
 	public int[] getPosRelation(int numRel)
 	{
@@ -627,7 +785,7 @@ public class Controleur
 
 		for (Relation r : this.tabRelation)
 		{
-			if ("multiplicite".equals(r.getTypeRel()) && (r.getClasseMere().getNom().equals(nomClasse) || r.getClasseFille().getNom().equals(nomClasse)))
+			if ("association".equals(r.getTypeRel()) && (r.getClasseMere().getNom().equals(nomClasse) || r.getClasseFille().getNom().equals(nomClasse)))
 				lst.add(r.getClasseMere().getNom().equals(nomClasse) ? r.getClasseFille().getNom() : r.getClasseMere().getNom());
 		}
 		return lst;
@@ -649,21 +807,20 @@ public class Controleur
 			if (!cible.getStereotype().contains("interface"))
 				return nom + " n’est pas une interface.";
 
-			if (source.getImplemente().contains(cible))
+			if (this.getInterfaces(source).contains(cible))
 				return "Cette interface est déjà implémentée.";
 
-			source.ajouterImplemente(cible);
 			this.tabRelation.add(new Relation(cible, source, null, null, "implementation"));
 		}
 		else
 		{
 			for (Relation r : this.tabRelation)
-				if ("multiplicite".equals(r.getTypeRel())
+				if ("association".equals(r.getTypeRel())
 				 && ((r.getClasseMere() == source && r.getClasseFille() == cible)
 				  || (r.getClasseMere() == cible  && r.getClasseFille() == source)))
 					return "Ces deux classes sont déjà associées.";
 				
-			this.tabRelation.add(new Relation(source, cible, "1", "1", "multiplicite"));
+			this.tabRelation.add(new Relation(source, cible, "1", "1", "association"));
 		}
 
 		this.modifie();
@@ -710,8 +867,6 @@ public class Controleur
 	{
 		Classe fille = this.tabClasse.get(numClasse);
 
-		fille.supprimerHeritage();
-
 		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
 		{
 			Relation r = this.tabRelation.get(i);
@@ -737,10 +892,7 @@ public class Controleur
 			     || (r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))))
 				this.tabRelation.remove(i);
 		}
-		
-		for (int i = classe.getImplemente().size() - 1; i >= 0; i--)
-			if (classe.getImplemente().get(i).getNom().equals(nomAutreClasse))
-				classe.getImplemente().remove(i);
+
 		this.modifie();
 	}
 	
@@ -756,19 +908,9 @@ public class Controleur
 
 		try
 		{
-			nouvellesClasses = Lecture.lireXML(nomFichier);
+			/* l'affichage des membres et des compartiments vient du fichier (affiche, afficheAttributs, afficheMethodes) */
+			nouvellesClasses   = Lecture.lireXML(nomFichier);
 			nouvellesRelations = Lecture.lireXMLRelation(nomFichier, nouvellesClasses);
-
-			/* Seuls les 3 premiers attributs de chaque classe sont visibles */
-			for (Classe classe : nouvellesClasses)
-				for (int numAttribut = 0; numAttribut < classe.getNbAttributs(); numAttribut++)
-					classe.getAttribut(numAttribut).setEstVisible(numAttribut < 3);
-
-			for (Relation r : nouvellesRelations)
-			{
-				if ("heritage".equals(r.getTypeRel()) && r.getClasseFille() != null && r.getClasseMere() != null)
-					r.getClasseFille().setHeriter(r.getClasseMere());
-			}
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
@@ -875,14 +1017,14 @@ public class Controleur
 	{
 		for (Attribut a : this.tabClasse.get(numClasse).getAttributs()) a.setEstVisible(false);
 		for (Methode  m : this.tabClasse.get(numClasse).getMethodes())  m.setEstVisible(false);
-		this.frm.majIhm();
+		this.modifie();
 	}
 
 	public void afficherToutClasse(int numClasse)
 	{
 		for (Attribut a : this.tabClasse.get(numClasse).getAttributs()) a.setEstVisible(true);
 		for (Methode  m : this.tabClasse.get(numClasse).getMethodes())  m.setEstVisible(true);
-		this.frm.majIhm();
+		this.modifie();
 	}
 	
 	public String getArbo()
@@ -958,12 +1100,6 @@ public class Controleur
 		{
 			nouvellesClasses   = Lecture.lireHistoriqueClasses  (xml, this.nomFichier);
 			nouvellesRelations = Lecture.lireHistoriqueRelations(xml, this.nomFichier, nouvellesClasses);
-
-			for (Relation r : nouvellesRelations)
-			{
-				if ("heritage".equals(r.getTypeRel()) && r.getClasseFille() != null && r.getClasseMere() != null)
-					r.getClasseFille().setHeriter(r.getClasseMere());
-			}
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
