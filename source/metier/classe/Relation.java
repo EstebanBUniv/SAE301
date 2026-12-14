@@ -1,55 +1,105 @@
 package source.metier.classe;
 
-import java.util.*;
-
 public class Relation
 {
-	/* ATTRIBUTS */
-	private Classe classeMere, classeFille;
-	private String multipliciteClMere, multipliciteClFille;
-	private String typeRel;
-	
-	/* METHODES  */
-	public Relation( Classe classeMere, Classe classeFille, String multipliciteClMere, String multipliciteClFille, String typeRel )
-	{
-		this.classeMere          = classeMere;
-		this.classeFille         = classeFille;
-		this.multipliciteClMere  = multipliciteClMere;
-		this.multipliciteClFille = multipliciteClFille;
-		this.typeRel             = typeRel;
-	}
-	
-	public Classe getClasseMere()           { return this.classeMere;          }
-	public Classe getClasseFille()          { return this.classeFille;         }
-	public String getMultipliciteClMere()   { return this.multipliciteClMere;  }
-	public String getMultipliciteClFille()  { return this.multipliciteClFille; }
-	public String getTypeRel()              { return this.typeRel;             }
-	
-	public String getSens() 
-	{
-		String sRet = "";
-		
-		if ( this.classeFille.getHerite() == null || this.classeFille.getImplemente() == null )
-		{
-			return sRet;
-		}
-		
-		sRet += this.classeFille.getNom() + " -> " + this.classeMere.getNom();
-		
-		sRet += "\n";
-		
-		return sRet;
-	}
-	
-	public void setClasseMere          (Classe classeMere)          { this.classeMere = classeMere;                   }
-	public void setClasseFille         (Classe classeFille)         { this.classeFille = classeFille;                 }
-	public void setMultipliciteClMere  (String multipliciteClMere)  { this.multipliciteClMere = multipliciteClMere;   }
-	public void setMultipliciteClFille (String multipliciteClFille) { this.multipliciteClFille = multipliciteClFille; }
-	public void setTypeRel             (String typeRel)             { this.typeRel = typeRel;                         }
-	
-	public String toString()
-	{
-		return classeMere.getNom() + " (" + multipliciteClMere + ") ---- "
-		     + classeFille.getNom() + " (" + multipliciteClFille + ")";
-	}
+    /* ATTRIBUTS */
+
+    private Classe classeMere;
+    private Classe classeFille;
+    private Classe classeAssociation;
+
+    private String multipliciteClMere;
+    private String multipliciteClFille;
+
+    private String roleClMere;
+    private String roleClFille;
+
+    private String typeRel;
+    private String sens;
+
+
+    /* CONSTRUCTEUR */
+
+    public Relation(Classe classeMere, Classe classeFille,
+                    String multipliciteClMere,
+                    String multipliciteClFille,
+                    String roleClMere,
+                    String roleClFille,
+                    String typeRel,
+                    String sens,
+                    Classe classeAssociation)
+    {
+        this.classeMere = classeMere;
+        this.classeFille = classeFille;
+        this.multipliciteClMere = multipliciteClMere;
+        this.multipliciteClFille = multipliciteClFille;
+        this.roleClMere = roleClMere;
+        this.roleClFille = roleClFille;
+        this.typeRel = typeRel;
+        this.sens = sens;
+        this.classeAssociation = classeAssociation;
+    }
+
+
+    /* GETTERS */
+
+    public Classe getClasseMere() { return classeMere; }
+    public Classe getClasseFille() { return classeFille; }
+    public Classe getClasseAssociation() { return classeAssociation; }
+
+    public String getMultipliciteClMere()
+    {
+        return multipliciteClMere;
+    }
+
+    public String getMultipliciteClFille()
+    {
+        return multipliciteClFille;
+    }
+
+    public String getRoleClMere() { return roleClMere; }
+    public String getRoleClFille() { return roleClFille; }
+
+    public String getTypeRel() { return typeRel; }
+    public String getSens() { return sens; }
+
+
+    /* SETTERS */
+
+    public void setClasseMere(Classe c) { classeMere = c; }
+    public void setClasseFille(Classe c) { classeFille = c; }
+
+    public void setClasseAssociation(Classe c)
+    {
+        classeAssociation = c;
+    }
+
+    public void setMultipliciteClMere(String m)
+    {
+        multipliciteClMere = m;
+    }
+
+    public void setMultipliciteClFille(String m)
+    {
+        multipliciteClFille = m;
+    }
+
+    public void setRoleClMere(String r) { roleClMere = r; }
+    public void setRoleClFille(String r) { roleClFille = r; }
+
+    public void setTypeRel(String type) { typeRel = type; }
+    public void setSens(String sens) { this.sens = sens; }
+
+
+    /* AFFICHAGE */
+
+    @Override
+    public String toString()
+    {
+        return classeMere.getNom() + " (" + multipliciteClMere
+             + ") ---- " + classeFille.getNom()
+             + " (" + multipliciteClFille + ")"
+             + " [" + typeRel + ", " + sens + "]";
+    }
 }
+
