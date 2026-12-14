@@ -104,7 +104,12 @@ public class PanelDiagramme extends JPanel
 				y+=15;
 				g2.drawString(this.couper(" <<" + stereotypes.get(nbStere) + ">>", fm, largeur - 20), x + 10, y);
 			}
-
+			
+			for (int nbPred = 0; nbPred < this.ctrl.getPredefinisClasse(i).size(); nbPred++)
+			{
+				nom += " {" + this.ctrl.getPredefinisClasse(i).get(nbPred) + "}";
+			}
+			
 
 			y+=15;
 			g2.drawString(this.couper(nom, fm, largeur - 20), x + 10, y);
