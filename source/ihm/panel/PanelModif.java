@@ -17,7 +17,7 @@ import java.awt.GridLayout;
 import java.awt.Insets;
 
 
-public class PanelModif extends JPanel implements ActionListener
+public class PanelModif extends JPanel
 {
 	private PanelClasse     panelClasse;
 	private PanelAttribut   panelAttribut;
@@ -61,9 +61,9 @@ public class PanelModif extends JPanel implements ActionListener
 		this.modifierTailleComposants(this, 0.9f);
 	}
 
-	public void actionPerformed( ActionEvent e )
+	public void supprimerClasse()
 	{
-
+		this.panelClasse.supprimerClasse();
 	}
 
 	public void setText(int indiceClasseSelectionne)
@@ -78,10 +78,21 @@ public class PanelModif extends JPanel implements ActionListener
 		this.revalidate();
 		this.repaint();
 	}
+	
+	public void selectionnerRelation(String nomAutreClasse)
+	{
+		this.panelClasse.selectionnerRelation(nomAutreClasse);
+	}
 
 	public void deselectionner()
 	{
 		this.setText(-1);
+	}
+	
+	public void selectionnerMembre(int type, int num)
+	{
+		if (type == 0) this.panelAttribut.selectionner(num);
+		else           this.panelMethode .selectionner(num);
 	}
 
 	private void setPanelEnabled(Container conteneur, boolean actif)
