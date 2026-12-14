@@ -121,19 +121,20 @@ public class PanelDiagramme extends JPanel
 		// Dessine les liaisons entre les classes
 		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
 		{
-			int[] tabCoords = this.ctrl.getPosRelation(nbRel);
 
-			Rectangle r1 = null;
-			Rectangle r2 = null;
+			int iMere  = this.ctrl.getIndiceClasseMereRelation (nbRel);
+			int iFille = this.ctrl.getIndiceClasseFilleRelation(nbRel);
 
-			// Recherche des deux rectangles à partir de leurs coordonnées
-			for (Rectangle r : this.rectangles)
+			if (iMere < 0 || iFille < 0) continue;
+
+			Rectangle r1 = this.rectangles.get(iMere);
+			Rectangle r2 = this.rectangles.get(iFille);
+
+			// Association d'une classe vers elle-même
+			if (iMere == iFille)
 			{
-				if (r.x == tabCoords[0] && r.y == tabCoords[1])
-					r1 = r;
-
-				if (r.x == tabCoords[2] && r.y == tabCoords[3])
-					r2 = r;
+				this.dessinerReflexive(g2, r1, nbRel);
+				continue;
 			}
 
 			if (r1 != null && r2 != null)
@@ -205,7 +206,8 @@ public class PanelDiagramme extends JPanel
 				}
 			}
 		}
-
+		
+		this.mettreAJourTaillePreferee();
 		g2.dispose();
 	}
 
@@ -235,6 +237,8 @@ public class PanelDiagramme extends JPanel
 
 	private class GereSouris extends MouseAdapter
 	{
+		private boolean classeDeplacee = false;
+		
 		public void mousePressed(MouseEvent e)
 		{
 			indiceSelectionne = -1;
@@ -275,6 +279,7 @@ public class PanelDiagramme extends JPanel
 				int    nouvY   = (int) Math.round(e.getY() / facteur - decalageY);
 
 				ctrl.deplacerClasse(indiceSelectionne, nouvX, nouvY);
+				classeDeplacee = true;
 				frameMere.majCoordClasse(indiceSelectionne);
 				mettreAJourTaillePreferee();
 				repaint();
@@ -373,8 +378,20 @@ public class PanelDiagramme extends JPanel
 
 				viewport.setViewPosition(new Point(nouvViewX, nouvViewY));
 			}
-
+			
+			frameMere.majZoom(zoom);
 			repaint();
+		}
+		
+		public void mouseReleased(MouseEvent e)
+		{
+			if (classeDeplacee)
+			{
+				ctrl.sauvegarde();
+				classeDeplacee = false;
+			}
+
+			deplacementVue = false;
 		}
 	}
 
@@ -401,7 +418,7 @@ public class PanelDiagramme extends JPanel
 
 	public void setZoom(int zoom)
 	{
-		this.zoom = Math.max(25, zoom);
+		this.zoom = Math.max(25, Math.min(400,zoom));
 		mettreAJourTaillePreferee();
 		repaint();
 	}
@@ -449,9 +466,6 @@ public class PanelDiagramme extends JPanel
 		double dy = cy2 - cy1;
 
 		if (dx == 0 && dy == 0)
-			return null;
-
-		if (r1.intersects(r2))
 			return null;
 
 		double t1 = 1.0 / Math.max(
@@ -615,5 +629,24 @@ public class PanelDiagramme extends JPanel
 		}
 
 		gRegle.dispose();
+	}
+	
+	private void dessinerReflexive(Graphics2D g2, Rectangle r, int nbRel)
+	{
+		int xDepart  = r.x + r.width - 30; // départ sur le bord haut
+		int yArrivee = r.y + 30;           // arrivée sur le bord droit
+		int xLoin    = r.x + r.width + 30;
+		int yLoin    = r.y - 30;
+
+		g2.drawLine(xDepart, r.y,      xDepart,       yLoin   );
+		g2.drawLine(xDepart, yLoin,    xLoin,         yLoin   );
+		g2.drawLine(xLoin,   yLoin,    xLoin,         yArrivee);
+		g2.drawLine(xLoin,   yArrivee, r.x + r.width, yArrivee);
+
+		String multMere  = this.ctrl.getMultipliciteMereRelation (nbRel);
+		String multFille = this.ctrl.getMultipliciteFilleRelation(nbRel);
+
+		if (multMere  != null) g2.drawString(multMere,  xDepart + 4,       r.y - 4     );
+		if (multFille != null) g2.drawString(multFille, r.x + r.width + 4, yArrivee - 4);
 	}
 }

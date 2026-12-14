@@ -69,7 +69,7 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 		this.btnMoins = new JButton("-");
 		this.btnPlus  = new JButton("+");
 
-		this.sliderZoom = new JSlider(25, 200, 100);
+		this.sliderZoom = new JSlider(25, 400, 100);
 		this.labelZoom = new JLabel("100%");
 
 		/*-------------------------*/
@@ -164,6 +164,11 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 			this.frame.setZoom(zoom);
 		}
 
+	}
+	
+	public void setZoom(int zoom)
+	{
+		this.sliderZoom.setValue(zoom);
 	}
 
 
