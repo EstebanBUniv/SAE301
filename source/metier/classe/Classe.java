@@ -2,64 +2,71 @@ package source.metier.classe;
 
 import java.util.*;
 
+/* L'héritage et les implémentations ne sont pas stockés ici :          */
+/* comme dans la DTD, ils sont uniquement décrits par des Relation.      */
+
 public class Classe
 {
 	/* ATTRIBUTS  */
 	private String              nom;
 	private String              visibilite;
+	private int                 coordX, coordY;
+	private boolean             afficheAttributs;
+	private boolean             afficheMethodes;
 	private ArrayList<Attribut> attributs;
-	private ArrayList<Methode>  methodes;
-	private Classe              herite;
-	private ArrayList<Classe>   implemente;
 	private ArrayList<String>   stereotype;
 	private ArrayList<String>   predefini;
-	private int                 coordX, coordY;
+	private ArrayList<Methode>  methodes;
 
 	/* METHODES  */
-	public Classe( String nom, String visibilite, ArrayList<Attribut> attributs,
-	ArrayList<Methode> methodes, Classe herite, ArrayList<Classe> implemente,
-	ArrayList<String> stereotype, ArrayList<String> predefini, int x, int y )
+
+	/* Paramètres dans l'ordre de la DTD : attributs XML puis éléments fils */
+	public Classe( String nom, String visibilite, int x, int y, boolean afficheAttributs, boolean afficheMethodes,
+	               ArrayList<Attribut> attributs, ArrayList<String> stereotype, ArrayList<String> predefini,
+	               ArrayList<Methode> methodes )
 	{
-		this.nom        = nom;
-		this.visibilite = visibilite;
-		this.attributs  = (attributs  != null) ? attributs  : new ArrayList<Attribut>();
-		this.methodes   = (methodes   != null) ? methodes   : new ArrayList<Methode>();
-		this.herite     = herite;
-		this.implemente = (implemente != null) ? implemente : new ArrayList<Classe>();
-		this.stereotype = (stereotype != null) ? stereotype : new ArrayList<String>();
-		this.predefini  = (predefini  != null) ? predefini  : new ArrayList<String>();
-		this.coordX     = x;
-		this.coordY     = y;
+		this.nom              = nom;
+		this.visibilite       = visibilite;
+		this.coordX           = x;
+		this.coordY           = y;
+		this.afficheAttributs = afficheAttributs;
+		this.afficheMethodes  = afficheMethodes;
+		this.attributs        = (attributs  != null) ? attributs  : new ArrayList<Attribut>();
+		this.stereotype       = (stereotype != null) ? stereotype : new ArrayList<String>();
+		this.predefini        = (predefini  != null) ? predefini  : new ArrayList<String>();
+		this.methodes         = (methodes   != null) ? methodes   : new ArrayList<Methode>();
 	}
 
+	/* Valeurs par défaut de la DTD */
 	public Classe(String nom)
 	{
-		this(nom, "public", null, null, null, null, null, null, 0, 0);
+		this(nom, "public", 0, 0, true, true, null, null, null, null);
 	}
 
-	public String              getNom()           { return this.nom;              }
-	public String              getVisibilite()    { return this.visibilite;       }
-	public ArrayList<Attribut> getAttributs()     { return this.attributs;        }
-	public ArrayList<Methode>  getMethodes()      { return this.methodes;         }
-	public Classe              getHerite()        { return this.herite;           }
-	public ArrayList<Classe>   getImplemente()    { return this.implemente;       }
-	public ArrayList<String>   getStereotype()    { return this.stereotype;       }
-	public ArrayList<String>   getPredefini()     { return this.predefini;        }
-	public int                 getPosX()          { return this.coordX;           }
-	public int                 getPosY()          { return this.coordY;           }
-	public int                 getNbAttributs()   { return this.attributs.size(); }
-	public int                 getNbMethodes()    { return this.methodes.size();  }
-	public Attribut            getAttribut(int i) { return this.attributs.get(i); }
-	public Methode             getMethode(int i)  { return this.methodes.get(i);  }
+	public String              getNom()              { return this.nom;              }
+	public String              getVisibilite()       { return this.visibilite;       }
+	public int                 getPosX()             { return this.coordX;           }
+	public int                 getPosY()             { return this.coordY;           }
+	public boolean             getAfficheAttributs() { return this.afficheAttributs; }
+	public boolean             getAfficheMethodes()  { return this.afficheMethodes;  }
+	public ArrayList<Attribut> getAttributs()        { return this.attributs;        }
+	public ArrayList<String>   getStereotype()       { return this.stereotype;       }
+	public ArrayList<String>   getPredefini()        { return this.predefini;        }
+	public ArrayList<Methode>  getMethodes()         { return this.methodes;         }
+	public int                 getNbAttributs()      { return this.attributs.size(); }
+	public int                 getNbMethodes()       { return this.methodes.size();  }
+	public Attribut            getAttribut(int i)    { return this.attributs.get(i); }
+	public Methode             getMethode(int i)     { return this.methodes.get(i);  }
 
 
-	public void setNom(String nom)                          { this.nom = nom;               }
-	public void setVisibilite(String visibilite)            { this.visibilite = visibilite; }
-	public void setAttributs(ArrayList<Attribut> attributs) { this.attributs = attributs;   }
-	public void setMethodes(ArrayList<Methode> methodes)    { this.methodes = methodes;     }
-	public void setHeriter(Classe classe)                   { this.herite = classe;         }
-	public void setPosX(int x)                              { this.coordX = x;              }
-	public void setPosY(int y)                              { this.coordY = y;              }
+	public void setNom(String nom)                          { this.nom              = nom;              }
+	public void setVisibilite(String visibilite)            { this.visibilite       = visibilite;       }
+	public void setPosX(int x)                              { this.coordX           = x;                }
+	public void setPosY(int y)                              { this.coordY           = y;                }
+	public void setAfficheAttributs(boolean affiche)        { this.afficheAttributs = affiche;          }
+	public void setAfficheMethodes(boolean affiche)         { this.afficheMethodes  = affiche;          }
+	public void setAttributs(ArrayList<Attribut> attributs) { this.attributs        = attributs;        }
+	public void setMethodes(ArrayList<Methode> methodes)    { this.methodes         = methodes;         }
 
 	public void ajouterAttribut(String nomAttribut)
 	{
@@ -79,16 +86,6 @@ public class Classe
 	public void supprimerMethode(int numMethode)
 	{
 		this.methodes.remove(numMethode);
-	}
-
-	public void ajouterImplemente(Classe classe)
-	{
-		this.implemente.add(classe);
-	}
-
-	public void supprimerHeritage()
-	{
-		this.herite = null;
 	}
 
 	public void ajouterStereotype(String nom)
@@ -113,29 +110,16 @@ public class Classe
 
 	public String toString()
 	{
-		String sRet = "===== " + visibilite + " " + nom;
+		String sRet = "===== " + visibilite + " " + nom + " =====\n";
 
-		if ( herite != null ) sRet += " extends " + herite.getNom();
-
-		if ( !implemente.isEmpty() )
-		{
-			sRet += " implements ";
-			for ( int cpt = 0; cpt < implemente.size(); cpt++ )
-			{
-				if ( cpt > 0 ) sRet += ", ";
-				sRet += implemente.get(cpt).getNom();
-			}
-		}
-
-		sRet += " =====\n";
 		sRet += "Position : (" + coordX + ", " + coordY + ")\n";
 		sRet += "Stéréotypes : " + stereotype + "   Prédéfinis : " + predefini + "\n";
 
-		sRet += "Attributs :\n";
+		sRet += "Attributs" + (afficheAttributs ? "" : " (masqués)") + " :\n";
 		if ( attributs.isEmpty() ) sRet += "   aucun\n";
 		else for ( Attribut a : attributs ) sRet += "   " + a + "\n";
 
-		sRet += "Méthodes :\n";
+		sRet += "Méthodes" + (afficheMethodes ? "" : " (masquées)") + " :\n";
 		if ( methodes.isEmpty() ) sRet += "   aucune\n";
 		else for ( Methode m : methodes ) sRet += "   " + m + "\n";
 

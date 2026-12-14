@@ -7,47 +7,55 @@ public class Methode
 	/* ATTRIBUTS */
 	private String              nom;
 	private String              visibilite;
+	private String              portee;
+	private boolean             estVisible;
 	private String              typeRenvoi;
 	private ArrayList<Attribut> arguments;
 	private ArrayList<String>   stereotype;
 	private ArrayList<String>   predefini;
-	private boolean             estVisible;
 
 	/* METHODES  */
-	public Methode( String nom, String visibilite, String typeRenvoi, ArrayList<Attribut> arguments, ArrayList<String> stereotype, ArrayList<String> predefini)
+
+	/* Paramètres dans l'ordre de la DTD : attributs XML puis éléments fils */
+	public Methode( String nom, String visibilite, String portee, boolean estVisible, String typeRenvoi,
+	                ArrayList<Attribut> arguments, ArrayList<String> stereotype, ArrayList<String> predefini )
 	{
 		this.nom        = nom;
 		this.visibilite = visibilite;
+		this.portee     = portee;
+		this.estVisible = estVisible;
 		this.typeRenvoi = typeRenvoi;
 		this.arguments  = (arguments  != null) ? arguments  : new ArrayList<Attribut>();
 		this.stereotype = (stereotype != null) ? stereotype : new ArrayList<String>();
 		this.predefini  = (predefini  != null) ? predefini  : new ArrayList<String>();
-		this.estVisible = true;
 	}
 
+	/* Valeurs par défaut de la DTD */
 	public Methode(String nom)
 	{
-		this(nom, "public", "void", null, null, null);
+		this(nom, "public", "instance", true, "void", null, null, null);
 	}
 
-	public String              getNom()             { return this.nom;                         }
-	public String              getVisibilite()      { return this.visibilite;                  }
-	public String              getTypeRenvoi()      { return this.typeRenvoi;                  }
-	public ArrayList<Attribut> getArguments()       { return this.arguments;                   }
-	public int                 getNbArguments()     { return this.arguments.size();            }
-	public ArrayList<String>   getStereotype()      { return this.stereotype;                  }
-	public ArrayList<String>   getPredefini()       { return this.predefini;                   }
-	public boolean             getEstVisible()      { return this.estVisible;                  }
-	public boolean             getEstConstructeur() { return this.stereotype.contains("create"); }
-	public boolean             getEstStatique()     { return this.predefini.contains("static");  }
+	public String              getNom()             { return this.nom;                            }
+	public String              getVisibilite()      { return this.visibilite;                     }
+	public String              getPortee()          { return this.portee;                         }
+	public boolean             getEstVisible()      { return this.estVisible;                     }
+	public String              getTypeRenvoi()      { return this.typeRenvoi;                     }
+	public ArrayList<Attribut> getArguments()       { return this.arguments;                      }
+	public int                 getNbArguments()     { return this.arguments.size();               }
+	public ArrayList<String>   getStereotype()      { return this.stereotype;                     }
+	public ArrayList<String>   getPredefini()       { return this.predefini;                      }
+	public boolean             getEstConstructeur() { return this.stereotype.contains("create");  }
+	public boolean             getEstStatique()     { return "classe".equals(this.portee);        }
 	public boolean             getEstAbstraite()    { return this.predefini.contains("abstract"); }
 
 
 	public void setNom       ( String nom )                    { this.nom        = nom;        }
 	public void setVisibilite( String visibilite )             { this.visibilite = visibilite; }
+	public void setPortee    ( String portee )                 { this.portee     = portee;     }
+	public void setEstVisible( boolean estVisible )            { this.estVisible = estVisible; }
 	public void setTypeRenvoi( String typeRenvoi )             { this.typeRenvoi = typeRenvoi; }
 	public void setArguments ( ArrayList<Attribut> arguments ) { this.arguments  = arguments;  }
-	public void setEstVisible( boolean estVisible )            { this.estVisible = estVisible; }
 
 	public void ajouterAttribut(String nomAttribut)
 	{

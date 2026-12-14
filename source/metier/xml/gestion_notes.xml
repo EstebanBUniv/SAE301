@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diagramme SYSTEM "diagramme.dtd">
+
+<!-- Diagramme de classes du système de gestion des notes. -->
+<diagramme nom="Gestion des notes">
+
+    <!-- Regroupe les matières par domaine. -->
+    <classe id="domaine" nom="Domaine" visibilite="public" x="50" y="50">
+
+        <!-- Nom du domaine. -->
+        <attribut nom="nom" type="String" visibilite="private"/>
+
+        <!-- Retourne le nom du domaine. -->
+        <methode nom="getNom" typeRenvoi="String"/>
+    </classe>
+
+    <!-- Représente une matière enseignée. -->
+    <classe id="matiere" nom="Matiere" x="400" y="50">
+
+        <!-- Nom de la matière. -->
+        <attribut nom="nom" type="String"/>
+
+        <!-- Coefficient de la matière. -->
+        <attribut nom="coefficient" type="double" valeurDefaut="1.0"/>
+
+        <!-- Retourne le coefficient. -->
+        <methode nom="getCoefficient" typeRenvoi="double"/>
+    </classe>
+
+    <!-- Contient les informations de l’élève. -->
+    <classe id="eleve" nom="Eleve" x="50" y="300">
+
+        <!-- Nom de famille de l’élève. -->
+        <attribut nom="nom" type="String"/>
+
+        <!-- Prénom de l’élève. -->
+        <attribut nom="prenom" type="String"/>
+
+        <!-- Adresse électronique facultative. -->
+        <attribut nom="email" type="String" multiplicite="0..1"/>
+
+        <!-- Calcule la moyenne de l’élève. -->
+        <methode nom="calculerMoyenne" typeRenvoi="double"/>
+    </classe>
+
+    <!-- Représente une note obtenue par un élève. -->
+    <classe id="note" nom="Note" x="400" y="300"
+            afficheAttributs="true" afficheMethodes="true">
+
+        <!-- Valeur de la note. -->
+        <attribut nom="valeur" type="double"/>
+
+        <!-- Constante de classe -->
+        <attribut nom="MAX_NOTE" type="double" portee="classe" valeurDefaut="20.0">
+
+            <!-- Attribut en lecture seule. -->
+            <predefini nom="readOnly"/>
+        </attribut>
+
+        <!-- Commentaire masqué dans le diagramme. -->
+        <attribut nom="commentaire" type="String" affiche="false"/>
+
+        <!-- Stéréotype de la classe. -->
+        <stereotype nom="entity"/>
+
+        <!-- Retourne la note. -->
+        <methode nom="getValeur" typeRenvoi="double">
+
+            <!-- Méthode sans modification des données. -->
+            <predefini nom="query"/>
+        </methode>
+
+        <!-- Modifie la note. -->
+        <methode nom="setValeur" visibilite="public" portee="instance" affiche="true" typeRenvoi="void">
+
+            <!-- Paramètre : nouvelle valeur de la note. -->
+            <attribut nom="valeur" type="double"/>
+        </methode>
+    </classe>
+
+    <!-- Relations entre les classes -->
+
+    <!-- Un domaine regroupe plusieurs matières. -->
+    <relation classeMere="domaine" classeFille="matiere"
+              multipliciteClMere="1" multipliciteClFille="0..*"
+              roleClMere="domaine" roleClFille="matieres"
+              type="association" sens="bidirectionnel"/>
+
+    <!-- Un élève peut obtenir plusieurs notes. -->
+    <relation classeMere="eleve" classeFille="note"
+              multipliciteClMere="1" multipliciteClFille="0..*"
+              roleClFille="notes" type="association" sens="versFille"/>
+
+    <!-- Une matière peut être associée à plusieurs notes. -->
+    <relation classeMere="matiere" classeFille="note"
+              multipliciteClMere="1" multipliciteClFille="0..*"
+              type="association" sens="bidirectionnel"/>
+
+</diagramme>
