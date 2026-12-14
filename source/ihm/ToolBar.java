@@ -252,31 +252,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 		else if (e.getSource() == this.itemManuelRaccourcis)
 		{
-			new FrameRaccourcis(new JMenuItem[] {
-				this.itemOuvrir,
-				this.itemEnregistrer,
-				this.itemEnregistrerSous,
-				this.itemZoomPlus,
-				this.itemZoomMoins,
-				this.itemRechercher,
-				this.itemVueXML,
-				this.itemCreer,
-				this.itemSupprimer,
-			},
-			new String[] {
-				"Ouvrir un fichier UML",
-				"Enregistrer le diagramme actuel",
-				"Enregistrer le diagramme sous un autre nom",
-				"Zoomer Plus",
-				"Zoomer Moins",
-				"Faire une recherche",
-				"Accéder à la vue XML",
-				"Créer une classe",
-				"Supprimer une classe",
-				"Copier une classe",
-				"Coller une classe",
-				"Couper une classe"
-			});
+        	new FrameRaccourcis(this);
 		}
 		else if (e.getSource() == this.itemDispositionAuto)
 		{
