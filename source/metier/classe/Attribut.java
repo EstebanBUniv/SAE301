@@ -82,22 +82,35 @@ public class Attribut
 	{
 		String sRet = "";
 
-		for (String s : stereotype)
-			sRet += "«" + s + "» ";
-
 		if      ( "public"   .equals(visibilite) ) sRet += "+";
 		else if ( "protected".equals(visibilite) ) sRet += "#";
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
 
 		String nomAffiche = predefini.contains("gelé") ? nom.toUpperCase() : nom;
-
-		sRet += " " + type + " " + nomAffiche;
+		
+		if ( this.getEstStatique() )
+		{
+			String nomSouligne = "";
+			for (char c : nomAffiche.toCharArray())
+			{
+				nomSouligne += c + "\u0332";
+			}
+			sRet += " " + type + " " + nomSouligne;
+		}
+		else
+		{
+			sRet += " " + type + " " + nomAffiche;
+		}
+		
 
 		if ( valeurInit   != null ) sRet += " = " + valeurInit;
 		if ( multiplicite != null ) sRet += " [" + multiplicite + "]";
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
+		
+		for (String s : stereotype)
+			sRet += " <<" + s + ">>";
 
 		return sRet;
 	}

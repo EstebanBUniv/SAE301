@@ -100,23 +100,38 @@ public class Methode
 				continue;
 			}
 			if ( !sArgs.isEmpty() ) sArgs += ", ";
-			sArgs += a.getType() + " " + a.getNom();
+			sArgs += a.getNom() + ": " + a.getType();
 		}
 		if ( argMasque ) sArgs += sArgs.isEmpty() ? "..." : ", ...";
 
 		String sRet = "";
 
-		for (String s : stereotype)
-			sRet += "«" + s + "» ";
-
 		if      ( "public"   .equals(visibilite) ) sRet += "+";
 		else if ( "protected".equals(visibilite) ) sRet += "#";
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
+		
+		String nomAffiche = nom;
+		if ( this.getEstStatique() )
+		{
+			String nomSouligne = "";
+			for (char c : nomAffiche.toCharArray())
+			{
+				nomSouligne += c + "\u0332";
+			}
+			sRet += " " + nomSouligne;
+		}
+		else
+		{
+			sRet += " " + nomAffiche;
+		}
 
-		sRet += " " + nom + "(" + sArgs + ")   :" + (this.getEstConstructeur() ? "" : typeRenvoi + " ");
+		sRet += "(" + sArgs + ")   :" + (this.getEstConstructeur() ? "" : typeRenvoi + " ");
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
+		
+		for (String s : stereotype)
+			sRet += " <<" + s + ">>";
 
 		return sRet;
 	}

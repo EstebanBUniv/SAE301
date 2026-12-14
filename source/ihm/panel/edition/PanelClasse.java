@@ -29,11 +29,16 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JComboBox<String> cmbNomClasseStereotype;
 	private JButton btnAjouterStereotype;
 	private JButton btnSupprimerStereotype;
+	
+	private JComboBox<String> cmbClassePredefini;
+	private JButton btnAjouterPredefini;
+	private JButton btnSupprimerPredefini;
 
 	private JPanel panelInterface;
 	private JPanel panelMultiplicite;
 	private JPanel panelChamps;
 	private JPanel panelStereotype;
+	private JPanel panelPredefini;
 
 	private int indiceClasse = -1;
 
@@ -54,6 +59,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelInterface    = new JPanel();
 		this.panelMultiplicite = new JPanel();
 		this.panelStereotype   = new JPanel();
+		this.panelPredefini = new JPanel();
 
 		this.txtNomClasse     = new JTextField(10);
 		this.txtNouveauNomClasse = new JTextField(10);
@@ -73,6 +79,11 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbNomClasseStereotype = new JComboBox<String>();
 		this.btnAjouterStereotype   = new JButton("+");
 		this.btnSupprimerStereotype = new JButton("-");
+		
+		this.cmbClassePredefini = new JComboBox<String>();
+		this.btnAjouterPredefini = new JButton("+");
+		this.btnSupprimerPredefini = new JButton("-");
+
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -94,6 +105,10 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelStereotype.add(this.cmbNomClasseStereotype);
 		this.panelStereotype.add(this.btnAjouterStereotype);
 		this.panelStereotype.add(this.btnSupprimerStereotype);
+		
+		this.panelPredefini.add(this.cmbClassePredefini);
+		this.panelPredefini.add(this.btnAjouterPredefini);
+		this.panelPredefini.add(this.btnSupprimerPredefini);
 
 		this.panelChamps.add(new JLabel("Classe héritée :"));
 		this.panelChamps.add(this.txtClasseHeritee);
@@ -103,6 +118,8 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelChamps.add(this.panelMultiplicite);
 		this.panelChamps.add( new JLabel("Stéréotype :"));
 		this.panelChamps.add( this.panelStereotype );
+		this.panelChamps.add( new JLabel("Predefini :"));
+		this.panelChamps.add( this.panelPredefini);
 
 		this.panelChamps.setVisible(false);
 		this.add(this.panelGestionClasse, BorderLayout.NORTH);
@@ -130,6 +147,10 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbNomClasseStereotype.addActionListener(this);
 		this.btnAjouterStereotype  .addActionListener(this);
 		this.btnSupprimerStereotype.addActionListener(this);
+		
+		this.cmbClassePredefini.addActionListener(this);
+		this.btnAjouterPredefini.addActionListener(this);
+		this.btnSupprimerPredefini.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -257,6 +278,19 @@ public class PanelClasse extends JPanel implements ActionListener
 			for (String s : this.ctrl.getStereotypesClasse(this.indiceClasse))
 				this.cmbNomClasseStereotype.addItem(s);
 		}
+		else if ( e.getSource() == this.btnAjouterPredefini )
+		{
+			this.ajouterPredefini();
+		}
+		else if ( e.getSource() == this.btnSupprimerPredefini )
+		{
+			if (this.cmbClassePredefini.getSelectedIndex() == -1) return;
+			this.ctrl.supprimerPredefiniClasse(this.indiceClasse, this.cmbClassePredefini.getSelectedIndex());
+			
+			this.cmbClassePredefini.removeAllItems();
+			for (String s : this.ctrl.getPredefinisClasse(this.indiceClasse))
+				this.cmbClassePredefini.addItem(s);
+		}
 	}
 
 	private void afficherGestionNomClasse()
@@ -311,6 +345,26 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbNomClasseStereotype.removeAllItems();
 		for (String s : this.ctrl.getStereotypesClasse(this.indiceClasse))
 			this.cmbNomClasseStereotype.addItem(s);
+
+	}
+	
+	private void ajouterPredefini()
+	{
+		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
+		{
+			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
+			return;
+		}
+
+		String predefini = JOptionPane.showInputDialog(this, "Nom du predefini :");
+
+		if (predefini == null || predefini.trim().isEmpty()) return;
+
+		this.ctrl.ajouterPredefiniClasse(this.indiceClasse, predefini);
+		
+		this.cmbClassePredefini.removeAllItems();
+		for (String s : this.ctrl.getPredefinisClasse(this.indiceClasse))
+			this.cmbClassePredefini.addItem(s);
 
 	}
 
