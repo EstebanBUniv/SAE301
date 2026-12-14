@@ -12,14 +12,17 @@ import java.awt.image.BufferedImage;
 
 public class PanelDiagramme extends JPanel
 {
-	private Controleur ctrl;
+	private static final int TAILLE_POIGNEE = 10;
+	
+	private Controleur           ctrl;
 	private ArrayList<Rectangle> rectangles;
-	private int indiceSelectionne;
-	private int decalageX, decalageY;
-	private int zoom = 100;
-	private FramePrincipale frameMere;
-	private int sourisX, sourisY;
-	private boolean deplacementVue = false;
+	private int                  indiceSelectionne;
+	private int                  decalageX, decalageY;
+	private int                  zoom = 100;
+	private FramePrincipale      frameMere;
+	private int                  sourisX, sourisY;
+	private boolean              deplacementVue = false;
+	private ArrayList<Dimension> tailles = new ArrayList<Dimension>();
 
 	public PanelDiagramme(Controleur ctrl, FramePrincipale frameMere)
 	{
@@ -34,7 +37,7 @@ public class PanelDiagramme extends JPanel
 		GereSouris gs = new GereSouris();
 		this.addMouseListener      (gs);
 		this.addMouseMotionListener(gs);
-		// AJOUT : enregistre GereSouris pour écouter les événements de la molette
+
 		this.addMouseWheelListener (gs);
 
 		/*-------------------------*/
@@ -76,25 +79,42 @@ public class PanelDiagramme extends JPanel
 			ArrayList<String> methodes    = this.ctrl.getMethodes(i);
 			ArrayList<String> stereotypes = this.ctrl.getStereotypesClasse(i);
 			
-			for (int nbStere = 0; nbStere < stereotypes.size(); nbStere++)
-			{
-				y+=15;
-				g2.drawString(" <<" + stereotypes.get(nbStere) + ">>", x + 10, y);
-			}
-
 			int largeur = fm.stringWidth(nom);
 			for (String a : attributs) largeur = Math.max(largeur, fm.stringWidth(a));
 			for (String m : methodes)  largeur = Math.max(largeur, fm.stringWidth(m));
 			largeur += 20;
+			if (this.getLargeurVoulue(i) > 0) largeur = Math.max(40, this.getLargeurVoulue(i));
+			
+			int hauteur = Math.max(20, 15 * stereotypes.size() + 30 + 20 * (attributs.size() + methodes.size()));
+			boolean coupeEnHauteur = false;
+
+			if (this.getHauteurVoulue(i) > 0)
+			{
+				int hauteurVoulue = Math.max(15 * stereotypes.size() + 35, this.getHauteurVoulue(i));
+				coupeEnHauteur    = hauteurVoulue < hauteur;
+				hauteur           = hauteurVoulue;
+			}
+
+			Shape ancienClip = g2.getClip();
+			g2.clipRect(xDebut, yDebut, largeur + 1, (coupeEnHauteur ? hauteur - 15 : hauteur) + 1);
+
+			
+			for (int nbStere = 0; nbStere < stereotypes.size(); nbStere++)
+			{
+				y+=15;
+				g2.drawString(this.couper(" <<" + stereotypes.get(nbStere) + ">>", fm, largeur - 20), x + 10, y);
+			}
+
+
 			y+=15;
-			g2.drawString(nom, x + 10, y);
+			g2.drawString(this.couper(nom, fm, largeur - 20), x + 10, y);
 			y += 5;
 			g2.drawLine(x, y, x + largeur, y);
 
 			y += 15;
 			for (String a : attributs)
 			{
-				g2.drawString(a, x + 10, y);
+				g2.drawString(this.couper(a, fm, largeur - 20), x + 10, y);
 				y += 20;
 			}
 			y -= 10;
@@ -103,17 +123,23 @@ public class PanelDiagramme extends JPanel
 			y += 15;
 			for (String m : methodes)
 			{
-				g2.drawString(m, x + 10, y);
+				g2.drawString(this.couper(m, fm, largeur - 20), x + 10, y);
 				y += 20;
 			}
 			y -= 10;
+			
+			g2.setClip(ancienClip);
 
-			Rectangle r = new Rectangle(xDebut, yDebut, largeur, Math.max(20, y - yDebut));
+			if (coupeEnHauteur)
+				g2.drawString("...", x + 10, yDebut + hauteur - 4);
+			
+			Rectangle r = new Rectangle(xDebut, yDebut, largeur, hauteur);
 			this.rectangles.add(r);
 
 			if (i == this.indiceSelectionne)
 			{
 				g2.setStroke(new BasicStroke(3));
+				g2.fillRect(r.x + r.width - 6, r.y + r.height - 6, 6, 6);
 			}
 			g2.drawRect(r.x, r.y, r.width, r.height);
 			g2.setStroke(new BasicStroke(1));
@@ -239,6 +265,7 @@ public class PanelDiagramme extends JPanel
 	private class GereSouris extends MouseAdapter
 	{
 		private boolean classeDeplacee = false;
+		private boolean redimension    = false;
 		
 		public void mousePressed(MouseEvent e)
 		{
@@ -248,6 +275,20 @@ public class PanelDiagramme extends JPanel
 			double facteur = zoom / 100.0;
 			double x = e.getX() / facteur;
 			double y = e.getY() / facteur;
+			
+			redimension = false;
+
+			for (int i = 0; i < rectangles.size(); i++)
+			{
+				if (surPoignee(rectangles.get(i), x, y))
+				{
+					indiceSelectionne = i;
+					redimension       = true;
+					frameMere.setInfoClasse(i);
+					repaint();
+					return;
+				}
+			}
 
 			for (int i = 0; i < rectangles.size(); i++)
 			{
@@ -273,6 +314,23 @@ public class PanelDiagramme extends JPanel
 
 		public void mouseDragged(MouseEvent e)
 		{
+			if (redimension)
+			{
+				double    facteur = zoom / 100.0;
+				Rectangle r       = rectangles.get(indiceSelectionne);
+
+				int largeur = Math.max(0, (int) Math.round(e.getX() / facteur) - r.x);
+				int hauteur = Math.max(0, (int) Math.round(e.getY() / facteur) - r.y);
+
+				while (tailles.size() <= indiceSelectionne)
+					tailles.add(null);
+
+				tailles.set(indiceSelectionne, new Dimension(largeur, hauteur));
+				mettreAJourTaillePreferee();
+				repaint();
+				return;
+			}
+			
 			if (indiceSelectionne != -1)
 			{
 				double facteur = zoom / 100.0;
@@ -393,6 +451,25 @@ public class PanelDiagramme extends JPanel
 			}
 
 			deplacementVue = false;
+			redimension    = false;
+		}
+		
+		public void mouseMoved(MouseEvent e)
+		{
+			double facteur = zoom / 100.0;
+			double x       = e.getX() / facteur;
+			double y       = e.getY() / facteur;
+
+			for (Rectangle r : rectangles)
+			{
+				if (surPoignee(r, x, y))
+				{
+					setCursor(Cursor.getPredefinedCursor(Cursor.SE_RESIZE_CURSOR));
+					return;
+				}
+			}
+
+			setCursor(Cursor.getDefaultCursor());
 		}
 	}
 
@@ -408,11 +485,13 @@ public class PanelDiagramme extends JPanel
 			largeur = Math.max(largeur, fm.stringWidth(attribut));
 		for (String methode : this.ctrl.getMethodes(indice))
 			largeur = Math.max(largeur, fm.stringWidth(methode));
+		if (this.getLargeurVoulue(indice) > 0) return Math.max(40, this.getLargeurVoulue(indice));
 		return largeur + 20;
 	}
 
 	public int getHauteurClasse(int indice)
 	{
+		if (this.getHauteurVoulue(indice) > 0) return this.getHauteurVoulue(indice);
 		return 30 + 20 * (this.ctrl.getAttributsClasse(indice).size()
 			+ this.ctrl.getMethodes(indice).size());
 	}
@@ -525,7 +604,31 @@ public class PanelDiagramme extends JPanel
 		this.indiceSelectionne = indice;
 		this.repaint();
 	}
+	
+	private boolean surPoignee(Rectangle r, double x, double y)
+	{
+		return x >= r.x + r.width  - TAILLE_POIGNEE && x <= r.x + r.width  + 2
+		    && y >= r.y + r.height - TAILLE_POIGNEE && y <= r.y + r.height + 2;
+	}
 
+	private int getLargeurVoulue(int indice)
+	{
+		if (indice >= this.tailles.size() || this.tailles.get(indice) == null) return 0;
+		return this.tailles.get(indice).width;
+	}
+
+	private int getHauteurVoulue(int indice)
+	{
+		if (indice >= this.tailles.size() || this.tailles.get(indice) == null) return 0;
+		return this.tailles.get(indice).height;
+	}
+
+	public void reinitialiserTailles()
+	{
+		this.tailles.clear();
+		this.repaint();
+	}
+	
 	/*-------------------------------------------------*/
 	/* Export : image de l'ensemble du diagramme       */
 	/*-------------------------------------------------*/
@@ -630,6 +733,16 @@ public class PanelDiagramme extends JPanel
 		}
 
 		gRegle.dispose();
+	}
+	
+	private String couper(String texte, FontMetrics fm, int largeurMax)
+	{
+		if (fm.stringWidth(texte) <= largeurMax) return texte;
+
+		while (texte.length() > 0 && fm.stringWidth(texte + "...") > largeurMax)
+			texte = texte.substring(0, texte.length() - 1);
+
+		return texte + "...";
 	}
 	
 	private void dessinerReflexive(Graphics2D g2, Rectangle r, int nbRel)

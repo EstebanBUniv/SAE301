@@ -261,6 +261,11 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		return this.ctrl.exporterPDF(nomFichier, largeur, hauteur, pixels, taille[0], taille[1]);
 	}
 	
+	public void reinitialiserTailles()
+	{
+		this.panelDiagramme.reinitialiserTailles();
+	}
+	
 	public void majZoom(int zoom)
 	{
 		this.panelInfos.setZoom(zoom);
