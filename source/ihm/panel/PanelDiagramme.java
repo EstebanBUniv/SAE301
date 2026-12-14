@@ -61,32 +61,33 @@ public class PanelDiagramme extends JPanel
 		FontMetrics fm = g2.getFontMetrics();
 
 		this.rectangles.clear();
-
+		
+		
+		
 		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
 		{
+			int xDebut = this.ctrl.getPosXClasse(i);
+			int yDebut = this.ctrl.getPosYClasse(i);
+			int y      = yDebut;
+			int x      = xDebut;
+			
 			String            nom         = this.ctrl.getNomClasse(i);
 			ArrayList<String> attributs   = this.ctrl.getAttributsClasse(i);
 			ArrayList<String> methodes    = this.ctrl.getMethodes(i);
 			ArrayList<String> stereotypes = this.ctrl.getStereotypesClasse(i);
-
-			String titreComplet = nom;
+			
 			for (int nbStere = 0; nbStere < stereotypes.size(); nbStere++)
 			{
-				titreComplet += " <<" + stereotypes.get(nbStere) + ">>";
+				y+=15;
+				g2.drawString(" <<" + stereotypes.get(nbStere) + ">>", x + 10, y);
 			}
 
-			int xDebut = this.ctrl.getPosXClasse(i);
-			int yDebut = this.ctrl.getPosYClasse(i);
-			int x      = xDebut;
-			int y      = yDebut;
-
-			int largeur = fm.stringWidth(titreComplet);
+			int largeur = fm.stringWidth(nom);
 			for (String a : attributs) largeur = Math.max(largeur, fm.stringWidth(a));
 			for (String m : methodes)  largeur = Math.max(largeur, fm.stringWidth(m));
 			largeur += 20;
-
-			y += 15;
-			g2.drawString(titreComplet, x + 10, y);
+			y+=15;
+			g2.drawString(nom, x + 10, y);
 			y += 5;
 			g2.drawLine(x, y, x + largeur, y);
 
