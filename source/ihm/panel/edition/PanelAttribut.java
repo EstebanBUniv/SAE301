@@ -30,6 +30,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JPanel panelModifAttribut;
 	private JPanel panelChamps;
 	private int indiceClasse;
+	
+	private boolean enRemplissage;
 
 	private String[] visibilites = {"public", "protected", "private", "package"};
 
@@ -116,6 +118,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		int numAttribut = this.cmbNomAttribut.getSelectedIndex();
 		if (e.getSource() == this.cmbVisibilite)
 		{
+			if (this.enRemplissage || this.indiceClasse == -1 || numAttribut == -1) return;
 			this.ctrl.setVisibiliteAttributClasse(this.indiceClasse, numAttribut, visibilites[this.cmbVisibilite.getSelectedIndex()]);
 		}
 		else if (e.getSource() == this.btnAfficherAttribut)
@@ -224,6 +227,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() == this.btnAjouterStereotype )
 		{
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
 			this.ajouterStereotype(numAttribut);
 		}
 		else if ( e.getSource() ==this.btnSupprimerStereotype )
