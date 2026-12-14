@@ -143,7 +143,7 @@ public class PanelDiagramme extends JPanel
 				{
 					String typeRel = this.ctrl.getTypeRel(nbRel);
 
-					if ("multiplicite".equals(typeRel))
+					if ("association".equals(typeRel))
 					{
 						g2.drawLine(
 							points[0].x, points[0].y,
