@@ -1,5 +1,7 @@
 ./source/Controleur.java
 
+./source/metier/Diagramme.java
+
 ./source/metier/classe/Classe.java
 ./source/metier/classe/Relation.java
 ./source/metier/classe/Methode.java
