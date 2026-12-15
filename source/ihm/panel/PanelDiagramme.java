@@ -187,7 +187,12 @@ public class PanelDiagramme extends JPanel
 							points[1].x, points[1].y
 						);
 						
-						dessinerFlecheOuverte(g2, points[1], points[0]);
+						switch (this.ctrl.getSensRelation(nbRel))
+						{
+							case "versMere"  -> dessinerFlecheOuverte(g2, points[1], points[0]);
+							case "versFille" -> dessinerFlecheOuverte(g2, points[0], points[1]);
+						}
+						
 
 						// Multiplicité côté classe mère : 20 % après le début
 						if (this.ctrl.getMultipliciteMereRelation(nbRel) != null)

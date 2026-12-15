@@ -13,6 +13,7 @@
 ./source/ihm/ToolBar.java
 ./source/ihm/panel/edition/PanelAttribut.java
 ./source/ihm/panel/edition/PanelClasse.java
+./source/ihm/panel/edition/PanelRelation.java
 ./source/ihm/panel/PanelDiagramme.java
 ./source/ihm/panel/PanelInfos.java
 ./source/ihm/panel/edition/PanelMethode.java

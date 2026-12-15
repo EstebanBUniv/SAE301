@@ -1,0 +1,267 @@
+package source.ihm.panel.edition;
+
+import javax.swing.*;
+
+import source.Controleur;
+
+import java.awt.event.ActionListener;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+
+public class PanelRelation extends JPanel implements ActionListener
+{
+	private JPanel panelChamps;
+
+	private JTextField txtClasseHeritee;
+
+	private JComboBox<String> cmbNomClasseInterface;
+	private JButton btnAjouterClasseInterface;
+	private JButton btnSupprimerClasseInterface;
+
+	private JComboBox<String> cmbNomClasseMultiplicite;
+	private JButton btnAjouterClasseMultiplicite;
+	private JButton btnSupprimerClasseMultiplicite;
+
+	private JPanel panelInterface;
+	private JPanel panelMultiplicite;
+	private JPanel panelInfoMulti;
+
+	private JTextField txtMultiMere;
+	private JTextField txtMultiFille;
+	private JButton    btnChangerSens;
+
+	private int indiceClasse = -1;
+	private int numRelation  = -1;
+
+	private Controleur ctrl;
+
+	public PanelRelation(Controleur ctrl)
+	{
+		this.ctrl = ctrl;
+		this.setLayout(new BorderLayout(0, 5));
+
+		/*-------------------------*/
+		/* Création des composants */
+		/*-------------------------*/
+
+		this.panelChamps = new JPanel(new GridLayout(0, 2, 5, 5));
+
+		this.panelInterface    = new JPanel();
+		this.panelMultiplicite = new JPanel();
+		this.panelInfoMulti    = new JPanel();
+
+		this.txtClasseHeritee = new JTextField();
+
+		this.cmbNomClasseMultiplicite       = new JComboBox<String>();
+		this.btnAjouterClasseMultiplicite   = new JButton("+");
+		this.btnSupprimerClasseMultiplicite = new JButton("-");
+
+		this.cmbNomClasseInterface       = new JComboBox<String>();
+		this.btnAjouterClasseInterface   = new JButton("+");
+		this.btnSupprimerClasseInterface = new JButton("-");
+
+		this.txtMultiMere   = new JTextField(6);
+		this.txtMultiFille  = new JTextField(6);
+		this.btnChangerSens = new JButton("<->");
+
+		/*-------------------------*/
+		/* Ajout des composants    */
+		/*-------------------------*/
+
+		this.panelInterface.add(this.cmbNomClasseInterface);
+		this.panelInterface.add(this.btnAjouterClasseInterface);
+		this.panelInterface.add(this.btnSupprimerClasseInterface);
+
+		this.panelMultiplicite.add(this.cmbNomClasseMultiplicite);
+		this.panelMultiplicite.add(this.btnAjouterClasseMultiplicite);
+		this.panelMultiplicite.add(this.btnSupprimerClasseMultiplicite);
+
+		this.panelInfoMulti.add(this.txtMultiMere);
+		this.panelInfoMulti.add(this.btnChangerSens);
+		this.panelInfoMulti.add(this.txtMultiFille);
+
+		this.panelChamps.add(new JLabel("Classe héritée :"));
+		this.panelChamps.add(this.txtClasseHeritee);
+		this.panelChamps.add(new JLabel("Interfaces implémentées :"));
+		this.panelChamps.add(this.panelInterface);
+		this.panelChamps.add(new JLabel("Multiplicité :"));
+		this.panelChamps.add(this.panelMultiplicite);
+		this.panelChamps.add(new JLabel("Multiplicités / sens :"));
+		this.panelChamps.add(this.panelInfoMulti);
+
+		this.panelChamps.setVisible(false);
+		this.add(this.panelChamps, BorderLayout.CENTER);
+		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);
+
+		/*---------------------------*/
+		/* Activation des composants */
+		/*---------------------------*/
+
+		this.txtClasseHeritee.addActionListener(this);
+
+		this.cmbNomClasseInterface      .addActionListener(this);
+		this.btnAjouterClasseInterface  .addActionListener(this);
+		this.btnSupprimerClasseInterface.addActionListener(this);
+
+		this.cmbNomClasseMultiplicite      .addActionListener(this);
+		this.btnAjouterClasseMultiplicite  .addActionListener(this);
+		this.btnSupprimerClasseMultiplicite.addActionListener(this);
+
+		this.txtMultiMere  .addActionListener(this);
+		this.txtMultiFille .addActionListener(this);
+		this.btnChangerSens.addActionListener(this);
+	}
+
+	public void actionPerformed( ActionEvent e )
+	{
+		if (e.getSource() == this.txtClasseHeritee)
+		{
+			if (this.indiceClasse == -1) return;
+
+			String nomMere = this.txtClasseHeritee.getText().trim();
+			if (nomMere.isEmpty())
+			{
+				this.ctrl.supprimerHeritage(this.indiceClasse);
+				this.setText(this.indiceClasse);
+				return;
+			}
+
+			this.ctrl.setClasseHeritee(this.indiceClasse, nomMere);
+
+			if (!nomMere.equals(this.ctrl.getNomClasseHeritee(this.indiceClasse)))
+				JOptionPane.showMessageDialog(this, "Impossible d'hériter de " + nomMere + " (classe introuvable ou héritage circulaire).");
+
+			this.setText(this.indiceClasse);
+		}
+		else if (e.getSource() == this.cmbNomClasseMultiplicite)
+		{
+			if (this.indiceClasse == -1) return;
+
+			this.numRelation = this.ctrl.getIndiceRelation(this.indiceClasse, (String) this.cmbNomClasseMultiplicite.getSelectedItem());
+			this.afficherRelation();
+		}
+		else if (e.getSource() == this.btnSupprimerClasseMultiplicite)
+		{
+			String nom = (String) this.cmbNomClasseMultiplicite.getSelectedItem();
+			if (this.indiceClasse == -1 || nom == null) return;
+
+			this.ctrl.supprimerRelation(this.indiceClasse, nom);
+			this.setText(this.indiceClasse);
+		}
+		else if (e.getSource() == this.btnSupprimerClasseInterface)
+		{
+			String nom = (String) this.cmbNomClasseInterface.getSelectedItem();
+			if (this.indiceClasse == -1 || nom == null) return;
+
+			this.ctrl.supprimerRelation(this.indiceClasse, nom);
+			this.setText(this.indiceClasse);
+		}
+		else if (e.getSource() == this.btnAjouterClasseMultiplicite)
+		{
+			this.demanderRelation("multiplicite");
+		}
+		else if (e.getSource() == this.btnAjouterClasseInterface)
+		{
+			this.demanderRelation("interface");
+		}
+		else if (e.getSource() == this.txtMultiMere && this.numRelation != -1)
+		{
+			this.ctrl.setMultipliciteMereRelation(this.numRelation, this.txtMultiMere.getText());
+		}
+		else if (e.getSource() == this.txtMultiFille && this.numRelation != -1)
+		{
+			this.ctrl.setMultipliciteFilleRelation(this.numRelation, this.txtMultiFille.getText());
+		}
+		else if (e.getSource() == this.btnChangerSens && this.numRelation != -1)
+		{
+			String sens = this.ctrl.getSensRelation(this.numRelation);
+
+			if      ("bidirectionnel".equals(sens)) sens = "versFille";
+			else if ("versFille"     .equals(sens)) sens = "versMere";
+			else                                    sens = "bidirectionnel";
+
+			this.ctrl.setSensRelation(this.numRelation, sens);
+			this.afficherRelation();
+		}
+	}
+
+	private void demanderRelation(String implementation)
+	{
+		int indice = this.indiceClasse;
+		if (indice < 0 || indice >= this.ctrl.getNbClasses())
+		{
+			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
+			return;
+		}
+
+		String nom = JOptionPane.showInputDialog(this, implementation.equals("interface") ? "Nom de l’interface :" : "Nom de la classe à relier :");
+
+		if (nom == null || nom.trim().isEmpty()) return;
+
+		String multMere = "1", multFille = "1";
+		if (!implementation.equals("interface"))
+		{
+			multMere  = JOptionPane.showInputDialog(this, "Multiplicité côté " + this.ctrl.getNomClasse(indice) + " :", "1");
+			multFille = JOptionPane.showInputDialog(this, "Multiplicité côté " + nom.trim() + " :", "1");
+			if (multMere == null || multFille == null) return;
+		}
+
+		String erreur = this.ctrl.ajouterRelation(indice, nom.trim(), implementation, multMere, multFille);
+		if (erreur != null)
+		{
+			JOptionPane.showMessageDialog(this, erreur);
+			return;
+		}
+
+		this.setText(indice);
+	}
+
+	public void setText(int indiceClasseSelectionne)
+	{
+		this.indiceClasse = indiceClasseSelectionne;
+		if (indiceClasseSelectionne < 0 || indiceClasseSelectionne >= this.ctrl.getNbClasses())
+		{
+			this.panelChamps.setVisible(false);
+			this.txtClasseHeritee.setText("");
+			this.numRelation = -1;
+			this.afficherRelation();
+			return;
+		}
+
+		this.panelChamps.setVisible(true);
+
+		String mere = this.ctrl.getNomClasseHeritee(indiceClasseSelectionne);
+		this.txtClasseHeritee.setText(mere == null ? "" : mere);
+
+		this.cmbNomClasseInterface.removeAllItems();
+		for (String s : this.ctrl.getNomInterface(indiceClasseSelectionne))
+			this.cmbNomClasseInterface.addItem(s);
+
+		String ancienne = (String) this.cmbNomClasseMultiplicite.getSelectedItem();
+
+		this.cmbNomClasseMultiplicite.removeAllItems();
+		for (String s : this.ctrl.getNomMultiplicite(indiceClasseSelectionne))
+			this.cmbNomClasseMultiplicite.addItem(s);
+
+		if (ancienne != null) this.cmbNomClasseMultiplicite.setSelectedItem(ancienne);
+	}
+
+	public void selectionnerRelation(String nomAutreClasse)
+	{
+		this.cmbNomClasseInterface   .setSelectedItem(nomAutreClasse);
+		this.cmbNomClasseMultiplicite.setSelectedItem(nomAutreClasse);
+	}
+
+	private void afficherRelation()
+	{
+		boolean ok    = this.numRelation != -1;
+		String  mere  = ok ? this.ctrl.getMultipliciteMereRelation (this.numRelation) : null;
+		String  fille = ok ? this.ctrl.getMultipliciteFilleRelation(this.numRelation) : null;
+		String  sens  = ok ? this.ctrl.getSensRelation             (this.numRelation) : "bidirectionnel";
+
+		this.txtMultiMere  .setText(mere  == null ? "" : mere );
+		this.txtMultiFille .setText(fille == null ? "" : fille);
+		this.btnChangerSens.setText("versMere".equals(sens) ? "<-" : "versFille".equals(sens) ? "->" : "<->");
+	}
+}

@@ -283,6 +283,30 @@ public class Controleur
 
 		return null;
 	}
+	
+	public String validerValeurDefaut(int numClasse, int numAttribut, String valeur)
+	{
+		return this.validerValeurDefaut(this.getTypeAttributClasse(numClasse, numAttribut), valeur);
+	}
+
+	public String validerValeurDefaut(String type, String valeur)
+	{
+		if (valeur == null || valeur.trim().isEmpty()) return null;
+
+		String  v    = valeur.trim();
+		boolean ok;
+
+		switch (type)
+		{
+			case "int", "long", "short", "byte" -> ok = v.matches("-?\\d+");
+			case "float", "double"             -> ok = v.matches("-?\\d+(\\.\\d+)?");
+			case "boolean"                     -> ok = v.equals("true") || v.equals("false");
+			case "char"                        -> ok = v.matches("'.'");
+			default                            -> ok = true;
+		}
+
+		return ok ? null : "La valeur " + v + " ne correspond pas au type " + type + ".";
+	}
 
 	public String getVisibiliteAttributClasse(int numClasse, int numAttribut)
 	{
@@ -359,8 +383,8 @@ public class Controleur
 	public void setNomAttributClasse         (int numClasse, int numAttribut, String nom)          { this.getAttribut(numClasse, numAttribut).setNom(nom);                   this.modifie(); }
 	public void setTypeAttributClasse        (int numClasse, int numAttribut, String type)         { this.getAttribut(numClasse, numAttribut).setType(type);                 this.modifie(); }
 	public void setVisibiliteAttributClasse  (int numClasse, int numAttribut, String visibilite)   { this.getAttribut(numClasse, numAttribut).setVisibilite(visibilite);     this.modifie(); }
-	public void setValeurInitAttributClasse  (int numClasse, int numAttribut, String valeurInit)   { this.getAttribut(numClasse, numAttribut).setValeurInit(valeurInit);     this.modifie(); }
-	public void setMultipliciteAttributClasse(int numClasse, int numAttribut, String multiplicite) { this.getAttribut(numClasse, numAttribut).setMultiplicite(multiplicite); this.modifie(); }
+	public void setValeurInitAttributClasse  (int numClasse, int numAttribut, String valeurInit)   { this.getAttribut(numClasse, numAttribut).setValeurInit(this.videEnNull(valeurInit));     this.modifie(); }
+	public void setMultipliciteAttributClasse(int numClasse, int numAttribut, String multiplicite) { this.getAttribut(numClasse, numAttribut).setMultiplicite(this.videEnNull(multiplicite)); this.modifie(); }
 	public void ajouterPredefiniAttributClasse  (int numClasse, int numAttribut, String predefini)  { this.getAttribut(numClasse, numAttribut).ajouterPredefini(predefini);      this.modifie(); }
 	public void supprimerPredefiniAttributClasse(int numClasse, int numAttribut, int numPredefini)  { this.getAttribut(numClasse, numAttribut).supprimerPredefini(numPredefini); this.modifie(); }
 
@@ -767,6 +791,11 @@ public class Controleur
 	{
 		return (valeur == null || valeur.trim().isEmpty()) ? null : valeur.trim();
 	}
+	
+	public boolean multipliciteValide(String mult)
+	{
+		return mult == null || mult.trim().isEmpty() || mult.trim().matches("\\*|\\d+|\\d+\\.\\.(\\d+|\\*)");
+	}
 
 	public int[] getPosRelation(int numRel)
 	{
@@ -789,6 +818,22 @@ public class Controleur
 				lst.add(r.getClasseMere().getNom().equals(nomClasse) ? r.getClasseFille().getNom() : r.getClasseMere().getNom());
 		}
 		return lst;
+	}
+	
+	public int getIndiceRelation(int numClasse, String nomAutreClasse)
+	{
+		Classe classe = this.tabClasse.get(numClasse);
+
+		for (int i = 0; i < this.tabRelation.size(); i++)
+		{
+			Relation r = this.tabRelation.get(i);
+			if (!"association".equals(r.getTypeRel())) continue;
+
+			if ((r.getClasseMere()  == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
+			 || (r.getClasseFille() == classe && r.getClasseMere ().getNom().equals(nomAutreClasse)))
+				return i;
+		}
+		return -1;
 	}
 	
 	public String ajouterRelation(int indice, String nom, String implementation)
@@ -824,7 +869,9 @@ public class Controleur
 				 && ((r.getClasseMere() == source && r.getClasseFille() == cible)
 				  || (r.getClasseMere() == cible  && r.getClasseFille() == source)))
 					return "Ces deux classes sont déjà associées.";
-				
+			
+			if (!this.multipliciteValide(multMere) || !this.multipliciteValide(multFille))
+				return "Multiplicité invalide (exemples : 1, 0..1, *, 1..*).";
 			this.tabRelation.add(new Relation(source, cible, multMere, multFille, null, null, "association", "bidirectionnel", null));
 		}
 

@@ -26,6 +26,9 @@ public class PanelAttribut extends JPanel implements ActionListener
 	private JButton btnAfficherTout;
 	private JTextField txtAjoutNomAttribut;
 
+	private JTextField txtValeurDefaut;
+	private JTextField txtMultiplicite;
+
 	private JComboBox<String> cmbAttributStereotype;
 	private JButton btnAjouterStereotype;
 	private JButton btnSupprimerStereotype;
@@ -65,6 +68,9 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.cmbVisibilite       = new JComboBox<String>(this.visibilites);
 		this.txtNomModifAttribut = new JTextField();
 		this.txtTypeAttribut     = new JTextField();
+		
+		this.txtValeurDefaut = new JTextField();
+		this.txtMultiplicite = new JTextField();
 
 		this.cmbNomAttribut       = new JComboBox<String>();
 		this.btnAjouterAttribut   = new JButton("+");
@@ -124,6 +130,10 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelChamps.add(this.panelAttributPredefini);
 		this.panelChamps.add(new JLabel("Portée :"));
 		this.panelChamps.add(this.panelPortee);
+		this.panelChamps.add(new JLabel("Valeur par défaut :"));
+		this.panelChamps.add(this.txtValeurDefaut);
+		this.panelChamps.add(new JLabel("Multiplicité :"));
+		this.panelChamps.add(this.txtMultiplicite);
 
 		this.add(this.panelChamps, BorderLayout.CENTER);
 		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);
@@ -151,6 +161,9 @@ public class PanelAttribut extends JPanel implements ActionListener
 		
 		this.rbStatique.addActionListener(this);
 		this.rbInstance.addActionListener(this);
+		
+		this.txtValeurDefaut.addActionListener(this);
+		this.txtMultiplicite.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -207,6 +220,15 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
 		{
+			String erreur = this.ctrl.validerValeurDefaut(this.txtTypeAttribut.getText().trim(),
+			                                              this.ctrl.getValeurInitAttributClasse(this.indiceClasse, numAttribut));
+			if (erreur != null)
+			{
+				JOptionPane.showMessageDialog(this, erreur + " Changez d'abord la valeur par défaut.");
+				this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(this.indiceClasse, numAttribut));
+				return;
+			}
+			
 			if (this.indiceClasse == -1 || numAttribut == -1) return;
 			
 			this.ctrl.setTypeAttributClasse(this.indiceClasse, numAttribut, this.txtTypeAttribut.getText());
@@ -305,6 +327,30 @@ public class PanelAttribut extends JPanel implements ActionListener
 			if (this.indiceClasse == -1 || numAttribut == -1 ) return;
 			this.ctrl.setPorteeAttributClasse(this.indiceClasse, numAttribut, "instance");
 		}
+		else if (e.getSource() == this.txtValeurDefaut)
+		{
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
+
+			String erreur = this.ctrl.validerValeurDefaut(this.indiceClasse, numAttribut, this.txtValeurDefaut.getText());
+			if (erreur != null)
+			{
+				JOptionPane.showMessageDialog(this, erreur);
+				return;
+			}
+
+			this.ctrl.setValeurInitAttributClasse(this.indiceClasse, numAttribut, this.txtValeurDefaut.getText());
+		}
+		else if (e.getSource() == this.txtMultiplicite)
+		{
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
+			
+			if (!this.ctrl.multipliciteValide(this.txtMultiplicite.getText()))
+			{
+				JOptionPane.showMessageDialog(this, "Multiplicité invalide (exemples : 1, 0..1, *, 1..*).");
+				return;
+			}
+			this.ctrl.setMultipliciteAttributClasse(this.indiceClasse, numAttribut, this.txtMultiplicite.getText());
+		}
 	}
 
 	public void setText(int indiceClasseSelectionne)
@@ -375,6 +421,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.txtNomModifAttribut.setText("");
 			this.txtTypeAttribut.setText("");
 			this.btnAfficherAttribut.setText("o");
+			this.txtValeurDefaut.setText("");
+			this.txtMultiplicite.setText("");
 		}
 		else
 		{
@@ -382,10 +430,23 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.txtNomModifAttribut.setText(this.ctrl.getNomAttributClasse(this.indiceClasse, numAttribut));
 			this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(this.indiceClasse, numAttribut));
 			this.btnAfficherAttribut.setText(this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, numAttribut) ? "o" : "-");
+			String valeur = this.ctrl.getValeurInitAttributClasse   (this.indiceClasse, numAttribut);
+			String mult   = this.ctrl.getMultipliciteAttributClasse(this.indiceClasse, numAttribut);
+			this.txtValeurDefaut.setText(valeur == null ? "" : valeur);
+			this.txtMultiplicite.setText(mult   == null ? "" : mult  );
+			if (this.ctrl.getEstStatiqueAttributClasse(this.indiceClasse, numAttribut))
+				this.rbStatique.setSelected(true);
+			else
+				this.rbInstance.setSelected(true);
 		}
 		
-		this.cmbAttributStereotype.removeAllItems();
 		
+		this.cmbAttributPredefini.removeAllItems();
+		if (this.indiceClasse != -1 && numAttribut != -1)
+			for (String s : this.ctrl.getPredefinisAttributClasse(this.indiceClasse, numAttribut))
+				this.cmbAttributPredefini.addItem(s);
+		
+		this.cmbAttributStereotype.removeAllItems();
 		if(this.indiceClasse != -1 && numAttribut != -1)
 			for(String s : this.ctrl.getStereotypesAttributClasse(this.indiceClasse, numAttribut))
 				this.cmbAttributStereotype.addItem(s);
