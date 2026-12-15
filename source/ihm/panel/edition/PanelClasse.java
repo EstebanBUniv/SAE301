@@ -20,7 +20,7 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JComboBox<String> cmbNomClasseStereotype;
 	private JButton btnAjouterStereotype;
 	private JButton btnSupprimerStereotype;
-	
+
 	private JComboBox<String> cmbClassePredefini;
 	private JButton btnAjouterPredefini;
 	private JButton btnSupprimerPredefini;
@@ -54,17 +54,17 @@ public class PanelClasse extends JPanel implements ActionListener
 
 		this.txtNomClasse     = new JTextField(10);
 		this.txtNouveauNomClasse = new JTextField(10);
-		this.btnAjouterClasse = new JButton("+");
-		this.btnSupprimerClasse = new JButton("-");
+		this.btnAjouterClasse = new JButton(Icones.PLUS);
+		this.btnSupprimerClasse = new JButton(Icones.MOINS);
 		this.btnSupprimerClasse.setEnabled(false);
 
 		this.cmbNomClasseStereotype = new JComboBox<String>();
-		this.btnAjouterStereotype   = new JButton("+");
-		this.btnSupprimerStereotype = new JButton("-");
-		
+		this.btnAjouterStereotype   = new JButton(Icones.PLUS);
+		this.btnSupprimerStereotype = new JButton(Icones.MOINS);
+
 		this.cmbClassePredefini = new JComboBox<String>();
-		this.btnAjouterPredefini = new JButton("+");
-		this.btnSupprimerPredefini = new JButton("-");
+		this.btnAjouterPredefini = new JButton(Icones.PLUS);
+		this.btnSupprimerPredefini = new JButton(Icones.MOINS);
 
 		this.cmbVisibilite = new JComboBox<String>(this.visibilites);
 
@@ -80,7 +80,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelStereotype.add(this.cmbNomClasseStereotype);
 		this.panelStereotype.add(this.btnAjouterStereotype);
 		this.panelStereotype.add(this.btnSupprimerStereotype);
-		
+
 		this.panelPredefini.add(this.cmbClassePredefini);
 		this.panelPredefini.add(this.btnAjouterPredefini);
 		this.panelPredefini.add(this.btnSupprimerPredefini);
@@ -105,15 +105,15 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.txtNouveauNomClasse.addActionListener(this);
 		this.btnAjouterClasse.addActionListener(this);
 		this.btnSupprimerClasse.addActionListener(this);
-		
+
 		this.cmbNomClasseStereotype.addActionListener(this);
 		this.btnAjouterStereotype  .addActionListener(this);
 		this.btnSupprimerStereotype.addActionListener(this);
-		
+
 		this.cmbClassePredefini.addActionListener(this);
 		this.btnAjouterPredefini.addActionListener(this);
 		this.btnSupprimerPredefini.addActionListener(this);
-		
+
 		this.cmbVisibilite.addActionListener(this);
 	}
 
@@ -133,6 +133,7 @@ public class PanelClasse extends JPanel implements ActionListener
 			this.panelGestionClasse.add(this.txtNouveauNomClasse);
 			this.panelGestionClasse.add(this.btnAjouterClasse);
 			this.panelGestionClasse.add(this.btnSupprimerClasse);
+			this.btnAjouterClasse.setIcon(null);
 			this.btnAjouterClasse.setText("Annuler");
 			this.panelGestionClasse.revalidate();
 			this.panelGestionClasse.repaint();
@@ -177,7 +178,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		{
 			if (this.cmbNomClasseStereotype.getSelectedIndex() == -1) return;
 			this.ctrl.supprimerStereotypeClasse(this.indiceClasse, this.cmbNomClasseStereotype.getSelectedIndex());
-			
+
 			this.cmbNomClasseStereotype.removeAllItems();
 			for (String s : this.ctrl.getStereotypesClasse(this.indiceClasse))
 				this.cmbNomClasseStereotype.addItem(s);
@@ -190,7 +191,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		{
 			if (this.cmbClassePredefini.getSelectedIndex() == -1) return;
 			this.ctrl.supprimerPredefiniClasse(this.indiceClasse, this.cmbClassePredefini.getSelectedIndex());
-			
+
 			this.cmbClassePredefini.removeAllItems();
 			for (String s : this.ctrl.getPredefinisClasse(this.indiceClasse))
 				this.cmbClassePredefini.addItem(s);
@@ -209,12 +210,13 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelGestionClasse.add(this.txtNomClasse);
 		this.panelGestionClasse.add(this.btnAjouterClasse);
 		this.panelGestionClasse.add(this.btnSupprimerClasse);
-		this.btnAjouterClasse.setText("+");
+		this.btnAjouterClasse.setText(null);
+		this.btnAjouterClasse.setIcon(Icones.PLUS);
 		this.panelGestionClasse.revalidate();
 		this.panelGestionClasse.repaint();
 	}
 
-	
+
 	private void ajouterStereotype()
 	{
 		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
@@ -228,13 +230,13 @@ public class PanelClasse extends JPanel implements ActionListener
 		if (stereotype == null || stereotype.trim().isEmpty()) return;
 
 		this.ctrl.ajouterStereotypeClasse(this.indiceClasse, stereotype);
-		
+
 		this.cmbNomClasseStereotype.removeAllItems();
 		for (String s : this.ctrl.getStereotypesClasse(this.indiceClasse))
 			this.cmbNomClasseStereotype.addItem(s);
 
 	}
-	
+
 	private void ajouterPredefini()
 	{
 		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
@@ -248,7 +250,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		if (predefini == null || predefini.trim().isEmpty()) return;
 
 		this.ctrl.ajouterPredefiniClasse(this.indiceClasse, predefini);
-		
+
 		this.cmbClassePredefini.removeAllItems();
 		for (String s : this.ctrl.getPredefinisClasse(this.indiceClasse))
 			this.cmbClassePredefini.addItem(s);
@@ -269,7 +271,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelChamps.setVisible(true);
 		this.btnSupprimerClasse.setEnabled(true);
 		this.txtNomClasse.setText(this.ctrl.getNomClasse(indiceClasseSelectionne));
-		
+
 		this.cmbNomClasseStereotype.removeAllItems();
 		for (String s : this.ctrl.getStereotypesClasse(indiceClasseSelectionne))
 			this.cmbNomClasseStereotype.addItem(s);
@@ -277,12 +279,12 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbClassePredefini.removeAllItems();
 		for (String s : this.ctrl.getPredefinisClasse(indiceClasseSelectionne))
 			this.cmbClassePredefini.addItem(s);
-			
+
 		this.enRemplissage = true;
 		this.cmbVisibilite.setSelectedItem(this.ctrl.getVisibiliteClasse(indiceClasseSelectionne));
 		this.enRemplissage = false;
 	}
-	
+
 	public void supprimerClasse()
 	{
 		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses()) return;
