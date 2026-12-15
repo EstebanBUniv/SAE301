@@ -8,14 +8,13 @@ import source.ihm.panel.edition.PanelClasse;
 import source.ihm.panel.edition.PanelMethode;
 import source.ihm.panel.edition.PanelRelation;
 
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
+import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.GridLayout;
 import java.awt.Insets;
+import java.awt.Rectangle;
 
 
 public class PanelModif extends JPanel
@@ -25,34 +24,46 @@ public class PanelModif extends JPanel
 	private PanelMethode    panelMethode;
 	private PanelRelation   panelRelation;
 
+	private PanelDefilable  panelContenu;
+	private JScrollPane     scrollPane;
+
 	private Controleur ctrl;
 
 	public PanelModif(Controleur ctrl)
 	{
+		this.ctrl = ctrl;
 
 		this.setPreferredSize(new Dimension(400, 200));
-		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-
-		this.ctrl = ctrl;
+		this.setLayout(new BorderLayout());
 
 		/*-------------------------*/
 		/* Création des composants */
 		/*-------------------------*/
+
+		this.panelContenu = new PanelDefilable();
+		this.panelContenu.setLayout(new BoxLayout(this.panelContenu, BoxLayout.Y_AXIS));
 
 		this.panelClasse     = new PanelClasse(this.ctrl);
 		this.panelAttribut   = new PanelAttribut(this.ctrl);
 		this.panelMethode    = new PanelMethode(this.ctrl);
 		this.panelRelation   = new PanelRelation(this.ctrl);
 
+		this.scrollPane = new JScrollPane(this.panelContenu,
+		                                  JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+		                                  JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+		this.scrollPane.setBorder(null);
+		this.scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-		this.add(this.panelClasse);
-		this.add(this.panelRelation);
-		this.add(this.panelAttribut);
-		this.add(this.panelMethode);
+		this.panelContenu.add(this.panelClasse);
+		this.panelContenu.add(this.panelRelation);
+		this.panelContenu.add(this.panelAttribut);
+		this.panelContenu.add(this.panelMethode);
 
+		this.add(this.scrollPane, BorderLayout.CENTER);
 
 		/*---------------------------*/
 		/* Activation des composants */
@@ -61,8 +72,8 @@ public class PanelModif extends JPanel
 		this.setVisible(true);
 		this.deselectionner();
 
-		this.modifierTailleTexte(this, 12f);
-		this.modifierTailleComposants(this, 0.9f);
+		this.modifierTailleTexte(this.panelContenu, 12f);
+		this.modifierTailleComposants(this.panelContenu, 0.9f);
 	}
 
 	public void supprimerClasse()
@@ -83,7 +94,7 @@ public class PanelModif extends JPanel
 		this.revalidate();
 		this.repaint();
 	}
-	
+
 	public void selectionnerRelation(String nomAutreClasse)
 	{
 		this.panelRelation.selectionnerRelation(nomAutreClasse);
@@ -93,7 +104,7 @@ public class PanelModif extends JPanel
 	{
 		this.setText(-1);
 	}
-	
+
 	public void selectionnerMembre(int type, int num)
 	{
 		if (type == 0) this.panelAttribut.selectionner(num);
@@ -163,6 +174,43 @@ public class PanelModif extends JPanel
 					c.setMaximumSize(new Dimension(largeur, 25));
 				}
 			}
+		}
+	}
+
+	/*-----------------------------------------------------------*/
+	/* Panel dont la largeur suit toujours celle de la zone      */
+	/* visible du JScrollPane (donc jamais de barre horizontale) */
+	/*-----------------------------------------------------------*/
+	private static class PanelDefilable extends JPanel implements Scrollable
+	{
+		@Override
+		public Dimension getPreferredScrollableViewportSize()
+		{
+			return this.getPreferredSize();
+		}
+
+		@Override
+		public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction)
+		{
+			return 16;
+		}
+
+		@Override
+		public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction)
+		{
+			return orientation == SwingConstants.VERTICAL ? visibleRect.height : visibleRect.width;
+		}
+
+		@Override
+		public boolean getScrollableTracksViewportWidth()
+		{
+			return true;   // la largeur s'adapte à la fenêtre
+		}
+
+		@Override
+		public boolean getScrollableTracksViewportHeight()
+		{
+			return false;  // la hauteur reste libre, d'où le scroll vertical
 		}
 	}
 }
