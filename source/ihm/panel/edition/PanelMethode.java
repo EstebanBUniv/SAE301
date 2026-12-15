@@ -32,11 +32,11 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JComboBox<String> cmbMethodeStereotype;
 	private JButton btnAjouterMethodeStereotype;
 	private JButton btnSupprimerMethodeStereotype;
-	
+
 	private JComboBox<String> cmbMethodePredefini;
 	private JButton btnAjouterPredefini;
 	private JButton btnSupprimerPredefini;
-	
+
 	private JRadioButton rbStatique;
 	private JRadioButton rbInstance;
 
@@ -77,26 +77,28 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.txtTypeParametre     = new JTextField();
 
 		this.cmbMethode          = new JComboBox<String>();
-		this.btnAjouterMethode   = new JButton("+");
-		this.btnSupprimerMethode = new JButton("-");
-		this.btnAfficherMethode  = new JButton("o");
-		this.btnAfficherTout     = new JButton("T");
+
+		this.btnAjouterMethode = new JButton(icone("plus.png"));
+
+		this.btnSupprimerMethode = new JButton(icone("minus.png"));
+		this.btnAfficherMethode  = new JButton(OEIL);
+		this.btnAfficherTout     = new JButton(OEIL_DOUBLE_BARRE);
 		this.txtAjoutNomMethode  = new JTextField(10);
 
 		this.cmbParametre          = new JComboBox<String>();
-		this.btnAjouterParametre   = new JButton("+");
-		this.btnSupprimerParametre = new JButton("-");
-		this.btnAfficherParametre  = new JButton("o");
+		this.btnAjouterParametre   = new JButton(icone("plus.png"));
+		this.btnSupprimerParametre = new JButton(icone("minus.png"));
+		this.btnAfficherParametre  = new JButton(OEIL);
 		this.txtAjoutNomParametre  = new JTextField(10);
 
 		this.cmbMethodeStereotype          = new JComboBox<String>();
-		this.btnAjouterMethodeStereotype   = new JButton ("+");
-		this.btnSupprimerMethodeStereotype = new JButton("-");
-		
+		this.btnAjouterMethodeStereotype   = new JButton (icone("plus.png"));
+		this.btnSupprimerMethodeStereotype = new JButton(icone("minus.png"));
+
 		this.cmbMethodePredefini = new JComboBox<String>();
-		this.btnAjouterPredefini = new JButton("+");
-		this.btnSupprimerPredefini = new JButton("-");
-		
+		this.btnAjouterPredefini = new JButton(icone("plus.png"));
+		this.btnSupprimerPredefini = new JButton(icone("minus.png"));
+
 		this.rbStatique = new JRadioButton("statique");
 		this.rbInstance = new JRadioButton("instance");
 
@@ -121,14 +123,14 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelMethodeStereotype.add(this.cmbMethodeStereotype);
 		this.panelMethodeStereotype.add(this.btnAjouterMethodeStereotype);
 		this.panelMethodeStereotype.add(this.btnSupprimerMethodeStereotype);
-		
+
 		ButtonGroup bGroupe = new ButtonGroup();
 		bGroupe.add(this.rbStatique);
 		bGroupe.add(this.rbInstance);
-		
+
 		this.panelPortee.add(this.rbStatique);
 		this.panelPortee.add(this.rbInstance);
-		
+
 		this.panelPredefini.add(this.cmbMethodePredefini);
 		this.panelPredefini.add(this.btnAjouterPredefini);
 		this.panelPredefini.add(this.btnSupprimerPredefini);
@@ -179,11 +181,11 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.cmbMethodeStereotype         .addActionListener(this);
 		this.btnAjouterMethodeStereotype  .addActionListener(this);
 		this.btnSupprimerMethodeStereotype.addActionListener(this);
-		
+
 		this.cmbMethodePredefini.addActionListener(this);
 		this.btnAjouterPredefini.addActionListener(this);
 		this.btnSupprimerPredefini.addActionListener(this);
-		
+
 		this.rbStatique.addActionListener(this);
 		this.rbInstance.addActionListener(this);
 
@@ -207,7 +209,8 @@ public class PanelMethode extends JPanel implements ActionListener
 
 			boolean visible = this.ctrl.getEstVisibleMethode(this.indiceClasse, numMethode);
 			this.ctrl.setEstVisibleMethode(!visible, this.indiceClasse, numMethode);
-			this.btnAfficherMethode.setText(visible ? "-" : "o");
+			this.btnAfficherMethode.setIcon(visible ? OEIL_BARRE : OEIL);
+			this.actualiserIconeAfficherTout();
 		}
 		else if ( e.getSource() == this.btnAfficherTout )
 		{
@@ -233,7 +236,9 @@ public class PanelMethode extends JPanel implements ActionListener
 			}
 
 			if (numMethode != -1)
-				this.btnAfficherMethode.setText(this.ctrl.getEstVisibleMethode(this.indiceClasse, numMethode) ? "o" : "-");
+				this.btnAfficherMethode.setIcon(this.ctrl.getEstVisibleMethode(this.indiceClasse, numMethode) ? OEIL : OEIL_BARRE);
+
+			 this.actualiserIconeAfficherTout();
 		}
 		else if (e.getSource() == this.btnAfficherParametre)
 		{
@@ -241,7 +246,7 @@ public class PanelMethode extends JPanel implements ActionListener
 
 			boolean visible = this.ctrl.getEstVisibleAttributMethode(this.indiceClasse, numMethode, numParametre);
 			this.ctrl.setEstVisibleAttributMethode(!visible, this.indiceClasse, numMethode, numParametre);
-			this.btnAfficherParametre.setText(visible ? "-" : "o");
+			this.btnAfficherParametre.setIcon(visible ? OEIL_BARRE : OEIL);
 		}
 		else if (e.getSource() == this.txtNomModifMethode)
 		{
@@ -437,10 +442,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			if (this.indiceClasse == -1 || numMethode == -1) return;
 			if (this.cmbMethodePredefini.getSelectedIndex() == -1) return;
-			
+
 			this.ctrl.supprimerPredefiniMethode(this.indiceClasse, numMethode, this.cmbMethodePredefini.getSelectedIndex());
 			this.afficherPredefinis(numMethode);
-			
+
 		}
 		else if ( e.getSource() == this.rbStatique )
 		{
@@ -480,7 +485,7 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.txtNomModifMethode.setText("");
 			this.cmbTypeRetour.setSelectedItem("");
 			this.cmbParametre.removeAllItems();
-			this.btnAfficherMethode.setText("o");
+			this.btnAfficherMethode.setIcon(OEIL);
 			this.afficherParametre(-1, -1);
 		}
 		else
@@ -488,7 +493,7 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.cmbVisibilite     .setSelectedItem(this.ctrl.getVisibiliteMethode(this.indiceClasse, numMethode));
 			this.txtNomModifMethode.setText(this.ctrl.getNomMethode(this.indiceClasse, numMethode));
 			this.cmbTypeRetour     .setSelectedItem(this.ctrl.getTypeRenvoiMethode(this.indiceClasse, numMethode));
-			this.btnAfficherMethode.setText(this.ctrl.getEstVisibleMethode(this.indiceClasse, numMethode) ? "o" : "-");
+			this.btnAfficherMethode.setIcon(this.ctrl.getEstVisibleMethode(this.indiceClasse, numMethode) ? OEIL : OEIL_BARRE);
 
 			this.cmbParametre.removeAllItems();
 			for (String s : this.ctrl.getNomsAttributsMethode(this.indiceClasse, numMethode))
@@ -500,6 +505,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.afficherStereotypes(numMethode);
 
 		this.enRemplissage = false;
+		 this.actualiserIconeAfficherTout();
 	}
 
 	private void afficherStereotypes(int numMethode)
@@ -527,7 +533,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.ctrl.ajouterStereotypeMethode(this.indiceClasse, numMethode, stereotype.trim());
 		this.afficherStereotypes(numMethode);
 	}
-	
+
 	private void afficherPredefinis(int numMethode)
 	{
 		this.cmbMethodePredefini.removeAllItems();
@@ -537,7 +543,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		for (String s : this.ctrl.getPredefinisMethode(this.indiceClasse, numMethode))
 			this.cmbMethodePredefini.addItem(s);
 	}
-	
+
 	private void ajouterPredefini(int numMethode)
 	{
 		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses())
@@ -561,19 +567,51 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			this.txtNomModifParametre.setText("");
 			this.txtTypeParametre.setText("");
-			this.btnAfficherParametre.setText("o");
+			this.btnAfficherParametre.setIcon(OEIL);
 		}
 		else
 		{
 			this.txtNomModifParametre.setText(this.ctrl.getNomAttributMethode(this.indiceClasse, numMethode, numParametre));
 			this.txtTypeParametre    .setText(this.ctrl.getTypeAttributMethode(this.indiceClasse, numMethode, numParametre));
-			this.btnAfficherParametre.setText(this.ctrl.getEstVisibleAttributMethode(this.indiceClasse, numMethode, numParametre) ? "o" : "-");
+			this.btnAfficherParametre.setIcon(this.ctrl.getEstVisibleAttributMethode(this.indiceClasse, numMethode, numParametre) ? OEIL : OEIL_BARRE);
 		}
 	}
-	
+
 	public void selectionner(int num)
 	{
 		if (num < this.cmbMethode.getItemCount())
 			this.cmbMethode.setSelectedIndex(num);
+	}
+
+	static final Icon OEIL = icone("eye.png");
+	static final Icon OEIL_BARRE = icone("eye-off.png");
+	private static final Icon OEIL_DOUBLE = icone("eye-double.png", 32);
+	private static final Icon OEIL_DOUBLE_BARRE = icone("eye-off-double.png", 32);
+
+
+	private static Icon icone(String fichier)
+	{
+		return icone(fichier, 16);
+	}
+
+	private static Icon icone(String fichier, int largeur)
+	{
+		java.net.URL url = PanelMethode.class.getResource("/icons/" + fichier);
+		if (url == null) return null;
+
+		return new ImageIcon(new ImageIcon(url).getImage().getScaledInstance(largeur, -1, java.awt.Image.SCALE_SMOOTH));
+	}
+
+	private void actualiserIconeAfficherTout()
+	{
+		int nbMethodes = this.indiceClasse >= 0 && this.indiceClasse < this.ctrl.getNbClasses()
+			? this.ctrl.getNbMethodesClasse(this.indiceClasse)
+			: 0;
+
+		boolean auMoinsUneVisible = false;
+		for (int i = 0; i < nbMethodes && !auMoinsUneVisible; i++)
+			auMoinsUneVisible = this.ctrl.getEstVisibleMethode(this.indiceClasse, i);
+
+		this.btnAfficherTout.setIcon(auMoinsUneVisible ? OEIL_DOUBLE : OEIL_DOUBLE_BARRE);
 	}
 }
