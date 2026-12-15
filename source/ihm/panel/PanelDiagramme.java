@@ -186,12 +186,14 @@ public class PanelDiagramme extends JPanel
 							points[0].x, points[0].y,
 							points[1].x, points[1].y
 						);
+						
+						dessinerFlecheOuverte(g2, points[1], points[0]);
 
-						// Multiplicité côté classe mère : 10 % après le début
+						// Multiplicité côté classe mère : 20 % après le début
 						if (this.ctrl.getMultipliciteMereRelation(nbRel) != null)
 						{
-							int x = (int) (points[0].x * 0.9 + points[1].x * 0.1);
-							int y = (int) (points[0].y * 0.9 + points[1].y * 0.1);
+							int x = (int) (points[0].x * 0.8 + points[1].x * 0.2);
+							int y = (int) (points[0].y * 0.8 + points[1].y * 0.2);
 
 							g2.drawString(
 								this.ctrl.getMultipliciteMereRelation(nbRel),
@@ -200,7 +202,7 @@ public class PanelDiagramme extends JPanel
 							);
 						}
 
-						// Multiplicité côté classe fille : 10 % avant la fin
+						// Multiplicité côté classe fille : 20 % avant la fin
 						if (this.ctrl.getMultipliciteFilleRelation(nbRel) != null)
 						{
 							int x = (int) (points[0].x * 0.1 + points[1].x * 0.9);
@@ -638,6 +640,29 @@ public class PanelDiagramme extends JPanel
 		g2.fillPolygon(fleche);
 		g2.setColor(Color.BLACK);
 		g2.drawPolygon(fleche);
+	}
+	
+	private void dessinerFlecheOuverte(Graphics2D g2, Point debut, Point fin)
+	{
+		int taille = 12;
+		int largeur = 6;
+
+		double angle = Math.atan2(fin.y - debut.y, fin.x - debut.x);
+
+		int xPointe = fin.x;
+		int yPointe = fin.y;
+
+		int x1 = (int) (fin.x - taille * Math.cos(angle) + largeur * Math.sin(angle));
+		int y1 = (int) (fin.y - taille * Math.sin(angle) - largeur * Math.cos(angle));
+
+		int x2 = (int) (fin.x - taille * Math.cos(angle) - largeur * Math.sin(angle));
+		int y2 = (int) (fin.y - taille * Math.sin(angle) + largeur * Math.cos(angle));
+
+		
+		g2.setColor(Color.BLACK);
+		g2.drawLine(xPointe, yPointe, x1, y1);
+		g2.drawLine(xPointe, yPointe, x2, y2);		
+		
 	}
 
 	public void setIndiceSelectionne(int indice)
