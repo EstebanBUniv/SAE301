@@ -27,6 +27,12 @@ public class PanelDiagramme extends JPanel
 	private ArrayList<Dimension> tailles = new ArrayList<Dimension>();
 	private int                  relationSelectionnee = -1;
 
+	private TraceurLiens         traceur    = new TraceurLiens();
+	private String               etatTrace  = "";    /* classes et liens du dernier calcul */
+	private ArrayList<Rectangle> rectTraces = new ArrayList<Rectangle>();
+	private ArrayList<Rectangle> etiquettes = new ArrayList<Rectangle>();
+	private boolean              enGlisse   = false; /* une classe est en cours de déplacement */
+
 	public PanelDiagramme(Controleur ctrl, FramePrincipale frameMere)
 	{
 		this.ctrl              = ctrl;
@@ -153,123 +159,15 @@ public class PanelDiagramme extends JPanel
 			g2.setStroke(new BasicStroke(1));
 		}
 
-		// Dessine les liaisons entre les classes
+		this.calculerLiens();
+		this.etiquettes.clear();
+
 		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
-		{
-			g2.setStroke(nbRel == this.relationSelectionnee ? new BasicStroke(3) : new BasicStroke(1));
-			
-			int iMere  = this.ctrl.getIndiceClasseMereRelation (nbRel);
-			int iFille = this.ctrl.getIndiceClasseFilleRelation(nbRel);
+			if (nbRel != this.relationSelectionnee) this.dessinerLien(g2, nbRel);
 
-			if (iMere < 0 || iFille < 0) continue;
-
-			Rectangle r1 = this.rectangles.get(iMere);
-			Rectangle r2 = this.rectangles.get(iFille);
-
-			// Association d'une classe vers elle-même
-			if (iMere == iFille)
-			{
-				this.dessinerReflexive(g2, r1, nbRel);
-				continue;
-			}
-
-			if (r1 != null && r2 != null)
-			{
-				Point[] points = calculerExtremites(r1, r2);
-				if (points != null)
-				{
-					String typeRel = this.ctrl.getTypeRel(nbRel);
-
-					if ("association".equals(typeRel))
-					{
-						g2.drawLine(
-							points[0].x, points[0].y,
-							points[1].x, points[1].y
-						);
-						
-						switch (this.ctrl.getSensRelation(nbRel))
-						{
-							case "versMere"  -> dessinerFlecheOuverte(g2, points[1], points[0]);
-							case "versFille" -> dessinerFlecheOuverte(g2, points[0], points[1]);
-						}
-						
-
-						// Multiplicité côté classe mère : 20 % après le début
-						if (this.ctrl.getMultipliciteMereRelation(nbRel) != null)
-						{
-							int x = (int) (points[0].x * 0.8 + points[1].x * 0.2);
-							int y = (int) (points[0].y * 0.8 + points[1].y * 0.2);
-
-							g2.drawString(
-								this.ctrl.getMultipliciteMereRelation(nbRel),
-								x,
-								y
-							);
-						}
-
-						// Multiplicité côté classe fille : 20 % avant la fin
-						if (this.ctrl.getMultipliciteFilleRelation(nbRel) != null)
-						{
-							int x = (int) (points[0].x * 0.1 + points[1].x * 0.9);
-							int y = (int) (points[0].y * 0.1 + points[1].y * 0.9);
-
-							g2.drawString(
-								this.ctrl.getMultipliciteFilleRelation(nbRel),
-								x,
-								y
-							);
-						}
-						
-						String roleMere  = this.ctrl.getRoleMereRelation (nbRel);
-						String roleFille = this.ctrl.getRoleFilleRelation(nbRel);
-
-						if (roleMere  != null) g2.drawString(roleMere,  (int) (points[0].x * 0.8 + points[1].x * 0.2), (int) (points[0].y * 0.9 + points[1].y * 0.1) + 15);
-						if (roleFille != null) g2.drawString(roleFille, (int) (points[0].x * 0.2 + points[1].x * 0.8), (int) (points[0].y * 0.1 + points[1].y * 0.9) + 15);
-
-						int iAsso = this.ctrl.getIndiceClasseAssociationRelation(nbRel);
-						if (iAsso >= 0)
-						{
-							Rectangle rAsso = this.rectangles.get(iAsso);
-							int mx = (points[0].x + points[1].x) / 2;
-							int my = (points[0].y + points[1].y) / 2;
-							int ax = Math.max(rAsso.x, Math.min(mx, rAsso.x + rAsso.width ));
-							int ay = Math.max(rAsso.y, Math.min(my, rAsso.y + rAsso.height));
-
-							Stroke ancienStroke = g2.getStroke();
-							g2.setStroke(new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[]{5f, 5f}, 0f));
-							g2.drawLine(mx, my, ax, ay);
-							g2.setStroke(ancienStroke);
-						}
-					}
-					else
-					{
-						if ("heritage".equals(typeRel))
-						{
-							g2.drawLine(
-								points[0].x, points[0].y,
-								points[1].x, points[1].y
-							);
-						}
-						else if ("implementation".equals(typeRel))
-						{
-							Stroke ancienStroke = g2.getStroke();
-
-							g2.setStroke(new BasicStroke(2f, BasicStroke.CAP_BUTT,
-									BasicStroke.JOIN_MITER, 10f, new float[]{5f, 5f}, 0f));
-
-							g2.drawLine(
-								points[0].x, points[0].y,
-								points[1].x, points[1].y
-							);
-
-							g2.setStroke(ancienStroke);
-						}
-
-						dessinerFlechePleine(g2, points[1], points[0]);
-					}
-				}
-			}
-		}
+		/* Le lien sélectionné en dernier, pour rester visible sur une flèche commune */
+		if (this.relationSelectionnee >= 0 && this.relationSelectionnee < this.ctrl.getNbRelation())
+			this.dessinerLien(g2, this.relationSelectionnee);
 		
 		this.mettreAJourTaillePreferee();
 		g2.dispose();
@@ -282,8 +180,8 @@ public class PanelDiagramme extends JPanel
 
 		for (Rectangle r : this.rectangles)
 		{
-			maxX = Math.max(maxX, r.x + r.width + 50);
-			maxY = Math.max(maxY, r.y + r.height + 50);
+			maxX = Math.max(maxX, r.x + r.width + 150);
+			maxY = Math.max(maxY, r.y + r.height + 150);
 		}
 
 		double facteur = this.zoom / 100.0;
@@ -353,12 +251,10 @@ public class PanelDiagramme extends JPanel
 			{
 				for (int k = 0; k < ctrl.getNbRelation(); k++)
 				{
-					int m = ctrl.getIndiceClasseMereRelation(k), f = ctrl.getIndiceClasseFilleRelation(k);
-					if (m < 0 || f < 0 || m == f) continue;
-
-					Point[] p = calculerExtremites(rectangles.get(m), rectangles.get(f));
-					if (p != null && Line2D.ptSegDist(p[0].x, p[0].y, p[1].x, p[1].y, x, y) <= 5)
-						relationSelectionnee = k;
+					Point[] p = getTrajet(k);
+					for (int s = 0; p != null && s < p.length - 1; s++)
+						if (Line2D.ptSegDist(p[s].x, p[s].y, p[s + 1].x, p[s + 1].y, x, y) <= 5)
+							relationSelectionnee = k;
 				}
 				
 				if (relationSelectionnee != -1)
@@ -383,6 +279,8 @@ public class PanelDiagramme extends JPanel
 
 		public void mouseDragged(MouseEvent e)
 		{
+			enGlisse = indiceSelectionne != -1;
+			
 			if (redimension)
 			{
 				double    facteur = zoom / 100.0;
@@ -513,6 +411,9 @@ public class PanelDiagramme extends JPanel
 		
 		public void mouseReleased(MouseEvent e)
 		{
+			enGlisse = false;
+			repaint();
+			
 			if (classeDeplacee)
 			{
 				ctrl.sauvegarde();
@@ -603,41 +504,179 @@ public class PanelDiagramme extends JPanel
 		return max;
 	}
 
-	private Point[] calculerExtremites(Rectangle r1, Rectangle r2)
+	/* Recalcule tous les trajets, seulement si une classe ou un lien a changé et pas pendant un glisser */
+	private void calculerLiens()
 	{
-		double cx1 = r1.getCenterX();
-		double cy1 = r1.getCenterY();
+		int[][] liens = new int[this.ctrl.getNbRelation()][];
+		for (int i = 0; i < liens.length; i++)
+			liens[i] = new int[] { this.ctrl.getIndiceClasseMereRelation(i), this.ctrl.getIndiceClasseFilleRelation(i),
+			                       this.ctrl.getIndiceClasseAssociationRelation(i),
+			                       "heritage".equals(this.ctrl.getTypeRel(i)) ? 1 : 0 };
 
-		double cx2 = r2.getCenterX();
-		double cy2 = r2.getCenterY();
+		String etat = this.rectangles + Arrays.deepToString(liens);
+		if (etat.equals(this.etatTrace)) return;
+		if (this.enGlisse && this.rectTraces.size() == this.rectangles.size() && this.traceur.getNbLiens() == liens.length) return;
 
-		double dx = cx2 - cx1;
-		double dy = cy2 - cy1;
+		this.rectTraces = new ArrayList<Rectangle>(this.rectangles);
+		this.traceur.calculer(this.rectTraces, liens);
+		this.etatTrace = etat;
+	}
 
-		if (dx == 0 && dy == 0)
-			return null;
+	/* Trajet calculé, ou trajet simple si l'une des deux classes est en train de bouger */
+	private Point[] getTrajet(int numRel)
+	{
+		int mere  = this.ctrl.getIndiceClasseMereRelation (numRel);
+		int fille = this.ctrl.getIndiceClasseFilleRelation(numRel);
+		if (mere < 0 || fille < 0 || numRel >= this.traceur.getNbLiens()) return null;
 
-		double t1 = 1.0 / Math.max(
-			Math.abs(dx) / (r1.width / 2.0),
-			Math.abs(dy) / (r1.height / 2.0)
-		);
+		Point[] trajet = this.traceur.getTrajet(numRel);
 
-		double t2 = 1.0 / Math.max(
-			Math.abs(dx) / (r2.width / 2.0),
-			Math.abs(dy) / (r2.height / 2.0)
-		);
+		if (trajet != null && this.estEnPlace(mere) && this.estEnPlace(fille)) return trajet;
 
-		Point p1 = new Point(
-			(int) Math.round(cx1 + dx * t1),
-			(int) Math.round(cy1 + dy * t1)
-		);
+		return (mere == fille) ? null : this.calculerTrajetSimple(this.rectangles.get(mere), this.rectangles.get(fille));
+	}
 
-		Point p2 = new Point(
-			(int) Math.round(cx2 - dx * t2),
-			(int) Math.round(cy2 - dy * t2)
-		);
+	private boolean estEnPlace(int indice)
+	{
+		return this.rectangles.get(indice).equals(this.rectTraces.get(indice));
+	}
 
-		return new Point[] { p1, p2 };
+	/* Deux angles droits, sans tenir compte des autres classes */
+	private Point[] calculerTrajetSimple(Rectangle r1, Rectangle r2)
+	{
+		/* Partie commune aux deux classes, en hauteur et en largeur */
+		int haut   = Math.max(r1.y, r2.y);
+		int bas    = Math.min(r1.y + r1.height, r2.y + r2.height);
+		int gauche = Math.max(r1.x, r2.x);
+		int droite = Math.min(r1.x + r1.width, r2.x + r2.width);
+
+		if (haut < bas && gauche < droite) return null; /* classes superposées */
+
+		if (gauche - droite > haut - bas)
+		{
+			int x1 = (r1.x < r2.x) ? r1.x + r1.width : r1.x;
+			int x2 = (r1.x < r2.x) ? r2.x            : r2.x + r2.width;
+			int y1 = (haut < bas) ? (haut + bas) / 2 : (int) r1.getCenterY();
+			int y2 = (haut < bas) ? (haut + bas) / 2 : (int) r2.getCenterY();
+			int xm = (x1 + x2) / 2;
+
+			return new Point[] { new Point(x1, y1), new Point(xm, y1), new Point(xm, y2), new Point(x2, y2) };
+		}
+
+		int y1 = (r1.y < r2.y) ? r1.y + r1.height : r1.y;
+		int y2 = (r1.y < r2.y) ? r2.y             : r2.y + r2.height;
+		int x1 = (gauche < droite) ? (gauche + droite) / 2 : (int) r1.getCenterX();
+		int x2 = (gauche < droite) ? (gauche + droite) / 2 : (int) r2.getCenterX();
+		int ym = (y1 + y2) / 2;
+
+		return new Point[] { new Point(x1, y1), new Point(x1, ym), new Point(x2, ym), new Point(x2, y2) };
+	}
+
+	private void dessinerLien(Graphics2D g2, int numRel)
+	{
+		Point[] p = this.getTrajet(numRel);
+		if (p == null) return;
+
+		float  epaisseur  = (numRel == this.relationSelectionnee) ? 3f : 1f;
+		Stroke plein      = new BasicStroke(epaisseur);
+		Stroke pointilles = new BasicStroke(epaisseur, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[]{5f, 5f}, 0f);
+		int    n          = p.length - 1;
+		String type       = this.ctrl.getTypeRel(numRel);
+
+		g2.setStroke("implementation".equals(type) ? pointilles : plein);
+		this.dessinerTrajet(g2, p);
+		g2.setStroke(plein);
+
+		if ("association".equals(type))
+		{
+			switch (this.ctrl.getSensRelation(numRel))
+			{
+				case "versMere"  -> this.dessinerFlecheOuverte(g2, p[1]    , p[0]);
+				case "versFille" -> this.dessinerFlecheOuverte(g2, p[n - 1], p[n]);
+			}
+
+			this.dessinerEtiquette(g2, this.ctrl.getMultipliciteMereRelation (numRel), p[0], p[1]);
+			this.dessinerEtiquette(g2, this.ctrl.getMultipliciteFilleRelation(numRel), p[n], p[n - 1]);
+			this.dessinerEtiquette(g2, this.ctrl.getRoleMereRelation         (numRel), p[0], p[1]);
+			this.dessinerEtiquette(g2, this.ctrl.getRoleFilleRelation        (numRel), p[n], p[n - 1]);
+		}
+		else this.dessinerFlechePleine(g2, p[1], p[0]);
+
+		/* Classe-association */
+		Point[] asso   = this.traceur.getTrajetAssociation(numRel);
+		int     indice = this.ctrl.getIndiceClasseAssociationRelation(numRel);
+
+		if (asso != null && indice != -1 && this.estEnPlace(indice) && p == this.traceur.getTrajet(numRel))
+		{
+			g2.setStroke(pointilles);
+			this.dessinerTrajet(g2, asso);
+		}
+		g2.setStroke(new BasicStroke(1));
+	}
+
+	private void dessinerTrajet(Graphics2D g2, Point[] p)
+	{
+		for (int i = 0; i < p.length - 1; i++)
+			g2.drawLine(p[i].x, p[i].y, p[i + 1].x, p[i + 1].y);
+	}
+
+	/* Ecrit texte à côté du lien, près de bord, à la première place libre */
+	private void dessinerEtiquette(Graphics2D g2, String texte, Point bord, Point angle)
+	{
+		if (texte == null) return;
+
+		int     largeur    = g2.getFontMetrics().stringWidth(texte);
+		boolean horizontal = bord.y == angle.y;
+		int     sensX      = (angle.x < bord.x) ? -1 : 1;
+		int     sensY      = (angle.y < bord.y) ? -1 : 1;
+
+		Rectangle choix    = null;
+		int       scoreMin = Integer.MAX_VALUE;
+
+		for (int i = 0; i < 18 && scoreMin > 0; i++)
+		{
+			int cote = 14 * (i / 2 % 3); /* on s'écarte du lien...        */
+			int loin = 25 * (i / 6);     /* ... puis on s'éloigne du bord */
+			int x, y; /* coin haut gauche du texte */
+
+			if (horizontal)
+			{
+				x = (sensX > 0) ? bord.x + 15 + loin : bord.x - 15 - loin - largeur;
+				y = (i % 2 == 0) ? bord.y - 16 - cote : bord.y + 3 + cote;
+			}
+			else
+			{
+				x = (i % 2 == 0) ? bord.x + 8 : bord.x - 8 - largeur;
+				y = (sensY > 0) ? bord.y + 13 + cote + loin : bord.y - 27 - cote - loin;
+			}
+
+			Rectangle place = new Rectangle(x, y, largeur, 13);
+			int       score = this.compterGenes(place);
+			if (score < scoreMin)
+			{
+				scoreMin = score;
+				choix    = place;
+			}
+		}
+
+		this.etiquettes.add(choix);
+		g2.drawString(texte, choix.x, choix.y + 11);
+	}
+
+	/* Nombre de textes, de classes et de liens touchés par ce rectangle */
+	private int compterGenes(Rectangle place)
+	{
+		int nb = 0;
+
+		for (Rectangle r : this.etiquettes) if (r.intersects(place)) nb += 10;
+		for (Rectangle r : this.rectangles) if (r.intersects(place)) nb += 10;
+
+		for (int i = 0; i < this.ctrl.getNbRelation(); i++)
+			for (Point[] p : new Point[][] { this.getTrajet(i), this.traceur.getTrajetAssociation(i) })
+				for (int k = 0; p != null && k < p.length - 1; k++)
+					if (place.intersectsLine(p[k].x, p[k].y, p[k + 1].x, p[k + 1].y)) nb++;
+
+		return (place.x < 0 || place.y < 0) ? nb + 10 : nb;
 	}
 
 	private void dessinerFlechePleine(Graphics2D g2, Point debut, Point fin)
@@ -753,6 +792,14 @@ public class PanelDiagramme extends JPanel
 			hauteur = Math.max(hauteur, r.y + r.height);
 		}
 
+		for (int i = 0; i < this.ctrl.getNbRelation(); i++)
+			for (Point[] trajet : new Point[][] { this.getTrajet(i), this.traceur.getTrajetAssociation(i) })
+				for (int k = 0; trajet != null && k < trajet.length; k++)
+				{
+					largeur = Math.max(largeur, trajet[k].x);
+					hauteur = Math.max(hauteur, trajet[k].y);
+				}
+		
 		this.zoom = ancienZoom;
 		this.setPreferredSize(ancienneTaille);
 		this.revalidate();
@@ -839,24 +886,5 @@ public class PanelDiagramme extends JPanel
 			texte = texte.substring(0, texte.length() - 1);
 
 		return texte + "...";
-	}
-	
-	private void dessinerReflexive(Graphics2D g2, Rectangle r, int nbRel)
-	{
-		int xDepart  = r.x + r.width - 30; // départ sur le bord haut
-		int yArrivee = r.y + 30;           // arrivée sur le bord droit
-		int xLoin    = r.x + r.width + 30;
-		int yLoin    = r.y - 30;
-
-		g2.drawLine(xDepart, r.y,      xDepart,       yLoin   );
-		g2.drawLine(xDepart, yLoin,    xLoin,         yLoin   );
-		g2.drawLine(xLoin,   yLoin,    xLoin,         yArrivee);
-		g2.drawLine(xLoin,   yArrivee, r.x + r.width, yArrivee);
-
-		String multMere  = this.ctrl.getMultipliciteMereRelation (nbRel);
-		String multFille = this.ctrl.getMultipliciteFilleRelation(nbRel);
-
-		if (multMere  != null) g2.drawString(multMere,  xDepart + 4,       r.y - 4     );
-		if (multFille != null) g2.drawString(multFille, r.x + r.width + 4, yArrivee - 4);
 	}
 }
