@@ -219,6 +219,27 @@ public class PanelDiagramme extends JPanel
 								y
 							);
 						}
+						
+						String roleMere  = this.ctrl.getRoleMereRelation (nbRel);
+						String roleFille = this.ctrl.getRoleFilleRelation(nbRel);
+
+						if (roleMere  != null) g2.drawString(roleMere,  (int) (points[0].x * 0.8 + points[1].x * 0.2), (int) (points[0].y * 0.9 + points[1].y * 0.1) + 15);
+						if (roleFille != null) g2.drawString(roleFille, (int) (points[0].x * 0.2 + points[1].x * 0.8), (int) (points[0].y * 0.1 + points[1].y * 0.9) + 15);
+
+						int iAsso = this.ctrl.getIndiceClasseAssociationRelation(nbRel);
+						if (iAsso >= 0)
+						{
+							Rectangle rAsso = this.rectangles.get(iAsso);
+							int mx = (points[0].x + points[1].x) / 2;
+							int my = (points[0].y + points[1].y) / 2;
+							int ax = Math.max(rAsso.x, Math.min(mx, rAsso.x + rAsso.width ));
+							int ay = Math.max(rAsso.y, Math.min(my, rAsso.y + rAsso.height));
+
+							Stroke ancienStroke = g2.getStroke();
+							g2.setStroke(new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[]{5f, 5f}, 0f));
+							g2.drawLine(mx, my, ax, ay);
+							g2.setStroke(ancienStroke);
+						}
 					}
 					else
 					{
