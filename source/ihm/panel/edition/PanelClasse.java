@@ -29,6 +29,10 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JPanel panelStereotype;
 	private JPanel panelPredefini;
 
+	private JComboBox<String> cmbVisibilite;
+	private boolean           enRemplissage;
+	private String[]          visibilites = {"public", "protected", "private", "package"};
+
 	private int indiceClasse = -1;
 
 	private Controleur ctrl;
@@ -62,6 +66,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.btnAjouterPredefini = new JButton("+");
 		this.btnSupprimerPredefini = new JButton("-");
 
+		this.cmbVisibilite = new JComboBox<String>(this.visibilites);
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -84,6 +89,8 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelChamps.add( this.panelStereotype );
 		this.panelChamps.add( new JLabel("Predefini :"));
 		this.panelChamps.add( this.panelPredefini);
+		this.panelChamps.add(new JLabel("Visibilité :"));
+		this.panelChamps.add(this.cmbVisibilite);
 
 		this.panelChamps.setVisible(false);
 		this.add(this.panelGestionClasse, BorderLayout.NORTH);
@@ -106,6 +113,8 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbClassePredefini.addActionListener(this);
 		this.btnAjouterPredefini.addActionListener(this);
 		this.btnSupprimerPredefini.addActionListener(this);
+		
+		this.cmbVisibilite.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -186,6 +195,11 @@ public class PanelClasse extends JPanel implements ActionListener
 			for (String s : this.ctrl.getPredefinisClasse(this.indiceClasse))
 				this.cmbClassePredefini.addItem(s);
 		}
+		else if (e.getSource() == this.cmbVisibilite)
+		{
+			if (this.enRemplissage || this.indiceClasse == -1) return;
+			this.ctrl.setVisibiliteClasse(this.indiceClasse, (String) this.cmbVisibilite.getSelectedItem());
+		}
 	}
 
 	private void afficherGestionNomClasse()
@@ -263,6 +277,10 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbClassePredefini.removeAllItems();
 		for (String s : this.ctrl.getPredefinisClasse(indiceClasseSelectionne))
 			this.cmbClassePredefini.addItem(s);
+			
+		this.enRemplissage = true;
+		this.cmbVisibilite.setSelectedItem(this.ctrl.getVisibiliteClasse(indiceClasseSelectionne));
+		this.enRemplissage = false;
 	}
 	
 	public void supprimerClasse()
