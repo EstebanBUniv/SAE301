@@ -226,6 +226,10 @@ public class ToolBar extends JMenuBar implements ActionListener
 				if (!chemin.endsWith(".xml"))
 					chemin += ".xml";
 
+				if (new File(chemin).exists() && JOptionPane.showConfirmDialog(this.frame,
+					"Ce fichier existe déjà. Voulez-vous le remplacer ?",
+					"Enregistrer sous", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
+
 				this.enregistrer(chemin);
 			}
 		}

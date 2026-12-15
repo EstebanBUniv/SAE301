@@ -35,7 +35,7 @@
       <attribut nom="valeur" type="double" affiche="false" />
     </methode>
   </classe>
-  <classe id="Domaine" nom="Domaine" x="858" y="332" afficheMethodes="false">
+  <classe id="Domaine" nom="Domaine" x="449" y="509" afficheMethodes="false">
     <attribut nom="nom" type="String" />
     <attribut nom="description" type="String" multiplicite="0..1" />
     <methode nom="getNom" typeRenvoi="String" />

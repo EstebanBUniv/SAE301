@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diagramme SYSTEM "diagramme.dtd">
+<diagramme nom="exemple_equipe">
+  <classe id="Evaluable" nom="Evaluable" x="500" y="50" afficheAttributs="false">
+    <stereotype nom="interface" />
+    <methode nom="calculerMoyenne" typeRenvoi="double">
+      <predefini nom="abstract" />
+    </methode>
+  </classe>
+  <classe id="Personne" nom="Personne" x="100" y="50">
+    <attribut nom="nom" visibilite="protected" type="String" />
+    <attribut nom="prenom" visibilite="protected" type="String" />
+    <predefini nom="abstract" />
+    <methode nom="getNom" typeRenvoi="String" />
+    <methode nom="getPrenom" typeRenvoi="String" />
+  </classe>
+  <classe id="Eleve" nom="Eleve" x="476" y="217">
+    <attribut nom="numero" type="int">
+      <stereotype nom="identifiant" />
+    </attribut>
+    <attribut nom="email" type="String" multiplicite="0..1" />
+    <attribut nom="motDePasse" type="String" affiche="false" />
+    <stereotype nom="entity" />
+    <methode nom="Eleve">
+      <attribut nom="numero" type="int" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="calculerMoyenne" typeRenvoi="double" />
+    <methode nom="verifierNumero" visibilite="private" affiche="false" typeRenvoi="boolean" />
+  </classe>
+  <classe id="Enseignant" nom="Enseignant" x="100" y="700">
+    <attribut nom="specialite" type="String" />
+    <methode nom="attribuerNote">
+      <attribut nom="eleve" type="Eleve" />
+      <attribut nom="valeur" type="double" affiche="false" />
+    </methode>
+  </classe>
+  <classe id="Domaine" nom="Domaine" x="950" y="50" afficheMethodes="false">
+    <attribut nom="nom" type="String" />
+    <attribut nom="description" type="String" multiplicite="0..1" />
+    <methode nom="getNom" typeRenvoi="String" />
+  </classe>
+  <classe id="Matiere" nom="Matiere" x="950" y="350">
+    <attribut nom="nom" type="String" />
+    <attribut nom="coefficient" type="double" valeurDefaut="1" />
+    <attribut nom="code" visibilite="package" type="String" />
+    <predefini nom="leaf" />
+    <methode nom="getCoefficient" typeRenvoi="double" />
+    <methode nom="setCoefficient">
+      <attribut nom="coefficient" type="double" />
+    </methode>
+  </classe>
+  <classe id="Note" nom="Note" x="500" y="700">
+    <attribut nom="valeur" type="double" valeurDefaut="0" />
+    <attribut nom="MAX_NOTE" visibilite="public" type="double" portee="classe" valeurDefaut="20">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="commentaire" type="String" multiplicite="0..1" />
+    <methode nom="getValeur" typeRenvoi="double">
+      <stereotype nom="getter" />
+    </methode>
+    <methode nom="setValeur">
+      <attribut nom="valeur" type="double" />
+      <stereotype nom="setter" />
+    </methode>
+    <methode nom="estValide" portee="classe" typeRenvoi="boolean">
+      <attribut nom="valeur" type="double" />
+    </methode>
+  </classe>
+  <relation classeMere="Personne" classeFille="Eleve" type="heritage" />
+  <relation classeMere="Personne" classeFille="Enseignant" type="heritage" />
+  <relation classeMere="Evaluable" classeFille="Eleve" type="implementation" />
+  <relation classeMere="Domaine" classeFille="Matiere" multipliciteClMere="1" multipliciteClFille="0..*" roleClMere="domaine" roleClFille="matieres" type="association" />
+  <relation classeMere="Enseignant" classeFille="Matiere" multipliciteClMere="1..*" multipliciteClFille="1..*" roleClFille="matieresEnseignees" type="association" sens="versFille" />
+  <relation classeMere="Enseignant" classeFille="Note" multipliciteClMere="1" multipliciteClFille="0..*" roleClMere="correcteur" type="association" sens="versMere" />
+  <relation classeMere="Eleve" classeFille="Matiere" multipliciteClMere="0..*" multipliciteClFille="0..*" type="association" classeAssociation="Note" />
+</diagramme>
