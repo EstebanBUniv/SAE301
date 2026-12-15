@@ -16,15 +16,6 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JButton btnAjouterClasse;
 	private JButton btnSupprimerClasse;
 	private JPanel panelGestionClasse;
-	private JTextField txtClasseHeritee;
-
-	private JComboBox<String> cmbNomClasseInterface;
-	private JButton btnAjouterClasseInterface;
-	private JButton btnSupprimerClasseInterface;
-
-	private JComboBox<String> cmbNomClasseMultiplicite;
-	private JButton btnAjouterClasseMultiplicite;
-	private JButton btnSupprimerClasseMultiplicite;
 
 	private JComboBox<String> cmbNomClasseStereotype;
 	private JButton btnAjouterStereotype;
@@ -34,11 +25,13 @@ public class PanelClasse extends JPanel implements ActionListener
 	private JButton btnAjouterPredefini;
 	private JButton btnSupprimerPredefini;
 
-	private JPanel panelInterface;
-	private JPanel panelMultiplicite;
 	private JPanel panelChamps;
 	private JPanel panelStereotype;
 	private JPanel panelPredefini;
+
+	private JComboBox<String> cmbVisibilite;
+	private boolean           enRemplissage;
+	private String[]          visibilites = {"public", "protected", "private", "package"};
 
 	private int indiceClasse = -1;
 
@@ -56,8 +49,6 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelChamps = new JPanel(new GridLayout(0, 2, 5, 5));
 
 		this.panelGestionClasse = new JPanel();
-		this.panelInterface    = new JPanel();
-		this.panelMultiplicite = new JPanel();
 		this.panelStereotype   = new JPanel();
 		this.panelPredefini = new JPanel();
 
@@ -66,15 +57,6 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.btnAjouterClasse = new JButton("+");
 		this.btnSupprimerClasse = new JButton("-");
 		this.btnSupprimerClasse.setEnabled(false);
-		this.txtClasseHeritee = new JTextField();
-
-		this.cmbNomClasseMultiplicite       = new JComboBox<String>();
-		this.btnAjouterClasseMultiplicite   = new JButton("+");
-		this.btnSupprimerClasseMultiplicite = new JButton("-");
-
-		this.cmbNomClasseInterface       = new JComboBox<String>();
-		this.btnAjouterClasseInterface   = new JButton("+");
-		this.btnSupprimerClasseInterface = new JButton("-");
 
 		this.cmbNomClasseStereotype = new JComboBox<String>();
 		this.btnAjouterStereotype   = new JButton("+");
@@ -84,6 +66,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.btnAjouterPredefini = new JButton("+");
 		this.btnSupprimerPredefini = new JButton("-");
 
+		this.cmbVisibilite = new JComboBox<String>(this.visibilites);
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -94,14 +77,6 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelGestionClasse.add(this.btnAjouterClasse);
 		this.panelGestionClasse.add(this.btnSupprimerClasse);
 
-		this.panelInterface.add(this.cmbNomClasseInterface);
-		this.panelInterface.add(this.btnAjouterClasseInterface);
-		this.panelInterface.add(this.btnSupprimerClasseInterface);
-
-		this.panelMultiplicite.add(this.cmbNomClasseMultiplicite);
-		this.panelMultiplicite.add(this.btnAjouterClasseMultiplicite);
-		this.panelMultiplicite.add(this.btnSupprimerClasseMultiplicite);
-
 		this.panelStereotype.add(this.cmbNomClasseStereotype);
 		this.panelStereotype.add(this.btnAjouterStereotype);
 		this.panelStereotype.add(this.btnSupprimerStereotype);
@@ -110,16 +85,12 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelPredefini.add(this.btnAjouterPredefini);
 		this.panelPredefini.add(this.btnSupprimerPredefini);
 
-		this.panelChamps.add(new JLabel("Classe héritée :"));
-		this.panelChamps.add(this.txtClasseHeritee);
-		this.panelChamps.add(new JLabel("Interfaces implémentées :"));
-		this.panelChamps.add(this.panelInterface);
-		this.panelChamps.add(new JLabel("Multiplicité :"));
-		this.panelChamps.add(this.panelMultiplicite);
 		this.panelChamps.add( new JLabel("Stéréotype :"));
 		this.panelChamps.add( this.panelStereotype );
 		this.panelChamps.add( new JLabel("Predefini :"));
 		this.panelChamps.add( this.panelPredefini);
+		this.panelChamps.add(new JLabel("Visibilité :"));
+		this.panelChamps.add(this.cmbVisibilite);
 
 		this.panelChamps.setVisible(false);
 		this.add(this.panelGestionClasse, BorderLayout.NORTH);
@@ -132,17 +103,8 @@ public class PanelClasse extends JPanel implements ActionListener
 
 		this.txtNomClasse    .addActionListener(this);
 		this.txtNouveauNomClasse.addActionListener(this);
-		this.txtClasseHeritee.addActionListener(this);
 		this.btnAjouterClasse.addActionListener(this);
 		this.btnSupprimerClasse.addActionListener(this);
-
-		this.cmbNomClasseInterface      .addActionListener(this);
-		this.btnAjouterClasseInterface  .addActionListener(this);
-		this.btnSupprimerClasseInterface.addActionListener(this);
-
-		this.cmbNomClasseMultiplicite      .addActionListener(this);
-		this.btnAjouterClasseMultiplicite  .addActionListener(this);
-		this.btnSupprimerClasseMultiplicite.addActionListener(this);
 		
 		this.cmbNomClasseStereotype.addActionListener(this);
 		this.btnAjouterStereotype  .addActionListener(this);
@@ -151,6 +113,8 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.cmbClassePredefini.addActionListener(this);
 		this.btnAjouterPredefini.addActionListener(this);
 		this.btnSupprimerPredefini.addActionListener(this);
+		
+		this.cmbVisibilite.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -205,57 +169,6 @@ public class PanelClasse extends JPanel implements ActionListener
 
 			this.ctrl.setNomClasse(this.indiceClasse, nom);
 		}
-		else if (e.getSource() == this.txtClasseHeritee)
-		{
-			if (this.indiceClasse == -1) return;
-
-			String nomMere = this.txtClasseHeritee.getText().trim();
-			if (nomMere.isEmpty())
-			{
-				this.ctrl.supprimerHeritage(this.indiceClasse);
-				this.setText(this.indiceClasse);
-				return;
-			}
-
-			this.ctrl.setClasseHeritee(this.indiceClasse, nomMere);
-
-			if (!nomMere.equals(this.ctrl.getNomClasseHeritee(this.indiceClasse)))
-				JOptionPane.showMessageDialog(this, "Impossible d'hériter de " + nomMere + " (classe introuvable ou héritage circulaire).");
-
-			this.setText(this.indiceClasse);
-		}
-		else if (e.getSource() == this.cmbNomClasseMultiplicite)
-		{
-			
-		}
-		else if (e.getSource() == this.btnSupprimerClasseMultiplicite)
-		{
-			String nom = (String) this.cmbNomClasseMultiplicite.getSelectedItem();
-			if (this.indiceClasse == -1 || nom == null) return;
-
-			this.ctrl.supprimerRelation(this.indiceClasse, nom);
-			this.setText(this.indiceClasse);
-		}
-		else if (e.getSource() == this.btnSupprimerClasseInterface)
-		{
-			String nom = (String) this.cmbNomClasseInterface.getSelectedItem();
-			if (this.indiceClasse == -1 || nom == null) return;
-
-			this.ctrl.supprimerRelation(this.indiceClasse, nom);
-			this.setText(this.indiceClasse);
-		}
-		else if (e.getSource() == this.btnAjouterClasseMultiplicite)
-		{
-			this.demanderRelation("multiplicite");
-		}
-		else if (e.getSource() == this.btnAjouterClasseInterface)
-		{
-			this.demanderRelation("interface");
-		}
-		else if ( e.getSource() == this.cmbNomClasseStereotype )
-		{
-
-		}
 		else if ( e.getSource() == this.btnAjouterStereotype )
 		{
 			this.ajouterStereotype();
@@ -282,6 +195,11 @@ public class PanelClasse extends JPanel implements ActionListener
 			for (String s : this.ctrl.getPredefinisClasse(this.indiceClasse))
 				this.cmbClassePredefini.addItem(s);
 		}
+		else if (e.getSource() == this.cmbVisibilite)
+		{
+			if (this.enRemplissage || this.indiceClasse == -1) return;
+			this.ctrl.setVisibiliteClasse(this.indiceClasse, (String) this.cmbVisibilite.getSelectedItem());
+		}
 	}
 
 	private void afficherGestionNomClasse()
@@ -296,28 +214,6 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelGestionClasse.repaint();
 	}
 
-	private void demanderRelation(String implementation)
-	{
-		int indice = this.indiceClasse;
-		if (indice < 0 || indice >= this.ctrl.getNbClasses())
-		{
-			JOptionPane.showMessageDialog(this, "Sélectionne d’abord une classe.");
-			return;
-		}
-
-		String nom = JOptionPane.showInputDialog(this, implementation.equals("interface") ? "Nom de l’interface :" : "Nom de la classe à relier :");
-
-		if (nom == null || nom.trim().isEmpty()) return;
-
-		String erreur = this.ctrl.ajouterRelation(indice, nom.trim(), implementation);
-		if (erreur != null)
-		{
-			JOptionPane.showMessageDialog(this, erreur);
-			return;
-		}
-
-		this.setText(indice);
-	}
 	
 	private void ajouterStereotype()
 	{
@@ -367,43 +263,37 @@ public class PanelClasse extends JPanel implements ActionListener
 			this.panelChamps.setVisible(false);
 			this.btnSupprimerClasse.setEnabled(false);
 			this.txtNomClasse.setText("");
-			this.txtClasseHeritee.setText("");
 			return;
 		}
 
 		this.panelChamps.setVisible(true);
 		this.btnSupprimerClasse.setEnabled(true);
 		this.txtNomClasse.setText(this.ctrl.getNomClasse(indiceClasseSelectionne));
+		
+		this.cmbNomClasseStereotype.removeAllItems();
+		for (String s : this.ctrl.getStereotypesClasse(indiceClasseSelectionne))
+			this.cmbNomClasseStereotype.addItem(s);
 
-		String mere = this.ctrl.getNomClasseHeritee(indiceClasseSelectionne);
-		this.txtClasseHeritee.setText(mere == null ? "" : mere);
-
-		this.cmbNomClasseInterface.removeAllItems();
-		for (String s : this.ctrl.getNomInterface(indiceClasseSelectionne))
-			this.cmbNomClasseInterface.addItem(s);
-
-		this.cmbNomClasseMultiplicite.removeAllItems();
-		for (String s : this.ctrl.getNomMultiplicite(indiceClasseSelectionne))
-			this.cmbNomClasseMultiplicite.addItem(s);
-	}
-	
-	public void selectionnerRelation(String nomAutreClasse)
-	{
-		this.cmbNomClasseInterface.setSelectedItem(nomAutreClasse);
-		this.cmbNomClasseMultiplicite.setSelectedItem(nomAutreClasse);
+		this.cmbClassePredefini.removeAllItems();
+		for (String s : this.ctrl.getPredefinisClasse(indiceClasseSelectionne))
+			this.cmbClassePredefini.addItem(s);
+			
+		this.enRemplissage = true;
+		this.cmbVisibilite.setSelectedItem(this.ctrl.getVisibiliteClasse(indiceClasseSelectionne));
+		this.enRemplissage = false;
 	}
 	
 	public void supprimerClasse()
 	{
 		if (this.indiceClasse < 0 || this.indiceClasse >= this.ctrl.getNbClasses()) return;
 
-			int choix = JOptionPane.showConfirmDialog(
-				this,
-				"Supprimer la classe " + this.ctrl.getNomClasse(this.indiceClasse) + " ?",
-				"Confirmation",
-				JOptionPane.YES_NO_OPTION
-			);
-			if (choix == JOptionPane.YES_OPTION)
-				this.ctrl.supprimerClasse(this.indiceClasse);
+		int choix = JOptionPane.showConfirmDialog(
+			this,
+			"Supprimer la classe " + this.ctrl.getNomClasse(this.indiceClasse) + " ?",
+			"Confirmation",
+			JOptionPane.YES_NO_OPTION
+		);
+		if (choix == JOptionPane.YES_OPTION)
+			this.ctrl.supprimerClasse(this.indiceClasse);
 	}
 }

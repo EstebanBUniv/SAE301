@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE diagramme SYSTEM "diagramme.dtd">
 <diagramme nom="exemple">
-  <classe id="Evaluable" nom="Evaluable" x="733" y="84" afficheAttributs="false">
+  <classe id="Evaluable" nom="Evaluable" x="728" y="84" afficheAttributs="false">
     <stereotype nom="interface" />
     <methode nom="calculerMoyenne" typeRenvoi="double">
       <predefini nom="abstract" />
     </methode>
   </classe>
-  <classe id="Personne" nom="Personne" x="96" y="55">
+  <classe id="Personne" nom="Personne" x="86" y="60">
     <attribut nom="nom" visibilite="protected" type="String" />
     <attribut nom="prenom" visibilite="protected" type="String" />
     <predefini nom="abstract" />
     <methode nom="getNom" typeRenvoi="String" />
     <methode nom="getPrenom" typeRenvoi="String" />
   </classe>
-  <classe id="Eleve" nom="Eleve" x="434" y="34">
+  <classe id="Eleve" nom="Eleve" x="433" y="33">
     <attribut nom="numero" type="int">
       <stereotype nom="identifiant" />
     </attribut>
@@ -28,19 +28,19 @@
     <methode nom="calculerMoyenne" typeRenvoi="double" />
     <methode nom="verifierNumero" visibilite="private" affiche="false" typeRenvoi="boolean" />
   </classe>
-  <classe id="Enseignant" nom="Enseignant" x="50" y="300">
+  <classe id="Enseignant" nom="Enseignant" x="42" y="332">
     <attribut nom="specialite" type="String" />
     <methode nom="attribuerNote">
       <attribut nom="eleve" type="Eleve" />
       <attribut nom="valeur" type="double" affiche="false" />
     </methode>
   </classe>
-  <classe id="Domaine" nom="Domaine" x="867" y="301" afficheMethodes="false">
+  <classe id="Domaine" nom="Domaine" x="858" y="332" afficheMethodes="false">
     <attribut nom="nom" type="String" />
     <attribut nom="description" type="String" multiplicite="0..1" />
     <methode nom="getNom" typeRenvoi="String" />
   </classe>
-  <classe id="Matiere" nom="Matiere" x="403" y="272">
+  <classe id="Matiere" nom="Matiere" x="413" y="302">
     <attribut nom="nom" type="String" />
     <attribut nom="coefficient" type="double" valeurDefaut="1" />
     <attribut nom="code" visibilite="package" type="String" />
@@ -50,7 +50,7 @@
       <attribut nom="coefficient" type="double" />
     </methode>
   </classe>
-  <classe id="Note" nom="Note" x="38" y="521">
+  <classe id="Note" nom="Note" x="16" y="521">
     <attribut nom="valeur" type="double" valeurDefaut="0" />
     <attribut nom="MAX_NOTE" visibilite="public" type="double" portee="classe" valeurDefaut="20">
       <predefini nom="gelé" />

@@ -6,6 +6,7 @@ import source.Controleur;
 import source.ihm.panel.edition.PanelAttribut;
 import source.ihm.panel.edition.PanelClasse;
 import source.ihm.panel.edition.PanelMethode;
+import source.ihm.panel.edition.PanelRelation;
 
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -22,6 +23,7 @@ public class PanelModif extends JPanel
 	private PanelClasse     panelClasse;
 	private PanelAttribut   panelAttribut;
 	private PanelMethode    panelMethode;
+	private PanelRelation   panelRelation;
 
 	private Controleur ctrl;
 
@@ -40,12 +42,14 @@ public class PanelModif extends JPanel
 		this.panelClasse     = new PanelClasse(this.ctrl);
 		this.panelAttribut   = new PanelAttribut(this.ctrl);
 		this.panelMethode    = new PanelMethode(this.ctrl);
+		this.panelRelation   = new PanelRelation(this.ctrl);
 
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
 		this.add(this.panelClasse);
+		this.add(this.panelRelation);
 		this.add(this.panelAttribut);
 		this.add(this.panelMethode);
 
@@ -69,6 +73,7 @@ public class PanelModif extends JPanel
 	public void setText(int indiceClasseSelectionne)
 	{
 		this.panelClasse.setText(indiceClasseSelectionne);
+		this.panelRelation.setText(indiceClasseSelectionne);
 		this.panelMethode.setText(indiceClasseSelectionne);
 		this.panelAttribut.setText(indiceClasseSelectionne);
 
@@ -81,7 +86,7 @@ public class PanelModif extends JPanel
 	
 	public void selectionnerRelation(String nomAutreClasse)
 	{
-		this.panelClasse.selectionnerRelation(nomAutreClasse);
+		this.panelRelation.selectionnerRelation(nomAutreClasse);
 	}
 
 	public void deselectionner()
