@@ -290,8 +290,8 @@ public class PanelRelation extends JPanel implements ActionListener
 		String ancienne = (String) this.cmbNomClasseMultiplicite.getSelectedItem();
 
 		this.cmbNomClasseMultiplicite.removeAllItems();
-		for (int numRel : this.ctrl.getNumRelationsClasse(indiceClasseSelectionne))
-			this.cmbNomClasseMultiplicite.addItem(this.ctrl.getLibelleRelation(numRel));
+		for (String nom : this.ctrl.getNomMultiplicite(indiceClasseSelectionne))
+			this.cmbNomClasseMultiplicite.addItem(nom);
 
 		if (ancienne != null) this.cmbNomClasseMultiplicite.setSelectedItem(ancienne);
 	}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diagramme SYSTEM "diagramme.dtd">
+<!-- Une seule classe, mais a plus de 2 milliards de pixels : la regle graduee ne finit jamais de se dessiner -->
+<diagramme nom="crash_total">
+  <classe id="A" nom="A" x="1" y="1" />
+</diagramme>
