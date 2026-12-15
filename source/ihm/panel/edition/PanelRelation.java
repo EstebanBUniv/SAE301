@@ -30,6 +30,11 @@ public class PanelRelation extends JPanel implements ActionListener
 	private JTextField txtMultiMere;
 	private JTextField txtMultiFille;
 	private JButton    btnChangerSens;
+	
+	private JTextField txtRoleMere;
+	private JTextField txtRoleFille;
+	private JTextField txtClasseAsso;
+	private JPanel     panelRoles;
 
 	private int indiceClasse = -1;
 	private int numRelation  = -1;
@@ -50,7 +55,8 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.panelInterface    = new JPanel();
 		this.panelMultiplicite = new JPanel();
 		this.panelInfoMulti    = new JPanel();
-
+		this.panelRoles        = new JPanel();
+		
 		this.txtClasseHeritee = new JTextField();
 
 		this.cmbNomClasseMultiplicite       = new JComboBox<String>();
@@ -64,6 +70,10 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.txtMultiMere   = new JTextField(6);
 		this.txtMultiFille  = new JTextField(6);
 		this.btnChangerSens = new JButton("<->");
+		
+		this.txtRoleMere   = new JTextField(6);
+		this.txtRoleFille  = new JTextField(6);
+		this.txtClasseAsso = new JTextField();
 
 		/*-------------------------*/
 		/* Ajout des composants    */
@@ -81,6 +91,9 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.panelInfoMulti.add(this.btnChangerSens);
 		this.panelInfoMulti.add(this.txtMultiFille);
 
+		this.panelRoles.add(this.txtRoleMere);
+		this.panelRoles.add(this.txtRoleFille);
+
 		this.panelChamps.add(new JLabel("Classe héritée :"));
 		this.panelChamps.add(this.txtClasseHeritee);
 		this.panelChamps.add(new JLabel("Interfaces implémentées :"));
@@ -89,7 +102,11 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.panelChamps.add(this.panelMultiplicite);
 		this.panelChamps.add(new JLabel("Multiplicités / sens :"));
 		this.panelChamps.add(this.panelInfoMulti);
-
+		this.panelChamps.add(new JLabel("Rôles :"));
+		this.panelChamps.add(this.panelRoles);
+		this.panelChamps.add(new JLabel("Classe-association :"));
+		this.panelChamps.add(this.txtClasseAsso);
+		
 		this.panelChamps.setVisible(false);
 		this.add(this.panelChamps, BorderLayout.CENTER);
 		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);
@@ -111,6 +128,10 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.txtMultiMere  .addActionListener(this);
 		this.txtMultiFille .addActionListener(this);
 		this.btnChangerSens.addActionListener(this);
+
+		this.txtRoleMere  .addActionListener(this);
+		this.txtRoleFille .addActionListener(this);
+		this.txtClasseAsso.addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -183,6 +204,23 @@ public class PanelRelation extends JPanel implements ActionListener
 
 			this.ctrl.setSensRelation(this.numRelation, sens);
 			this.afficherRelation();
+		}
+		else if (e.getSource() == this.txtRoleMere && this.numRelation != -1)
+		{
+			this.ctrl.setRoleMereRelation(this.numRelation, this.txtRoleMere.getText());
+		}
+		else if (e.getSource() == this.txtRoleFille && this.numRelation != -1)
+		{
+			this.ctrl.setRoleFilleRelation(this.numRelation, this.txtRoleFille.getText());
+		}
+		else if (e.getSource() == this.txtClasseAsso && this.numRelation != -1)
+		{
+			String erreur = this.ctrl.setClasseAssociationRelation(this.numRelation, this.txtClasseAsso.getText());
+			if (erreur != null)
+			{
+				JOptionPane.showMessageDialog(this, erreur);
+				this.afficherRelation();
+			}
 		}
 	}
 
@@ -263,5 +301,13 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.txtMultiMere  .setText(mere  == null ? "" : mere );
 		this.txtMultiFille .setText(fille == null ? "" : fille);
 		this.btnChangerSens.setText("versMere".equals(sens) ? "<-" : "versFille".equals(sens) ? "->" : "<->");
+
+		String roleMere  = ok ? this.ctrl.getRoleMereRelation            (this.numRelation) : null;
+		String roleFille = ok ? this.ctrl.getRoleFilleRelation           (this.numRelation) : null;
+		String asso      = ok ? this.ctrl.getNomClasseAssociationRelation(this.numRelation) : null;
+
+		this.txtRoleMere  .setText(roleMere  == null ? "" : roleMere );
+		this.txtRoleFille .setText(roleFille == null ? "" : roleFille);
+		this.txtClasseAsso.setText(asso      == null ? "" : asso     );
 	}
 }
