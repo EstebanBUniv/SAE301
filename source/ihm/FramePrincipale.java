@@ -37,7 +37,15 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.setSize(1250, 750);
 
 		this.setLocationRelativeTo(null);
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		this.addWindowListener(new java.awt.event.WindowAdapter()
+		{
+			public void windowClosing(java.awt.event.WindowEvent e)
+			{
+				if (toolBar.confirmerAbandon()) System.exit(0);
+			}
+		});
 
 		/*-------------------------*/
 		/* Création des composants */
@@ -105,18 +113,9 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		if (selection)
 		{
-			int nbMethodes=0;
-			int nbClasses = this.ctrl.getNbClasses();
 
 			this.panelInfos.setCoord(this.ctrl.getPosXClasse(indice), this.ctrl.getPosYClasse(indice));
 
-			this.panelInfos.setNbClasses(nbClasses);
-			for ( int i = 0; i < nbClasses; i++)
-			{
-				nbMethodes += this.ctrl.getNbMethodesClasse(i);
-			}
-
-			this.panelInfos.setNbMethodes(nbMethodes);
 			this.panelModif.setText(indice);
 		}
 
@@ -129,11 +128,6 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		{
 			this.panelModif.deselectionner();
 			this.panelInfos.setCoord(0, 0);
-			this.panelInfos.setNbClasses(this.ctrl.getNbClasses());
-			int nbMethodes = 0;
-			for (int i = 0; i < this.ctrl.getNbClasses(); i++)
-				nbMethodes += this.ctrl.getNbMethodesClasse(i);
-			this.panelInfos.setNbMethodes(nbMethodes);
 			this.panelModif.setVisible(false);
 		}
 
@@ -173,6 +167,8 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	public void majIhm()
 	{
 		this.panelXML.rafraichir();
+		this.panelInfos.setNbClasses (this.ctrl.getNbClasses ());
+		this.panelInfos.setNbMethodes(this.ctrl.getNbMethodes());
 		this.revalidate();
 		this.repaint();
 	}
@@ -265,25 +261,22 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	
 	public void selectionnerRelation(int numRel)
 	{
-		int mere  = this.ctrl.getIndiceClasseMereRelation (numRel);
-		int fille = this.ctrl.getIndiceClasseFilleRelation(numRel);
-
-		if (this.ctrl.getTypeRel(numRel).equals("association"))
-		{
-			this.setInfoClasse(mere);
-			this.panelModif.selectionnerRelation(this.ctrl.getNomClasse(fille));
-		}
-		else
-		{
-			this.setInfoClasse(fille);
-			this.panelModif.selectionnerRelation(this.ctrl.getNomClasse(mere));
-		}
+		this.setInfoClasse(this.ctrl.getIndiceClasseMereRelation(numRel));
+		this.panelModif.selectionnerRelation(numRel);
 	}
 	
 	public void supprimerClasse()
 	{
-		if (this.panelModif != null)
+		int numRel = this.panelDiagramme.getRelationSelectionnee();
+
+		if (numRel == -1)
+		{
 			this.panelModif.supprimerClasse();
+			return;
+		}
+
+		this.deselectionnerClasse();
+		this.ctrl.supprimerRelation(numRel);
 	}
 	
 	public void selectionnerMembre(int type, int num) 

@@ -162,6 +162,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 	{
 		if (e.getSource() == this.itemOuvrir)
 		{
+			if (!this.confirmerAbandon()) return;
 			JFileChooser.setDefaultLocale(Locale.FRANCE);
 			JFileChooser explorateur = new JFileChooser(new File("./../"));
 
@@ -179,7 +180,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 				String nouveauNomFichier = chemin.toString();
 				if (!this.ctrl.ouvrirFichier(nouveauNomFichier))
 				{
-					JOptionPane.showMessageDialog(this.frame, "Impossible de lire ce fichier XML.");
+					JOptionPane.showMessageDialog(this.frame, "Impossible de lire ce fichier XML : " + this.ctrl.getErreurOuverture());
 					return;
 				}
 
@@ -210,8 +211,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 		else if(e.getSource() == this.itemEnregistrer)
 		{
-			if (nomFichier != null)
-				this.ctrl.Enregistrer(nomFichier);
+			if (this.nomFichier == null) this.itemEnregistrerSous.doClick();
+			else                         this.enregistrer(this.nomFichier);
 		}
 		else if (e.getSource() == this.itemEnregistrerSous)
 		{
@@ -225,8 +226,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 				if (!chemin.endsWith(".xml"))
 					chemin += ".xml";
 
-				this.nomFichier = chemin;
-				this.ctrl.Enregistrer(this.nomFichier);
+				this.enregistrer(chemin);
 			}
 		}
 		else if (e.getSource() == this.itemRechercher)
@@ -234,17 +234,10 @@ public class ToolBar extends JMenuBar implements ActionListener
 			String nom = JOptionPane.showInputDialog(this.frame, "Nom de la classe :");
 			if (nom == null || nom.isBlank()) return;
 
-			nom = nom.strip();
-			for (int i = 0; i < this.ctrl.getNbClasses(); i++)
-			{
-				if (this.ctrl.getNomClasse(i).equalsIgnoreCase(nom))
-				{
-					this.frame.selectionnerClasse(i);
-					return;
-				}
-			}
+			int indice = this.ctrl.rechercherClasse(nom.strip());
 
-			JOptionPane.showMessageDialog(this.frame, "Aucune classe trouvée.");
+			if (indice == -1) JOptionPane.showMessageDialog(this.frame, "Aucune classe trouvée.");
+			else              this.frame.selectionnerClasse(indice);
 		}
 		else if (e.getSource() == this.itemVueXML)
 		{
@@ -252,7 +245,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 		else if (e.getSource() == this.itemManuelRaccourcis)
 		{
-        	new FrameRaccourcis(this);
+			new FrameRaccourcis(this);
 		}
 		else if (e.getSource() == this.itemDispositionAuto)
 		{
@@ -279,6 +272,22 @@ public class ToolBar extends JMenuBar implements ActionListener
 	public String getFichier()
 	{
 		return this.nomFichier;
+	}
+	
+	private void enregistrer(String chemin)
+	{
+		String erreur = this.ctrl.enregistrer(chemin);
+
+		if (erreur == null) this.nomFichier = chemin;
+		else                JOptionPane.showMessageDialog(this.frame, erreur);
+	}
+
+	/* true si on peut continuer : rien à perdre, ou l'utilisateur accepte */
+	public boolean confirmerAbandon()
+	{
+		return !this.ctrl.getEstModifie() || JOptionPane.showConfirmDialog(this.frame,
+			"Des modifications ne sont pas enregistrées. Continuer sans enregistrer ?",
+			"Modifications non enregistrées", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
 	}
 
 	private void exporterPDF()

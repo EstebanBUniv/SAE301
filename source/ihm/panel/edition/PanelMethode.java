@@ -215,30 +215,8 @@ public class PanelMethode extends JPanel implements ActionListener
 		else if ( e.getSource() == this.btnAfficherTout )
 		{
 			if (this.indiceClasse == -1) return;
-
-			boolean mettreToutATrue = false;
-			for ( int i = 0; i < this.ctrl.getNbMethodesClasse(this.indiceClasse); i++)
-			{
-				if ( !this.ctrl.getEstVisibleMethode(this.indiceClasse, i ) )
-				{
-					mettreToutATrue = true;
-					break;
-				}
-				this.ctrl.setEstVisibleMethode(false, this.indiceClasse, i);
-			}
-
-			if ( mettreToutATrue )
-			{
-				for ( int i = 0; i < this.ctrl.getNbMethodesClasse(this.indiceClasse); i++)
-				{
-					this.ctrl.setEstVisibleMethode(true, this.indiceClasse, i);
-				}
-			}
-
-			if (numMethode != -1)
-				this.btnAfficherMethode.setIcon(this.ctrl.getEstVisibleMethode(this.indiceClasse, numMethode) ? Icones.OEIL : Icones.OEIL_BARRE);
-
-			 this.actualiserIconeAfficherTout();
+			this.ctrl.basculerMethodesClasse(this.indiceClasse);
+			this.afficherMethode(numMethode);
 		}
 		else if (e.getSource() == this.btnAfficherParametre)
 		{

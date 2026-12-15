@@ -691,9 +691,12 @@ public class PanelDiagramme extends JPanel
 		
 	}
 
+	public int getRelationSelectionnee() { return this.relationSelectionnee; }
+
 	public void setIndiceSelectionne(int indice)
 	{
 		this.indiceSelectionne = indice;
+		this.relationSelectionnee = -1;
 		this.repaint();
 	}
 	

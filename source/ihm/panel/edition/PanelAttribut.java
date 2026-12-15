@@ -184,25 +184,8 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() == this.btnAfficherTout )
 		{
-			boolean mettreToutATrue = false;
-			for ( int i = 0; i < this.ctrl.getNbAttributsClasse(this.indiceClasse); i++)
-			{
-				if ( !this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, i ) )
-				{
-					mettreToutATrue = true;
-					break;
-				}
-				this.ctrl.setEstVisibleAttributClasse(false, this.indiceClasse, i);
-			}
-
-			if ( mettreToutATrue )
-			{
-				for ( int i = 0; i < this.ctrl.getNbAttributsClasse(this.indiceClasse); i++)
-				{
-					this.ctrl.setEstVisibleAttributClasse(true, this.indiceClasse, i);
-				}
-			}
-
+			this.ctrl.basculerAttributsClasse(this.indiceClasse);
+			this.afficherAttribut(numAttribut);
 			this.actualiserIcones(numAttribut);
 		}
 		else if (e.getSource() == this.txtNomModifAttribut)
