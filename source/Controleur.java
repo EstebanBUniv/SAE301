@@ -4,6 +4,7 @@ import source.ihm.FramePrincipale;
 import source.metier.Diagramme;
 import source.metier.lectureEcriture.EcriturePDF;
 import java.util.ArrayList;
+import javax.swing.SwingUtilities;
 
 /* Transmet les demandes des vues au métier, puis met les vues à jour */
 public class Controleur
@@ -61,13 +62,17 @@ public class Controleur
 	public boolean           getAfficheAttributsClasse(int numClasse)                        { return this.diagramme.getAfficheAttributsClasse(numClasse); }
 	public boolean           getAfficheMethodesClasse(int numClasse)                         { return this.diagramme.getAfficheMethodesClasse(numClasse); }
 	public String            validerNomClasse(int indice, String nom)                        { return this.diagramme.validerNomClasse(indice, nom); }
-	public String            validerNouveauNomClasse(String nom)                             { return this.diagramme.validerNouveauNomClasse(nom); }
 	public String            getArbo()                                                       { return this.diagramme.getArbo(); }
 
 	public int getNumMembreAffiche(int numClasse, boolean attribut, int ligne)
 	{
 		return this.diagramme.getNumMembreAffiche(numClasse, attribut, ligne);
 	}
+
+	public String[]          getVisibilites()                            { return this.diagramme.getVisibilites(); }
+	public int               getNbMethodes()                             { return this.diagramme.getNbMethodes(); }
+	public ArrayList<String> getNomsClasses(boolean interfacesSeulement) { return this.diagramme.getNomsClasses(interfacesSeulement); }
+	public int               rechercherClasse(String nom)                { return this.diagramme.rechercherClasse(nom); }
 
 	public void setNomClasse(int numClasse, String nom)
 	{
@@ -93,18 +98,6 @@ public class Controleur
 		this.frm.majIhm();
 	}
 
-	public void setPosXClasse(int numClasse, int posX)
-	{
-		this.diagramme.setPosXClasse(numClasse, posX);
-		this.frm.majIhm();
-	}
-
-	public void setPosYClasse(int numClasse, int posY)
-	{
-		this.diagramme.setPosYClasse(numClasse, posY);
-		this.frm.majIhm();
-	}
-
 	public void setAfficheAttributsClasse(int numClasse, boolean affiche)
 	{
 		this.diagramme.setAfficheAttributsClasse(numClasse, affiche);
@@ -126,18 +119,6 @@ public class Controleur
 	public void supprimerStereotypeClasse(int indiceClasse, int stereotype)
 	{
 		this.diagramme.supprimerStereotypeClasse(indiceClasse, stereotype);
-		this.frm.majIhm();
-	}
-
-	public void masquerToutClasse(int numClasse)
-	{
-		this.diagramme.masquerToutClasse(numClasse);
-		this.frm.majIhm();
-	}
-
-	public void afficherToutClasse(int numClasse)
-	{
-		this.diagramme.afficherToutClasse(numClasse);
 		this.frm.majIhm();
 	}
 
@@ -200,11 +181,6 @@ public class Controleur
 		return this.diagramme.getEstVisibleAttributClasse(numClasse, numAttribut);
 	}
 
-	public String getPorteeAttributClasse(int numClasse, int numAttribut)
-	{
-		return this.diagramme.getPorteeAttributClasse(numClasse, numAttribut);
-	}
-
 	public boolean getEstStatiqueAttributClasse(int numClasse, int numAttribut)
 	{
 		return this.diagramme.getEstStatiqueAttributClasse(numClasse, numAttribut);
@@ -213,6 +189,12 @@ public class Controleur
 	public ArrayList<Boolean> getSoulignementAttributsClasse(int numClasse)
 	{
 		return this.diagramme.getSoulignementAttributsClasse(numClasse);
+	}
+
+	public void basculerAttributsClasse(int numClasse)
+	{
+		this.diagramme.basculerAttributsClasse(numClasse);
+		this.frm.majIhm();
 	}
 
 	public void setEstVisibleAttributClasse(boolean estVisible, int numClasse, int numAttribut)
@@ -301,7 +283,6 @@ public class Controleur
 	public ArrayList<String>  getMethodes(int numClasse)                                   { return this.diagramme.getMethodes(numClasse); }
 	public ArrayList<String>  getNomMethodes(int numClasse)                                { return this.diagramme.getNomMethodes(numClasse); }
 	public String             getNomMethode(int numClasse, int numMethode)                 { return this.diagramme.getNomMethode(numClasse, numMethode); }
-	public String             getPorteeMethode(int numClasse, int numMethode)              { return this.diagramme.getPorteeMethode(numClasse, numMethode); }
 	public ArrayList<Boolean> getSoulignementMethodesClasse(int numClasse)                 { return this.diagramme.getSoulignementMethodesClasse(numClasse); }
 
 	public String validerNomMethode(int numClasse, int numMethode, String nom)
@@ -329,16 +310,6 @@ public class Controleur
 		return this.diagramme.getEstStatiqueMethode(numClasse, numMethode);
 	}
 
-	public boolean getEstAbstraiteMethode(int numClasse, int numMethode)
-	{
-		return this.diagramme.getEstAbstraiteMethode(numClasse, numMethode);
-	}
-
-	public boolean getEstConstructeurMethode(int numClasse, int numMethode)
-	{
-		return this.diagramme.getEstConstructeurMethode(numClasse, numMethode);
-	}
-
 	public ArrayList<String> getPredefinisMethode(int numClasse, int numMethode)
 	{
 		return this.diagramme.getPredefinisMethode(numClasse, numMethode);
@@ -347,6 +318,12 @@ public class Controleur
 	public boolean getEstVisibleMethode(int numClasse, int numMethode)
 	{
 		return this.diagramme.getEstVisibleMethode(numClasse, numMethode);
+	}
+
+	public void basculerMethodesClasse(int numClasse)
+	{
+		this.diagramme.basculerMethodesClasse(numClasse);
+		this.frm.majIhm();
 	}
 
 	public void setPorteeMethode(int numClasse, int numMethode, String portee)
@@ -493,7 +470,6 @@ public class Controleur
 	/* Relations                                      */
 	/* ============================================== */
 
-	public int               getNbInterfaces(int numClasse)                          { return this.diagramme.getNbInterfaces(numClasse); }
 	public String            getNomClasseHeritee(int numClasse)                      { return this.diagramme.getNomClasseHeritee(numClasse); }
 	public ArrayList<String> getNomInterface(int numClasse)                          { return this.diagramme.getNomInterface(numClasse); }
 	public int               getNbRelation()                                         { return this.diagramme.getNbRelation(); }
@@ -508,14 +484,17 @@ public class Controleur
 	public int               getIndiceClasseAssociationRelation(int numRel)          { return this.diagramme.getIndiceClasseAssociationRelation(numRel); }
 	public String            getNomClasseAssociationRelation(int numRel)             { return this.diagramme.getNomClasseAssociationRelation(numRel); }
 	public boolean           multipliciteValide(String mult)                         { return this.diagramme.multipliciteValide(mult); }
-	public int[]             getPosRelation(int numRel)                              { return this.diagramme.getPosRelation(numRel); }
 	public ArrayList<String> getNomMultiplicite(int numClasse)                       { return this.diagramme.getNomMultiplicite(numClasse); }
 	public int               getIndiceRelation(int numClasse, String nomAutreClasse) { return this.diagramme.getIndiceRelation(numClasse, nomAutreClasse); }
 
-	public void setClasseHeritee(int numClasse, String nomMere)
+	public ArrayList<Integer> getNumRelationsClasse(int numClasse) { return this.diagramme.getNumRelationsClasse(numClasse); }
+	public String             getLibelleRelation(int numRel)       { return this.diagramme.getLibelleRelation(numRel); }
+
+	public String setClasseHeritee(int numClasse, String nomMere)
 	{
-		this.diagramme.setClasseHeritee(numClasse, nomMere);
-		this.frm.majIhm();
+		String erreur = this.diagramme.setClasseHeritee(numClasse, nomMere);
+		if (erreur == null) this.frm.majIhm();
+		return erreur;
 	}
 
 	public void setMultipliciteMereRelation(int numRel, String multiplicite)
@@ -542,10 +521,11 @@ public class Controleur
 		this.frm.majIhm();
 	}
 
-	public void setTypeRel(int numRel, String typeRel)
+	public String setTypeRel(int numRel, String typeRel)
 	{
-		this.diagramme.setTypeRel(numRel, typeRel);
-		this.frm.majIhm();
+		String erreur = this.diagramme.setTypeRel(numRel, typeRel);
+		if (erreur == null) this.frm.majIhm();
+		return erreur;
 	}
 
 	public void setSensRelation(int numRel, String sens)
@@ -574,6 +554,18 @@ public class Controleur
 		this.frm.majIhm();
 	}
 
+	public void changerSensRelation(int numRel)
+	{
+		this.diagramme.changerSensRelation(numRel);
+		this.frm.majIhm();
+	}
+
+	public void supprimerRelation(int numRel)
+	{
+		this.diagramme.supprimerRelation(numRel);
+		this.frm.majIhm();
+	}
+
 	public void supprimerRelation(int numClasse, String nomAutreClasse)
 	{
 		this.diagramme.supprimerRelation(numClasse, nomAutreClasse);
@@ -597,9 +589,29 @@ public class Controleur
 		return true;
 	}
 
-	public void   Enregistrer(String nomFichier) { this.diagramme.enregistrer(nomFichier);  }
-	public void   sauvegarde()                   { this.diagramme.sauvegarde();             }
-	public String getXmlEdition()                { return this.diagramme.getXmlEdition();   }
+	/* Raison du dernier échec de ouvrirFichier */
+	public String getErreurOuverture() { return this.diagramme.getErreurOuverture(); }
+
+	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur */
+	public String enregistrer(String nomFichier)
+	{
+		String erreur = this.diagramme.enregistrer(nomFichier);
+		if (erreur == null) this.frm.majIhm();
+		return erreur;
+	}
+
+	/* Ancien nom, encore appelé par ToolBar */
+	public String Enregistrer(String nomFichier) { return this.enregistrer(nomFichier); }
+
+	public boolean getEstModifie() { return this.diagramme.getEstModifie(); }
+	public String  getXmlEdition() { return this.diagramme.getXmlEdition(); }
+
+	/* Appelée à la fin d'un glisser : la vue XML doit suivre */
+	public void sauvegarde()
+	{
+		this.diagramme.sauvegarde();
+		this.frm.majIhm();
+	}
 
 	public String appliquerXml(String xml)
 	{
@@ -611,8 +623,15 @@ public class Controleur
 		return null;
 	}
 
-	public void retour() { if (this.diagramme.retour()) this.majApresHistorique(); }
-	public void avance() { if (this.diagramme.avance()) this.majApresHistorique(); }
+	public void retour()
+	{
+		if (this.diagramme.retour()) this.majApresHistorique();
+	}
+
+	public void avance()
+	{
+		if (this.diagramme.avance()) this.majApresHistorique();
+	}
 
 	private void majApresHistorique()
 	{
@@ -628,6 +647,6 @@ public class Controleur
 
 	public static void main(String[] args)
 	{
-		new Controleur();
+		SwingUtilities.invokeLater(() -> new Controleur());
 	}
 }

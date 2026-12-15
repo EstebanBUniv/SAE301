@@ -95,9 +95,9 @@ public class PanelModif extends JPanel
 		this.repaint();
 	}
 
-	public void selectionnerRelation(String nomAutreClasse)
+	public void selectionnerRelation(int numRel)
 	{
-		this.panelRelation.selectionnerRelation(nomAutreClasse);
+		this.panelRelation.selectionnerRelation(numRel);
 	}
 
 	public void deselectionner()

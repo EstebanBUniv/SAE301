@@ -92,6 +92,10 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelChamps.add(new JLabel("Visibilité :"));
 		this.panelChamps.add(this.cmbVisibilite);
 
+		JPanel panelCompartiments = new JPanel();
+		this.panelChamps.add(new JLabel("Compartiments affichés :"));
+		this.panelChamps.add(panelCompartiments);
+
 		this.panelChamps.setVisible(false);
 		this.add(this.panelGestionClasse, BorderLayout.NORTH);
 		this.add(this.panelChamps, BorderLayout.CENTER);

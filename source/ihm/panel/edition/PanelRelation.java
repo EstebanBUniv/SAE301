@@ -98,7 +98,7 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.panelChamps.add(this.txtClasseHeritee);
 		this.panelChamps.add(new JLabel("Interfaces implémentées :"));
 		this.panelChamps.add(this.panelInterface);
-		this.panelChamps.add(new JLabel("Multiplicité :"));
+		this.panelChamps.add(new JLabel("Associations :"));
 		this.panelChamps.add(this.panelMultiplicite);
 		this.panelChamps.add(new JLabel("Multiplicités / sens :"));
 		this.panelChamps.add(this.panelInfoMulti);
@@ -147,27 +147,23 @@ public class PanelRelation extends JPanel implements ActionListener
 				this.setText(this.indiceClasse);
 				return;
 			}
-
-			this.ctrl.setClasseHeritee(this.indiceClasse, nomMere);
-
-			if (!nomMere.equals(this.ctrl.getNomClasseHeritee(this.indiceClasse)))
-				JOptionPane.showMessageDialog(this, "Impossible d'hériter de " + nomMere + " (classe introuvable ou héritage circulaire).");
-
+			String erreur = this.ctrl.setClasseHeritee(this.indiceClasse, nomMere);
+			if (erreur != null) JOptionPane.showMessageDialog(this, erreur);
 			this.setText(this.indiceClasse);
 		}
 		else if (e.getSource() == this.cmbNomClasseMultiplicite)
 		{
 			if (this.indiceClasse == -1) return;
 
-			this.numRelation = this.ctrl.getIndiceRelation(this.indiceClasse, (String) this.cmbNomClasseMultiplicite.getSelectedItem());
+			int indice = this.cmbNomClasseMultiplicite.getSelectedIndex();
+			this.numRelation = (indice == -1) ? -1 : this.ctrl.getNumRelationsClasse(this.indiceClasse).get(indice);
 			this.afficherRelation();
 		}
 		else if (e.getSource() == this.btnSupprimerClasseMultiplicite)
 		{
-			String nom = (String) this.cmbNomClasseMultiplicite.getSelectedItem();
-			if (this.indiceClasse == -1 || nom == null) return;
+			if (this.numRelation == -1) return;
 
-			this.ctrl.supprimerRelation(this.indiceClasse, nom);
+			this.ctrl.supprimerRelation(this.numRelation);
 			this.setText(this.indiceClasse);
 		}
 		else if (e.getSource() == this.btnSupprimerClasseInterface)
@@ -188,21 +184,25 @@ public class PanelRelation extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtMultiMere && this.numRelation != -1)
 		{
-			this.ctrl.setMultipliciteMereRelation(this.numRelation, this.txtMultiMere.getText());
+			if (!this.ctrl.multipliciteValide(this.txtMultiMere.getText()))
+				JOptionPane.showMessageDialog(this, "Multiplicité invalide (exemples : 1, 0..1, *, 1..*).");
+			else
+				this.ctrl.setMultipliciteMereRelation(this.numRelation, this.txtMultiMere.getText());
+
+			this.afficherRelation();
 		}
 		else if (e.getSource() == this.txtMultiFille && this.numRelation != -1)
 		{
-			this.ctrl.setMultipliciteFilleRelation(this.numRelation, this.txtMultiFille.getText());
+			if (!this.ctrl.multipliciteValide(this.txtMultiFille.getText()))
+				JOptionPane.showMessageDialog(this, "Multiplicité invalide (exemples : 1, 0..1, *, 1..*).");
+			else
+				this.ctrl.setMultipliciteFilleRelation(this.numRelation, this.txtMultiFille.getText());
+
+			this.afficherRelation();
 		}
 		else if (e.getSource() == this.btnChangerSens && this.numRelation != -1)
 		{
-			String sens = this.ctrl.getSensRelation(this.numRelation);
-
-			if      ("bidirectionnel".equals(sens)) sens = "versFille";
-			else if ("versFille"     .equals(sens)) sens = "versMere";
-			else                                    sens = "bidirectionnel";
-
-			this.ctrl.setSensRelation(this.numRelation, sens);
+			this.ctrl.changerSensRelation(this.numRelation);
 			this.afficherRelation();
 		}
 		else if (e.getSource() == this.txtRoleMere && this.numRelation != -1)
@@ -233,7 +233,16 @@ public class PanelRelation extends JPanel implements ActionListener
 			return;
 		}
 
-		String nom = JOptionPane.showInputDialog(this, implementation.equals("interface") ? "Nom de l’interface :" : "Nom de la classe à relier :");
+		Object[] noms = this.ctrl.getNomsClasses(implementation.equals("interface")).toArray();
+		if (noms.length == 0)
+		{
+			JOptionPane.showMessageDialog(this, "Aucune interface dans le diagramme.");
+			return;
+		}
+
+		String nom = (String) JOptionPane.showInputDialog(this,
+			implementation.equals("interface") ? "Interface à implémenter :" : "Classe à relier :",
+			"Nouveau lien", JOptionPane.QUESTION_MESSAGE, null, noms, noms[0]);
 
 		if (nom == null || nom.trim().isEmpty()) return;
 
@@ -241,8 +250,10 @@ public class PanelRelation extends JPanel implements ActionListener
 		if (!implementation.equals("interface"))
 		{
 			multMere  = JOptionPane.showInputDialog(this, "Multiplicité côté " + this.ctrl.getNomClasse(indice) + " :", "1");
+			if (multMere == null) return;
+
 			multFille = JOptionPane.showInputDialog(this, "Multiplicité côté " + nom.trim() + " :", "1");
-			if (multMere == null || multFille == null) return;
+			if (multFille == null) return;
 		}
 
 		String erreur = this.ctrl.ajouterRelation(indice, nom.trim(), implementation, multMere, multFille);
@@ -279,16 +290,15 @@ public class PanelRelation extends JPanel implements ActionListener
 		String ancienne = (String) this.cmbNomClasseMultiplicite.getSelectedItem();
 
 		this.cmbNomClasseMultiplicite.removeAllItems();
-		for (String s : this.ctrl.getNomMultiplicite(indiceClasseSelectionne))
-			this.cmbNomClasseMultiplicite.addItem(s);
+		for (int numRel : this.ctrl.getNumRelationsClasse(indiceClasseSelectionne))
+			this.cmbNomClasseMultiplicite.addItem(this.ctrl.getLibelleRelation(numRel));
 
 		if (ancienne != null) this.cmbNomClasseMultiplicite.setSelectedItem(ancienne);
 	}
 
-	public void selectionnerRelation(String nomAutreClasse)
+	public void selectionnerRelation(int numRel)
 	{
-		this.cmbNomClasseInterface   .setSelectedItem(nomAutreClasse);
-		this.cmbNomClasseMultiplicite.setSelectedItem(nomAutreClasse);
+		this.cmbNomClasseMultiplicite.setSelectedIndex(this.ctrl.getNumRelationsClasse(this.indiceClasse).indexOf(numRel));
 	}
 
 	private void afficherRelation()

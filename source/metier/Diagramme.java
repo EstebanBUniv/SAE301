@@ -3,28 +3,40 @@ package source.metier;
 import source.metier.classe.*;
 import source.metier.lectureEcriture.Lecture;
 import source.metier.lectureEcriture.Ecriture;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.awt.geom.Line2D;
 import java.util.*;
 import org.jdom2.JDOMException;
 
-/* Le diagramme ouvert : ses classes, ses relations et son historique.
-   Ne connaît ni le contrôleur ni l'IHM. */
 public class Diagramme
 {
+	private static final int    NB_MAX_HISTORIQUE   = 100;
+	private static final int    DUREE_MAX_PLACEMENT = 3000;
+	private static final String ERREUR_NOM          =
+		"Le nom doit commencer par une lettre et contenir uniquement des lettres, des chiffres et des tirets bas.";
+
 	private ArrayList<Classe>   tabClasse;
 	private ArrayList<Relation> tabRelation;
 	private ArrayList<String>   tabHistorique;
 	private int                 cptHistorique;
 	private String              nomFichier;
+	private String              xmlEnregistre;   /* état lors du dernier enregistrement */
+	private String              erreurOuverture;
 
 	public Diagramme()
 	{
 		this.tabClasse     = new ArrayList<Classe>();
 		this.tabRelation   = new ArrayList<Relation>();
 		this.tabHistorique = new ArrayList<String>();
-		this.cptHistorique = 0;
-		this.nomFichier    = null;
+		this.cptHistorique = -1;
+		this.nomFichier    = "diagramme.xml";
+
+		this.sauvegarde();
+		this.xmlEnregistre = this.getXmlInterne();
 	}
 
 	/* ============================================ */
@@ -36,17 +48,45 @@ public class Diagramme
 	public String            getVisibiliteClasse (int numClasse) { return this.tabClasse.get(numClasse).getVisibilite();             }
 	public ArrayList<String> getStereotypesClasse(int numClasse) { return this.tabClasse.get(numClasse).getStereotype();             }
 	public ArrayList<String> getPredefinisClasse (int numClasse) { return this.tabClasse.get(numClasse).getPredefini();              }
-	public int               getNbInterfaces     (int numClasse) { return this.getInterfaces(this.tabClasse.get(numClasse)).size();  }
 	public int               getPosXClasse       (int numClasse) { return this.tabClasse.get(numClasse).getPosX();                   }
 	public int               getPosYClasse       (int numClasse) { return this.tabClasse.get(numClasse).getPosY();                   }
 	public boolean           getAfficheAttributsClasse(int numClasse) { return this.tabClasse.get(numClasse).getAfficheAttributs();  }
 	public boolean           getAfficheMethodesClasse (int numClasse) { return this.tabClasse.get(numClasse).getAfficheMethodes();   }
 
+	public String[] getVisibilites()
+	{
+		return new String[] { "public", "protected", "private", "package" };
+	}
+
+	public int getNbMethodes()
+	{
+		int nb = 0;
+		for (Classe c : this.tabClasse) nb += c.getNbMethodes();
+		return nb;
+	}
+
+	public ArrayList<String> getNomsClasses(boolean interfacesSeulement)
+	{
+		ArrayList<String> lst = new ArrayList<String>();
+		for (Classe c : this.tabClasse)
+			if (!interfacesSeulement || c.getStereotype().contains("interface")) lst.add(c.getNom());
+		return lst;
+	}
+
+	/* Indice de la classe, -1 si elle n'existe pas. Majuscules et minuscules sont confondues */
+	public int rechercherClasse(String nom)
+	{
+		for (int i = 0; i < this.tabClasse.size(); i++)
+			if (this.tabClasse.get(i).getNom().equalsIgnoreCase(nom)) return i;
+
+		return -1;
+	}
+
 	private boolean nomValide(String nom)
 	{
 		return nom != null && !nom.isEmpty()
 			&& Character.isLetter(nom.codePointAt(0))
-			&& nom.codePoints().allMatch(Character::isLetterOrDigit);
+			&& nom.codePoints().allMatch(c -> Character.isLetterOrDigit(c) || c == '_');
 	}
 
 	public String validerNomClasse(int indice, String nom)
@@ -55,7 +95,7 @@ public class Diagramme
 			return "Classe invalide.";
 
 		if (!this.nomValide(nom))
-			return "Le nom doit contenir uniquement des lettres et des chiffres, sans espaces ni caractères spéciaux.";
+			return ERREUR_NOM;
 
 		for (int i = 0; i < this.tabClasse.size(); i++)
 		{
@@ -66,10 +106,10 @@ public class Diagramme
 		return null;
 	}
 
-	public String validerNouveauNomClasse(String nom)
+	private String validerNouveauNomClasse(String nom)
 	{
 		if (!this.nomValide(nom))
-			return "Le nom doit contenir uniquement des lettres et des chiffres, sans espaces ni caractères spéciaux.";
+			return ERREUR_NOM;
 
 		for (Classe classe : this.tabClasse)
 			if (classe.getNom().equalsIgnoreCase(nom))
@@ -93,7 +133,7 @@ public class Diagramme
 			y = 50 + (indice / 4) * 150;
 			positionOccupee = false;
 			for (Classe classe : this.tabClasse)
-				if (classe.getPosX() == x && classe.getPosY() == y)
+				if (Math.abs(classe.getPosX() - x) < 300 && Math.abs(classe.getPosY() - y) < 200)
 				{
 					positionOccupee = true;
 					indice++;
@@ -178,28 +218,56 @@ public class Diagramme
 	/*Méthodes pour attribuer des valeurs de Classe : */
 	/* ============================================== */
 
-	public void setNomClasse        (int numClasse, String nom)        { this.tabClasse.get(numClasse).setNom(nom);               this.sauvegarde(); }
-	public void setVisibiliteClasse (int numClasse, String visibilite) { this.tabClasse.get(numClasse).setVisibilite(visibilite); this.sauvegarde(); }
-	public void ajouterPredefiniClasse  (int numClasse, String predefini)  { this.tabClasse.get(numClasse).ajouterPredefini(predefini); this.sauvegarde(); }
-	public void supprimerPredefiniClasse(int numClasse, int numPredefini)  { this.tabClasse.get(numClasse).supprimerPredefini(numPredefini); this.sauvegarde(); }
-	public void setPosXClasse       (int numClasse, int posX)          { this.tabClasse.get(numClasse).setPosX(posX);             this.sauvegarde(); }
-	public void setPosYClasse       (int numClasse, int posY)          { this.tabClasse.get(numClasse).setPosY(posY);             this.sauvegarde(); }
-	public void setAfficheAttributsClasse(int numClasse, boolean affiche) { this.tabClasse.get(numClasse).setAfficheAttributs(affiche); this.sauvegarde(); }
-	public void setAfficheMethodesClasse (int numClasse, boolean affiche) { this.tabClasse.get(numClasse).setAfficheMethodes (affiche); this.sauvegarde(); }
-
-	public void setClasseHeritee(int numClasse, String nomMere)
+	public void setNomClasse(int numClasse, String nom)
 	{
-		if (numClasse < 0 || numClasse >= this.tabClasse.size()) return;
+		this.tabClasse.get(numClasse).setNom(nom);
+		this.sauvegarde();
+	}
+
+	public void setVisibiliteClasse(int numClasse, String visibilite)
+	{
+		this.tabClasse.get(numClasse).setVisibilite(visibilite);
+		this.sauvegarde();
+	}
+
+	public void ajouterPredefiniClasse(int numClasse, String predefini)
+	{
+		this.tabClasse.get(numClasse).ajouterPredefini(predefini);
+		this.sauvegarde();
+	}
+
+	public void supprimerPredefiniClasse(int numClasse, int numPredefini)
+	{
+		if (numPredefini < 0 || numPredefini >= this.tabClasse.get(numClasse).getPredefini().size()) return;
+
+		this.tabClasse.get(numClasse).supprimerPredefini(numPredefini);
+		this.sauvegarde();
+	}
+
+	public void setAfficheAttributsClasse(int numClasse, boolean affiche)
+	{
+		this.tabClasse.get(numClasse).setAfficheAttributs(affiche);
+		this.sauvegarde();
+	}
+
+	public void setAfficheMethodesClasse(int numClasse, boolean affiche)
+	{
+		this.tabClasse.get(numClasse).setAfficheMethodes(affiche);
+		this.sauvegarde();
+	}
+
+	/* Renvoie null si tout va bien, sinon le message d'erreur */
+	public String setClasseHeritee(int numClasse, String nomMere)
+	{
+		if (numClasse < 0 || numClasse >= this.tabClasse.size()) return "Classe invalide.";
 
 		Classe mere  = this.getClasseParNom(nomMere);
 		Classe fille = this.tabClasse.get(numClasse);
 
-		if (mere == null) return;
-		if (mere.getStereotype().contains("interface")) return;
-
-		// Refuse un héritage circulaire.
-		for (Classe c = mere; c != null; c = this.getClasseMere(c))
-			if (c == fille) return;
+		if (mere == null) return "Classe introuvable : " + nomMere;
+		if (mere.getStereotype().contains("interface") && !fille.getStereotype().contains("interface"))
+			return nomMere + " est une interface : utilisez « Interfaces implémentées ».";
+		if (this.estAncetre(fille, mere)) return "Héritage circulaire impossible.";
 
 		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
 		{
@@ -211,6 +279,18 @@ public class Diagramme
 
 		this.tabRelation.add(new Relation(mere, fille, "heritage"));
 		this.sauvegarde();
+		return null;
+	}
+
+	/* true si ancetre est classe ou l'une de ses classes mères (nb évite de boucler sur un cycle) */
+	private boolean estAncetre(Classe ancetre, Classe classe)
+	{
+		for (int nb = 0; classe != null && nb <= this.tabClasse.size(); nb++)
+		{
+			if (classe == ancetre) return true;
+			classe = this.getClasseMere(classe);
+		}
+		return false;
 	}
 
 	/* ====================================================== */
@@ -232,8 +312,12 @@ public class Diagramme
 		boolean toutAfficher = true;
 		ArrayList<String> lst = new ArrayList<String>();
 
-		/* compartiment masqué : aucune ligne */
-		if (!this.tabClasse.get(numClasse).getAfficheAttributs()) return lst;
+		/* compartiment masqué : seulement le symbole de vue incomplète */
+		if (!this.tabClasse.get(numClasse).getAfficheAttributs())
+		{
+			if (this.getNbAttributsClasse(numClasse) > 0) lst.add("...");
+			return lst;
+		}
 
 		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
 			if (a.getEstVisible())
@@ -272,7 +356,7 @@ public class Diagramme
 		if (numAttribut < -1 || numAttribut >= this.getNbAttributsClasse(numClasse))
 			return "Attribut invalide.";
 		if (!this.nomValide(nom))
-			return "Le nom doit contenir uniquement des lettres et des chiffres, sans espaces ni caractères spéciaux.";
+			return ERREUR_NOM;
 
 		for (int i = 0; i < this.getNbAttributsClasse(numClasse); i++)
 			if (i != numAttribut && this.getNomAttributClasse(numClasse, i).equalsIgnoreCase(nom))
@@ -295,10 +379,10 @@ public class Diagramme
 
 		switch (type)
 		{
-			case "int", "long", "short", "byte" -> ok = v.matches("-?\\d+");
-			case "float", "double"             -> ok = v.matches("-?\\d+(\\.\\d+)?");
+			case "int", "long", "short", "byte" -> ok = v.matches("[-+]?\\d+[lL]?");
+			case "float", "double"             -> ok = v.matches("[-+]?(\\d+\\.?\\d*|\\.\\d+)([eE][-+]?\\d+)?[fFdD]?");
 			case "boolean"                     -> ok = v.equals("true") || v.equals("false");
-			case "char"                        -> ok = v.matches("'.'");
+			case "char"                        -> ok = v.matches("'(\\\\.|[^\\\\'])'");
 			default                            -> ok = true;
 		}
 
@@ -312,6 +396,8 @@ public class Diagramme
 
 	public String getValeurInitAttributClasse(int numClasse, int numAttribut)
 	{
+		if (numClasse < 0 || numAttribut < 0) return null;
+
 		return this.getAttribut(numClasse, numAttribut).getValeurInit();
 	}
 
@@ -339,11 +425,6 @@ public class Diagramme
 	{
 		this.getAttribut(numClasse, numAttribut).setEstVisible(estVisible);
 		this.sauvegarde();
-	}
-
-	public String getPorteeAttributClasse(int numClasse, int numAttribut)
-	{
-		return this.getAttribut(numClasse, numAttribut).getPortee();
 	}
 
 	public boolean getEstStatiqueAttributClasse(int numClasse, int numAttribut)
@@ -377,13 +458,53 @@ public class Diagramme
 		this.sauvegarde();
 	}
 
-	public void setNomAttributClasse         (int numClasse, int numAttribut, String nom)          { this.getAttribut(numClasse, numAttribut).setNom(nom);                   this.sauvegarde(); }
-	public void setTypeAttributClasse        (int numClasse, int numAttribut, String type)         { this.getAttribut(numClasse, numAttribut).setType(type);                 this.sauvegarde(); }
-	public void setVisibiliteAttributClasse  (int numClasse, int numAttribut, String visibilite)   { this.getAttribut(numClasse, numAttribut).setVisibilite(visibilite);     this.sauvegarde(); }
-	public void setValeurInitAttributClasse  (int numClasse, int numAttribut, String valeurInit)   { this.getAttribut(numClasse, numAttribut).setValeurInit(this.videEnNull(valeurInit));     this.sauvegarde(); }
-	public void setMultipliciteAttributClasse(int numClasse, int numAttribut, String multiplicite) { this.getAttribut(numClasse, numAttribut).setMultiplicite(this.videEnNull(multiplicite)); this.sauvegarde(); }
-	public void ajouterPredefiniAttributClasse  (int numClasse, int numAttribut, String predefini)  { this.getAttribut(numClasse, numAttribut).ajouterPredefini(predefini);      this.sauvegarde(); }
-	public void supprimerPredefiniAttributClasse(int numClasse, int numAttribut, int numPredefini)  { this.getAttribut(numClasse, numAttribut).supprimerPredefini(numPredefini); this.sauvegarde(); }
+	public void setNomAttributClasse(int numClasse, int numAttribut, String nom)
+	{
+		this.getAttribut(numClasse, numAttribut).setNom(nom);
+		this.sauvegarde();
+	}
+
+	public void setTypeAttributClasse(int numClasse, int numAttribut, String type)
+	{
+		if (type == null || type.trim().isEmpty()) return;
+
+		this.getAttribut(numClasse, numAttribut).setType(type.trim());
+		this.sauvegarde();
+	}
+
+	public void setVisibiliteAttributClasse(int numClasse, int numAttribut, String visibilite)
+	{
+		this.getAttribut(numClasse, numAttribut).setVisibilite(visibilite);
+		this.sauvegarde();
+	}
+
+	public void setValeurInitAttributClasse(int numClasse, int numAttribut, String valeurInit)
+	{
+		this.getAttribut(numClasse, numAttribut).setValeurInit(this.videEnNull(valeurInit));
+		this.sauvegarde();
+	}
+
+	public void setMultipliciteAttributClasse(int numClasse, int numAttribut, String multiplicite)
+	{
+		if (!this.multipliciteValide(multiplicite)) return;
+
+		this.getAttribut(numClasse, numAttribut).setMultiplicite(this.videEnNull(multiplicite));
+		this.sauvegarde();
+	}
+
+	public void ajouterPredefiniAttributClasse(int numClasse, int numAttribut, String predefini)
+	{
+		this.getAttribut(numClasse, numAttribut).ajouterPredefini(predefini);
+		this.sauvegarde();
+	}
+
+	public void supprimerPredefiniAttributClasse(int numClasse, int numAttribut, int numPredefini)
+	{
+		if (numPredefini < 0 || numPredefini >= this.getAttribut(numClasse, numAttribut).getPredefini().size()) return;
+
+		this.getAttribut(numClasse, numAttribut).supprimerPredefini(numPredefini);
+		this.sauvegarde();
+	}
 
 	/* ============================================= */
 	/*Méthodes pour récupérer les infos de Méthode : */
@@ -404,8 +525,12 @@ public class Diagramme
 		boolean toutAfficher = true;
 		ArrayList<String> lst = new ArrayList<String>();
 
-		/* compartiment masqué : aucune ligne */
-		if (!this.tabClasse.get(numClasse).getAfficheMethodes()) return lst;
+		/* compartiment masqué : seulement le symbole de vue incomplète */
+		if (!this.tabClasse.get(numClasse).getAfficheMethodes())
+		{
+			if (this.getNbMethodesClasse(numClasse) > 0) lst.add("...");
+			return lst;
+		}
 
 		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
 			if (m.getEstVisible())
@@ -439,7 +564,7 @@ public class Diagramme
 		if (numMethode < -1 || numMethode >= this.getNbMethodesClasse(numClasse))
 			return "Méthode invalide.";
 		if (!this.nomValide(nom))
-			return "Le nom doit contenir uniquement des lettres et des chiffres, sans espaces ni caractères spéciaux.";
+			return ERREUR_NOM;
 
 		ArrayList<String> types = new ArrayList<String>();
 		if (numMethode >= 0)
@@ -461,7 +586,7 @@ public class Diagramme
 				return "Un paramètre de cette méthode porte déjà ce nom.";
 
 		if (!this.nomValide(nom))
-			return "Le nom doit contenir uniquement des lettres et des chiffres, sans espaces ni caractères spéciaux.";
+			return ERREUR_NOM;
 
 		return null;
 	}
@@ -511,6 +636,8 @@ public class Diagramme
 		 || numMethode < 0 || numMethode >= this.getNbMethodesClasse(numClasse)
 		 || numParametre < 0 || numParametre >= this.getNbArgumentsMethode(numClasse, numMethode))
 			return "Paramètre invalide.";
+		if (type == null || type.trim().isEmpty())
+			return "Le type est obligatoire.";
 
 		ArrayList<String> types = new ArrayList<String>();
 		for (int i = 0; i < this.getNbArgumentsMethode(numClasse, numMethode); i++)
@@ -545,11 +672,6 @@ public class Diagramme
 		return "classe".equals(this.getMethode(numClasse, numMethode).getPortee());
 	}
 
-	public String getPorteeMethode(int numClasse, int numMethode)
-	{
-		return this.getMethode(numClasse, numMethode).getPortee();
-	}
-
 	public void setPorteeMethode(int numClasse, int numMethode, String portee)
 	{
 		if (!"instance".equals(portee) && !"classe".equals(portee)) return;
@@ -576,16 +698,6 @@ public class Diagramme
 		return lst;
 	}
 
-	public boolean getEstAbstraiteMethode(int numClasse, int numMethode)
-	{
-		return this.getMethode(numClasse, numMethode).getEstAbstraite();
-	}
-
-	public boolean getEstConstructeurMethode(int numClasse, int numMethode)
-	{
-		return this.getMethode(numClasse, numMethode).getEstConstructeur();
-	}
-
 	public ArrayList<String> getPredefinisMethode(int numClasse, int numMethode)
 	{
 		return this.getMethode(numClasse, numMethode).getPredefini();
@@ -602,11 +714,37 @@ public class Diagramme
 		this.sauvegarde();
 	}
 
-	public void setNomMethode            (int numClasse, int numMethode, String nom)           { this.getMethode(numClasse, numMethode).setNom(nom);                         this.sauvegarde(); }
-	public void setVisibiliteMethode     (int numClasse, int numMethode, String visibilite)    { this.getMethode(numClasse, numMethode).setVisibilite(visibilite);           this.sauvegarde(); }
-	public void setTypeRenvoiMethode     (int numClasse, int numMethode, String typeRenvoi)    { this.getMethode(numClasse, numMethode).setTypeRenvoi(typeRenvoi);           this.sauvegarde(); }
-	public void ajouterPredefiniMethode  (int numClasse, int numMethode, String predefini)  { this.getMethode(numClasse, numMethode).ajouterPredefini(predefini);      this.sauvegarde(); }
-	public void supprimerPredefiniMethode(int numClasse, int numMethode, int numPredefini)  { this.getMethode(numClasse, numMethode).supprimerPredefini(numPredefini); this.sauvegarde(); }
+	public void setNomMethode(int numClasse, int numMethode, String nom)
+	{
+		this.getMethode(numClasse, numMethode).setNom(nom);
+		this.sauvegarde();
+	}
+
+	public void setVisibiliteMethode(int numClasse, int numMethode, String visibilite)
+	{
+		this.getMethode(numClasse, numMethode).setVisibilite(visibilite);
+		this.sauvegarde();
+	}
+
+	public void setTypeRenvoiMethode(int numClasse, int numMethode, String typeRenvoi)
+	{
+		this.getMethode(numClasse, numMethode).setTypeRenvoi(typeRenvoi);
+		this.sauvegarde();
+	}
+
+	public void ajouterPredefiniMethode(int numClasse, int numMethode, String predefini)
+	{
+		this.getMethode(numClasse, numMethode).ajouterPredefini(predefini);
+		this.sauvegarde();
+	}
+
+	public void supprimerPredefiniMethode(int numClasse, int numMethode, int numPredefini)
+	{
+		if (numPredefini < 0 || numPredefini >= this.getMethode(numClasse, numMethode).getPredefini().size()) return;
+
+		this.getMethode(numClasse, numMethode).supprimerPredefini(numPredefini);
+		this.sauvegarde();
+	}
 
 	public void supprimerAttributClasse(int numClasse, int numAttribut)
 	{
@@ -693,6 +831,26 @@ public class Diagramme
 	/*Méthodes pour récupérer les infos de Relation : */
 	/* ============================================== */
 
+	/* Numéros de toutes les relations qui touchent la classe */
+	public ArrayList<Integer> getNumRelationsClasse(int numClasse)
+	{
+		ArrayList<Integer> lst    = new ArrayList<Integer>();
+		Classe             classe = this.tabClasse.get(numClasse);
+
+		for (int i = 0; i < this.tabRelation.size(); i++)
+			if (this.tabRelation.get(i).getClasseMere() == classe || this.tabRelation.get(i).getClasseFille() == classe)
+				lst.add(i);
+
+		return lst;
+	}
+
+	/* Le numéro rend le libellé unique : une JComboBox ne distingue pas deux textes identiques */
+	public String getLibelleRelation(int numRel)
+	{
+		Relation r = this.tabRelation.get(numRel);
+		return (numRel + 1) + ". " + r.getTypeRel() + " : " + r.getClasseMere().getNom() + " - " + r.getClasseFille().getNom();
+	}
+
 	public int getNbRelation() { return this.tabRelation.size(); }
 
 	public int getIndiceClasseMereRelation(int numRel)
@@ -736,16 +894,58 @@ public class Diagramme
 		return (classeAsso == null) ? null : classeAsso.getNom();
 	}
 
-	public void setMultipliciteMereRelation (int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClMere (this.videEnNull(multiplicite)); this.sauvegarde(); }
-	public void setMultipliciteFilleRelation(int numRel, String multiplicite) { this.tabRelation.get(numRel).setMultipliciteClFille(this.videEnNull(multiplicite)); this.sauvegarde(); }
-	public void setRoleMereRelation         (int numRel, String role)         { this.tabRelation.get(numRel).setRoleClMere         (this.videEnNull(role));         this.sauvegarde(); }
-	public void setRoleFilleRelation        (int numRel, String role)         { this.tabRelation.get(numRel).setRoleClFille        (this.videEnNull(role));         this.sauvegarde(); }
-
-	public void setTypeRel(int numRel, String typeRel)
+	public void setMultipliciteMereRelation(int numRel, String multiplicite)
 	{
-		if (!"association".equals(typeRel) && !"implementation".equals(typeRel) && !"heritage".equals(typeRel)) return;
-		this.tabRelation.get(numRel).setTypeRel(typeRel);
+		if (!this.multipliciteValide(multiplicite)) return;
+
+		this.tabRelation.get(numRel).setMultipliciteClMere(this.videEnNull(multiplicite));
 		this.sauvegarde();
+	}
+
+	public void setMultipliciteFilleRelation(int numRel, String multiplicite)
+	{
+		if (!this.multipliciteValide(multiplicite)) return;
+
+		this.tabRelation.get(numRel).setMultipliciteClFille(this.videEnNull(multiplicite));
+		this.sauvegarde();
+	}
+
+	public void setRoleMereRelation(int numRel, String role)
+	{
+		this.tabRelation.get(numRel).setRoleClMere(this.videEnNull(role));
+		this.sauvegarde();
+	}
+
+	public void setRoleFilleRelation(int numRel, String role)
+	{
+		this.tabRelation.get(numRel).setRoleClFille(this.videEnNull(role));
+		this.sauvegarde();
+	}
+
+	/* Renvoie null si tout va bien, sinon le message d'erreur */
+	public String setTypeRel(int numRel, String typeRel)
+	{
+		Relation r = this.tabRelation.get(numRel);
+
+		if (!"association".equals(typeRel) && !"implementation".equals(typeRel) && !"heritage".equals(typeRel))
+			return "Type de lien inconnu : " + typeRel;
+
+		if (typeRel.equals(r.getTypeRel())) return null;
+
+		if ("implementation".equals(typeRel) && !r.getClasseMere().getStereotype().contains("interface"))
+			return r.getClasseMere().getNom() + " n'est pas une interface.";
+
+		if ("implementation".equals(typeRel) && r.getClasseMere() == r.getClasseFille())
+			return "Une interface ne peut pas s'implémenter elle-même.";
+
+		if ("heritage".equals(typeRel) && this.estAncetre(r.getClasseFille(), r.getClasseMere()))
+			return "Héritage circulaire impossible.";
+
+		if (!"association".equals(typeRel)) r.setClasseAssociation(null);
+
+		r.setTypeRel(typeRel);
+		this.sauvegarde();
+		return null;
 	}
 
 	public void setSensRelation(int numRel, String sens)
@@ -753,6 +953,17 @@ public class Diagramme
 		if (!"bidirectionnel".equals(sens) && !"versMere".equals(sens) && !"versFille".equals(sens)) return;
 		this.tabRelation.get(numRel).setSens(sens);
 		this.sauvegarde();
+	}
+
+	/* Les deux sens, puis vers la fille, puis vers la mère */
+	public void changerSensRelation(int numRel)
+	{
+		switch (this.getSensRelation(numRel))
+		{
+			case "bidirectionnel" -> this.setSensRelation(numRel, "versFille");
+			case "versFille"      -> this.setSensRelation(numRel, "versMere");
+			default               -> this.setSensRelation(numRel, "bidirectionnel");
+		}
 	}
 
 	/* nomClasse null ou vide : retire la classe-association. Renvoie null si tout va bien, sinon le message d'erreur */
@@ -789,19 +1000,17 @@ public class Diagramme
 		return (valeur == null || valeur.trim().isEmpty()) ? null : valeur.trim();
 	}
 
+	/* Vide, *, 1, 0..1 ou 1..* ; le minimum ne dépasse pas le maximum */
 	public boolean multipliciteValide(String mult)
 	{
-		return mult == null || mult.trim().isEmpty() || mult.trim().matches("\\*|\\d+|\\d+\\.\\.(\\d+|\\*)");
-	}
+		if (mult == null || mult.trim().isEmpty()) return true;
 
-	public int[] getPosRelation(int numRel)
-	{
-		Relation rel = this.tabRelation.get(numRel);
+		String m = mult.trim();
+		if (!m.matches("\\*|\\d{1,9}|\\d{1,9}\\.\\.(\\d{1,9}|\\*)")) return false;
 
-		Classe clMere  = rel.getClasseMere();
-		Classe clFille = rel.getClasseFille();
-
-		return new int[] { clMere.getPosX(), clMere.getPosY(), clFille.getPosX(), clFille.getPosY() };
+		int i = m.indexOf("..");
+		return i == -1 || m.endsWith("*")
+			|| Integer.parseInt(m.substring(0, i)) <= Integer.parseInt(m.substring(i + 2));
 	}
 
 	public ArrayList<String> getNomMultiplicite(int numClasse)
@@ -877,13 +1086,13 @@ public class Diagramme
 		this.sauvegarde();
 	}
 
-	public void ajouterStereotypeMethode(int indiceClasse,int numMethode, String stereotype)
+	public void ajouterStereotypeMethode(int indiceClasse, int numMethode, String stereotype)
 	{
 		this.getMethode(indiceClasse, numMethode).ajouterStereotype(stereotype);
 		this.sauvegarde();
 	}
 
-	public void ajouterStereotypeAttributClasse(int indiceClasse,int numAttribut, String stereotype)
+	public void ajouterStereotypeAttributClasse(int indiceClasse, int numAttribut, String stereotype)
 	{
 		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).ajouterStereotype(stereotype);
 		this.sauvegarde();
@@ -895,13 +1104,13 @@ public class Diagramme
 		this.sauvegarde();
 	}
 
-	public void supprimerStereotypeMethode(int indiceClasse,int numMethode, int stereotype)
+	public void supprimerStereotypeMethode(int indiceClasse, int numMethode, int stereotype)
 	{
 		this.getMethode(indiceClasse, numMethode).supprimerStereotype(stereotype);
 		this.sauvegarde();
 	}
 
-	public void supprimerStereotypeAttributClasse(int indiceClasse,int numAttribut, int stereotype)
+	public void supprimerStereotypeAttributClasse(int indiceClasse, int numAttribut, int stereotype)
 	{
 		this.tabClasse.get(indiceClasse).getAttribut(numAttribut).supprimerStereotype(stereotype);
 		this.sauvegarde();
@@ -922,6 +1131,16 @@ public class Diagramme
 		this.sauvegarde();
 	}
 
+	/* Supprime ce lien et aucun autre */
+	public void supprimerRelation(int numRel)
+	{
+		if (numRel < 0 || numRel >= this.tabRelation.size()) return;
+
+		this.tabRelation.remove(numRel);
+		this.sauvegarde();
+	}
+
+	/* Supprime tous les liens, sauf l'héritage, entre les deux classes */
 	public void supprimerRelation(int numClasse, String nomAutreClasse)
 	{
 		Classe classe = this.tabClasse.get(numClasse);
@@ -942,32 +1161,66 @@ public class Diagramme
 	/*Fichier                                         */
 	/* ============================================== */
 
+	/* En cas d'échec, la raison est donnée par getErreurOuverture */
 	public boolean ouvrirFichier(String nomFichier)
 	{
-		ArrayList<Classe> nouvellesClasses;
-		ArrayList<Relation> nouvellesRelations;
+		ArrayList<Classe>   classes   = new ArrayList<Classe>();
+		ArrayList<Relation> relations = new ArrayList<Relation>();
 
 		try
 		{
-			/* l'affichage des membres et des compartiments vient du fichier (affiche, afficheAttributs, afficheMethodes) */
-			nouvellesClasses   = Lecture.lireXML(nomFichier);
-			nouvellesRelations = Lecture.lireXMLRelation(nomFichier, nouvellesClasses);
+			this.lireFichier(nomFichier, classes, relations);
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
+			this.erreurOuverture = e.getMessage();
 			return false;
 		}
 
-		this.tabClasse = nouvellesClasses;
-		this.tabRelation = nouvellesRelations;
-
-		this.nomFichier = nomFichier;
+		this.tabClasse       = classes;
+		this.tabRelation     = relations;
+		this.nomFichier      = nomFichier;
+		this.erreurOuverture = null;
 
 		this.tabHistorique.clear();
 		this.cptHistorique = -1;
 
 		this.sauvegarde();
+		this.xmlEnregistre = this.getXmlInterne();
 		return true;
+	}
+
+	public String getErreurOuverture() { return this.erreurOuverture; }
+
+	/* Lit avec la DTD de l'application, pour ouvrir un fichier même si la DTD n'est pas dans son dossier.
+	   Sinon (autre chemin de DTD, autre encodage), lit avec la DTD indiquée par le fichier. */
+	private void lireFichier(String nomFichier, ArrayList<Classe> classes, ArrayList<Relation> relations) throws JDOMException, IOException
+	{
+		try
+		{
+			Lecture.lireEdition(Files.readString(Path.of(nomFichier)), Diagramme.getCheminDtd(), classes, relations);
+		}
+		catch (JDOMException | IOException premiereErreur)
+		{
+			classes  .clear();
+			relations.clear();
+
+			try
+			{
+				classes  .addAll(Lecture.lireXML(nomFichier));
+				relations.addAll(Lecture.lireXMLRelation(nomFichier, classes));
+			}
+			catch (FileNotFoundException e) { throw premiereErreur; }
+		}
+	}
+
+	private static String getCheminDtd()
+	{
+		try
+		{
+			return new File(Diagramme.class.getResource("/source/metier/xml/diagramme.dtd").toURI()).getPath();
+		}
+		catch (Exception e) { return "diagramme.dtd"; }
 	}
 
 	public void deplacerClasse(int i, int x, int y)
@@ -976,35 +1229,54 @@ public class Diagramme
 		this.tabClasse.get(i).setPosY(Math.max(0, y));
 	}
 
-	public void enregistrer(String nomFichier)
+	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur */
+	public String enregistrer(String nomFichier)
 	{
 		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation, true);
+
+		/* on relit le fichier : c'est la seule façon de savoir s'il est complet */
+		try
+		{
+			String attendu = Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation, false);
+
+			if (!Files.readString(Path.of(nomFichier)).equals(attendu))
+				return "Le fichier n'a pas pu être enregistré : " + nomFichier;
+		}
+		catch (IOException e) { return "Le fichier n'a pas pu être enregistré : " + nomFichier; }
+
+		this.nomFichier    = nomFichier;
+		this.xmlEnregistre = this.getXmlInterne();
+		return null;
 	}
+
+	public boolean getEstModifie() { return !this.getXmlInterne().equals(this.xmlEnregistre); }
 
 	public String getXmlEdition()
 	{
-		if (this.nomFichier == null) return null;
-
 		return Ecriture.ecrireXML(this.nomFichier, this.tabClasse, this.tabRelation, false);
+	}
+
+	/* Nom fixe : changer de fichier ne doit pas compter comme une modification */
+	private String getXmlInterne()
+	{
+		return Ecriture.ecrireXML("diagramme.xml", this.tabClasse, this.tabRelation, false);
 	}
 
 	public String appliquerXml(String xml)
 	{
-		if (this.nomFichier == null) return "Ouvre d’abord un fichier XML.";
-
-		ArrayList<Classe> classes = new ArrayList<>();
-		ArrayList<Relation> relations = new ArrayList<>();
+		ArrayList<Classe>   classes   = new ArrayList<Classe>();
+		ArrayList<Relation> relations = new ArrayList<Relation>();
 
 		try
 		{
-			Lecture.lireEdition(xml, this.nomFichier, classes, relations);
+			Lecture.lireEdition(xml, Diagramme.getCheminDtd(), classes, relations);
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
 			return "Impossible d’appliquer le XML : " + e.getMessage();
 		}
 
-		this.tabClasse = classes;
+		this.tabClasse   = classes;
 		this.tabRelation = relations;
 		this.sauvegarde();
 		return null;
@@ -1022,7 +1294,13 @@ public class Diagramme
 		for (int i = 0; i < nbClasses; i++)
 			place[i] = i;
 
-		int     meilleur     = this.compterCroisements(place, nbColonnes);
+		/* indices des classes de chaque relation, calculés une seule fois */
+		int[][] liens = new int[this.tabRelation.size()][];
+		for (int i = 0; i < liens.length; i++)
+			liens[i] = new int[] { this.getIndiceClasseMereRelation(i), this.getIndiceClasseFilleRelation(i) };
+
+		long    fin          = System.currentTimeMillis() + DUREE_MAX_PLACEMENT;
+		int     meilleur     = this.compterCroisements(place, nbColonnes, liens, Integer.MAX_VALUE);
 		boolean amelioration = true;
 
 		while (amelioration && meilleur > 0)
@@ -1030,11 +1308,11 @@ public class Diagramme
 			amelioration = false;
 
 			for (int a = 0; a < nbClasses; a++)
-				for (int b = a + 1; b < nbClasses; b++)
+				for (int b = a + 1; b < nbClasses && System.currentTimeMillis() < fin; b++)
 				{
 					int tmp = place[a]; place[a] = place[b]; place[b] = tmp;      // on essaie d'échanger
 
-					int nb = this.compterCroisements(place, nbColonnes);
+					int nb = this.compterCroisements(place, nbColonnes, liens, meilleur);
 					if (nb < meilleur)
 					{
 						meilleur     = nb;
@@ -1056,19 +1334,26 @@ public class Diagramme
 		this.sauvegarde();
 	}
 
-	private int compterCroisements(int[] place, int nbColonnes)
+	/* S'arrête dès que limite est atteinte : le placement ne peut plus être meilleur */
+	private int compterCroisements(int[] place, int nbColonnes, int[][] liens, int limite)
 	{
 		int nb = 0;
 
-		for (int r1 = 0; r1 < this.tabRelation.size(); r1++)
-			for (int r2 = r1 + 1; r2 < this.tabRelation.size(); r2++)
-			{
-				int a = this.tabClasse.indexOf(this.tabRelation.get(r1).getClasseMere());
-				int b = this.tabClasse.indexOf(this.tabRelation.get(r1).getClasseFille());
-				int c = this.tabClasse.indexOf(this.tabRelation.get(r2).getClasseMere());
-				int d = this.tabClasse.indexOf(this.tabRelation.get(r2).getClasseFille());
+		for (int r1 = 0; r1 < liens.length && nb < limite; r1++)
+		{
+			int a = liens[r1][0], b = liens[r1][1];
 
-				if (a < 0 || b < 0 || c < 0 || d < 0) continue;
+			/* Lien qui passe sur une troisième classe */
+			for (int k = 0; k < place.length; k++)
+				if (k != a && k != b && a != b
+				 && Line2D.ptSegDist(place[a] % nbColonnes, place[a] / nbColonnes,
+				                     place[b] % nbColonnes, place[b] / nbColonnes,
+				                     place[k] % nbColonnes, place[k] / nbColonnes) < 0.3)
+					nb++;
+
+			for (int r2 = r1 + 1; r2 < liens.length; r2++)
+			{
+				int c = liens[r2][0], d = liens[r2][1];
 
 				/* Deux liens qui partent de la même classe ne se "croisent" pas */
 				if (a == c || a == d || b == c || b == d) continue;
@@ -1079,21 +1364,33 @@ public class Diagramme
 				                          place[d] % nbColonnes, place[d] / nbColonnes))
 					nb++;
 			}
+		}
 
 		return nb;
 	}
 
-	public void masquerToutClasse(int numClasse)
+	/* Affiche tout si au moins un attribut est masqué, sinon masque tout */
+	public void basculerAttributsClasse(int numClasse)
 	{
-		for (Attribut a : this.tabClasse.get(numClasse).getAttributs()) a.setEstVisible(false);
-		for (Methode  m : this.tabClasse.get(numClasse).getMethodes())  m.setEstVisible(false);
+		boolean afficher = false;
+		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
+			if (!a.getEstVisible()) afficher = true;
+
+		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
+			a.setEstVisible(afficher);
+
 		this.sauvegarde();
 	}
 
-	public void afficherToutClasse(int numClasse)
+	public void basculerMethodesClasse(int numClasse)
 	{
-		for (Attribut a : this.tabClasse.get(numClasse).getAttributs()) a.setEstVisible(true);
-		for (Methode  m : this.tabClasse.get(numClasse).getMethodes())  m.setEstVisible(true);
+		boolean afficher = false;
+		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
+			if (!m.getEstVisible()) afficher = true;
+
+		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
+			m.setEstVisible(afficher);
+
 		this.sauvegarde();
 	}
 
@@ -1130,54 +1427,57 @@ public class Diagramme
 		return sRep;
 	}
 
+	/* Ajoute une étape à l'historique, seulement si le diagramme a changé */
 	public void sauvegarde()
 	{
-		if (this.nomFichier == null) return;
+		String xml = this.getXmlInterne();
+
+		if (this.cptHistorique >= 0 && xml.equals(this.tabHistorique.get(this.cptHistorique))) return;
 
 		while (this.tabHistorique.size() > this.cptHistorique + 1)
 			this.tabHistorique.remove(this.tabHistorique.size() - 1);
 
-		this.tabHistorique.add(Ecriture.ecrireXML(this.nomFichier, this.tabClasse, this.tabRelation, false));
+		this.tabHistorique.add(xml);
+
+		if (this.tabHistorique.size() > NB_MAX_HISTORIQUE)
+			this.tabHistorique.remove(0);
+
 		this.cptHistorique = this.tabHistorique.size() - 1;
 	}
 
 	/* Renvoie true si le diagramme a changé */
 	public boolean retour()
 	{
-		if (this.cptHistorique <= 0) return false;
-
-		this.cptHistorique--;
-		return this.chargerHistorique();
+		this.sauvegarde(); /* un déplacement saisi en X / Y n'est pas encore dans l'historique */
+		return this.chargerHistorique(this.cptHistorique - 1);
 	}
 
 	/* Renvoie true si le diagramme a changé */
 	public boolean avance()
 	{
-		if (this.cptHistorique >= this.tabHistorique.size() - 1) return false;
-
-		this.cptHistorique++;
-		return this.chargerHistorique();
+		this.sauvegarde();
+		return this.chargerHistorique(this.cptHistorique + 1);
 	}
 
-	private boolean chargerHistorique()
+	private boolean chargerHistorique(int etape)
 	{
-		ArrayList<Classe>   nouvellesClasses;
-		ArrayList<Relation> nouvellesRelations;
+		if (etape < 0 || etape >= this.tabHistorique.size()) return false;
 
-		String xml = this.tabHistorique.get(this.cptHistorique);
+		ArrayList<Classe>   classes   = new ArrayList<Classe>();
+		ArrayList<Relation> relations = new ArrayList<Relation>();
 
 		try
 		{
-			nouvellesClasses   = Lecture.lireHistoriqueClasses  (xml, this.nomFichier);
-			nouvellesRelations = Lecture.lireHistoriqueRelations(xml, this.nomFichier, nouvellesClasses);
+			Lecture.lireEdition(this.tabHistorique.get(etape), Diagramme.getCheminDtd(), classes, relations);
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
 			return false;
 		}
 
-		this.tabClasse   = nouvellesClasses;
-		this.tabRelation = nouvellesRelations;
+		this.tabClasse     = classes;
+		this.tabRelation   = relations;
+		this.cptHistorique = etape;
 		return true;
 	}
 
@@ -1185,7 +1485,10 @@ public class Diagramme
 	{
 		Classe classe = this.tabClasse.get(numClasse);
 		int    cpt    = 0;
-		int    nb     = attribut ? classe.getAttributs().size() : classe.getMethodes().size();
+
+		if (!(attribut ? classe.getAfficheAttributs() : classe.getAfficheMethodes())) return -1;
+
+		int nb = attribut ? classe.getAttributs().size() : classe.getMethodes().size();
 
 		for (int i = 0; i < nb; i++)
 		{
