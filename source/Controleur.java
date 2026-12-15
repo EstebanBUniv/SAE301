@@ -790,8 +790,13 @@ public class Controleur
 		}
 		return lst;
 	}
-
+	
 	public String ajouterRelation(int indice, String nom, String implementation)
+	{
+		return ajouterRelation(indice, nom, implementation, null, null);
+	}
+	
+	public String ajouterRelation(int indice, String nom, String implementation, String multMere, String multFille)
 	{
 		if (indice < 0 || indice >= this.tabClasse.size())
 			return "Sélectionne d’abord une classe.";
@@ -820,7 +825,7 @@ public class Controleur
 				  || (r.getClasseMere() == cible  && r.getClasseFille() == source)))
 					return "Ces deux classes sont déjà associées.";
 				
-			this.tabRelation.add(new Relation(source, cible, "1", "1", null, null, "association", "bidirectionnel", null));
+			this.tabRelation.add(new Relation(source, cible, multMere, multFille, null, null, "association", "bidirectionnel", null));
 		}
 
 		this.modifie();
