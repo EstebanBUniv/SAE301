@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diagramme SYSTEM "diagramme.dtd">
+<diagramme nom="stress_test">
+
+<!-- 1. Noms : espace, chevrons, doublons, vide, chiffre, HTML, Unicode, tres long -->
+  <classe id="N0" nom="Compte bancaire" x="60" y="60"><attribut nom="a" type="int"/></classe>
+  <classe id="N1" nom="Liste&lt;T&gt;" x="320" y="60"><attribut nom="a" type="int"/></classe>
+  <classe id="N2" nom="X" x="580" y="60"><attribut nom="a" type="int"/></classe>
+  <classe id="N3" nom="X" x="840" y="60"><attribut nom="a" type="int"/></classe>
+  <classe id="N4" nom="X" x="1100" y="60"><attribut nom="a" type="int"/></classe>
+  <classe id="N5" nom="" x="1360" y="60"><attribut nom="a" type="int"/></classe>
+  <classe id="N6" nom="3D" x="1620" y="60"><attribut nom="a" type="int"/></classe>
+  <classe id="N7" nom="&lt;html&gt;&lt;h1&gt;Gros&lt;/h1&gt;&lt;/html&gt;" x="60" y="200"><attribut nom="a" type="int"/></classe>
+  <classe id="N8" nom="Été_日本語_العربية_😀" x="320" y="200"><attribut nom="a" type="int"/></classe>
+  <classe id="N9" nom="A&amp;B &quot;C&quot; 'D'" x="580" y="200"><attribut nom="a" type="int"/></classe>
+  <classe id="N10" nom="NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" x="840" y="200"><attribut nom="a" type="int"/></classe>
+  <classe id="N11" nom="-tiret" x="1100" y="200"><attribut nom="a" type="int"/></classe>
+  <classe id="N12" nom="a:b" x="1360" y="200"><attribut nom="a" type="int"/></classe>
+  <classe id="N13" nom="_" x="1620" y="200"><attribut nom="a" type="int"/></classe>
+  
+<!-- 2. Heritages : cycle, soi-meme, deux meres, chaine, 15 filles -->
+  <classe id="Cycle0" nom="Cycle0" x="60" y="420"></classe>
+  <classe id="Cycle1" nom="Cycle1" x="260" y="420"></classe>
+  <classe id="Cycle2" nom="Cycle2" x="460" y="420"></classe>
+  <classe id="Soi" nom="Soi" x="700" y="420"></classe>
+  <classe id="Mere1" nom="Mere1" x="860" y="420"></classe>
+  <classe id="Mere2" nom="Mere2" x="1020" y="420"></classe>
+  <classe id="FilleDeux" nom="FilleDeux" x="940" y="540"></classe>
+  <classe id="Chaine0" nom="Chaine0" x="1200" y="420"></classe>
+  <classe id="Chaine1" nom="Chaine1" x="1330" y="420"></classe>
+  <classe id="Chaine2" nom="Chaine2" x="1460" y="420"></classe>
+  <classe id="Chaine3" nom="Chaine3" x="1590" y="420"></classe>
+  <classe id="Chaine4" nom="Chaine4" x="1720" y="420"></classe>
+  <classe id="Chaine5" nom="Chaine5" x="1850" y="420"></classe>
+  <classe id="Chaine6" nom="Chaine6" x="1200" y="520"></classe>
+  <classe id="Chaine7" nom="Chaine7" x="1330" y="520"></classe>
+  <classe id="Chaine8" nom="Chaine8" x="1460" y="520"></classe>
+  <classe id="Chaine9" nom="Chaine9" x="1590" y="520"></classe>
+  <classe id="Chaine10" nom="Chaine10" x="1720" y="520"></classe>
+  <classe id="Chaine11" nom="Chaine11" x="1850" y="520"></classe>
+  <classe id="MereDe15" nom="MereDe15" x="900" y="680"><predefini nom="abstract"/></classe>
+  <classe id="Fille0" nom="Fille0" x="60" y="820"></classe>
+  <classe id="Fille1" nom="Fille1" x="185" y="820"></classe>
+  <classe id="Fille2" nom="Fille2" x="310" y="820"></classe>
+  <classe id="Fille3" nom="Fille3" x="435" y="820"></classe>
+  <classe id="Fille4" nom="Fille4" x="560" y="820"></classe>
+  <classe id="Fille5" nom="Fille5" x="685" y="820"></classe>
+  <classe id="Fille6" nom="Fille6" x="810" y="820"></classe>
+  <classe id="Fille7" nom="Fille7" x="935" y="820"></classe>
+  <classe id="Fille8" nom="Fille8" x="1060" y="820"></classe>
+  <classe id="Fille9" nom="Fille9" x="1185" y="820"></classe>
+  <classe id="Fille10" nom="Fille10" x="1310" y="820"></classe>
+  <classe id="Fille11" nom="Fille11" x="1435" y="820"></classe>
+  <classe id="Fille12" nom="Fille12" x="1560" y="820"></classe>
+  <classe id="Fille13" nom="Fille13" x="1685" y="820"></classe>
+  <classe id="Fille14" nom="Fille14" x="1810" y="820"></classe>
+  
+<!-- 3. Liens : 30 entre deux classes, 15 boucles, classes-associations impossibles -->
+  <classe id="Gauche" nom="Gauche" x="100" y="1100"><attribut nom="a" type="int"/></classe>
+  <classe id="Droite" nom="Droite" x="900" y="1100"><attribut nom="a" type="int"/></classe>
+  <classe id="Boucles" nom="Boucles" x="1300" y="1100"><attribut nom="a" type="int"/></classe>
+  <classe id="Asso" nom="Asso" x="500" y="1400"><attribut nom="a" type="int"/></classe>
+  
+<!-- 4. Positions : 8 classes au meme endroit, 16 classes collees, negatives, tres loin -->
+  <classe id="Pile0" nom="Pile0" x="100" y="1600"></classe>
+  <classe id="Pile1" nom="Pile1" x="100" y="1600"></classe>
+  <classe id="Pile2" nom="Pile2" x="100" y="1600"></classe>
+  <classe id="Pile3" nom="Pile3" x="100" y="1600"></classe>
+  <classe id="Pile4" nom="Pile4" x="100" y="1600"></classe>
+  <classe id="Pile5" nom="Pile5" x="100" y="1600"></classe>
+  <classe id="Pile6" nom="Pile6" x="100" y="1600"></classe>
+  <classe id="Pile7" nom="Pile7" x="100" y="1600"></classe>
+  <classe id="Colle0" nom="Colle0" x="400" y="1600"></classe>
+  <classe id="Colle1" nom="Colle1" x="462" y="1600"></classe>
+  <classe id="Colle2" nom="Colle2" x="524" y="1600"></classe>
+  <classe id="Colle3" nom="Colle3" x="586" y="1600"></classe>
+  <classe id="Colle4" nom="Colle4" x="400" y="1632"></classe>
+  <classe id="Colle5" nom="Colle5" x="462" y="1632"></classe>
+  <classe id="Colle6" nom="Colle6" x="524" y="1632"></classe>
+  <classe id="Colle7" nom="Colle7" x="586" y="1632"></classe>
+  <classe id="Colle8" nom="Colle8" x="400" y="1664"></classe>
+  <classe id="Colle9" nom="Colle9" x="462" y="1664"></classe>
+  <classe id="Colle10" nom="Colle10" x="524" y="1664"></classe>
+  <classe id="Colle11" nom="Colle11" x="586" y="1664"></classe>
+  <classe id="Colle12" nom="Colle12" x="400" y="1696"></classe>
+  <classe id="Colle13" nom="Colle13" x="462" y="1696"></classe>
+  <classe id="Colle14" nom="Colle14" x="524" y="1696"></classe>
+  <classe id="Colle15" nom="Colle15" x="586" y="1696"></classe>
+  <classe id="Negative" nom="Negative" x="-500" y="-500"></classe>
+  <classe id="SansPosition" nom="SansPosition"></classe>
+  <classe id="Loin" nom="Loin" x="12000" y="12000"></classe>
+  
+<!-- 5. Membres : 80 attributs, 80 methodes, 40 parametres, textes vides, tout masque -->
+  <classe id="Enorme" nom="Enorme" x="800" y="1600"><attribut nom="attribut0" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut1" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut2" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut3" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut4" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut5" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut6" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut7" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut8" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut9" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut10" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut11" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut12" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut13" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut14" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut15" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut16" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut17" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut18" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut19" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut20" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut21" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut22" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut23" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut24" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut25" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut26" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut27" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut28" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut29" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut30" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut31" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut32" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut33" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut34" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut35" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut36" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut37" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut38" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut39" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut40" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut41" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut42" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut43" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut44" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut45" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut46" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut47" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut48" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut49" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut50" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut51" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut52" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut53" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut54" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut55" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut56" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut57" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut58" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut59" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut60" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut61" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut62" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut63" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut64" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut65" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut66" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut67" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut68" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut69" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut70" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut71" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut72" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut73" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut74" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut75" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><attribut nom="attribut76" type="int" visibilite="public" portee="instance" valeurDefaut="0" multiplicite="1"/><attribut nom="attribut77" type="Map&lt;String,List&lt;int[]&gt;&gt;" visibilite="private" portee="classe" valeurDefaut="&lt;html&gt;" multiplicite="0..*"/><attribut nom="attribut78" type="" visibilite="protected" portee="instance" valeurDefaut="" multiplicite="9..1"/><attribut nom="attribut79" type="&lt;html&gt;" visibilite="package" portee="classe" valeurDefaut='"' multiplicite="x"/><stereotype nom="s0"/><stereotype nom="s1"/><stereotype nom="s2"/><stereotype nom="s3"/><stereotype nom="s4"/><stereotype nom="s5"/><stereotype nom="s6"/><stereotype nom="s7"/><stereotype nom="s8"/><stereotype nom="s9"/><predefini nom="p0"/><predefini nom="p1"/><predefini nom="p2"/><predefini nom="p3"/><predefini nom="p4"/><predefini nom="p5"/><predefini nom="p6"/><predefini nom="p7"/><predefini nom="p8"/><predefini nom="p9"/><methode nom="methode0" visibilite="public" portee="instance"></methode><methode nom="methode1" visibilite="private" portee="classe"></methode><methode nom="methode2" visibilite="protected" portee="instance"></methode><methode nom="methode3" visibilite="package" portee="classe"></methode><methode nom="methode4" visibilite="public" portee="instance"></methode><methode nom="methode5" visibilite="private" portee="classe"></methode><methode nom="methode6" visibilite="protected" portee="instance"></methode><methode nom="methode7" visibilite="package" portee="classe"></methode><methode nom="methode8" visibilite="public" portee="instance"></methode><methode nom="methode9" visibilite="private" portee="classe"></methode><methode nom="methode10" visibilite="protected" portee="instance"></methode><methode nom="methode11" visibilite="package" portee="classe"></methode><methode nom="methode12" visibilite="public" portee="instance"></methode><methode nom="methode13" visibilite="private" portee="classe"></methode><methode nom="methode14" visibilite="protected" portee="instance"></methode><methode nom="methode15" visibilite="package" portee="classe"></methode><methode nom="methode16" visibilite="public" portee="instance"></methode><methode nom="methode17" visibilite="private" portee="classe"></methode><methode nom="methode18" visibilite="protected" portee="instance"></methode><methode nom="methode19" visibilite="package" portee="classe"></methode><methode nom="methode20" visibilite="public" portee="instance"></methode><methode nom="methode21" visibilite="private" portee="classe"></methode><methode nom="methode22" visibilite="protected" portee="instance"></methode><methode nom="methode23" visibilite="package" portee="classe"></methode><methode nom="methode24" visibilite="public" portee="instance"></methode><methode nom="methode25" visibilite="private" portee="classe"></methode><methode nom="methode26" visibilite="protected" portee="instance"></methode><methode nom="methode27" visibilite="package" portee="classe"></methode><methode nom="methode28" visibilite="public" portee="instance"></methode><methode nom="methode29" visibilite="private" portee="classe"></methode><methode nom="methode30" visibilite="protected" portee="instance"></methode><methode nom="methode31" visibilite="package" portee="classe"></methode><methode nom="methode32" visibilite="public" portee="instance"></methode><methode nom="methode33" visibilite="private" portee="classe"></methode><methode nom="methode34" visibilite="protected" portee="instance"></methode><methode nom="methode35" visibilite="package" portee="classe"></methode><methode nom="methode36" visibilite="public" portee="instance"></methode><methode nom="methode37" visibilite="private" portee="classe"></methode><methode nom="methode38" visibilite="protected" portee="instance"></methode><methode nom="methode39" visibilite="package" portee="classe"></methode><methode nom="methode40" visibilite="public" portee="instance"></methode><methode nom="methode41" visibilite="private" portee="classe"></methode><methode nom="methode42" visibilite="protected" portee="instance"></methode><methode nom="methode43" visibilite="package" portee="classe"></methode><methode nom="methode44" visibilite="public" portee="instance"></methode><methode nom="methode45" visibilite="private" portee="classe"></methode><methode nom="methode46" visibilite="protected" portee="instance"></methode><methode nom="methode47" visibilite="package" portee="classe"></methode><methode nom="methode48" visibilite="public" portee="instance"></methode><methode nom="methode49" visibilite="private" portee="classe"></methode><methode nom="methode50" visibilite="protected" portee="instance"></methode><methode nom="methode51" visibilite="package" portee="classe"></methode><methode nom="methode52" visibilite="public" portee="instance"></methode><methode nom="methode53" visibilite="private" portee="classe"></methode><methode nom="methode54" visibilite="protected" portee="instance"></methode><methode nom="methode55" visibilite="package" portee="classe"></methode><methode nom="methode56" visibilite="public" portee="instance"></methode><methode nom="methode57" visibilite="private" portee="classe"></methode><methode nom="methode58" visibilite="protected" portee="instance"></methode><methode nom="methode59" visibilite="package" portee="classe"></methode><methode nom="methode60" visibilite="public" portee="instance"></methode><methode nom="methode61" visibilite="private" portee="classe"></methode><methode nom="methode62" visibilite="protected" portee="instance"></methode><methode nom="methode63" visibilite="package" portee="classe"></methode><methode nom="methode64" visibilite="public" portee="instance"></methode><methode nom="methode65" visibilite="private" portee="classe"></methode><methode nom="methode66" visibilite="protected" portee="instance"></methode><methode nom="methode67" visibilite="package" portee="classe"></methode><methode nom="methode68" visibilite="public" portee="instance"></methode><methode nom="methode69" visibilite="private" portee="classe"></methode><methode nom="methode70" visibilite="protected" portee="instance"></methode><methode nom="methode71" visibilite="package" portee="classe"></methode><methode nom="methode72" visibilite="public" portee="instance"></methode><methode nom="methode73" visibilite="private" portee="classe"></methode><methode nom="methode74" visibilite="protected" portee="instance"></methode><methode nom="methode75" visibilite="package" portee="classe"></methode><methode nom="methode76" visibilite="public" portee="instance"></methode><methode nom="methode77" visibilite="private" portee="classe"></methode><methode nom="methode78" visibilite="protected" portee="instance"></methode><methode nom="quarante"><attribut nom="p0" type="int"/><attribut nom="p1" type="int"/><attribut nom="p2" type="int"/><attribut nom="p3" type="int"/><attribut nom="p4" type="int"/><attribut nom="p5" type="int"/><attribut nom="p6" type="int"/><attribut nom="p7" type="int"/><attribut nom="p8" type="int"/><attribut nom="p9" type="int"/><attribut nom="p10" type="int"/><attribut nom="p11" type="int"/><attribut nom="p12" type="int"/><attribut nom="p13" type="int"/><attribut nom="p14" type="int"/><attribut nom="p15" type="int"/><attribut nom="p16" type="int"/><attribut nom="p17" type="int"/><attribut nom="p18" type="int"/><attribut nom="p19" type="int"/><attribut nom="p20" type="int"/><attribut nom="p21" type="int"/><attribut nom="p22" type="int"/><attribut nom="p23" type="int"/><attribut nom="p24" type="int"/><attribut nom="p25" type="int"/><attribut nom="p26" type="int"/><attribut nom="p27" type="int"/><attribut nom="p28" type="int"/><attribut nom="p29" type="int"/><attribut nom="p30" type="int"/><attribut nom="p31" type="int"/><attribut nom="p32" type="int"/><attribut nom="p33" type="int"/><attribut nom="p34" type="int"/><attribut nom="p35" type="int"/><attribut nom="p36" type="int"/><attribut nom="p37" type="int"/><attribut nom="p38" type="int"/><attribut nom="p39" type="int"/><stereotype nom="create"/><predefini nom="abstract"/></methode></classe>
+  <classe id="Vides" nom="Vides" x="1500" y="1600"><attribut nom="" type=""/><stereotype nom=""/><predefini nom=""/><methode nom="" typeRenvoi=""/></classe>
+  <classe id="Masquee" nom="Masquee" x="1500" y="1800" afficheAttributs="false" afficheMethodes="false" visibilite="private"><attribut nom="a0" type="int" affiche="false"/><attribut nom="a1" type="int" affiche="false"/><attribut nom="a2" type="int" affiche="false"/><attribut nom="a3" type="int" affiche="false"/><attribut nom="a4" type="int" affiche="false"/><attribut nom="a5" type="int" affiche="false"/><attribut nom="a6" type="int" affiche="false"/><attribut nom="a7" type="int" affiche="false"/><attribut nom="a8" type="int" affiche="false"/><attribut nom="a9" type="int" affiche="false"/><attribut nom="a10" type="int" affiche="false"/><attribut nom="a11" type="int" affiche="false"/><attribut nom="a12" type="int" affiche="false"/><attribut nom="a13" type="int" affiche="false"/><attribut nom="a14" type="int" affiche="false"/><attribut nom="a15" type="int" affiche="false"/><attribut nom="a16" type="int" affiche="false"/><attribut nom="a17" type="int" affiche="false"/><attribut nom="a18" type="int" affiche="false"/><attribut nom="a19" type="int" affiche="false"/><stereotype nom="interface"/><stereotype nom="interface"/><methode nom="m0" affiche="false"></methode><methode nom="m1" affiche="false"></methode><methode nom="m2" affiche="false"></methode><methode nom="m3" affiche="false"></methode><methode nom="m4" affiche="false"></methode><methode nom="m5" affiche="false"></methode><methode nom="m6" affiche="false"></methode><methode nom="m7" affiche="false"></methode><methode nom="m8" affiche="false"></methode><methode nom="m9" affiche="false"></methode><methode nom="m10" affiche="false"></methode><methode nom="m11" affiche="false"></methode><methode nom="m12" affiche="false"></methode><methode nom="m13" affiche="false"></methode><methode nom="m14" affiche="false"></methode><methode nom="m15" affiche="false"></methode><methode nom="m16" affiche="false"></methode><methode nom="m17" affiche="false"></methode><methode nom="m18" affiche="false"></methode><methode nom="m19" affiche="false"></methode></classe>
+  <classe id="Homonymes" nom="Homonymes" x="1500" y="2000"><attribut nom="a" type="int"/><attribut nom="a" type="int"/><attribut nom="a" type="int"/><attribut nom="a" type="int"/><attribut nom="a" type="int"/><methode nom="m"></methode><methode nom="m"></methode><methode nom="m"></methode><methode nom="m"></methode><methode nom="m"></methode></classe>
+  
+<!-- 6. Masse : 60 classes et 90 liens au hasard -->
+  <classe id="M0" nom="M0" x="2200" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M1" nom="M1" x="2460" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M2" nom="M2" x="2720" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M3" nom="M3" x="2980" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M4" nom="M4" x="3240" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M5" nom="M5" x="3500" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M6" nom="M6" x="3760" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M7" nom="M7" x="4020" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M8" nom="M8" x="4280" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M9" nom="M9" x="4540" y="60"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M10" nom="M10" x="2200" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M11" nom="M11" x="2460" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M12" nom="M12" x="2720" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M13" nom="M13" x="2980" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M14" nom="M14" x="3240" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M15" nom="M15" x="3500" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M16" nom="M16" x="3760" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M17" nom="M17" x="4020" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M18" nom="M18" x="4280" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M19" nom="M19" x="4540" y="260"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M20" nom="M20" x="2200" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M21" nom="M21" x="2460" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M22" nom="M22" x="2720" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M23" nom="M23" x="2980" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M24" nom="M24" x="3240" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M25" nom="M25" x="3500" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M26" nom="M26" x="3760" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M27" nom="M27" x="4020" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M28" nom="M28" x="4280" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M29" nom="M29" x="4540" y="460"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M30" nom="M30" x="2200" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M31" nom="M31" x="2460" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M32" nom="M32" x="2720" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M33" nom="M33" x="2980" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M34" nom="M34" x="3240" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M35" nom="M35" x="3500" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M36" nom="M36" x="3760" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M37" nom="M37" x="4020" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M38" nom="M38" x="4280" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M39" nom="M39" x="4540" y="660"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M40" nom="M40" x="2200" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M41" nom="M41" x="2460" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M42" nom="M42" x="2720" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M43" nom="M43" x="2980" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M44" nom="M44" x="3240" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M45" nom="M45" x="3500" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M46" nom="M46" x="3760" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M47" nom="M47" x="4020" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M48" nom="M48" x="4280" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M49" nom="M49" x="4540" y="860"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M50" nom="M50" x="2200" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M51" nom="M51" x="2460" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M52" nom="M52" x="2720" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M53" nom="M53" x="2980" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M54" nom="M54" x="3240" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M55" nom="M55" x="3500" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M56" nom="M56" x="3760" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M57" nom="M57" x="4020" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M58" nom="M58" x="4280" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+  <classe id="M59" nom="M59" x="4540" y="1060"><attribut nom="valeur" type="int"/><methode nom="agir"></methode></classe>
+
+<!-- 1. Liens entre les classes aux noms bizarres -->
+  <relation classeMere="N0" classeFille="N1" roleClMere="role" multipliciteClMere="1"/>
+  <relation classeMere="N1" classeFille="N2" roleClMere="&lt;html&gt;&lt;b&gt;r" multipliciteClMere="0..*"/>
+  <relation classeMere="N2" classeFille="N3" roleClMere="😀" multipliciteClMere="-5..abc"/>
+  <relation classeMere="N3" classeFille="N4" roleClMere="" multipliciteClMere="9..1"/>
+  <relation classeMere="N4" classeFille="N5" roleClMere="rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr" multipliciteClMere=""/>
+  <relation classeMere="N5" classeFille="N6" roleClMere="role" multipliciteClMere="1"/>
+  <relation classeMere="N6" classeFille="N7" roleClMere="&lt;html&gt;&lt;b&gt;r" multipliciteClMere="0..*"/>
+  <relation classeMere="N7" classeFille="N8" roleClMere="😀" multipliciteClMere="-5..abc"/>
+  <relation classeMere="N8" classeFille="N9" roleClMere="" multipliciteClMere="9..1"/>
+  <relation classeMere="N9" classeFille="N10" roleClMere="rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr" multipliciteClMere=""/>
+  <relation classeMere="N10" classeFille="N11" roleClMere="role" multipliciteClMere="1"/>
+  <relation classeMere="N11" classeFille="N12" roleClMere="&lt;html&gt;&lt;b&gt;r" multipliciteClMere="0..*"/>
+  <relation classeMere="N12" classeFille="N13" roleClMere="😀" multipliciteClMere="-5..abc"/>
+  <relation classeMere="N13" classeFille="N0" roleClMere="" multipliciteClMere="9..1"/>
+  
+<!-- 2. Heritages -->
+  <relation classeMere="Cycle0" classeFille="Cycle1" type="heritage"/>
+  <relation classeMere="Cycle1" classeFille="Cycle2" type="heritage"/>
+  <relation classeMere="Cycle2" classeFille="Cycle0" type="heritage"/>
+  <relation classeMere="Soi" classeFille="Soi" type="heritage"/>
+  <relation classeMere="Soi" classeFille="Soi" type="implementation"/>
+  <relation classeMere="Mere1" classeFille="FilleDeux" type="heritage"/>
+  <relation classeMere="Mere2" classeFille="FilleDeux" type="heritage"/>
+  <relation classeMere="Mere1" classeFille="FilleDeux" type="heritage"/>
+  <relation classeMere="FilleDeux" classeFille="Mere1" type="implementation"/>
+  <relation classeMere="Chaine0" classeFille="Chaine1" type="heritage"/>
+  <relation classeMere="Chaine1" classeFille="Chaine2" type="heritage"/>
+  <relation classeMere="Chaine2" classeFille="Chaine3" type="heritage"/>
+  <relation classeMere="Chaine3" classeFille="Chaine4" type="heritage"/>
+  <relation classeMere="Chaine4" classeFille="Chaine5" type="heritage"/>
+  <relation classeMere="Chaine5" classeFille="Chaine6" type="heritage"/>
+  <relation classeMere="Chaine6" classeFille="Chaine7" type="heritage"/>
+  <relation classeMere="Chaine7" classeFille="Chaine8" type="heritage"/>
+  <relation classeMere="Chaine8" classeFille="Chaine9" type="heritage"/>
+  <relation classeMere="Chaine9" classeFille="Chaine10" type="heritage"/>
+  <relation classeMere="Chaine10" classeFille="Chaine11" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille0" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille1" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille2" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille3" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille4" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille5" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille6" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille7" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille8" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille9" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille10" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille11" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille12" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille13" type="heritage"/>
+  <relation classeMere="MereDe15" classeFille="Fille14" type="heritage"/>
+  
+<!-- 3. Liens multiples -->
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g0" roleClFille="d0" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel" classeAssociation="Asso"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g1" roleClFille="d1" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere" classeAssociation="Asso"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g2" roleClFille="d2" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille" classeAssociation="Asso"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g3" roleClFille="d3" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel" classeAssociation="Asso"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g4" roleClFille="d4" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere" classeAssociation="Asso"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g5" roleClFille="d5" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g6" roleClFille="d6" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g7" roleClFille="d7" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g8" roleClFille="d8" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g9" roleClFille="d9" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g10" roleClFille="d10" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g11" roleClFille="d11" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g12" roleClFille="d12" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g13" roleClFille="d13" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g14" roleClFille="d14" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g15" roleClFille="d15" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g16" roleClFille="d16" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g17" roleClFille="d17" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g18" roleClFille="d18" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g19" roleClFille="d19" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g20" roleClFille="d20" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g21" roleClFille="d21" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g22" roleClFille="d22" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g23" roleClFille="d23" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g24" roleClFille="d24" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g25" roleClFille="d25" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g26" roleClFille="d26" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g27" roleClFille="d27" multipliciteClMere="1" multipliciteClFille="0..*" sens="bidirectionnel"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g28" roleClFille="d28" multipliciteClMere="1" multipliciteClFille="0..*" sens="versMere"/>
+  <relation classeMere="Gauche" classeFille="Droite" roleClMere="g29" roleClFille="d29" multipliciteClMere="1" multipliciteClFille="0..*" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b0" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b1" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b2" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b3" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b4" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b5" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b6" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b7" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b8" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b9" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b10" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b11" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b12" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b13" sens="versFille"/>
+  <relation classeMere="Boucles" classeFille="Boucles" roleClMere="b14" sens="versFille"/>
+  <relation classeMere="Gauche" classeFille="Droite" classeAssociation="Gauche"/>
+  <relation classeMere="Asso" classeFille="Asso" classeAssociation="Asso"/>
+  <relation classeMere="Boucles" classeFille="Boucles" classeAssociation="Asso"/>
+  
+<!-- 4. Positions -->
+  <relation classeMere="Pile0" classeFille="Pile1"/>
+  <relation classeMere="Pile1" classeFille="Pile2"/>
+  <relation classeMere="Pile2" classeFille="Pile3"/>
+  <relation classeMere="Pile3" classeFille="Pile4"/>
+  <relation classeMere="Pile4" classeFille="Pile5"/>
+  <relation classeMere="Pile5" classeFille="Pile6"/>
+  <relation classeMere="Pile6" classeFille="Pile7"/>
+  <relation classeMere="Pile7" classeFille="Pile0"/>
+  <relation classeMere="Colle0" classeFille="Colle3" multipliciteClMere="1"/>
+  <relation classeMere="Colle1" classeFille="Colle8" multipliciteClMere="1"/>
+  <relation classeMere="Colle2" classeFille="Colle13" multipliciteClMere="1"/>
+  <relation classeMere="Colle3" classeFille="Colle2" multipliciteClMere="1"/>
+  <relation classeMere="Colle4" classeFille="Colle7" multipliciteClMere="1"/>
+  <relation classeMere="Colle5" classeFille="Colle12" multipliciteClMere="1"/>
+  <relation classeMere="Colle6" classeFille="Colle1" multipliciteClMere="1"/>
+  <relation classeMere="Colle7" classeFille="Colle6" multipliciteClMere="1"/>
+  <relation classeMere="Colle8" classeFille="Colle11" multipliciteClMere="1"/>
+  <relation classeMere="Colle9" classeFille="Colle0" multipliciteClMere="1"/>
+  <relation classeMere="Colle10" classeFille="Colle5" multipliciteClMere="1"/>
+  <relation classeMere="Colle11" classeFille="Colle10" multipliciteClMere="1"/>
+  <relation classeMere="Colle12" classeFille="Colle15" multipliciteClMere="1"/>
+  <relation classeMere="Colle13" classeFille="Colle4" multipliciteClMere="1"/>
+  <relation classeMere="Colle14" classeFille="Colle9" multipliciteClMere="1"/>
+  <relation classeMere="Colle15" classeFille="Colle14" multipliciteClMere="1"/>
+  <relation classeMere="Negative" classeFille="Loin"/>
+  <relation classeMere="Loin" classeFille="SansPosition" type="implementation"/>
+  
+<!-- 5. Membres -->
+  <relation classeMere="Enorme" classeFille="Vides" multipliciteClMere="" multipliciteClFille="" roleClMere="" roleClFille=""/>
+  <relation classeMere="Enorme" classeFille="Masquee" type="implementation"/>
+  <relation classeMere="Masquee" classeFille="Homonymes" type="heritage"/>
+  
+<!-- 6. Masse -->
+  <relation classeMere="M20" classeFille="M9" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M41" classeFille="M3" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M52" classeFille="M34" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M23" classeFille="M37" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M58" classeFille="M32" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M2" classeFille="M5" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M26" classeFille="M4" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M5" classeFille="M35" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M3" classeFille="M52" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M7" classeFille="M14" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M3" classeFille="M36" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M25" classeFille="M3" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M2" classeFille="M35" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M18" classeFille="M26" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M34" classeFille="M7" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M19" classeFille="M35" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M6" classeFille="M37" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M40" classeFille="M12" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M6" classeFille="M35" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M36" classeFille="M3" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M13" classeFille="M31" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M27" classeFille="M49" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M29" classeFille="M37" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M23" classeFille="M19" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M50" classeFille="M11" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M5" classeFille="M36" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M33" classeFille="M31" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M46" classeFille="M28" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M38" classeFille="M4" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M32" classeFille="M26" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M48" classeFille="M21" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M59" classeFille="M31" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M2" classeFille="M42" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M48" classeFille="M35" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M50" classeFille="M56" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M21" classeFille="M44" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M38" classeFille="M31" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M51" classeFille="M29" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M53" classeFille="M5" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M30" classeFille="M44" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M3" classeFille="M46" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M41" classeFille="M36" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M18" classeFille="M45" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M56" classeFille="M42" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M1" classeFille="M29" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M10" classeFille="M39" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M31" classeFille="M3" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M49" classeFille="M18" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M47" classeFille="M15" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M25" classeFille="M58" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M5" classeFille="M10" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M25" classeFille="M35" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M56" classeFille="M8" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M55" classeFille="M35" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M45" classeFille="M26" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M43" classeFille="M56" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M14" classeFille="M9" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M11" classeFille="M9" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M42" classeFille="M14" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M31" classeFille="M53" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M11" classeFille="M16" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M0" classeFille="M9" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M34" classeFille="M23" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M36" classeFille="M20" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M44" classeFille="M54" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M39" classeFille="M41" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M29" classeFille="M57" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M25" classeFille="M25" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M25" classeFille="M6" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M40" classeFille="M25" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M12" classeFille="M4" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M28" classeFille="M10" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M21" classeFille="M38" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M6" classeFille="M0" roleClFille="r" multipliciteClMere="0..*" type="implementation"/>
+  <relation classeMere="M9" classeFille="M34" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M23" classeFille="M39" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M4" classeFille="M55" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M39" classeFille="M24" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M40" classeFille="M16" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M38" classeFille="M23" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M7" classeFille="M7" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M29" classeFille="M30" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M19" classeFille="M5" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M6" classeFille="M47" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M47" classeFille="M16" roleClFille="r" multipliciteClMere="0..*" type="heritage"/>
+  <relation classeMere="M53" classeFille="M44" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M33" classeFille="M1" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M33" classeFille="M23" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M44" classeFille="M34" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+  <relation classeMere="M48" classeFille="M33" roleClFille="r" multipliciteClMere="0..*" type="association"/>
+</diagramme>

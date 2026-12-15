@@ -1013,15 +1013,21 @@ public class Diagramme
 			|| Integer.parseInt(m.substring(0, i)) <= Integer.parseInt(m.substring(i + 2));
 	}
 
+	/* Nom de l'autre classe de chaque association. Numéroté s'il est en double : "Matiere", "Matiere (2)" */
 	public ArrayList<String> getNomMultiplicite(int numClasse)
 	{
 		ArrayList<String> lst = new ArrayList<String>();
-		String nomClasse = this.getNomClasse(numClasse);
 
-		for (Relation r : this.tabRelation)
+		for (int numRel : this.getNumRelationsClasse(numClasse))
 		{
-			if ("association".equals(r.getTypeRel()) && (r.getClasseMere().getNom().equals(nomClasse) || r.getClasseFille().getNom().equals(nomClasse)))
-				lst.add(r.getClasseMere().getNom().equals(nomClasse) ? r.getClasseFille().getNom() : r.getClasseMere().getNom());
+			Relation r   = this.tabRelation.get(numRel);
+			Classe autre = (r.getClasseMere() == this.tabClasse.get(numClasse)) ? r.getClasseFille() : r.getClasseMere();
+			String nom   = autre.getNom();
+
+			for (int nb = 2; lst.contains(nom); nb++)
+				nom = autre.getNom() + " (" + nb + ")";
+
+			lst.add(nom);
 		}
 		return lst;
 	}

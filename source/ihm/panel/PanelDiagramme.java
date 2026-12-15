@@ -33,6 +33,8 @@ public class PanelDiagramme extends JPanel
 	private ArrayList<Rectangle> etiquettes = new ArrayList<Rectangle>();
 	private boolean              enGlisse   = false; /* une classe est en cours de déplacement */
 
+	private FontMetrics          metriques;
+
 	public PanelDiagramme(Controleur ctrl, FramePrincipale frameMere)
 	{
 		this.ctrl              = ctrl;
@@ -70,7 +72,8 @@ public class PanelDiagramme extends JPanel
 
 		dessinerRegle(g2);
 
-		FontMetrics fm = g2.getFontMetrics();
+		g2.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
+		FontMetrics fm = this.getMetriques();
 
 		this.rectangles.clear();
 		
@@ -171,6 +174,20 @@ public class PanelDiagramme extends JPanel
 		
 		this.mettreAJourTaillePreferee();
 		g2.dispose();
+	}
+	
+	/* Largeur des textes à 100 % : une classe garde la même taille à tous les zooms,
+	   donc les liens ne sont pas recalculés quand on zoome */
+	private FontMetrics getMetriques()
+	{
+		if (this.metriques == null)
+		{
+			Graphics2D g = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB).createGraphics();
+			g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
+			this.metriques = g.getFontMetrics(this.getFont());
+			g.dispose();
+		}
+		return this.metriques;
 	}
 
 	private void mettreAJourTaillePreferee()
@@ -625,7 +642,7 @@ public class PanelDiagramme extends JPanel
 	{
 		if (texte == null) return;
 
-		int     largeur    = g2.getFontMetrics().stringWidth(texte);
+		int     largeur    = this.getMetriques().stringWidth(texte);
 		boolean horizontal = bord.y == angle.y;
 		int     sensX      = (angle.x < bord.x) ? -1 : 1;
 		int     sensY      = (angle.y < bord.y) ? -1 : 1;
