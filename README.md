@@ -1,6 +1,19 @@
-# SAE301 - Écrire un fichier XML de diagramme
+# SAE301 - Éditeur de diagrammes de classes
+
+## Installation et lancement
+
+Prérequis : un JDK 17 ou plus récent (`javac -version` pour vérifier).
+JDOM 2.0.6 est fourni dans `lib/`, il n'y a pas de `CLASSPATH` à configurer.
+
+- Linux / macOS : `./lancement.sh`
+- Windows : double-clic sur `lancement.bat`
+
+
+## Écrire un fichier XML de diagramme
 
 Le fichier XML décrit un diagramme de classes UML. Il doit respecter la DTD `diagramme.dtd`, placée dans le même dossier.
+
+Un exemple à ouvrir : `source/metier/xml/exemple.xml`
 
 ## Structure
 

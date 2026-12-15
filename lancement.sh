@@ -1,5 +1,4 @@
 #!/bin/sh
 cd "$(dirname "$0")" || exit 1
 mkdir -p class
-javac -d class @source/compile.list
-cd class && java -cp ".:..${CLASSPATH:+:$CLASSPATH}" source.Controleur
+javac -encoding UTF-8 -cp "lib/*" -d class @source/compile.list && java -cp "class:.:lib/*" source.Controleur
