@@ -96,11 +96,11 @@ public class Attribut
 			{
 				nomSouligne += c + "\u0332";
 			}
-			sRet += " " + type + " " + nomSouligne;
+			sRet += " " + nomSouligne + " " + type;
 		}
 		else
 		{
-			sRet += " " + type + " " + nomAffiche;
+			sRet += " " + nomAffiche + " " + type;
 		}
 		
 
