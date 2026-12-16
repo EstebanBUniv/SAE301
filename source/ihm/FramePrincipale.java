@@ -240,7 +240,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.ctrl.deplacerClasse(indice, x, y);
 		this.majCoordClasse(indice);
-		this.majIhm();
+		this.ctrl.sauvegarde();
 	}
 
 	/* Exporte le diagramme entier en PDF.                                */
