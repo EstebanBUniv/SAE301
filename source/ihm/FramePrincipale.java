@@ -4,11 +4,13 @@ import source.Controleur;
 import source.ihm.panel.*;
 
 import java.awt.BorderLayout;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 import java.awt.Point;
+import java.io.File;
 
 import java.awt.image.BufferedImage;
 
@@ -98,6 +100,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.splitDroite.setDividerLocation(
 			this.splitDroite.getWidth() - this.panelModif.getPreferredSize().width
 		);
+		this.majTitre();
 	}
 
 	public void mouseWheelMoved(MouseWheelEvent e)
@@ -173,8 +176,17 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.panelXML.rafraichir();
 		this.panelInfos.setNbClasses (this.ctrl.getNbClasses ());
 		this.panelInfos.setNbMethodes(this.ctrl.getNbMethodes());
+		this.majTitre();
 		this.revalidate();
 		this.repaint();
+	}
+
+	public void majTitre()
+	{
+		String chemin = this.getFichier();
+		String nomFichier = chemin == null ? "Nouveau diagramme" : new File(chemin).getName();
+		String modifie = this.ctrl.getEstModifie() ? " *" : "";
+		this.setTitle("Générateur de diagrammes de classes UML — " + nomFichier + modifie);
 	}
 
 	public void basculerVueXML()
@@ -218,9 +230,18 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 	public void positionnerAutomatiquement()
 	{
-		this.ctrl.positionnerSansCroisement(this.panelDiagramme.getLargeurMax() + 80,
-		                                    this.panelDiagramme.getHauteurMax() + 80);
-		this.majCoordClasse(this.getIndiceSelectionne());
+		Cursor curseurPrecedent = this.getCursor();
+		this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+		try
+		{
+			this.ctrl.positionnerSansCroisement(this.panelDiagramme.getLargeurMax() + 80,
+			                                    this.panelDiagramme.getHauteurMax() + 80);
+			this.majCoordClasse(this.getIndiceSelectionne());
+		}
+		finally
+		{
+			this.setCursor(curseurPrecedent);
+		}
 	}
 
 	public void majTaillePanelXML()
