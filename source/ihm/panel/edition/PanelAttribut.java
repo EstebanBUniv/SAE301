@@ -227,14 +227,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnAjouterAttribut)
 		{
-			this.panelModifAttribut.removeAll();
-			this.panelModifAttribut.add(this.txtAjoutNomAttribut);
-			this.panelModifAttribut.add(this.btnAjouterAttribut);
-			this.panelModifAttribut.add(this.btnSupprimerAttribut);
-			this.panelModifAttribut.add(this.btnAfficherAttribut);
-			this.panelModifAttribut.add(this.btnAfficherTout);
-			this.panelModifAttribut.revalidate();
-			this.panelModifAttribut.repaint();
+			this.afficherAjout(this.txtAjoutNomAttribut.getParent() == null);
 		}
 		else if (e.getSource() == this.btnSupprimerAttribut)
 		{
@@ -258,14 +251,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.ctrl.ajouterAttributClasse(this.indiceClasse, nomAttribut);
 
 			this.txtAjoutNomAttribut.setText("");
-			this.panelModifAttribut.removeAll();
-			this.panelModifAttribut.add(this.cmbNomAttribut);
-			this.panelModifAttribut.add(this.btnAjouterAttribut);
-			this.panelModifAttribut.add(this.btnSupprimerAttribut);
-			this.panelModifAttribut.add(this.btnAfficherAttribut);
-			this.panelModifAttribut.add(this.btnAfficherTout);
-			this.panelModifAttribut.revalidate();
-			this.panelModifAttribut.repaint();
+			this.afficherAjout(false);
 
 			if (this.indiceClasse != -1)
 			{
@@ -341,6 +327,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 	public void setText(int indiceClasseSelectionne)
 	{
+		this.afficherAjout(false);
 		this.indiceClasse = indiceClasseSelectionne;
 
 		this.cmbNomAttribut.removeAllItems();
@@ -356,6 +343,15 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.cmbNomAttribut.addItem(s);
 
 		this.afficherAttribut(this.cmbNomAttribut.getSelectedIndex());
+	}
+
+	private void afficherAjout(boolean ajout)
+	{
+		this.panelModifAttribut.remove(0);
+		this.panelModifAttribut.add(ajout ? this.txtAjoutNomAttribut : this.cmbNomAttribut, 0);
+		this.btnSupprimerAttribut.setEnabled(!ajout);
+		this.panelModifAttribut.revalidate();
+		this.panelModifAttribut.repaint();
 	}
 
 	private void ajouterStereotype(int numAttribut)
