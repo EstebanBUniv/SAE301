@@ -76,6 +76,8 @@ public class Controleur
 	public int               getNbMethodes()                             { return this.diagramme.getNbMethodes(); }
 	public ArrayList<String> getNomsClasses(boolean interfacesSeulement) { return this.diagramme.getNomsClasses(interfacesSeulement); }
 	public int               rechercherClasse(String nom)                { return this.diagramme.rechercherClasse(nom); }
+	public ArrayList<int[]>  rechercher(String texte)                    { return this.diagramme.rechercher(texte); }
+	public String            getLibelleResultat(int[] resultat)          { return this.diagramme.getLibelleResultat(resultat); }
 
 	public void setNomClasse(int numClasse, String nom)
 	{
