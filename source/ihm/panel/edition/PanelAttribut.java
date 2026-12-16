@@ -126,7 +126,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelChamps.add(this.txtTypeAttribut);
 		this.panelChamps.add(new JLabel("Stéréotype :"));
 		this.panelChamps.add(this.panelAttributStereotype);
-		this.panelChamps.add(new JLabel("Predefini :"));
+		this.panelChamps.add(new JLabel("Prédéfini :"));
 		this.panelChamps.add(this.panelAttributPredefini);
 		this.panelChamps.add(new JLabel("Portée :"));
 		this.panelChamps.add(this.panelPortee);
@@ -202,10 +202,21 @@ public class PanelAttribut extends JPanel implements ActionListener
 			}
 			this.ctrl.setNomAttributClasse(this.indiceClasse, numAttribut, nom);
 			this.setText(this.indiceClasse);
+			this.cmbNomAttribut.setSelectedIndex(numAttribut);
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
 		{
-			String erreur = this.ctrl.validerValeurDefaut(this.txtTypeAttribut.getText().trim(),
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
+
+			String type = this.txtTypeAttribut.getText().trim();
+			if (type.isEmpty())
+			{
+				JOptionPane.showMessageDialog(this, "Le type est obligatoire.");
+				this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(this.indiceClasse, numAttribut));
+				return;
+			}
+
+			String erreur = this.ctrl.validerValeurDefaut(type,
 			                                              this.ctrl.getValeurInitAttributClasse(this.indiceClasse, numAttribut));
 			if (erreur != null)
 			{
@@ -214,9 +225,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 				return;
 			}
 
-			if (this.indiceClasse == -1 || numAttribut == -1) return;
-
-			this.ctrl.setTypeAttributClasse(this.indiceClasse, numAttribut, this.txtTypeAttribut.getText());
+			this.ctrl.setTypeAttributClasse(this.indiceClasse, numAttribut, type);
 		}
 		else if (e.getSource() == this.cmbNomAttribut)
 		{
@@ -227,14 +236,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnAjouterAttribut)
 		{
-			this.panelModifAttribut.removeAll();
-			this.panelModifAttribut.add(this.txtAjoutNomAttribut);
-			this.panelModifAttribut.add(this.btnAjouterAttribut);
-			this.panelModifAttribut.add(this.btnSupprimerAttribut);
-			this.panelModifAttribut.add(this.btnAfficherAttribut);
-			this.panelModifAttribut.add(this.btnAfficherTout);
-			this.panelModifAttribut.revalidate();
-			this.panelModifAttribut.repaint();
+			this.afficherAjout(this.txtAjoutNomAttribut.getParent() == null);
 		}
 		else if (e.getSource() == this.btnSupprimerAttribut)
 		{
@@ -258,14 +260,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.ctrl.ajouterAttributClasse(this.indiceClasse, nomAttribut);
 
 			this.txtAjoutNomAttribut.setText("");
-			this.panelModifAttribut.removeAll();
-			this.panelModifAttribut.add(this.cmbNomAttribut);
-			this.panelModifAttribut.add(this.btnAjouterAttribut);
-			this.panelModifAttribut.add(this.btnSupprimerAttribut);
-			this.panelModifAttribut.add(this.btnAfficherAttribut);
-			this.panelModifAttribut.add(this.btnAfficherTout);
-			this.panelModifAttribut.revalidate();
-			this.panelModifAttribut.repaint();
+			this.afficherAjout(false);
 
 			if (this.indiceClasse != -1)
 			{
@@ -341,6 +336,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 	public void setText(int indiceClasseSelectionne)
 	{
+		this.afficherAjout(false);
 		this.indiceClasse = indiceClasseSelectionne;
 
 		this.cmbNomAttribut.removeAllItems();
@@ -356,6 +352,15 @@ public class PanelAttribut extends JPanel implements ActionListener
 			this.cmbNomAttribut.addItem(s);
 
 		this.afficherAttribut(this.cmbNomAttribut.getSelectedIndex());
+	}
+
+	private void afficherAjout(boolean ajout)
+	{
+		this.panelModifAttribut.remove(0);
+		this.panelModifAttribut.add(ajout ? this.txtAjoutNomAttribut : this.cmbNomAttribut, 0);
+		this.btnSupprimerAttribut.setEnabled(!ajout);
+		this.panelModifAttribut.revalidate();
+		this.panelModifAttribut.repaint();
 	}
 
 	private void ajouterStereotype(int numAttribut)

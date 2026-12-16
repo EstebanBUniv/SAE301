@@ -6,13 +6,16 @@ import source.Controleur;
 
 import java.awt.event.ActionListener;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
+import javax.swing.SwingConstants;
 
 public class PanelClasse extends JPanel implements ActionListener
 {
 	private JTextField txtNomClasse;
 	private JTextField txtNouveauNomClasse;
+	private JLabel lblNomClasse;
 	private JButton btnAjouterClasse;
 	private JButton btnSupprimerClasse;
 	private JPanel panelGestionClasse;
@@ -57,6 +60,10 @@ public class PanelClasse extends JPanel implements ActionListener
 
 		this.txtNomClasse     = new JTextField(10);
 		this.txtNouveauNomClasse = new JTextField(10);
+		this.lblNomClasse = new JLabel("Classe :", SwingConstants.LEFT);
+		this.lblNomClasse.setPreferredSize(new Dimension(115, 25));
+		this.lblNomClasse.setMinimumSize(new Dimension(115, 25));
+		this.lblNomClasse.setMaximumSize(new Dimension(115, 25));
 		this.btnAjouterClasse = new JButton(Icones.PLUS);
 		this.btnSupprimerClasse = new JButton(Icones.MOINS);
 		this.btnSupprimerClasse.setEnabled(false);
@@ -78,7 +85,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-		this.panelGestionClasse.add(new JLabel("Classe :"));
+		this.panelGestionClasse.add(this.lblNomClasse);
 		this.panelGestionClasse.add(this.txtNomClasse);
 		this.panelGestionClasse.add(this.btnAjouterClasse);
 		this.panelGestionClasse.add(this.btnSupprimerClasse);
@@ -93,7 +100,7 @@ public class PanelClasse extends JPanel implements ActionListener
 
 		this.panelChamps.add( new JLabel("Stéréotype :"));
 		this.panelChamps.add( this.panelStereotype );
-		this.panelChamps.add( new JLabel("Predefini :"));
+		this.panelChamps.add( new JLabel("Prédéfini :"));
 		this.panelChamps.add( this.panelPredefini);
 		this.panelChamps.add(new JLabel("Visibilité :"));
 		this.panelChamps.add(this.cmbVisibilite);
@@ -144,12 +151,16 @@ public class PanelClasse extends JPanel implements ActionListener
 			}
 
 			this.panelGestionClasse.removeAll();
-			this.panelGestionClasse.add(new JLabel("Nouvelle classe :"));
+			this.lblNomClasse.setText("Nouvelle classe :");
+			this.panelGestionClasse.add(this.lblNomClasse);
 			this.panelGestionClasse.add(this.txtNouveauNomClasse);
 			this.panelGestionClasse.add(this.btnAjouterClasse);
 			this.panelGestionClasse.add(this.btnSupprimerClasse);
 			this.btnAjouterClasse.setIcon(null);
 			this.btnAjouterClasse.setText("Annuler");
+			this.btnAjouterClasse.setPreferredSize(new Dimension(80, 25));
+			this.btnAjouterClasse.setMinimumSize(new Dimension(80, 25));
+			this.btnAjouterClasse.setMaximumSize(new Dimension(80, 25));
 			this.panelGestionClasse.revalidate();
 			this.panelGestionClasse.repaint();
 			this.txtNouveauNomClasse.requestFocusInWindow();
@@ -231,12 +242,16 @@ public class PanelClasse extends JPanel implements ActionListener
 	private void afficherGestionNomClasse()
 	{
 		this.panelGestionClasse.removeAll();
-		this.panelGestionClasse.add(new JLabel("Classe :"));
+		this.lblNomClasse.setText("Classe :");
+		this.panelGestionClasse.add(this.lblNomClasse);
 		this.panelGestionClasse.add(this.txtNomClasse);
 		this.panelGestionClasse.add(this.btnAjouterClasse);
 		this.panelGestionClasse.add(this.btnSupprimerClasse);
 		this.btnAjouterClasse.setText(null);
 		this.btnAjouterClasse.setIcon(Icones.PLUS);
+		this.btnAjouterClasse.setPreferredSize(new Dimension(25, 25));
+		this.btnAjouterClasse.setMinimumSize(new Dimension(25, 25));
+		this.btnAjouterClasse.setMaximumSize(new Dimension(25, 25));
 		this.panelGestionClasse.revalidate();
 		this.panelGestionClasse.repaint();
 	}

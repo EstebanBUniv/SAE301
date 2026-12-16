@@ -238,6 +238,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		if (indice == -1) return;
 
 		this.ctrl.deplacerClasse(indice, x, y);
+		this.majCoordClasse(indice);
 		this.majIhm();
 	}
 

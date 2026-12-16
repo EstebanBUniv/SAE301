@@ -153,7 +153,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.add( this.cmbTypeRetour );
 		this.add( new JLabel("Stéréotype :"));
 		this.add( this.panelMethodeStereotype );
-		this.add( new JLabel("Predefini :"));
+		this.add( new JLabel("Prédéfini :"));
 		this.add( this.panelPredefini);
 		this.add(new JLabel("Portée :"));
 		this.add(this.panelPortee);
@@ -286,14 +286,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnAjouterMethode)
 		{
-			this.panelModifMethode.removeAll();
-			this.panelModifMethode.add(this.txtAjoutNomMethode);
-			this.panelModifMethode.add(this.btnAjouterMethode);
-			this.panelModifMethode.add(this.btnSupprimerMethode);
-			this.panelModifMethode.add(this.btnAfficherMethode);
-			this.panelModifMethode.add(this.btnAfficherTout);
-			this.panelModifMethode.revalidate();
-			this.panelModifMethode.repaint();
+			this.afficherAjoutMethode(this.txtAjoutNomMethode.getParent() == null);
 		}
 		else if (e.getSource() == this.btnSupprimerMethode)
 		{
@@ -317,14 +310,7 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.ctrl.ajouterMethode(this.indiceClasse, nomMethode);
 
 			this.txtAjoutNomMethode.setText("");
-			this.panelModifMethode.removeAll();
-			this.panelModifMethode.add(this.cmbMethode);
-			this.panelModifMethode.add(this.btnAjouterMethode);
-			this.panelModifMethode.add(this.btnSupprimerMethode);
-			this.panelModifMethode.add(this.btnAfficherMethode);
-			this.panelModifMethode.add(this.btnAfficherTout);
-			this.panelModifMethode.revalidate();
-			this.panelModifMethode.repaint();
+			this.afficherAjoutMethode(false);
 
 			if (this.indiceClasse != -1)
 			{
@@ -340,13 +326,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnAjouterParametre)
 		{
-			this.panelModifParametre.removeAll();
-			this.panelModifParametre.add(this.txtAjoutNomParametre);
-			this.panelModifParametre.add(this.btnAjouterParametre);
-			this.panelModifParametre.add(this.btnSupprimerParametre);
-			this.panelModifParametre.add(this.btnAfficherParametre);
-			this.panelModifParametre.revalidate();
-			this.panelModifParametre.repaint();
+			this.afficherAjoutParametre(this.txtAjoutNomParametre.getParent() == null);
 		}
 		else if (e.getSource() == this.btnSupprimerParametre)
 		{
@@ -376,13 +356,7 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.ctrl.ajouterAttributMethode(this.indiceClasse, numMethode, nomParametre);
 
 			this.txtAjoutNomParametre.setText("");
-			this.panelModifParametre.removeAll();
-			this.panelModifParametre.add(this.cmbParametre);
-			this.panelModifParametre.add(this.btnAjouterParametre);
-			this.panelModifParametre.add(this.btnSupprimerParametre);
-			this.panelModifParametre.add(this.btnAfficherParametre);
-			this.panelModifParametre.revalidate();
-			this.panelModifParametre.repaint();
+			this.afficherAjoutParametre(false);
 
 			if (numMethode != -1)
 			{
@@ -442,6 +416,8 @@ public class PanelMethode extends JPanel implements ActionListener
 
 	public void setText(int indiceClasseSelectionne)
 	{
+		this.afficherAjoutMethode(false);
+		this.afficherAjoutParametre(false);
 		this.indiceClasse = indiceClasseSelectionne;
 
 		this.cmbMethode.removeAllItems();
@@ -492,6 +468,24 @@ public class PanelMethode extends JPanel implements ActionListener
 
 		this.enRemplissage = false;
 		this.actualiserIconeAfficherTout();
+	}
+
+	private void afficherAjoutMethode(boolean ajout)
+	{
+		this.panelModifMethode.remove(0);
+		this.panelModifMethode.add(ajout ? this.txtAjoutNomMethode : this.cmbMethode, 0);
+		this.btnSupprimerMethode.setEnabled(!ajout);
+		this.panelModifMethode.revalidate();
+		this.panelModifMethode.repaint();
+	}
+
+	private void afficherAjoutParametre(boolean ajout)
+	{
+		this.panelModifParametre.remove(0);
+		this.panelModifParametre.add(ajout ? this.txtAjoutNomParametre : this.cmbParametre, 0);
+		this.btnSupprimerParametre.setEnabled(!ajout);
+		this.panelModifParametre.revalidate();
+		this.panelModifParametre.repaint();
 	}
 
 	private void afficherStereotypes(int numMethode)
