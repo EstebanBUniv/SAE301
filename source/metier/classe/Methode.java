@@ -87,7 +87,8 @@ public class Methode
 		this.predefini.remove(predefini);
 	}
 
-	public String toString()
+	/* Visibilité, nom et paramètres : tout ce qui précède le type de retour */
+	public String getSignature()
 	{
 		String  sArgs     = "";
 		boolean argMasque = false;
@@ -111,13 +112,23 @@ public class Methode
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
 
+		sRet += " " + nom + "(" + sArgs + ")";
 
-		String nomAffiche = nom;
+		return sRet;
+	}
 
-		sRet += " " + nomAffiche + "(" + sArgs + ")";
+	public String toString()
+	{
+		return this.toString(0);
+	}
 
-		if ( !this.getEstConstructeur() ) sRet += " : " + typeRenvoi;
+	/* Complète avec des espaces jusqu'à largeur, pour aligner les types de retour */
+	public String toString(int largeur)
+	{
+		String sRet = this.getSignature();
 
+		if ( !this.getEstConstructeur() )
+			sRet += " ".repeat(Math.max(0, largeur - sRet.length())) + " : " + typeRenvoi;
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
 

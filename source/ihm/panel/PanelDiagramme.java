@@ -49,7 +49,7 @@ public class PanelDiagramme extends JPanel
 		this.zoom              = 100;
 
 		this.setBackground(Color.WHITE);
-		this.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+		this.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
 		this.setPreferredSize(new Dimension(1500, 1000));
 		GereSouris gs = new GereSouris();
 		this.addMouseListener      (gs);

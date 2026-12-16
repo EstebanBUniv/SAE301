@@ -13,6 +13,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 import java.util.function.BiFunction;
+
 import java.util.*;
 import org.jdom2.JDOMException;
 
@@ -380,9 +381,15 @@ public class Diagramme
 			return lst;
 		}
 
+		/* plus long « symbole + nom » affiché */
+		int largeur = 0;
 		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
 			if (a.getEstVisible())
-				lst.add(a.toString());
+				largeur = Math.max(largeur, a.getSignature().length());
+
+		for (Attribut a : this.tabClasse.get(numClasse).getAttributs())
+			if (a.getEstVisible())
+				lst.add(a.toString(largeur));
 			else
 				toutAfficher = false;
 
@@ -649,9 +656,15 @@ public class Diagramme
 			return lst;
 		}
 
+		/* plus longue signature affichée, hors constructeurs */
+		int largeur = 0;
+		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
+			if (m.getEstVisible() && !m.getEstConstructeur())
+				largeur = Math.max(largeur, m.getSignature().length());
+
 		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
 			if (m.getEstVisible())
-				lst.add(m.toString());
+				lst.add(m.toString(largeur));
 			else
 				toutAfficher = false;
 

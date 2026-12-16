@@ -78,7 +78,17 @@ public class Attribut
 		this.predefini.remove(predefini);
 	}
 
-	public String toString()
+	/* Un attribut gelé s'écrit comme une constante : NOM_EN_MAJUSCULES */
+	private String getNomAffiche()
+	{
+		if ( predefini.contains("gelé") || predefini.contains("frozen") )
+			return nom.replaceAll("(\\p{Ll}|\\d)(\\p{Lu})", "$1_$2").toUpperCase();
+
+		return nom;
+	}
+
+	/* Visibilité et nom : tout ce qui précède le type */
+	public String getSignature()
 	{
 		String sRet = "";
 
@@ -87,17 +97,23 @@ public class Attribut
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
 
+		return sRet + " " + this.getNomAffiche();
+	}
 
-		String nomAffiche = nom;
-		if ( predefini.contains("gelé") || predefini.contains("frozen") )
-			nomAffiche = nom.replaceAll("(\\p{Ll}|\\d)(\\p{Lu})", "$1_$2").toUpperCase();
+	public String toString()
+	{
+		return this.toString(0);
+	}
 
+	/* Complète avec des espaces jusqu'à largeur, pour aligner les types */
+	public String toString(int largeur)
+	{
+		String sRet = this.getSignature();
 
-		sRet += " " + nomAffiche + " : " + type;
+		sRet += " ".repeat(Math.max(0, largeur - sRet.length())) + " : " + type;
 
 		if ( multiplicite != null ) sRet += " [" + multiplicite + "]";
 		if ( valeurInit   != null ) sRet += " = " + valeurInit;
-
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
 
