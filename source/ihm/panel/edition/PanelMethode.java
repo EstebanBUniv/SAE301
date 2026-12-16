@@ -278,6 +278,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		{
 			if (numMethode == -1) return;
 
+			this.afficherAjoutParametre(false);
 			this.afficherMethode(numMethode);
 			this.ctrl.montrerMembre(1, numMethode);
 		}
@@ -306,7 +307,6 @@ public class PanelMethode extends JPanel implements ActionListener
 
 			this.ctrl.ajouterMethode(this.indiceClasse, nomMethode);
 
-			this.txtAjoutNomMethode.setText("");
 			this.afficherAjoutMethode(false);
 
 			if (this.indiceClasse != -1)
@@ -355,7 +355,6 @@ public class PanelMethode extends JPanel implements ActionListener
 
 			this.ctrl.ajouterAttributMethode(this.indiceClasse, numMethode, nomParametre);
 
-			this.txtAjoutNomParametre.setText("");
 			this.afficherAjoutParametre(false);
 
 			if (numMethode != -1)
@@ -472,6 +471,7 @@ public class PanelMethode extends JPanel implements ActionListener
 
 	private void afficherAjoutMethode(boolean ajout)
 	{
+		this.txtAjoutNomMethode.setText("");
 		this.panelModifMethode.remove(0);
 		this.panelModifMethode.add(ajout ? this.txtAjoutNomMethode : this.cmbMethode, 0);
 		this.btnSupprimerMethode.setEnabled(!ajout);
@@ -481,6 +481,7 @@ public class PanelMethode extends JPanel implements ActionListener
 
 	private void afficherAjoutParametre(boolean ajout)
 	{
+		this.txtAjoutNomParametre.setText("");
 		this.panelModifParametre.remove(0);
 		this.panelModifParametre.add(ajout ? this.txtAjoutNomParametre : this.cmbParametre, 0);
 		this.btnSupprimerParametre.setEnabled(!ajout);

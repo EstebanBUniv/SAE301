@@ -182,6 +182,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 				}
 
 				this.nomFichier = nouveauNomFichier;
+				this.frame.majTitre();
 
 				// Lorsque qu'on change de diagramme donc fichier
 				// le panel de modification deviens plus visible

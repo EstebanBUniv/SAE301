@@ -243,9 +243,10 @@ public class TraceurLiens
 
 		for (int i = 0; i < n; i++)
 		{
-			if (this.estBoucle(i))
-				this.trajets[i] = this.calculerBoucle(i);
-			else if (this.chemins[i] != null && this.estDansGrille(this.liens[i][2]))
+			boolean boucle = this.estBoucle(i);
+			if (boucle) this.trajets[i] = this.calculerBoucle(i);
+
+			if ((boucle || this.chemins[i] != null) && this.estDansGrille(this.liens[i][2]))
 			{
 				int nb = this.tracerAssociation(i);
 				total += (nb < 0) ? 1000 : nb;
@@ -322,14 +323,17 @@ public class TraceurLiens
 	/* Pointillé entre le lien et sa classe-association */
 	private int tracerAssociation(int numLien)
 	{
-		ArrayList<Point>    lien = this.chemins[numLien];
-		PriorityQueue<Long> file = this.nouvelleRecherche();
+		ArrayList<Point>    lien   = this.chemins[numLien];
+		Point[]             boucle = this.estBoucle(numLien) ? this.trajets[numLien] : null;
+		PriorityQueue<Long> file   = this.nouvelleRecherche();
 
 		this.viderCibles();
 		this.ajouterPorts(this.liens[numLien][2], true, null);
 
+		if (boucle != null) this.ajouterDepartsBoucle(boucle, file);
+
 		/* Départ : un point du lien sans virage ni croisement, le plus près possible du milieu */
-		for (int k = 1; k < lien.size() - 1; k++)
+		for (int k = 1; boucle == null && k < lien.size() - 1; k++)
 		{
 			int c = this.getCase(lien.get(k));
 			if (this.bloque[c] || this.passage[0][c] + this.passage[1][c] != 1) continue;
@@ -342,10 +346,30 @@ public class TraceurLiens
 		ArrayList<Point> chemin = this.chercher(file);
 		if (chemin == null) return -1;
 
-		int nbCroisements = this.occuper(chemin) - 1; /* le point de départ touche forcément le lien */
+		int nbCroisements = this.occuper(chemin);
+		if (boucle == null) nbCroisements--; /* le point de départ touche forcément le lien */
+		else
+		{
+			Point p = chemin.get(0);
+			chemin.add(0, new Point(Math.min(p.x, boucle[2].x), Math.min(p.y, boucle[2].y)));
+		}
+
 		chemin.add(this.getBord(this.liens[numLien][2], chemin.get(chemin.size() - 1)));
 		this.trajets[this.liens.length + numLien] = this.simplifier(chemin);
 		return Math.max(0, nbCroisements);
+	}
+
+	/* Départs possibles du pointillé : à droite et en dessous de la boucle */
+	private void ajouterDepartsBoucle(Point[] boucle, PriorityQueue<Long> file)
+	{
+		int droite = (boucle[2].x + 8) / PAS + 1;
+		int bas    = (boucle[2].y + 8) / PAS + 1;
+
+		for (int y = boucle[3].y / PAS + 1; y * PAS < boucle[2].y; y++)
+			this.ajouterPort(droite, y, 0, 0, false, file);
+
+		for (int x = boucle[1].x / PAS + 1; x * PAS < boucle[2].x; x++)
+			this.ajouterPort(x, bas, 1, 0, false, file);
 	}
 
 	/* Boucle en bas à droite de la classe. Plus grande si la classe en a déjà une */
@@ -361,8 +385,12 @@ public class TraceurLiens
 		int y = r.y + r.height;
 		int e = 10 * rang;
 
-		return new Point[] { new Point(x - 20 - e, y         ), new Point(x - 20 - e, y + 40 + e), new Point(x + 40 + e, y + 40 + e),
-		                     new Point(x + 40 + e, y - 12 - e), new Point(x         , y - 12 - e) };
+		/* La boucle reste accrochée à la classe, même petite */
+		int xBas    = Math.max(r.x + 4, x - 20 - e);
+		int yDroite = Math.max(r.y + 4, y - 12 - e);
+
+		return new Point[] { new Point(xBas      , y      ), new Point(xBas, y + 40 + e), new Point(x + 40 + e, y + 40 + e),
+		                     new Point(x + 40 + e, yDroite), new Point(x   , yDroite   ) };
 	}
 
 	/* ================================================= */

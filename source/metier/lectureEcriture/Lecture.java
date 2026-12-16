@@ -99,6 +99,8 @@ public class Lecture
 	/* Remplit classes et relations, renvoie le nom du diagramme */
 	public static String lireEdition(String xml, String nomFichier, ArrayList<Classe> classes, List<Relation> relations) throws JDOMException, IOException
 	{
+		xml = xml.replace("'diagramme.dtd'", "\"diagramme.dtd\"");
+		
 		String declaration = "<!DOCTYPE diagramme SYSTEM \"diagramme.dtd\">";
 		int debut = xml.indexOf("<!DOCTYPE");
 
