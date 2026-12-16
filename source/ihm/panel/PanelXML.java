@@ -60,7 +60,7 @@ public class PanelXML extends JPanel
 		});
 	}
 
-	private boolean aUnBrouillon()
+	public boolean aUnBrouillon()
 	{
 		return this.xmlBase != null && !this.xmlBase.equals(this.txtFichier.getText());
 	}
@@ -108,18 +108,20 @@ public class PanelXML extends JPanel
 	}
 
 	private void changerVue()
-		{
-				this.contenu.remove(this.modeArbre ? this.scrollArbo : this.scrollFichier);
-				this.modeArbre = !this.modeArbre;
-				this.contenu.add(this.modeArbre ? this.scrollArbo : this.scrollFichier,
-								 BorderLayout.CENTER);
-				this.btnVue.setText(this.modeArbre ? "Vue XML" : "Vue arbo");
-				this.btnAppliquer.setEnabled(!this.modeArbre && this.xmlBase != null);
+	{
+			this.contenu.remove(this.modeArbre ? this.scrollArbo : this.scrollFichier);
+			this.modeArbre = !this.modeArbre;
+			this.contenu.add(this.modeArbre ? this.scrollArbo : this.scrollFichier,
+							 BorderLayout.CENTER);
+			this.btnVue.setText(this.modeArbre ? "Vue XML" : "Vue arbo");
+			this.btnAppliquer.setEnabled(!this.modeArbre && this.xmlBase != null);
 
-				this.rafraichir();
-				this.contenu.revalidate();
-				this.contenu.repaint();
-		}
+			this.rafraichir();
+			this.contenu.revalidate();
+			this.contenu.repaint();
+	}
+
+	public void recharger() { this.chargerTexte(this.ctrl.getXmlEdition()); }
 
 	public void basculerVueXML()
 	{

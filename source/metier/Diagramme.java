@@ -1096,7 +1096,7 @@ public class Diagramme
 		{
 			if (!this.multipliciteValide(multMere) || !this.multipliciteValide(multFille))
 				return "Multiplicité invalide (exemples : 1, 0..1, *, 1..*).";
-			this.tabRelation.add(new Relation(source, cible, multMere, multFille, null, null, "association", "bidirectionnel", null));
+			this.tabRelation.add(new Relation(source, cible, this.videEnNull(multMere), this.videEnNull(multFille), null, null, "association", "bidirectionnel", null));
 		}
 
 		this.sauvegarde();

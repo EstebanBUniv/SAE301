@@ -185,7 +185,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 				// Lorsque qu'on change de diagramme donc fichier
 				// le panel de modification deviens plus visible
-				this.frame.reinitialiserTailles();
+				this.frame.reinitialiserVue();
 				this.frame.deselectionnerClasse();
 			}
 		}
@@ -286,7 +286,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 	/* true si on peut continuer : rien à perdre, ou l'utilisateur accepte */
 	public boolean confirmerAbandon()
 	{
-		return !this.ctrl.getEstModifie() || JOptionPane.showConfirmDialog(this.frame,
+		return !this.ctrl.getEstModifie() && !this.frame.aUnBrouillon() || JOptionPane.showConfirmDialog(this.frame,
 			"Des modifications ne sont pas enregistrées. Continuer sans enregistrer ?",
 			"Modifications non enregistrées", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
 	}
