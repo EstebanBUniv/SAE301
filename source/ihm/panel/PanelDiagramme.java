@@ -86,16 +86,12 @@ public class PanelDiagramme extends JPanel
 			int y      = yDebut;
 			int x      = xDebut;
 
-			String            nom         = this.ctrl.getNomClasse(i);
+			String            nom         = this.getTitre(i);
 			ArrayList<String> attributs   = this.ctrl.getAttributsClasse(i);
 			ArrayList<String> methodes    = this.ctrl.getMethodes(i);
 			ArrayList<String> stereotypes = this.ctrl.getStereotypesClasse(i);
 
-			int largeur = fm.stringWidth(nom);
-			for (String a : attributs) largeur = Math.max(largeur, fm.stringWidth(a));
-			for (String m : methodes)  largeur = Math.max(largeur, fm.stringWidth(m));
-			largeur += 20;
-			if (this.getLargeurVoulue(i) > 0) largeur = Math.max(40, this.getLargeurVoulue(i));
+			int largeur = this.getLargeurClasse(i);
 
 			int hauteur = Math.max(20, 15 * stereotypes.size() + 30 + 20 * (attributs.size() + methodes.size()));
 			boolean coupeEnHauteur = false;
@@ -116,12 +112,6 @@ public class PanelDiagramme extends JPanel
 				y+=15;
 				g2.drawString(this.couper(" <<" + stereotypes.get(nbStere) + ">>", fm, largeur - 20), x + 10, y);
 			}
-
-			for (int nbPred = 0; nbPred < this.ctrl.getPredefinisClasse(i).size(); nbPred++)
-			{
-				nom += " {" + this.ctrl.getPredefinisClasse(i).get(nbPred) + "}";
-			}
-
 
 			y+=15;
 			g2.drawString(this.couper(nom, fm, largeur - 20), x + 10, y);
@@ -466,14 +456,22 @@ public class PanelDiagramme extends JPanel
 
 	public int getLargeurClasse(int indice)
 	{
-		FontMetrics fm = this.getFontMetrics(this.getFont());
-		int largeur = fm.stringWidth(this.ctrl.getNomClasse(indice));
-		for (String attribut : this.ctrl.getAttributsClasse(indice))
-			largeur = Math.max(largeur, fm.stringWidth(attribut));
-		for (String methode : this.ctrl.getMethodes(indice))
-			largeur = Math.max(largeur, fm.stringWidth(methode));
 		if (this.getLargeurVoulue(indice) > 0) return Math.max(40, this.getLargeurVoulue(indice));
+
+		FontMetrics fm      = this.getMetriques();
+		int         largeur = fm.stringWidth(this.getTitre(indice));
+
+		for (String s : this.ctrl.getStereotypesClasse(indice)) largeur = Math.max(largeur, fm.stringWidth(" <<" + s + ">>"));
+		for (String a : this.ctrl.getAttributsClasse  (indice)) largeur = Math.max(largeur, fm.stringWidth(a));
+		for (String m : this.ctrl.getMethodes         (indice)) largeur = Math.max(largeur, fm.stringWidth(m));
+
 		return largeur + 20;
+	}
+
+	private String getTitre(int indice)
+	{
+		ArrayList<String> predefinis = this.ctrl.getPredefinisClasse(indice);
+		return this.ctrl.getNomClasse(indice) + (predefinis.isEmpty() ? "" : " {" + String.join(", ", predefinis) + "}");
 	}
 
 	public int getHauteurClasse(int indice)
@@ -492,17 +490,11 @@ public class PanelDiagramme extends JPanel
 
 	public int getLargeurMax()
 	{
-		FontMetrics fm  = this.getFontMetrics(this.getFont());
-		int         max = 0;
+		int max = 0;
 
 		for (int i = 0; i < this.ctrl.getNbClasses(); i++)
-		{
-			int largeur = fm.stringWidth(this.ctrl.getNomClasse(i));
-			for (String a : this.ctrl.getAttributsClasse(i)) largeur = Math.max(largeur, fm.stringWidth(a));
-			for (String m : this.ctrl.getMethodes(i))        largeur = Math.max(largeur, fm.stringWidth(m));
+			max = Math.max(max, this.getLargeurClasse(i));
 
-			max = Math.max(max, largeur + 20);
-		}
 		return max;
 	}
 
