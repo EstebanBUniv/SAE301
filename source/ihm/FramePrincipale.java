@@ -220,6 +220,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.ctrl.positionnerSansCroisement(this.panelDiagramme.getLargeurMax() + 80,
 		                                    this.panelDiagramme.getHauteurMax() + 80);
+		this.majCoordClasse(this.getIndiceSelectionne());
 	}
 
 	public void majTaillePanelXML()
