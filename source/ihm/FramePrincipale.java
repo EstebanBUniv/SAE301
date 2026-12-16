@@ -258,6 +258,11 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.panelDiagramme.reinitialiserTailles();
 	}
+
+	public void supprimerTaille(int indice)
+	{
+		this.panelDiagramme.supprimerTaille(indice);
+	}
 	
 	public void selectionnerRelation(int numRel)
 	{

@@ -799,6 +799,12 @@ public class PanelDiagramme extends JPanel
 		this.repaint();
 	}
 
+	public void supprimerTaille(int indice)
+	{
+		if (indice >= 0 && indice < this.tailles.size())
+			this.tailles.remove(indice);
+	}
+
 	/*-------------------------------------------------*/
 	/* Export : image de l'ensemble du diagramme       */
 	/*-------------------------------------------------*/

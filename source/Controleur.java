@@ -37,6 +37,7 @@ public class Controleur
 	{
 		if (!this.diagramme.supprimerClasse(indice)) return;
 
+		this.frm.supprimerTaille(indice);
 		this.frm.majIhm();
 		this.frm.deselectionnerClasse();
 	}
