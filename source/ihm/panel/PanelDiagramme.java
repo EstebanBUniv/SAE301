@@ -88,16 +88,23 @@ public class PanelDiagramme extends JPanel
 			int y      = yDebut;
 			int x      = xDebut;
 
-			String            nom         = this.getTitre(i);
-			ArrayList<String> attributs   = this.ctrl.getAttributsClasse(i);
-			ArrayList<String> methodes    = this.ctrl.getMethodes(i);
-			ArrayList<String> stereotypes = this.ctrl.getStereotypesClasse(i);
+			String              nom                  = this.getTitre(i);
+			ArrayList<String>   attributs            = this.ctrl.getAttributsClasse(i);
+			ArrayList<String>   methodes             = this.ctrl.getMethodes(i);
+			ArrayList<String>   stereotypes          = this.ctrl.getStereotypesClasse(i);
+			ArrayList<Boolean>  soulignesAttributs    = this.ctrl.getSoulignementAttributsClasse(i);
+			ArrayList<Boolean>  soulignesMethodes     = this.ctrl.getSoulignementMethodesClasse(i);
 
 			int largeur = this.getLargeurClasse(i);
 
 			int hauteur = Math.max(20, 15 * stereotypes.size() + 30 + 20 * (attributs.size() + methodes.size()));
 			boolean coupeEnHauteur = false;
 
+			// Fond blanc pour éviter que les classes superposées soient transparentes
+			g2.setColor(Color.WHITE);
+			g2.fillRect(xDebut, yDebut, largeur, hauteur);
+			g2.setColor(this.getForeground());
+			
 			if (this.getHauteurVoulue(i) > 0)
 			{
 				int hauteurVoulue = Math.max(15 * stereotypes.size() + 35, this.getHauteurVoulue(i));
@@ -124,7 +131,15 @@ public class PanelDiagramme extends JPanel
 			for (int j = 0; j < attributs.size(); j++)
 			{
 				if (this.estSurligne(i, 0, j)) this.surligner(g2, x, y, largeur);
-				g2.drawString(this.couper(attributs.get(j), fm, largeur - 20), x + 10, y);
+
+				this.dessinerMembre(
+					g2,
+					this.couper(attributs.get(j), fm, largeur - 20),
+					x + 10,
+					y,
+					j < soulignesAttributs.size() && soulignesAttributs.get(j)
+				);
+
 				y += 20;
 			}
 			y -= 10;
@@ -134,7 +149,15 @@ public class PanelDiagramme extends JPanel
 			for (int j = 0; j < methodes.size(); j++)
 			{
 				if (this.estSurligne(i, 1, j)) this.surligner(g2, x, y, largeur);
-				g2.drawString(this.couper(methodes.get(j), fm, largeur - 20), x + 10, y);
+
+				this.dessinerMembre(
+					g2,
+					this.couper(methodes.get(j), fm, largeur - 20),
+					x + 10,
+					y,
+					j < soulignesMethodes.size() && soulignesMethodes.get(j)
+				);
+
 				y += 20;
 			}
 			y -= 10;
@@ -183,6 +206,24 @@ public class PanelDiagramme extends JPanel
 		}
 		return this.metriques;
 	}
+	
+	/* Un membre de portée classe est souligné, sans son symbole de visibilité */
+	private void dessinerMembre(Graphics2D g2, String texte, int x, int y, boolean souligne)
+	{
+		FontMetrics fm = this.getMetriques();
+
+		g2.drawString(texte, x, y);
+
+		if (souligne)
+		{
+		    g2.drawLine(
+		        x + fm.stringWidth(texte.substring(0, Math.min(2, texte.length()))),
+		        y + 2,
+		        x + fm.stringWidth(texte),
+		        y + 2
+		    );
+		}
+	}
 
 	private void mettreAJourTaillePreferee()
 	{
@@ -224,38 +265,28 @@ public class PanelDiagramme extends JPanel
 			double y = e.getY() / facteur;
 
 			redimension = false;
-
-			for (int i = 0; i < rectangles.size(); i++)
-			{
-				if (surPoignee(rectangles.get(i), x, y))
-				{
-					indiceSelectionne = i;
-					redimension       = true;
-					frameMere.setInfoClasse(i);
-					repaint();
-					return;
-				}
-			}
+			
 			int[] membreClique = null;
-
-			for (int i = 0; i < rectangles.size(); i++)
-			{
+			for (int i = rectangles.size() - 1; i >= 0; i--) // on parcours a l'envers pour recuperer la classe la plus "haute" du panel ( celle dessiné en dernier)
+			{	
 				if (rectangles.get(i).contains(x, y))
 				{
 					indiceSelectionne = i;
 					decalageX = (int) Math.round(x - ctrl.getPosXClasse(i));
 					decalageY = (int) Math.round(y - ctrl.getPosYClasse(i));
+
 					int nbStereo  = ctrl.getStereotypesClasse(i).size();
 					int nbAttr    = ctrl.getAttributsClasse(i).size();
 					int ligneAttr = (int) (y - ctrl.getPosYClasse(i) - 15 * nbStereo - 20) / 20;
 					int ligneMeth = (int) (y - ctrl.getPosYClasse(i) - 15 * nbStereo - 25 - 20 * nbAttr) / 20;
 
-					if (y < ctrl.getPosYClasse(i) + 15 * nbStereo + 20) break; /* clic sur le titre */
+					if (y < ctrl.getPosYClasse(i) + 15 * nbStereo + 20) break;
 
 					if (ligneAttr >= 0 && ligneAttr < nbAttr)
-						membreClique = new int[] { 0, ctrl.getNumMembreAffiche(i, true,  ligneAttr) };
+						membreClique = new int[] { 0, ctrl.getNumMembreAffiche(i, true, ligneAttr) };
 					else if (ligneMeth >= 0)
 						membreClique = new int[] { 1, ctrl.getNumMembreAffiche(i, false, ligneMeth) };
+
 					break;
 				}
 			}
