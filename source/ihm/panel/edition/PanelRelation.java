@@ -353,8 +353,9 @@ public class PanelRelation extends JPanel implements ActionListener
 		boolean implementation = this.relationSelectionneeSeule != -1 && "implementation".equals(type);
 		boolean association = ok && "association".equals(type);
 		this.ligneTypeLien.setVisible(ok);
-		this.ligneClasseHeritee.setVisible(!implementation);
-		this.ligneInterfaces.setVisible(!implementation);
+		this.ligneClasseHeritee.setVisible(this.relationSelectionneeSeule == -1);
+		this.ligneInterfaces.setVisible(this.relationSelectionneeSeule == -1);
+		this.btnAjouterClasseMultiplicite.setVisible(this.relationSelectionneeSeule == -1);
 		this.ligneAssociations.setVisible(!implementation);
 		this.ligneMultiplicites.setVisible(!implementation);
 		this.ligneRoles.setVisible(!implementation);

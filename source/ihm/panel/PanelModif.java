@@ -123,10 +123,10 @@ public class PanelModif extends JPanel
 	/* Un lien sélectionné ne montre que les caractéristiques du lien */
 	private void afficherMembres(boolean visible)
 	{
-		this.sectionClasse  .bouton.setSelected(true);
+		this.sectionClasse  .bouton.setSelected(visible);
 		this.sectionRelation.bouton.setSelected(true);
-		this.sectionAttribut.bouton.setSelected(true);
-		this.sectionMethode .bouton.setSelected(true);
+		this.sectionAttribut.bouton.setSelected(visible);
+		this.sectionMethode .bouton.setSelected(visible);
 	}
 
 	public void deselectionner()
