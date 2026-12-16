@@ -395,7 +395,8 @@ public class Diagramme
 		switch (type)
 		{
 			case "int", "long", "short", "byte" -> ok = this.entierValide(type, v);
-			case "float", "double"              -> ok = this.reelValide(v);
+			case "float"                        -> ok = this.reelValide(v) && !Float.isInfinite(Float.parseFloat(v));
+			case "double"                       -> ok = this.reelValide(v) && !Double.isInfinite(Double.parseDouble(v));
 			case "boolean"                      -> ok = v.equals("true") || v.equals("false");
 			case "char"                         -> ok = this.caractereValide(v);
 			default                             -> ok = true;
@@ -452,9 +453,11 @@ public class Diagramme
 	{
 		if (!valeur.startsWith("'") || !valeur.endsWith("'")) return false;
 
-		if (valeur.length() == 3) return valeur.charAt(1) != '\\' && valeur.charAt(1) != '\'';
+		if (valeur.length() == 3)
+		    return valeur.charAt(1) != '\\' && valeur.charAt(1) != '\'';
 
-		return valeur.length() == 4 && valeur.charAt(1) == '\\';
+		return valeur.length() == 4 && valeur.charAt(1) == '\\'
+		    && "btnfrs0'\"\\".indexOf(valeur.charAt(2)) != -1;
 	}
 
 	public String getVisibiliteAttributClasse(int numClasse, int numAttribut)
@@ -1089,17 +1092,10 @@ public class Diagramme
 		return (valeur == null || valeur.trim().isEmpty()) ? null : valeur.trim();
 	}
 
-	/* Vide, *, 1, 0..1 ou 1..* ; le minimum ne dépasse pas le maximum */
+		/* Libre : lettres, chiffres, *, points et virgules (1, 0..1, 1..*, 1..n, "0, 2..5") */
 	public boolean multipliciteValide(String mult)
 	{
-		if (mult == null || mult.trim().isEmpty()) return true;
-
-		String m = mult.trim();
-		if (!m.matches("\\*|\\d{1,9}|\\d{1,9}\\.\\.(\\d{1,9}|\\*)")) return false;
-
-		int i = m.indexOf("..");
-		return i == -1 || m.endsWith("*")
-			|| Integer.parseInt(m.substring(0, i)) <= Integer.parseInt(m.substring(i + 2));
+		return mult == null || mult.matches("[\\p{L}\\d*., ]*");
 	}
 
 	/* Nom de l'autre classe de chaque association. Numéroté s'il est en double : "Matiere", "Matiere (2)" */
@@ -1342,15 +1338,21 @@ public class Diagramme
 	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur */
 	public String enregistrer(String nomFichier)
 	{
-		Path temporaire = Path.of(nomFichier + ".tmp");
+		Path temporaire = Path.of(nomFichier + "." + System.nanoTime() + ".tmp");
 
 		try
 		{
 			Files.writeString(temporaire, Ecriture.ecrireXML(nomFichier, this.nom, this.tabClasse, this.tabRelation, false));
 			Files.move(temporaire, Path.of(nomFichier), StandardCopyOption.REPLACE_EXISTING);
 		}
-		catch (IOException e) { return "Le fichier n'a pas pu être enregistré : " + nomFichier; }
+		catch (IOException e)
+		{
+			try { Files.deleteIfExists(temporaire); }
+			catch (IOException ignored) {}
 
+			return "Le fichier n'a pas pu être enregistré : " + nomFichier;
+		}
+		
 		this.nomFichier    = nomFichier;
 		this.xmlEnregistre = this.getXmlInterne();
 		return null;
