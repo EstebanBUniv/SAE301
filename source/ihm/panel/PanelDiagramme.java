@@ -34,6 +34,7 @@ public class PanelDiagramme extends JPanel
 	private String               etatTrace  = "";    /* classes et liens du dernier calcul */
 	private ArrayList<Rectangle> rectTraces = new ArrayList<Rectangle>();
 	private ArrayList<Rectangle> etiquettes = new ArrayList<Rectangle>();
+	private Point[][]            trajets;
 	private boolean              enGlisse   = false; /* une classe est en cours de déplacement */
 	private boolean              enExport   = false; /* l'image du PDF est en cours de dessin */
 	private FontMetrics          metriques;
@@ -47,6 +48,7 @@ public class PanelDiagramme extends JPanel
 		this.zoom              = 100;
 
 		this.setBackground(Color.WHITE);
+		this.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
 		this.setPreferredSize(new Dimension(1500, 1000));
 		GereSouris gs = new GereSouris();
 		this.addMouseListener      (gs);
@@ -72,6 +74,8 @@ public class PanelDiagramme extends JPanel
 		Graphics2D g2 = (Graphics2D) g.create();
 		double facteur = this.zoom / 100.0;
 		g2.scale(facteur, facteur);
+		g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		g2.setRenderingHint( RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON );
 		if (!this.enExport) this.dessinerRegle(g2);
 
 		g2.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
@@ -116,14 +120,43 @@ public class PanelDiagramme extends JPanel
 			g2.clipRect(xDebut, yDebut, largeur + 1, (coupeEnHauteur ? hauteur - 15 : hauteur) + 1);
 
 
+			Font anciennePolice = g2.getFont();
+			Font policeStereotype = anciennePolice.deriveFont(Font.ITALIC, 11f);
+			g2.setFont(policeStereotype);
+
+			FontMetrics fmStereotype = g2.getFontMetrics();
+
 			for (int nbStere = 0; nbStere < stereotypes.size(); nbStere++)
 			{
-				y+=15;
-				g2.drawString(this.couper(" <<" + stereotypes.get(nbStere) + ">>", fm, largeur - 20), x + 10, y);
+				y += 15;
+
+				String texte = this.couper(
+					" <<" + stereotypes.get(nbStere) + ">>",
+					fmStereotype,
+					largeur - 20
+				);
+
+				int largeurTexte = fmStereotype.stringWidth(texte);
+				int xStereotype = x + (largeur - largeurTexte) / 2;
+
+				g2.drawString(texte, xStereotype, y);
 			}
 
+			g2.setFont(anciennePolice);
+
 			y+=15;
-			g2.drawString(this.couper(nom, fm, largeur - 20), x + 10, y);
+			anciennePolice = g2.getFont();
+			Font policeTitre = anciennePolice.deriveFont(Font.BOLD);
+
+			g2.setFont(policeTitre);
+
+			String titre = this.couper(nom, g2.getFontMetrics(), largeur - 20);
+			int largeurTitre = g2.getFontMetrics().stringWidth(titre);
+			int xTitre = x + (largeur - largeurTitre) / 2;
+
+			g2.drawString(titre, xTitre, y);
+
+			g2.setFont(anciennePolice);
 			y += 5;
 			g2.drawLine(x, y, x + largeur, y);
 
@@ -180,13 +213,23 @@ public class PanelDiagramme extends JPanel
 		}
 
 		this.calculerLiens();
+
+		// Calculer chaque trajet une seule fois pour ce redessin
+		this.trajets = new Point[this.ctrl.getNbRelation()][];
+
+		for (int i = 0; i < this.trajets.length; i++)
+			this.trajets[i] = this.getTrajet(i);
+
 		this.etiquettes.clear();
 
+		// Dessiner les liens non sélectionnés
 		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
-			if (nbRel != this.relationSelectionnee) this.dessinerLien(g2, nbRel);
+			if (nbRel != this.relationSelectionnee)
+				this.dessinerLien(g2, nbRel);
 
-		/* Le lien sélectionné en dernier, pour rester visible sur une flèche commune */
-		if (this.relationSelectionnee >= 0 && this.relationSelectionnee < this.ctrl.getNbRelation())
+		// Dessiner le lien sélectionné en dernier
+		if (this.relationSelectionnee >= 0
+			&& this.relationSelectionnee < this.ctrl.getNbRelation())
 			this.dessinerLien(g2, this.relationSelectionnee);
 
 		this.mettreAJourTaillePreferee();
@@ -714,13 +757,31 @@ public class PanelDiagramme extends JPanel
 	{
 		int nb = 0;
 
-		for (Rectangle r : this.etiquettes) if (r.intersects(place)) nb += 10;
-		for (Rectangle r : this.rectangles) if (r.intersects(place)) nb += 10;
+		for (Rectangle r : this.etiquettes)
+		    if (r.intersects(place))
+		        nb += 10;
 
-		for (int i = 0; i < this.ctrl.getNbRelation(); i++)
-			for (Point[] p : new Point[][] { this.getTrajet(i), this.traceur.getTrajetAssociation(i) })
-				for (int k = 0; p != null && k < p.length - 1; k++)
-					if (place.intersectsLine(p[k].x, p[k].y, p[k + 1].x, p[k + 1].y)) nb++;
+		for (Rectangle r : this.rectangles)
+		    if (r.intersects(place))
+		        nb += 10;
+
+		// Utiliser les trajets déjà calculés au début du dessin
+		for (int i = 0; i < this.trajets.length; i++)
+		{
+		    for (Point[] p : new Point[][] {
+		        this.trajets[i],
+		        this.traceur.getTrajetAssociation(i)
+		    })
+		    {
+		        for (int k = 0; p != null && k < p.length - 1; k++)
+		        {
+		            if (place.intersectsLine(
+		                p[k].x, p[k].y,
+		                p[k + 1].x, p[k + 1].y))
+		                nb++;
+		        }
+		    }
+		}
 
 		return (place.x < 0 || place.y < 0) ? nb + 10 : nb;
 	}

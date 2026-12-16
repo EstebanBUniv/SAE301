@@ -21,6 +21,7 @@ public class PanelRelation extends JPanel implements ActionListener
 	private JPanel ligneMultiplicites;
 	private JPanel ligneRoles;
 	private JPanel ligneClasseAssociation;
+	private JLabel lblLiens;
 	private JTextField txtTypeLien;
 	private JComboBox<String> cmbTypeLien;
 
@@ -49,6 +50,7 @@ public class PanelRelation extends JPanel implements ActionListener
 
 	private int indiceClasse = -1;
 	private int numRelation  = -1;
+	private int relationSelectionneeSeule = -1;
 	private boolean enRemplissage;
 
 	private Controleur ctrl;
@@ -115,7 +117,8 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.ligneTypeLien         = this.ajouterChamp("Type de lien :", this.panelTypeLien);
 		this.ligneClasseHeritee    = this.ajouterChamp("Classe héritée :", this.txtClasseHeritee);
 		this.ligneInterfaces       = this.ajouterChamp("Interfaces implémentées :", this.panelInterface);
-		this.ligneAssociations     = this.ajouterChamp("Associations :", this.panelMultiplicite);
+		this.lblLiens = new JLabel("Liens :");
+		this.ligneAssociations     = this.ajouterChamp(this.lblLiens, this.panelMultiplicite);
 		this.ligneMultiplicites    = this.ajouterChamp("Multiplicités / sens :", this.panelInfoMulti);
 		this.ligneRoles            = this.ajouterChamp("Rôles :", this.panelRoles);
 		this.ligneClasseAssociation = this.ajouterChamp("Classe-association :", this.txtClasseAsso);
@@ -181,7 +184,9 @@ public class PanelRelation extends JPanel implements ActionListener
 			if (this.indiceClasse == -1) return;
 
 			int indice = this.cmbNomClasseMultiplicite.getSelectedIndex();
-			this.numRelation = (indice == -1) ? -1 : this.ctrl.getNumRelationsClasse(this.indiceClasse).get(indice);
+			this.numRelation = indice == -1 ? -1
+				: this.relationSelectionneeSeule != -1 ? this.relationSelectionneeSeule
+				: this.ctrl.getNumRelationsClasse(this.indiceClasse).get(indice);
 			this.afficherRelation();
 		}
 		else if (e.getSource() == this.btnSupprimerClasseMultiplicite)
@@ -293,6 +298,7 @@ public class PanelRelation extends JPanel implements ActionListener
 
 	public void setText(int indiceClasseSelectionne)
 	{
+		this.relationSelectionneeSeule = -1;
 		this.indiceClasse = indiceClasseSelectionne;
 		if (indiceClasseSelectionne < 0 || indiceClasseSelectionne >= this.ctrl.getNbClasses())
 		{
@@ -304,6 +310,8 @@ public class PanelRelation extends JPanel implements ActionListener
 		}
 
 		this.panelChamps.setVisible(true);
+		this.lblLiens.setText(this.ctrl.getNumRelationsClasse(indiceClasseSelectionne).size() == 1
+			? "Lien :" : "Liens :");
 
 		String mere = this.ctrl.getNomClasseHeritee(indiceClasseSelectionne);
 		this.txtClasseHeritee.setText(mere == null ? "" : mere);
@@ -323,7 +331,17 @@ public class PanelRelation extends JPanel implements ActionListener
 
 	public void selectionnerRelation(int numRel)
 	{
-		this.cmbNomClasseMultiplicite.setSelectedIndex(this.ctrl.getNumRelationsClasse(this.indiceClasse).indexOf(numRel));
+		this.relationSelectionneeSeule = numRel;
+		this.numRelation = numRel;
+		int indiceLien = this.ctrl.getNumRelationsClasse(this.indiceClasse).indexOf(numRel);
+		String nomLien = this.ctrl.getNomMultiplicite(this.indiceClasse).get(indiceLien);
+		this.enRemplissage = true;
+		this.cmbNomClasseMultiplicite.removeAllItems();
+		this.cmbNomClasseMultiplicite.addItem(nomLien);
+		this.cmbNomClasseMultiplicite.setSelectedIndex(0);
+		this.lblLiens.setText("Lien :");
+		this.enRemplissage = false;
+		this.afficherRelation();
 	}
 
 	private void afficherRelation()
@@ -332,6 +350,7 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.enRemplissage = true;
 		String type = ok ? this.ctrl.getTypeRel(this.numRelation) : "";
 		boolean implementation = "implementation".equals(type);
+		boolean association = ok && "association".equals(type);
 		this.ligneTypeLien.setVisible(ok);
 		this.ligneClasseHeritee.setVisible(!implementation);
 		this.ligneInterfaces.setVisible(!implementation);
@@ -382,12 +401,24 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.txtRoleMere  .setText(roleMere  == null ? "" : roleMere );
 		this.txtRoleFille .setText(roleFille == null ? "" : roleFille);
 		this.txtClasseAsso.setText(asso      == null ? "" : asso     );
+
+		this.txtMultiMere  .setEnabled(association);
+		this.txtMultiFille .setEnabled(association);
+		this.btnChangerSens.setEnabled(association);
+		this.txtRoleMere   .setEnabled(association);
+		this.txtRoleFille  .setEnabled(association);
+		this.txtClasseAsso .setEnabled(association);
 	}
 
 	private JPanel ajouterChamp(String libelle, JComponent composant)
 	{
+		return this.ajouterChamp(new JLabel(libelle), composant);
+	}
+
+	private JPanel ajouterChamp(JLabel libelle, JComponent composant)
+	{
 		JPanel ligne = new JPanel(new GridLayout(1, 2, 5, 5));
-		ligne.add(new JLabel(libelle));
+		ligne.add(libelle);
 		ligne.add(composant);
 		this.panelChamps.add(ligne);
 		return ligne;
