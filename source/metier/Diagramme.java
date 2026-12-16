@@ -1157,8 +1157,8 @@ public class Diagramme
 		{
 			Relation r = this.tabRelation.get(i);
 
-			if (!"heritage".equals(r.getTypeRel()) && ((r.getClasseMere() == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
-			     || (r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))))
+			if ("implementation".equals(r.getTypeRel()) && r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))
+
 				this.tabRelation.remove(i);
 		}
 
