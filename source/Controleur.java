@@ -603,6 +603,9 @@ public class Controleur
 		return erreur;
 	}
 
+	public boolean estDtdManquante(String nomFichier) { return this.diagramme.estDtdManquante(nomFichier); }
+	public String  copierDtd      (String nomFichier) { return this.diagramme.copierDtd      (nomFichier); }
+
 	/* Ancien nom, encore appelé par ToolBar */
 	public String Enregistrer(String nomFichier) { return this.enregistrer(nomFichier); }
 

@@ -1251,6 +1251,22 @@ public class Diagramme
 		catch (Exception e) { return "diagramme.dtd"; }
 	}
 
+	public boolean estDtdManquante(String nomFichier)
+	{
+		return !Files.exists(Path.of(nomFichier).resolveSibling("diagramme.dtd"));
+	}
+
+	/* Copie la DTD à côté du fichier. Renvoie null si tout s'est bien passé, sinon le message d'erreur */
+	public String copierDtd(String nomFichier)
+	{
+		try
+		{
+			Files.copy(Path.of(Diagramme.getCheminDtd()), Path.of(nomFichier).resolveSibling("diagramme.dtd"));
+			return null;
+		}
+		catch (IOException e) { return "Le fichier diagramme.dtd n'a pas pu être copié."; }
+	}
+
 	public void deplacerClasse(int i, int x, int y)
 	{
 		this.tabClasse.get(i).setPosX(x);
