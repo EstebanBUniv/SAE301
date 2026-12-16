@@ -5,6 +5,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.zip.DeflaterOutputStream;
+import java.util.function.BiFunction;
 
 /*-----------------------------------------------------------------------*/
 /* Ecriture d'un fichier PDF d'une page qui contient l'image du diagramme */
@@ -13,16 +14,23 @@ import java.util.zip.DeflaterOutputStream;
 
 public class EcriturePDF
 {
+	private static final int HAUTEUR_BANDE = 512;   /* lignes de pixels en mémoire à la fois */
+	private static final int PAGE_MAX      = 14400; /* plus grande page acceptée par Acrobat */
+	
 	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur */
-	public static String ecrirePDF(String nomFichier, int largeurImage, int hauteurImage, int[] pixels,
-	                               int largeurPage, int hauteurPage)
+	public static String ecrirePDF(String nomFichier, int largeurImage, int hauteurImage,
+		                           int largeurPage, int hauteurPage, BiFunction<Integer, Integer, int[]> bandes)
 	{
-		if (pixels == null || largeurImage <= 0 || hauteurImage <= 0 || pixels.length != largeurImage * hauteurImage)
+		if (largeurImage <= 0 || hauteurImage <= 0)
 			return "L'image du diagramme est invalide.";
+
+		double reduction = Math.min(1, (double) PAGE_MAX / Math.max(largeurPage, hauteurPage));
+		largeurPage = (int) (largeurPage * reduction);
+		hauteurPage = (int) (hauteurPage * reduction);
 
 		try
 		{
-			byte[] image  = EcriturePDF.compresserPixels(pixels, largeurImage, hauteurImage);
+			byte[] image = EcriturePDF.compresserPixels(bandes, largeurImage, hauteurImage);
 			String dessin = "q " + largeurPage + " 0 0 " + hauteurPage + " 0 0 cm /Im0 Do Q";
 
 			ByteArrayOutputStream pdf      = new ByteArrayOutputStream();
@@ -45,7 +53,7 @@ public class EcriturePDF
 			position[4] = pdf.size();
 			EcriturePDF.ecrire(pdf, "4 0 obj\n<< /Type /XObject /Subtype /Image"
 			                      + " /Width " + largeurImage + " /Height " + hauteurImage
-			                      + " /ColorSpace /DeviceRGB /BitsPerComponent 8"
+			                      + " /ColorSpace /DeviceGray /BitsPerComponent 8"
 			                      + " /Filter /FlateDecode /Length " + image.length + " >>\nstream\n");
 			pdf.write(image);
 			EcriturePDF.ecrire(pdf, "\nendstream\nendobj\n");
@@ -76,31 +84,34 @@ public class EcriturePDF
 		}
 	}
 
-	/* Transforme les pixels 0xRRGGBB en octets R, V, B et les compresse */
-	private static byte[] compresserPixels(int[] pixels, int largeur, int hauteur) throws IOException
-	{
-		ByteArrayOutputStream resultat = new ByteArrayOutputStream();
-		byte[]                ligne    = new byte[largeur * 3];
+/* Parcourt l'image pixel par pixel, bande par bande, et compresse un octet de gris par pixel */
+private static byte[] compresserPixels(BiFunction<Integer, Integer, int[]> bandes, int largeur, int hauteur) throws IOException
+{
+	ByteArrayOutputStream resultat = new ByteArrayOutputStream();
+	byte[]                ligne    = new byte[largeur];
 
-		try (DeflaterOutputStream compression = new DeflaterOutputStream(resultat))
+	try (DeflaterOutputStream compression = new DeflaterOutputStream(resultat))
+	{
+		for (int y = 0; y < hauteur; y += HAUTEUR_BANDE)
 		{
-			for (int y = 0; y < hauteur; y++)
+			int   nbLignes = Math.min(HAUTEUR_BANDE, hauteur - y);
+			int[] pixels   = bandes.apply(y, nbLignes);
+
+			for (int l = 0; l < nbLignes; l++)
 			{
 				for (int x = 0; x < largeur; x++)
 				{
-					int rvb = pixels[y * largeur + x];
-
-					ligne[x * 3    ] = (byte) (rvb >> 16);
-					ligne[x * 3 + 1] = (byte) (rvb >> 8 );
-					ligne[x * 3 + 2] = (byte)  rvb;
+					int rvb = pixels[l * largeur + x];
+					ligne[x] = (byte) ((((rvb >> 16) & 255) * 30 + ((rvb >> 8) & 255) * 59 + (rvb & 255) * 11) / 100);
 				}
 
 				compression.write(ligne);
 			}
 		}
-
-		return resultat.toByteArray();
 	}
+
+	return resultat.toByteArray();
+}
 
 	private static void ecrire(ByteArrayOutputStream pdf, String texte)
 	{
