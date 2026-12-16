@@ -640,8 +640,10 @@ public class Controleur
 
 	private void majApresHistorique()
 	{
-		this.frm.deselectionnerClasse();
-		this.frm.majIhm();
+		int indice = this.frm.getIndiceSelectionne();
+
+		if (indice >= 0 && indice < this.diagramme.getNbClasses()) this.frm.selectionnerClasse(indice);
+		else                                                       this.frm.deselectionnerClasse();
 	}
 	
 	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage,
