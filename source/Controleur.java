@@ -25,7 +25,7 @@ public class Controleur
 
 	public String ajouterClasse(String nom)
 	{
-		String erreur = this.diagramme.ajouterClasse(nom);
+		String erreur = this.diagramme.ajouterClasse(nom, this.frm.getLargeurMax(), this.frm.getHauteurMax());
 		if (erreur != null) return erreur;
 
 		this.frm.majIhm();

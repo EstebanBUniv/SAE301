@@ -128,7 +128,7 @@ public class Diagramme
 		return null;
 	}
 
-	public String ajouterClasse(String nom)
+	public String ajouterClasse(String nom, int largeurMax, int hauteurMax)
 	{
 		String erreur = this.validerNouveauNomClasse(nom);
 		if (erreur != null) return erreur;
@@ -143,7 +143,8 @@ public class Diagramme
 			y = 50 + (indice / 4) * 150;
 			positionOccupee = false;
 			for (Classe classe : this.tabClasse)
-				if (Math.abs(classe.getPosX() - x) < 300 && Math.abs(classe.getPosY() - y) < 200)
+				if (Math.abs(classe.getPosX() - x) < Math.max(300, largeurMax + 50)
+				 && Math.abs(classe.getPosY() - y) < Math.max(200, hauteurMax + 50))
 				{
 					positionOccupee = true;
 					indice++;

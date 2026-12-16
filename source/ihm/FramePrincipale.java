@@ -264,6 +264,9 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.scroll.getViewport().setViewPosition(new Point(0, 0));
 	}
 
+	public int getLargeurMax() { return this.panelDiagramme.getLargeurMax(); }
+	public int getHauteurMax() { return this.panelDiagramme.getHauteurMax(); }
+
 	public boolean aUnBrouillon() { return this.panelXML.aUnBrouillon(); }
 	
 	public int getRelationSelectionnee()
