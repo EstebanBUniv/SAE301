@@ -48,9 +48,6 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JPanel panelPredefini;
 	private JPanel panelPortee;
 
-	private String[] visibilites = {"public", "protected", "private", "package"};
-	private String[] types       = {"void", "int", "double", "boolean", "char", "String"};
-
 	private Controleur ctrl;
 
 	private int     indiceClasse;
@@ -73,7 +70,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelPredefini = new JPanel();
 		this.panelPortee             = new JPanel();
 
-		this.cmbVisibilite        = new JComboBox<String>(this.visibilites);
+		this.cmbVisibilite        = new JComboBox<String>(this.ctrl.getVisibilites());
 		this.txtNomModifMethode   = new JTextField();
 		this.txtNomModifParametre = new JTextField();
 		this.txtTypeParametre     = new JTextField();
@@ -104,7 +101,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.rbStatique = new JRadioButton("statique");
 		this.rbInstance = new JRadioButton("instance");
 
-		this.cmbTypeRetour = new JComboBox<String>(this.types);
+		this.cmbTypeRetour = new JComboBox<String>(this.ctrl.getTypesRetour());
 		this.cmbTypeRetour.setEditable(true);
 
 		/*-------------------------*/

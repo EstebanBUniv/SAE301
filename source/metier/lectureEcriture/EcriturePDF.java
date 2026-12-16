@@ -16,7 +16,7 @@ public class EcriturePDF
 {
 	private static final int HAUTEUR_BANDE = 512;   /* lignes de pixels en mémoire à la fois */
 	private static final int PAGE_MAX      = 14400; /* plus grande page acceptée par Acrobat */
-	
+
 	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur */
 	public static String ecrirePDF(String nomFichier, int largeurImage, int hauteurImage,
 		                           int largeurPage, int hauteurPage, BiFunction<Integer, Integer, int[]> bandes)

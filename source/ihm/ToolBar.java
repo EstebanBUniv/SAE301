@@ -220,7 +220,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 			{
 				String chemin = explorateur.getSelectedFile().getPath();
 
-				if (!chemin.endsWith(".xml"))
+				if (!chemin.toLowerCase().endsWith(".xml"))
 					chemin += ".xml";
 
 				if (new File(chemin).exists() && JOptionPane.showConfirmDialog(this.frame,
@@ -228,6 +228,9 @@ public class ToolBar extends JMenuBar implements ActionListener
 					"Enregistrer sous", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
 
 				this.enregistrer(chemin);
+				
+				if (chemin.equals(this.nomFichier) && this.ctrl.estDtdManquante(chemin))
+					this.proposerDtd(chemin);
 			}
 		}
 		else if (e.getSource() == this.itemRechercher)
@@ -274,13 +277,23 @@ public class ToolBar extends JMenuBar implements ActionListener
 	{
 		return this.nomFichier;
 	}
-	
+
 	private void enregistrer(String chemin)
 	{
 		String erreur = this.ctrl.enregistrer(chemin);
 
 		if (erreur == null) this.nomFichier = chemin;
 		else                JOptionPane.showMessageDialog(this.frame, erreur);
+	}
+
+	private void proposerDtd(String chemin)
+	{
+		if (JOptionPane.showConfirmDialog(this.frame,
+			"Le fichier diagramme.dtd n'est pas dans ce dossier. Voulez-vous l'y copier ?",
+			"Enregistrer sous", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
+
+		String erreur = this.ctrl.copierDtd(chemin);
+		if (erreur != null) JOptionPane.showMessageDialog(this.frame, erreur);
 	}
 
 	/* true si on peut continuer : rien à perdre, ou l'utilisateur accepte */

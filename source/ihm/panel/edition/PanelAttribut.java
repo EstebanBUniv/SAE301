@@ -45,8 +45,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 	private boolean enRemplissage;
 
-	private String[] visibilites = {"public", "protected", "private", "package"};
-
 	private Controleur ctrl;
 
 	public PanelAttribut(Controleur ctrl)
@@ -65,7 +63,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelAttributPredefini  = new JPanel();
 		this.panelPortee             = new JPanel();
 
-		this.cmbVisibilite       = new JComboBox<String>(this.visibilites);
+		this.cmbVisibilite       = new JComboBox<String>(this.ctrl.getVisibilites());
 		this.txtNomModifAttribut = new JTextField();
 		this.txtTypeAttribut     = new JTextField();
 
@@ -172,7 +170,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		if (e.getSource() == this.cmbVisibilite)
 		{
 			if (this.enRemplissage || this.indiceClasse == -1 || numAttribut == -1) return;
-			this.ctrl.setVisibiliteAttributClasse(this.indiceClasse, numAttribut, visibilites[this.cmbVisibilite.getSelectedIndex()]);
+			this.ctrl.setVisibiliteAttributClasse(this.indiceClasse, numAttribut, (String) this.cmbVisibilite.getSelectedItem());
 		}
 		else if (e.getSource() == this.btnAfficherAttribut)
 		{
@@ -462,7 +460,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 		boolean auMoinsUnVisible = false;
 		for (int i = 0; i < nbAttributs && !auMoinsUnVisible; i++)
-		auMoinsUnVisible = this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, i);
+			auMoinsUnVisible = this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, i);
 
 		this.btnAfficherTout.setIcon( auMoinsUnVisible ? Icones.OEIL_DOUBLE : Icones.OEIL_DOUBLE_BARRE );
 	}
