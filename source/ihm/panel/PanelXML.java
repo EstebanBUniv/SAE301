@@ -6,6 +6,9 @@ import java.awt.GridLayout;
 import java.util.Objects;
 import javax.swing.*;
 
+import java.awt.event.ActionEvent;
+import javax.swing.undo.UndoManager;
+
 import source.Controleur;
 import source.ihm.FramePrincipale;
 
@@ -23,6 +26,8 @@ public class PanelXML extends JPanel
 	private final JButton btnAppliquer = new JButton("Appliquer");
 	private String xmlBase;
 	private boolean modeArbre;
+	
+	private final UndoManager frappes = new UndoManager();
 
 	public PanelXML(FramePrincipale frameMere, Controleur ctrl)
 	{
@@ -48,7 +53,21 @@ public class PanelXML extends JPanel
 		this.btnOuvrir.addActionListener(e -> this.basculerVueXML());
 		this.btnVue.addActionListener(e -> this.changerVue());
 		this.btnAppliquer.addActionListener(e -> this.appliquer());
-
+		
+		/* Ctrl+Z dans le texte annule la frappe, pas le diagramme */
+		this.txtFichier.getDocument().addUndoableEditListener(this.frappes);
+		this.txtFichier.getInputMap().put(KeyStroke.getKeyStroke("ctrl Z"), "annuler");
+		this.txtFichier.getActionMap().put("annuler", new AbstractAction()
+		{
+			public void actionPerformed(ActionEvent e) { if (frappes.canUndo()) frappes.undo(); }
+		});
+		
+		this.txtFichier.getInputMap().put(KeyStroke.getKeyStroke("ctrl Y"), "retablir");
+		this.txtFichier.getActionMap().put("retablir", new AbstractAction()
+		{
+			public void actionPerformed(ActionEvent e) { if (frappes.canRedo()) frappes.redo(); }
+		});
+		
 		btnRecharger.addActionListener(e ->
 		{
 			if (!this.aUnBrouillon() || JOptionPane.showConfirmDialog(this,
@@ -68,6 +87,7 @@ public class PanelXML extends JPanel
 	private void chargerTexte(String xml)
 	{
 		this.txtFichier.setText(xml == null ? "" : xml);
+		this.frappes.discardAllEdits();
 		this.txtFichier.setCaretPosition(0);
 		this.xmlBase = xml == null ? null : this.txtFichier.getText();
 		this.btnAppliquer.setEnabled(xml != null && !this.modeArbre);
