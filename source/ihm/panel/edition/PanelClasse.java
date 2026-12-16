@@ -100,7 +100,7 @@ public class PanelClasse extends JPanel implements ActionListener
 
 		this.panelChamps.add( new JLabel("Stéréotype :"));
 		this.panelChamps.add( this.panelStereotype );
-		this.panelChamps.add( new JLabel("Predefini :"));
+		this.panelChamps.add( new JLabel("Prédéfini :"));
 		this.panelChamps.add( this.panelPredefini);
 		this.panelChamps.add(new JLabel("Visibilité :"));
 		this.panelChamps.add(this.cmbVisibilite);
