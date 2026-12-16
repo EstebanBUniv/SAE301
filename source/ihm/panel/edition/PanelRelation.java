@@ -349,7 +349,8 @@ public class PanelRelation extends JPanel implements ActionListener
 		boolean ok    = this.numRelation != -1;
 		this.enRemplissage = true;
 		String type = ok ? this.ctrl.getTypeRel(this.numRelation) : "";
-		boolean implementation = "implementation".equals(type);
+		/* Lignes cachées seulement si on a cliqué sur le lien, pas sur la classe */
+		boolean implementation = this.relationSelectionneeSeule != -1 && "implementation".equals(type);
 		boolean association = ok && "association".equals(type);
 		this.ligneTypeLien.setVisible(ok);
 		this.ligneClasseHeritee.setVisible(!implementation);
