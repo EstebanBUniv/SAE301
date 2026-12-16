@@ -153,7 +153,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.add( this.cmbTypeRetour );
 		this.add( new JLabel("Stéréotype :"));
 		this.add( this.panelMethodeStereotype );
-		this.add( new JLabel("Predefini :"));
+		this.add( new JLabel("Prédéfini :"));
 		this.add( this.panelPredefini);
 		this.add(new JLabel("Portée :"));
 		this.add(this.panelPortee);

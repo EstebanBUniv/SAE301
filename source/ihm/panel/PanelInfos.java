@@ -108,14 +108,14 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 	{
 		if (nb < 0) return;
 
-		this.LabelNbClasses.setText( nb > 0 ? (nb + " classes") : ("0 classe") );
+		this.LabelNbClasses.setText(nb + (nb > 1 ? " classes" : " classe"));
 	}
 
 	public void setNbMethodes(int nb)
 	{
 		if (nb < 0) return;
 
-		this.LabelNbMethodes.setText( nb > 0 ? (nb + " méthodes") : ("0 méthode") );
+		this.LabelNbMethodes.setText(nb + (nb > 1 ? " méthodes" : " méthode"));
 	}
 
 	public void setCoord(int x, int y)
