@@ -916,10 +916,13 @@ public class PanelDiagramme extends JPanel
 	/* Taille du diagramme entier à 100 %, marges comprises : { largeur, hauteur } */
 	public int[] getTailleDiagramme()
 	{
-		int       ancienZoom     = this.zoom;
-		Dimension ancienneTaille = this.getPreferredSize();
+		int       ancienZoom       = this.zoom;
+		int       ancienneRelation = this.relationSelectionnee;
+		Dimension ancienneTaille   = this.getPreferredSize();
 
-		this.zoom = 100;
+		/* Sans sélection, comme dans genererBande, pour que les textes soient placés au même endroit */
+		this.zoom                 = 100;
+		this.relationSelectionnee = -1;
 
 		BufferedImage essai = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB);
 		Graphics2D    g     = essai.createGraphics();
@@ -936,6 +939,13 @@ public class PanelDiagramme extends JPanel
 			hauteur = Math.max(hauteur, r.y + r.height);
 		}
 
+		/* Rôles et multiplicités */
+		for (Rectangle r : this.etiquettes)
+		{
+			largeur = Math.max(largeur, r.x + r.width);
+			hauteur = Math.max(hauteur, r.y + r.height);
+		}
+
 		for (int i = 0; i < this.ctrl.getNbRelation(); i++)
 			for (Point[] trajet : new Point[][] { this.getTrajet(i), this.traceur.getTrajetAssociation(i) })
 				for (int k = 0; trajet != null && k < trajet.length; k++)
@@ -944,7 +954,8 @@ public class PanelDiagramme extends JPanel
 					hauteur = Math.max(hauteur, trajet[k].y);
 				}
 
-		this.zoom = ancienZoom;
+		this.zoom                 = ancienZoom;
+		this.relationSelectionnee = ancienneRelation;
 		this.setPreferredSize(ancienneTaille);
 		this.revalidate();
 		this.repaint();
