@@ -87,25 +87,17 @@ public class Attribut
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
 
-		String nomAffiche = predefini.contains("gelé") ? nom.toUpperCase() : nom;
 		
-		if ( this.getEstStatique() )
-		{
-			String nomSouligne = "";
-			for (char c : nomAffiche.toCharArray())
-			{
-				nomSouligne += c + "\u0332";
-			}
-			sRet += " " + nomSouligne + " " + type;
-		}
-		else
-		{
-			sRet += " " + nomAffiche + " " + type;
-		}
-		
+		String nomAffiche = nom;
+		if ( predefini.contains("gelé") || predefini.contains("frozen") )
+			nomAffiche = nom.replaceAll("(\\p{Ll}|\\d)(\\p{Lu})", "$1_$2").toUpperCase();
 
-		if ( valeurInit   != null ) sRet += " = " + valeurInit;
+
+		sRet += " " + nomAffiche + " : " + type;
+
 		if ( multiplicite != null ) sRet += " [" + multiplicite + "]";
+		if ( valeurInit   != null ) sRet += " = " + valeurInit;
+
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
 		

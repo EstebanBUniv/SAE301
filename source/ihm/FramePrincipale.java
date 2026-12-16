@@ -8,6 +8,7 @@ import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
+import java.awt.Point;
 
 import java.awt.image.BufferedImage;
 
@@ -255,10 +256,14 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 				                     (y, h) -> this.panelDiagramme.genererBande(y, largeur, h, echelle));
 	}
 	
-	public void reinitialiserTailles()
+	public void reinitialiserVue()
 	{
 		this.panelDiagramme.reinitialiserTailles();
+		this.panelXML.recharger();
+		this.scroll.getViewport().setViewPosition(new Point(0, 0));
 	}
+
+	public boolean aUnBrouillon() { return this.panelXML.aUnBrouillon(); }
 
 	public void supprimerTaille(int indice)
 	{

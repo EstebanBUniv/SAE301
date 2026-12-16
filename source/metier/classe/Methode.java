@@ -111,22 +111,13 @@ public class Methode
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
 		
+		
 		String nomAffiche = nom;
-		if ( this.getEstStatique() )
-		{
-			String nomSouligne = "";
-			for (char c : nomAffiche.toCharArray())
-			{
-				nomSouligne += c + "\u0332";
-			}
-			sRet += " " + nomSouligne;
-		}
-		else
-		{
-			sRet += " " + nomAffiche;
-		}
 
-		sRet += "(" + sArgs + ")   :" + (this.getEstConstructeur() ? "" : typeRenvoi + " ");
+		sRet += " " + nomAffiche + "(" + sArgs + ")";
+
+		if ( !this.getEstConstructeur() ) sRet += " : " + typeRenvoi;
+
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
 		

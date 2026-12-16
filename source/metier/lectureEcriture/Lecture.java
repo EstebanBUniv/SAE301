@@ -132,7 +132,7 @@ public class Lecture
 	/* LECTURE DES CLASSES                               */
 	/* ================================================= */
 
-	private static ArrayList<Classe> lireClasses(Document document)
+	private static ArrayList<Classe> lireClasses(Document document) throws JDOMException
 	{
 		ArrayList<Classe> lstClasses = new ArrayList<Classe>();
 
@@ -142,8 +142,8 @@ public class Lecture
 		{
 			// COORDONNEES DE LA CLASSE (valeur par défaut "0" dans la DTD, jamais négatives)
 
-			int coordX = Math.max(0, Integer.parseInt(classe.getAttributeValue("x").trim()));
-			int coordY = Math.max(0, Integer.parseInt(classe.getAttributeValue("y").trim()));
+			int coordX = Lecture.lireCoordonnee(classe, "x");
+			int coordY = Lecture.lireCoordonnee(classe, "y");
 
 			// METHODES DE LA CLASSE
 
@@ -291,5 +291,45 @@ public class Lecture
 			lstPredefinis.add(predefini.getAttributeValue("nom"));
 
 		return lstPredefinis;
+	}
+
+	private static int lireCoordonnee(Element classe, String axe) throws JDOMException
+	{
+		String valeur = classe.getAttributeValue(axe).trim();
+
+		try
+		{
+			return Math.max(0, Integer.parseInt(valeur));
+		}
+		catch (NumberFormatException e)
+		{
+			throw new JDOMException("la classe « " + classe.getAttributeValue("nom") + " » a une position " + axe
+			                        + " incorrecte : « " + valeur + " » (nombre entier attendu).");
+		}
+	}
+
+	/* Message en français : ceux de l'analyseur XML de Java restent en anglais */
+	public static String messageErreur(Exception e)
+	{
+		if (e instanceof JDOMParseException)
+		{
+			int    ligne  = ((JDOMParseException) e).getLineNumber();
+			String detail = e.getCause() != null ? "" + e.getCause().getMessage() : "";
+			String texte  = "le XML est mal formé ou ne respecte pas la DTD.";
+
+			if (detail.contains("externe interdite"))       texte = "référence XML externe interdite.";
+			if (detail.contains("must be terminated by"))   texte = "une balise n'est pas fermée correctement.";
+			if (detail.contains("must start and end"))      texte = "une balise n'est pas fermée avant la fin du document.";
+			if (detail.contains("is required and must"))    texte = "un attribut obligatoire est absent.";
+			if (detail.contains("value from the list"))     texte = "un attribut a une valeur non autorisée.";
+			if (detail.contains("must be declared"))        texte = "une balise ou un attribut est inconnu.";
+
+			return ligne > 0 ? "ligne " + ligne + ", " + texte : texte;
+		}
+
+		if (e instanceof JDOMException) return e.getMessage();
+		if (e instanceof IOException)   return "le fichier est introuvable ou illisible.";
+
+		return "le contenu du diagramme est incorrect.";
 	}
 }

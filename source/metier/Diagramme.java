@@ -1094,12 +1094,6 @@ public class Diagramme
 		}
 		else
 		{
-			for (Relation r : this.tabRelation)
-				if ("association".equals(r.getTypeRel())
-				 && ((r.getClasseMere() == source && r.getClasseFille() == cible)
-				  || (r.getClasseMere() == cible  && r.getClasseFille() == source)))
-					return "Ces deux classes sont déjà associées.";
-
 			if (!this.multipliciteValide(multMere) || !this.multipliciteValide(multFille))
 				return "Multiplicité invalide (exemples : 1, 0..1, *, 1..*).";
 			this.tabRelation.add(new Relation(source, cible, this.videEnNull(multMere), this.videEnNull(multFille), null, null, "association", "bidirectionnel", null));
@@ -1178,8 +1172,8 @@ public class Diagramme
 		{
 			Relation r = this.tabRelation.get(i);
 
-			if (!"heritage".equals(r.getTypeRel()) && ((r.getClasseMere() == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
-			     || (r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))))
+			if ("implementation".equals(r.getTypeRel()) && r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))
+
 				this.tabRelation.remove(i);
 		}
 
@@ -1203,7 +1197,7 @@ public class Diagramme
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
-			this.erreurOuverture = e.getMessage();
+			this.erreurOuverture = Lecture.messageErreur(e);
 			return false;
 		}
 
@@ -1307,7 +1301,7 @@ public class Diagramme
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
-			return "Impossible d’appliquer le XML : " + e.getMessage();
+			return "Impossible d’appliquer le XML : " + Lecture.messageErreur(e);
 		}
 
 		/* le nom proposé par défaut, laissé tel quel, ne devient pas un nom choisi */
