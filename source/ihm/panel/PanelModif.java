@@ -30,6 +30,10 @@ public class PanelModif extends JPanel
 
 	private PanelDefilable  panelContenu;
 	private JScrollPane     scrollPane;
+	private PanelSection sectionClasse;
+	private PanelSection sectionRelation;
+	private PanelSection sectionAttribut;
+	private PanelSection sectionMethode;
 
 	private String  texteInitial;
 	private boolean enSaisie = false;
@@ -54,6 +58,10 @@ public class PanelModif extends JPanel
 		this.panelAttribut   = new PanelAttribut(this.ctrl);
 		this.panelMethode    = new PanelMethode(this.ctrl);
 		this.panelRelation   = new PanelRelation(this.ctrl);
+		this.sectionClasse   = new PanelSection("Classe", this.panelClasse);
+		this.sectionRelation = new PanelSection("Lien", this.panelRelation);
+		this.sectionAttribut = new PanelSection("Attributs", this.panelAttribut);
+		this.sectionMethode  = new PanelSection("Méthodes", this.panelMethode);
 
 		this.scrollPane = new JScrollPane(this.panelContenu,
 		                                  JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
@@ -65,10 +73,10 @@ public class PanelModif extends JPanel
 		/* Ajout des composants    */
 		/*-------------------------*/
 
-		this.panelContenu.add(this.panelClasse);
-		this.panelContenu.add(this.panelRelation);
-		this.panelContenu.add(this.panelAttribut);
-		this.panelContenu.add(this.panelMethode);
+		this.panelContenu.add(this.sectionClasse);
+		this.panelContenu.add(this.sectionRelation);
+		this.panelContenu.add(this.sectionAttribut);
+		this.panelContenu.add(this.sectionMethode);
 
 		this.add(this.scrollPane, BorderLayout.CENTER);
 
@@ -115,9 +123,9 @@ public class PanelModif extends JPanel
 	/* Un lien sélectionné ne montre que les caractéristiques du lien */
 	private void afficherMembres(boolean visible)
 	{
-		this.panelClasse  .setVisible(visible);
-		this.panelAttribut.setVisible(visible);
-		this.panelMethode .setVisible(visible);
+		this.sectionClasse  .setVisible(visible);
+		this.sectionAttribut.setVisible(visible);
+		this.sectionMethode .setVisible(visible);
 	}
 
 	public void deselectionner()
@@ -263,6 +271,38 @@ public class PanelModif extends JPanel
 		public boolean getScrollableTracksViewportHeight()
 		{
 			return false;  // la hauteur reste libre, d'où le scroll vertical
+		}
+	}
+
+	private static class PanelSection extends JPanel
+	{
+		private final JToggleButton bouton;
+		private final Component contenu;
+
+		private PanelSection(String titre, Component contenu)
+		{
+			this.setLayout(new BorderLayout());
+			this.bouton = new JToggleButton("▾ " + titre, true);
+			this.bouton.setHorizontalAlignment(SwingConstants.LEFT);
+			this.bouton.setFocusPainted(false);
+			this.contenu = contenu;
+			this.add(this.bouton, BorderLayout.NORTH);
+			this.add(this.contenu, BorderLayout.CENTER);
+			this.bouton.addActionListener(e -> this.setOuverte(this.bouton.isSelected(), titre));
+		}
+
+		private void setOuverte(boolean ouverte, String titre)
+		{
+			this.contenu.setVisible(ouverte);
+			this.bouton.setText((ouverte ? "▾ " : "▸ ") + titre);
+			this.revalidate();
+			this.repaint();
+			Container parent = this.getParent();
+			if (parent != null)
+			{
+				parent.revalidate();
+				parent.repaint();
+			}
 		}
 	}
 }
