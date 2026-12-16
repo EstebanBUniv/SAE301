@@ -381,14 +381,67 @@ public class Diagramme
 
 		switch (type)
 		{
-			case "int", "long", "short", "byte" -> ok = v.matches("[-+]?\\d+[lL]?");
-			case "float", "double"             -> ok = v.matches("[-+]?(\\d+\\.?\\d*|\\.\\d+)([eE][-+]?\\d+)?[fFdD]?");
-			case "boolean"                     -> ok = v.equals("true") || v.equals("false");
-			case "char"                        -> ok = v.matches("'(\\\\.|[^\\\\'])'");
-			default                            -> ok = true;
+			case "int", "long", "short", "byte" -> ok = this.entierValide(type, v);
+			case "float", "double"              -> ok = this.reelValide(v);
+			case "boolean"                      -> ok = v.equals("true") || v.equals("false");
+			case "char"                         -> ok = this.caractereValide(v);
+			default                             -> ok = true;
 		}
 
-		return ok ? null : "La valeur " + v + " ne correspond pas au type " + type + ".";
+		return ok ? null : "La valeur " + v + " n'est pas valide pour le type " + type + " (format ou limites).";
+	}
+
+	/* Vérifie que la valeur est un entier compris dans les bornes du type */
+	private boolean entierValide(String type, String valeur)
+	{
+		/* Le L final n'est autorisé que pour un long */
+		if (type.equals("long") && (valeur.endsWith("l") || valeur.endsWith("L")))
+			valeur = valeur.substring(0, valeur.length() - 1);
+
+		try
+		{
+			switch (type)
+			{
+				case "byte"  -> Byte   .parseByte (valeur);
+				case "short" -> Short  .parseShort(valeur);
+				case "int"   -> Integer.parseInt  (valeur);
+				case "long"  -> Long   .parseLong (valeur);
+				default      -> { return false; }
+			}
+			return true;
+		}
+		catch (NumberFormatException e)
+		{
+			return false;
+		}
+	}
+
+	/* Vérifie que la valeur est un réel ; le filtre écarte NaN, Infinity et l'hexadécimal, acceptés par parseDouble */
+	private boolean reelValide(String valeur)
+	{
+		for (int i = 0; i < valeur.length(); i++)
+			if ("0123456789.+-eEfFdD".indexOf(valeur.charAt(i)) == -1)
+				return false;
+
+		try
+		{
+			Double.parseDouble(valeur);
+			return true;
+		}
+		catch (NumberFormatException e)
+		{
+			return false;
+		}
+	}
+
+	/* Vérifie que la valeur est un caractère entre apostrophes, échappé ou non */
+	private boolean caractereValide(String valeur)
+	{
+		if (!valeur.startsWith("'") || !valeur.endsWith("'")) return false;
+
+		if (valeur.length() == 3) return valeur.charAt(1) != '\\' && valeur.charAt(1) != '\'';
+
+		return valeur.length() == 4 && valeur.charAt(1) == '\\';
 	}
 
 	public String getVisibiliteAttributClasse(int numClasse, int numAttribut)
