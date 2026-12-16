@@ -126,7 +126,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 		this.panelChamps.add(this.txtTypeAttribut);
 		this.panelChamps.add(new JLabel("Stéréotype :"));
 		this.panelChamps.add(this.panelAttributStereotype);
-		this.panelChamps.add(new JLabel("Predefini :"));
+		this.panelChamps.add(new JLabel("Prédéfini :"));
 		this.panelChamps.add(this.panelAttributPredefini);
 		this.panelChamps.add(new JLabel("Portée :"));
 		this.panelChamps.add(this.panelPortee);
@@ -206,7 +206,17 @@ public class PanelAttribut extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
 		{
-			String erreur = this.ctrl.validerValeurDefaut(this.txtTypeAttribut.getText().trim(),
+			if (this.indiceClasse == -1 || numAttribut == -1) return;
+
+			String type = this.txtTypeAttribut.getText().trim();
+			if (type.isEmpty())
+			{
+				JOptionPane.showMessageDialog(this, "Le type est obligatoire.");
+				this.txtTypeAttribut.setText(this.ctrl.getTypeAttributClasse(this.indiceClasse, numAttribut));
+				return;
+			}
+
+			String erreur = this.ctrl.validerValeurDefaut(type,
 			                                              this.ctrl.getValeurInitAttributClasse(this.indiceClasse, numAttribut));
 			if (erreur != null)
 			{
@@ -215,9 +225,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 				return;
 			}
 
-			if (this.indiceClasse == -1 || numAttribut == -1) return;
-
-			this.ctrl.setTypeAttributClasse(this.indiceClasse, numAttribut, this.txtTypeAttribut.getText());
+			this.ctrl.setTypeAttributClasse(this.indiceClasse, numAttribut, type);
 		}
 		else if (e.getSource() == this.cmbNomAttribut)
 		{

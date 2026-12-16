@@ -1502,7 +1502,7 @@ public class Diagramme
 				sRep += decalage + (dernierAttribut ? "└── " : "├── ") + c.getAttributs().get(j).getNom() + "\n";
 			}
 
-			sRep += decalage + "Methodes\n";
+			sRep += decalage + "Méthodes\n";
 			for (int k = 0; k < c.getMethodes().size(); k++)
 			{
 				boolean derniereMethode = (k == c.getMethodes().size()-1);
