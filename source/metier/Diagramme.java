@@ -3,13 +3,16 @@ package source.metier;
 import source.metier.classe.*;
 import source.metier.lectureEcriture.Lecture;
 import source.metier.lectureEcriture.Ecriture;
+import source.metier.lectureEcriture.EcriturePDF;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.awt.geom.Line2D;
+
+import java.util.function.BiFunction;
 import java.util.*;
 import org.jdom2.JDOMException;
 
@@ -58,6 +61,11 @@ public class Diagramme
 	public String[] getVisibilites()
 	{
 		return new String[] { "public", "protected", "private", "package" };
+	}
+
+	public String[] getTypesRetour()
+	{
+		return new String[] { "void", "int", "double", "boolean", "char", "String" };
 	}
 
 	public int getNbMethodes()
@@ -1343,6 +1351,11 @@ public class Diagramme
 		return null;
 	}
 
+	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage,
+	                          int largeurPage, int hauteurPage, BiFunction<Integer, Integer, int[]> bandes)
+	{
+		return EcriturePDF.ecrirePDF(nomFichier, largeurImage, hauteurImage, largeurPage, hauteurPage, bandes);
+	}
 
 	public boolean getEstModifie() { return !this.getXmlInterne().equals(this.xmlEnregistre); }
 
@@ -1448,9 +1461,7 @@ public class Diagramme
 			/* Lien qui passe sur une troisième classe */
 			for (int k = 0; k < place.length; k++)
 				if (k != a && k != b && a != b
-				 && Line2D.ptSegDist(place[a] % nbColonnes, place[a] / nbColonnes,
-				                     place[b] % nbColonnes, place[b] / nbColonnes,
-				                     place[k] % nbColonnes, place[k] / nbColonnes) < 0.3)
+				&& this.passeSur(place[a], place[b], place[k], nbColonnes))
 					nb++;
 
 			for (int r2 = r1 + 1; r2 < liens.length; r2++)
@@ -1460,15 +1471,43 @@ public class Diagramme
 				/* Deux liens qui partent de la même classe ne se "croisent" pas */
 				if (a == c || a == d || b == c || b == d) continue;
 
-				if (Line2D.linesIntersect(place[a] % nbColonnes, place[a] / nbColonnes,
-				                          place[b] % nbColonnes, place[b] / nbColonnes,
-				                          place[c] % nbColonnes, place[c] / nbColonnes,
-				                          place[d] % nbColonnes, place[d] / nbColonnes))
+				if (this.cote(place[a], place[b], place[c], nbColonnes) * this.cote(place[a],
+				place[b], place[d], nbColonnes) <= 0
+				 && this.cote(place[c], place[d], place[a], nbColonnes) * this.cote(place[c],
+				 place[d], place[b], nbColonnes) <= 0)
 					nb++;
 			}
 		}
 
 		return nb;
+	}
+
+	/* true si le lien de la case a à la case b passe à moins de 0,3 case de la case p */
+	private boolean passeSur(int a, int b, int p, int nbColonnes)
+	{
+		int dx = b % nbColonnes - a % nbColonnes, dy = b / nbColonnes - a / nbColonnes;
+		int px = p % nbColonnes - a % nbColonnes, py = p / nbColonnes - a / nbColonnes;
+
+		int longueur = dx * dx + dy * dy;      // au carré, pour éviter les racines
+		int avance   = px * dx + py * dy;
+		int ecart    = px * dy - py * dx;
+
+		return avance > 0 && avance < longueur && ecart * ecart < 0.09 * longueur;
+	}
+
+	/* Côté du lien [a b] où se trouve la case p : -1 ou 1, et 0 si elle est dessus */
+	private int cote(int a, int b, int p, int nbColonnes)
+	{
+		int dx = b % nbColonnes - a % nbColonnes, dy = b / nbColonnes - a / nbColonnes;
+		int px = p % nbColonnes - a % nbColonnes, py = p / nbColonnes - a / nbColonnes;
+
+		int ecart = px * dy - py * dx;
+		if (ecart != 0) return Integer.signum(ecart);
+
+		/* p est aligné avec le lien : avant a, sur le lien ou après b */
+		int avance = px * dx + py * dy;
+		if (avance < 0) return -1;
+		return avance > dx * dx + dy * dy ? 1 : 0;
 	}
 
 	/* Affiche tout si au moins un attribut est masqué, sinon masque tout */

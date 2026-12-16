@@ -34,7 +34,6 @@ public class PanelClasse extends JPanel implements ActionListener
 
 	private JComboBox<String> cmbVisibilite;
 	private boolean           enRemplissage;
-	private String[]          visibilites = {"public", "protected", "private", "package"};
 
 	private JCheckBox chkAttributs;
 	private JCheckBox chkMethodes;
@@ -76,7 +75,7 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.btnAjouterPredefini = new JButton(Icones.PLUS);
 		this.btnSupprimerPredefini = new JButton(Icones.MOINS);
 
-		this.cmbVisibilite = new JComboBox<String>(this.visibilites);
+		this.cmbVisibilite = new JComboBox<String>(this.ctrl.getVisibilites());
 
 		this.chkAttributs = new JCheckBox("Attributs");
 		this.chkMethodes  = new JCheckBox("Méthodes");
