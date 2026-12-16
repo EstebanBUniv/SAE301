@@ -875,6 +875,19 @@ public class PanelDiagramme extends JPanel
 		int largeurTotale = (int) Math.ceil(this.getWidth() / facteur);
 		int hauteurTotale = (int) Math.ceil(this.getHeight()/ facteur);
 
+		/* On ne dessine que les graduations visibles */
+		Rectangle visible = g2.getClipBounds();
+		int debutX = 0;
+		int debutY = ECART;
+
+		if (visible != null)
+		{
+			debutX        = Math.max(0, visible.x / ECART - 1) * ECART;
+			debutY        = Math.max(1, visible.y / ECART - 1) * ECART;
+			largeurTotale = Math.min(largeurTotale, visible.x + visible.width );
+			hauteurTotale = Math.min(hauteurTotale, visible.y + visible.height);
+		}
+
 		Graphics2D gRegle = (Graphics2D) g2.create();
 		gRegle.setColor(Color.BLACK);
 		gRegle.setFont(gRegle.getFont().deriveFont(10f));
