@@ -240,7 +240,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.ctrl.deplacerClasse(indice, x, y);
 		this.majCoordClasse(indice);
-		this.majIhm();
+		this.ctrl.sauvegarde();
 	}
 
 	/* Exporte le diagramme entier en PDF.                                */
@@ -265,7 +265,12 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	}
 
 	public boolean aUnBrouillon() { return this.panelXML.aUnBrouillon(); }
-
+	
+	public int getRelationSelectionnee()
+	{
+		return this.panelDiagramme.getRelationSelectionnee();
+	}
+	
 	public void supprimerTaille(int indice)
 	{
 		this.panelDiagramme.supprimerTaille(indice);
