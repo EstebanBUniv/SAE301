@@ -37,6 +37,7 @@ public class Controleur
 	{
 		if (!this.diagramme.supprimerClasse(indice)) return;
 
+		this.frm.supprimerTaille(indice);
 		this.frm.majIhm();
 		this.frm.deselectionnerClasse();
 	}
@@ -633,6 +634,8 @@ public class Controleur
 	{
 		if (this.diagramme.avance()) this.majApresHistorique();
 	}
+
+	public void montrerMembre(int type, int num) { this.frm.montrerMembre(type, num); }
 
 	private void majApresHistorique()
 	{
