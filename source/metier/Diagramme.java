@@ -280,6 +280,8 @@ public class Diagramme
 			return nomMere + " est une interface : utilisez « Interfaces implémentées ».";
 		if (this.estAncetre(fille, mere)) return "Héritage circulaire impossible.";
 
+		if (this.estFeuille(mere)) return nomMere + " est une feuille : elle ne peut pas avoir de sous-classe.";
+
 		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
 		{
 			Relation r = this.tabRelation.get(i);
@@ -302,6 +304,11 @@ public class Diagramme
 			classe = this.getClasseMere(classe);
 		}
 		return false;
+	}
+	
+	private boolean estFeuille(Classe classe)
+	{
+		return classe.getPredefini().contains("feuille") || classe.getPredefini().contains("leaf");
 	}
 
 	/* ====================================================== */
@@ -1035,6 +1042,12 @@ public class Diagramme
 
 		if ("heritage".equals(typeRel) && this.estAncetre(r.getClasseFille(), r.getClasseMere()))
 			return "Héritage circulaire impossible.";
+
+		if ("heritage".equals(typeRel) && this.estFeuille(r.getClasseMere()))
+			return r.getClasseMere().getNom() + " est une feuille : elle ne peut pas avoir de sous-classe.";
+
+		if ("implementation".equals(typeRel) && this.getInterfaces(r.getClasseFille()).contains(r.getClasseMere()))
+			return "Cette interface est déjà implémentée.";
 
 		if (!"association".equals(typeRel)) r.setClasseAssociation(null);
 
