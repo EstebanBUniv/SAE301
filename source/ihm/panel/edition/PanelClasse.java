@@ -298,6 +298,13 @@ public class PanelClasse extends JPanel implements ActionListener
 
 	public void setText(int indiceClasseSelectionne)
 	{
+		/* Un ajout de classe non validé est annulé */
+		if (this.txtNouveauNomClasse.getParent() == this.panelGestionClasse)
+		{
+			this.txtNouveauNomClasse.setText("");
+			this.afficherGestionNomClasse();
+		}
+
 		this.indiceClasse = indiceClasseSelectionne;
 		if (indiceClasseSelectionne < 0 || indiceClasseSelectionne >= this.ctrl.getNbClasses())
 		{
