@@ -341,13 +341,20 @@ public class PanelDiagramme extends JPanel
 
 			if (indiceSelectionne == -1)
 			{
-				for (int k = 0; k < ctrl.getNbRelation(); k++)
-				{
-					Point[] p = getTrajet(k);
-					for (int s = 0; p != null && s < p.length - 1; s++)
-						if (Line2D.ptSegDist(p[s].x, p[s].y, p[s + 1].x, p[s + 1].y, x, y) <= 5)
+				/* Lien le plus proche du clic, à 5 pixels au plus, pointillé compris */
+				double distanceMin = 5;
+				int    nbLiens     = Math.min(ctrl.getNbRelation(), traceur.getNbLiens());
+
+				for (int k = 0; k < nbLiens; k++)
+					for (Point[] p : new Point[][] { getTrajet(k), traceur.getTrajetAssociation(k) })
+						for (int s = 0; p != null && s < p.length - 1; s++)
+						{
+							double distance = Line2D.ptSegDist(p[s].x, p[s].y, p[s + 1].x, p[s + 1].y, x, y);
+							if (distance > distanceMin) continue;
+
+							distanceMin          = distance;
 							relationSelectionnee = k;
-				}
+						}
 
 				if (relationSelectionnee != -1)
 				{
