@@ -100,6 +100,11 @@ public class PanelDiagramme extends JPanel
 			int hauteur = Math.max(20, 15 * stereotypes.size() + 30 + 20 * (attributs.size() + methodes.size()));
 			boolean coupeEnHauteur = false;
 
+			// Fond blanc pour éviter que les classes superposées soient transparentes
+			g2.setColor(Color.WHITE);
+			g2.fillRect(xDebut, yDebut, largeur, hauteur);
+			g2.setColor(this.getForeground());
+			
 			if (this.getHauteurVoulue(i) > 0)
 			{
 				int hauteurVoulue = Math.max(15 * stereotypes.size() + 35, this.getHauteurVoulue(i));
@@ -260,38 +265,28 @@ public class PanelDiagramme extends JPanel
 			double y = e.getY() / facteur;
 
 			redimension = false;
-
-			for (int i = 0; i < rectangles.size(); i++)
-			{
-				if (surPoignee(rectangles.get(i), x, y))
-				{
-					indiceSelectionne = i;
-					redimension       = true;
-					frameMere.setInfoClasse(i);
-					repaint();
-					return;
-				}
-			}
+			
 			int[] membreClique = null;
-
-			for (int i = 0; i < rectangles.size(); i++)
-			{
+			for (int i = rectangles.size() - 1; i >= 0; i--) // on parcours a l'envers pour recuperer la classe la plus "haute" du panel ( celle dessiné en dernier)
+			{	
 				if (rectangles.get(i).contains(x, y))
 				{
 					indiceSelectionne = i;
 					decalageX = (int) Math.round(x - ctrl.getPosXClasse(i));
 					decalageY = (int) Math.round(y - ctrl.getPosYClasse(i));
+
 					int nbStereo  = ctrl.getStereotypesClasse(i).size();
 					int nbAttr    = ctrl.getAttributsClasse(i).size();
 					int ligneAttr = (int) (y - ctrl.getPosYClasse(i) - 15 * nbStereo - 20) / 20;
 					int ligneMeth = (int) (y - ctrl.getPosYClasse(i) - 15 * nbStereo - 25 - 20 * nbAttr) / 20;
 
-					if (y < ctrl.getPosYClasse(i) + 15 * nbStereo + 20) break; /* clic sur le titre */
+					if (y < ctrl.getPosYClasse(i) + 15 * nbStereo + 20) break;
 
 					if (ligneAttr >= 0 && ligneAttr < nbAttr)
-						membreClique = new int[] { 0, ctrl.getNumMembreAffiche(i, true,  ligneAttr) };
+						membreClique = new int[] { 0, ctrl.getNumMembreAffiche(i, true, ligneAttr) };
 					else if (ligneMeth >= 0)
 						membreClique = new int[] { 1, ctrl.getNumMembreAffiche(i, false, ligneMeth) };
+
 					break;
 				}
 			}
