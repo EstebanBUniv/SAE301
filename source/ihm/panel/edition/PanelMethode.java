@@ -40,6 +40,8 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JRadioButton rbStatique;
 	private JRadioButton rbInstance;
 
+	private ButtonGroup  bGroupe;
+
 	private JPanel panelMethodeStereotype;
 	private JPanel panelModifMethode;
 	private JPanel panelModifParametre;
@@ -124,9 +126,9 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelMethodeStereotype.add(this.btnAjouterMethodeStereotype);
 		this.panelMethodeStereotype.add(this.btnSupprimerMethodeStereotype);
 
-		ButtonGroup bGroupe = new ButtonGroup();
-		bGroupe.add(this.rbStatique);
-		bGroupe.add(this.rbInstance);
+		this.bGroupe = new ButtonGroup();
+		this.bGroupe.add(this.rbStatique);
+		this.bGroupe.add(this.rbInstance);
 
 		this.panelPortee.add(this.rbStatique);
 		this.panelPortee.add(this.rbInstance);
@@ -465,6 +467,7 @@ public class PanelMethode extends JPanel implements ActionListener
 			this.cmbParametre.removeAllItems();
 			this.btnAfficherMethode.setIcon(Icones.OEIL);
 			this.afficherParametre(-1, -1);
+			this.bGroupe.clearSelection();
 		}
 		else
 		{
@@ -478,12 +481,16 @@ public class PanelMethode extends JPanel implements ActionListener
 				this.cmbParametre.addItem(s);
 
 			this.afficherParametre(numMethode, this.cmbParametre.getSelectedIndex());
+
+			if (this.ctrl.getEstStatiqueMethode(this.indiceClasse, numMethode)) this.rbStatique.setSelected(true);
+			else                                                                this.rbInstance.setSelected(true);
 		}
 
 		this.afficherStereotypes(numMethode);
+		this.afficherPredefinis(numMethode);
 
 		this.enRemplissage = false;
-		 this.actualiserIconeAfficherTout();
+		this.actualiserIconeAfficherTout();
 	}
 
 	private void afficherStereotypes(int numMethode)
