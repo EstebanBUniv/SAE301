@@ -128,9 +128,12 @@ Permet d'ajouter un élément prédéfini à une classe, un attribut ou une mét
 - `nom` (obligatoire) : nom de l'élément prédéfini.
 
 ```xml
-<predefini nom="abstract"/>
-<predefini nom="final"/>
+<predefini nom="abstract"/> <!-- classe ou méthode abstraite -->
+<predefini nom="gelé"/>     <!-- attribut dont la valeur ne peut pas changer -->
+<predefini nom="feuille"/>  <!-- classe qui ne peut pas avoir de sous-classe -->
 ```
+
+`final` n'existe pas en UML : on utilise `gelé` (`frozen` en anglais) pour un attribut et `feuille` (`leaf` en anglais) pour une classe. Le nom d'un attribut `gelé` est affiché en majuscules dans le diagramme ; seule l'écriture exacte `gelé` déclenche cet affichage.
 
 ## methode
 
@@ -234,7 +237,7 @@ Les sens possibles sont :
     <classe id="Note" nom="Note" x="500" y="400">
         <attribut nom="valeur" type="double"/>
         <attribut nom="MAX_NOTE" type="double" portee="classe" valeurDefaut="20">
-            <predefini nom="final"/>
+            <predefini nom="gelé"/>
         </attribut>
 
         <methode nom="getValeur" typeRenvoi="double"/>
