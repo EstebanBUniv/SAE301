@@ -34,6 +34,7 @@ public class PanelDiagramme extends JPanel
 	private String               etatTrace  = "";    /* classes et liens du dernier calcul */
 	private ArrayList<Rectangle> rectTraces = new ArrayList<Rectangle>();
 	private ArrayList<Rectangle> etiquettes = new ArrayList<Rectangle>();
+	private Point[][]            trajets;
 	private boolean              enGlisse   = false; /* une classe est en cours de déplacement */
 	private boolean              enExport   = false; /* l'image du PDF est en cours de dessin */
 	private FontMetrics          metriques;
@@ -212,15 +213,24 @@ public class PanelDiagramme extends JPanel
 		}
 
 		this.calculerLiens();
+
+		// Calculer chaque trajet une seule fois pour ce redessin
+		this.trajets = new Point[this.ctrl.getNbRelation()][];
+
+		for (int i = 0; i < this.trajets.length; i++)
+			this.trajets[i] = this.getTrajet(i);
+
 		this.etiquettes.clear();
 
+		// Dessiner les liens non sélectionnés
 		for (int nbRel = 0; nbRel < this.ctrl.getNbRelation(); nbRel++)
-			if (nbRel != this.relationSelectionnee) this.dessinerLien(g2, nbRel);
+			if (nbRel != this.relationSelectionnee)
+				this.dessinerLien(g2, nbRel);
 
-		/* Le lien sélectionné en dernier, pour rester visible sur une flèche commune */
-		if (this.relationSelectionnee >= 0 && this.relationSelectionnee < this.ctrl.getNbRelation())
+		// Dessiner le lien sélectionné en dernier
+		if (this.relationSelectionnee >= 0
+			&& this.relationSelectionnee < this.ctrl.getNbRelation())
 			this.dessinerLien(g2, this.relationSelectionnee);
-		
 		this.mettreAJourTaillePreferee();
 		g2.dispose();
 	}
@@ -746,13 +756,31 @@ public class PanelDiagramme extends JPanel
 	{
 		int nb = 0;
 
-		for (Rectangle r : this.etiquettes) if (r.intersects(place)) nb += 10;
-		for (Rectangle r : this.rectangles) if (r.intersects(place)) nb += 10;
+		for (Rectangle r : this.etiquettes)
+		    if (r.intersects(place))
+		        nb += 10;
 
-		for (int i = 0; i < this.ctrl.getNbRelation(); i++)
-			for (Point[] p : new Point[][] { this.getTrajet(i), this.traceur.getTrajetAssociation(i) })
-				for (int k = 0; p != null && k < p.length - 1; k++)
-					if (place.intersectsLine(p[k].x, p[k].y, p[k + 1].x, p[k + 1].y)) nb++;
+		for (Rectangle r : this.rectangles)
+		    if (r.intersects(place))
+		        nb += 10;
+
+		// Utiliser les trajets déjà calculés au début du dessin
+		for (int i = 0; i < this.trajets.length; i++)
+		{
+		    for (Point[] p : new Point[][] {
+		        this.trajets[i],
+		        this.traceur.getTrajetAssociation(i)
+		    })
+		    {
+		        for (int k = 0; p != null && k < p.length - 1; k++)
+		        {
+		            if (place.intersectsLine(
+		                p[k].x, p[k].y,
+		                p[k + 1].x, p[k + 1].y))
+		                nb++;
+		        }
+		    }
+		}
 
 		return (place.x < 0 || place.y < 0) ? nb + 10 : nb;
 	}
