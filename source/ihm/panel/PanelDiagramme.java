@@ -27,7 +27,9 @@ public class PanelDiagramme extends JPanel
 	private boolean              deplacementVue = false;
 	private ArrayList<Dimension> tailles = new ArrayList<Dimension>();
 	private int                  relationSelectionnee = -1;
-
+	private int typeMembre = 0;     /* 0 attribut, 1 méthode       */
+	private int numMembre  = -1;    /* membre surligné, -1 si aucun */
+	
 	private TraceurLiens         traceur    = new TraceurLiens();
 	private String               etatTrace  = "";    /* classes et liens du dernier calcul */
 	private ArrayList<Rectangle> rectTraces = new ArrayList<Rectangle>();
@@ -129,18 +131,20 @@ public class PanelDiagramme extends JPanel
 			g2.drawLine(x, y, x + largeur, y);
 
 			y += 15;
-			for (String a : attributs)
+			for (int j = 0; j < attributs.size(); j++)
 			{
-				g2.drawString(this.couper(a, fm, largeur - 20), x + 10, y);
+				if (this.estSurligne(i, 0, j)) this.surligner(g2, x, y, largeur);
+				g2.drawString(this.couper(attributs.get(j), fm, largeur - 20), x + 10, y);
 				y += 20;
 			}
 			y -= 10;
 			g2.drawLine(x, y, x + largeur, y);
 
 			y += 15;
-			for (String m : methodes)
+			for (int j = 0; j < methodes.size(); j++)
 			{
-				g2.drawString(this.couper(m, fm, largeur - 20), x + 10, y);
+				if (this.estSurligne(i, 1, j)) this.surligner(g2, x, y, largeur);
+				g2.drawString(this.couper(methodes.get(j), fm, largeur - 20), x + 10, y);
 				y += 20;
 			}
 			y -= 10;
@@ -171,7 +175,7 @@ public class PanelDiagramme extends JPanel
 		/* Le lien sélectionné en dernier, pour rester visible sur une flèche commune */
 		if (this.relationSelectionnee >= 0 && this.relationSelectionnee < this.ctrl.getNbRelation())
 			this.dessinerLien(g2, this.relationSelectionnee);
-
+		
 		this.mettreAJourTaillePreferee();
 		g2.dispose();
 	}
@@ -255,6 +259,8 @@ public class PanelDiagramme extends JPanel
 					int nbAttr    = ctrl.getAttributsClasse(i).size();
 					int ligneAttr = (int) (y - ctrl.getPosYClasse(i) - 15 * nbStereo - 20) / 20;
 					int ligneMeth = (int) (y - ctrl.getPosYClasse(i) - 15 * nbStereo - 25 - 20 * nbAttr) / 20;
+
+					if (y < ctrl.getPosYClasse(i) + 15 * nbStereo + 20) break; /* clic sur le titre */
 
 					if (ligneAttr >= 0 && ligneAttr < nbAttr)
 						membreClique = new int[] { 0, ctrl.getNumMembreAffiche(i, true,  ligneAttr) };
@@ -756,6 +762,27 @@ public class PanelDiagramme extends JPanel
 		this.repaint();
 	}
 
+	/* Choisit le membre à surligner dans la classe sélectionnée */
+	public void montrerMembre(int type, int num)
+	{
+		this.typeMembre = type;
+		this.numMembre  = num;
+		this.repaint();
+	}
+
+	private boolean estSurligne(int numClasse, int type, int ligne)
+	{
+		return numClasse == this.indiceSelectionne && type == this.typeMembre && this.numMembre != -1
+			&& this.ctrl.getNumMembreAffiche(numClasse, type == 0, ligne) == this.numMembre;
+	}
+
+	private void surligner(Graphics2D g2, int x, int y, int largeur)
+	{
+		g2.setColor(new Color(204, 224, 247));
+		g2.fillRect(x + 1, y - 14, largeur - 1, 19);
+		g2.setColor(this.getForeground());
+	}
+
 	private boolean surPoignee(Rectangle r, double x, double y)
 	{
 		return x >= r.x + r.width  - TAILLE_POIGNEE && x <= r.x + r.width  + 2
@@ -895,7 +922,7 @@ public class PanelDiagramme extends JPanel
 		// Ligne de base de la règle horizontale
 		gRegle.drawLine(0, 15, largeurTotale, 15);
 
-		for (int x = 0; x <= largeurTotale; x += ECART) // Ajouter les traits tout les ECART pixels
+		for (int x = debutX; x <= largeurTotale; x += ECART)
 		{
 			int hauteurTrait = (x % (ECART * 5) == 0) ? 12 : 7;
 			gRegle.drawLine(x, 15 - hauteurTrait, x, 15);
@@ -903,7 +930,7 @@ public class PanelDiagramme extends JPanel
 		}
 		// Ligne de base de la règle verticale
 		gRegle.drawLine(15, 0, 15, hauteurTotale);
-		for (int y = ECART; y <= hauteurTotale; y += ECART) // Ajouter les traits tout les ECART pixels
+		for (int y = debutY; y <= hauteurTotale; y += ECART)
 		{
 			int largeurTrait = (y % (ECART * 5) == 0) ? 12 : 7;
 			gRegle.drawLine(15 - largeurTrait, y, 15, y);
