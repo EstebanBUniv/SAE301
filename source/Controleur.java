@@ -439,6 +439,11 @@ public class Controleur
 		return this.diagramme.getEstVisibleAttributMethode(numClasse, numMethode, numAttribut);
 	}
 
+	public String validerSuppressionParametreMethode(int numClasse, int numMethode, int numParametre)
+	{
+		return this.diagramme.validerSuppressionParametreMethode(numClasse, numMethode, numParametre);
+	}
+
 	public void supprimerAttributMethode(int numClasse, int numMethode, int numAttribut)
 	{
 		this.diagramme.supprimerAttributMethode(numClasse, numMethode, numAttribut);

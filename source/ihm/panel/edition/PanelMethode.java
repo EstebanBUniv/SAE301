@@ -327,8 +327,11 @@ public class PanelMethode extends JPanel implements ActionListener
 		}
 		else if (e.getSource() == this.btnSupprimerParametre)
 		{
-			if (this.indiceClasse != -1 && numMethode != -1 && numParametre != -1)
-				this.ctrl.supprimerAttributMethode(this.indiceClasse, numMethode, numParametre);
+				if (this.indiceClasse == -1 || numMethode == -1 || numParametre == -1) return;
+
+			String erreur = this.ctrl.validerSuppressionParametreMethode(this.indiceClasse, numMethode, numParametre);
+			if (erreur != null) JOptionPane.showMessageDialog(this, erreur);
+			else                this.ctrl.supprimerAttributMethode(this.indiceClasse, numMethode, numParametre);
 			this.afficherMethode(numMethode);
 		}
 		else if (e.getSource() == this.txtAjoutNomParametre)

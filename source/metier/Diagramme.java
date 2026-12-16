@@ -678,6 +678,16 @@ public class Diagramme
 		return null;
 	}
 
+	public String validerSuppressionParametreMethode(int numClasse, int numMethode, int numParametre)
+	{
+		ArrayList<String> types = new ArrayList<String>();
+		for (Attribut argument : this.getMethode(numClasse, numMethode).getArguments())
+			types.add(argument.getType());
+		types.remove(numParametre);
+
+		return this.validerSignatureMethode(numClasse, numMethode, this.getNomMethode(numClasse, numMethode), types);
+	}
+
 	public String validerAjoutParametreMethode(int numClasse, int numMethode)
 	{
 		if (numClasse < 0 || numClasse >= this.tabClasse.size()
