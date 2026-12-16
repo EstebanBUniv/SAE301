@@ -14,8 +14,9 @@ public class TraceurLiens
 	private static final int BORD      = 20; /* pas de lien sur la règle                        */
 	private static final int NB_ESSAIS = 8;
 	private static final int DUREE_MAX = 400; /* plus de nouvel essai après ce délai, en ms     */
-
-	/* Coûts : le trajet choisi est celui qui coûte le moins cher */
+	private static final int CASES_MAX = 4_000_000; /* taille maximale de la grille */
+	private static final int VIDE_MAX = 400; /* espace vide gardé entre deux classes */
+	
 	private static final int COUT_PAS        = 10;
 	private static final int COUT_VIRAGE     = 60;
 	private static final int COUT_CROISEMENT = 600;
@@ -58,7 +59,14 @@ public class TraceurLiens
 
 	public void calculer(ArrayList<Rectangle> classes, int[][] liens)
 	{
-		this.classes = classes;
+		ArrayList<int[]> videsX = this.trouverVides(classes, true );
+		ArrayList<int[]> videsY = this.trouverVides(classes, false);
+
+		/* Les liens sont calculés comme si les grands espaces vides n'existaient pas */
+		this.classes = new ArrayList<Rectangle>();
+		for (Rectangle r : classes)
+			this.classes.add(new Rectangle(this.sansVides(r.x, videsX), this.sansVides(r.y, videsY), r.width, r.height));
+		
 		this.liens   = liens;
 		this.creerGrille();
 
@@ -88,7 +96,47 @@ public class TraceurLiens
 		}
 
 		if (meilleur != null) this.trajets = meilleur;
+		
+		for (Point[] trajet : this.trajets)
+			for (int k = 0; trajet != null && k < trajet.length; k++)
+				trajet[k] = new Point(this.avecVides(trajet[k].x, videsX), this.avecVides(trajet[k].y, videsY));
 	}
+
+	/* Espaces sans aucune classe : { position, longueur à retirer } */
+	private ArrayList<int[]> trouverVides(ArrayList<Rectangle> classes, boolean horizontal)
+	{
+		ArrayList<int[]> vides = new ArrayList<int[]>();
+		ArrayList<int[]> bords = new ArrayList<int[]>();
+		int              fin   = 0;
+
+		for (Rectangle r : classes)
+			bords.add(horizontal ? new int[] { r.x, r.x + r.width } : new int[] { r.y, r.y + r.height });
+
+		bords.sort(Comparator.comparingInt(b -> b[0]));
+
+		for (int[] b : bords)
+		{
+			if (b[0] - fin > VIDE_MAX)
+				vides.add(new int[] { fin + VIDE_MAX / 2, (b[0] - fin - VIDE_MAX) / PAS * PAS });
+
+			fin = Math.max(fin, b[1]);
+		}
+
+		return vides;
+	}
+
+	private int sansVides(int position, ArrayList<int[]> vides)
+	{
+		int resultat = position;
+		for (int[] v : vides) if (position > v[0]) resultat -= v[1];
+		return resultat;
+	}
+
+	private int avecVides(int position, ArrayList<int[]> vides)
+	{
+		for (int[] v : vides) if (position > v[0]) position += v[1];
+		return position;
+}
 
 	private void creerGrille()
 	{
@@ -101,8 +149,10 @@ public class TraceurLiens
 			yMax = Math.max(yMax, r.y + r.height);
 		}
 
-		this.nbCol   = xMax / PAS + 15;
-		this.nbLig   = yMax / PAS + 15;
+		/* Le diagramme n'est pas limité, seulement la grille : au-delà, les liens ont un trajet simple */
+		int lignes = yMax / PAS + 15;
+		this.nbCol = Math.min(xMax / PAS + 15, CASES_MAX / Math.min(lignes, 2000));
+		this.nbLig = Math.min(lignes, CASES_MAX / this.nbCol);
 		this.bloque  = new boolean[this.nbCol * this.nbLig];
 		this.cout    = new int[this.bloque.length * 4];
 		this.origine = new int[this.bloque.length * 4];
@@ -135,10 +185,18 @@ public class TraceurLiens
 		ArrayList<Integer> ordre = new ArrayList<Integer>();
 
 		for (int i = 0; i < this.liens.length; i++)
-			if (!this.estBoucle(i) && this.liens[i][0] >= 0 && this.liens[i][1] >= 0) ordre.add(i);
+			if (!this.estBoucle(i) && this.estDansGrille(this.liens[i][0]) && this.estDansGrille(this.liens[i][1])) ordre.add(i);
 
 		ordre.sort(Comparator.comparingInt(i -> this.distance(i) - 100000 * this.liens[i][3]));
 		return ordre;
+	}
+
+	private boolean estDansGrille(int numClasse)
+	{
+		if (numClasse < 0) return false;
+
+		Rectangle r = this.classes.get(numClasse);
+		return r.x / PAS + r.width / PAS + 10 < this.nbCol && r.y / PAS + r.height / PAS + 10 < this.nbLig;
 	}
 
 	/* Lien d'une classe vers elle-même */
@@ -169,7 +227,7 @@ public class TraceurLiens
 
 		for (int i : ordre)
 		{
-			if (System.currentTimeMillis() > this.fin) break; /* les liens restants auront un trajet simple */
+			if (System.currentTimeMillis() > this.fin + 15_000) break; /* les liens restants auront un trajet simple */
 			int nb = this.tracerLien(i);
 			if (nb != 0) genants.add(i);
 			total += (nb < 0) ? 1000 : nb;
@@ -179,7 +237,7 @@ public class TraceurLiens
 		{
 			if (this.estBoucle(i))
 				this.trajets[i] = this.calculerBoucle(i);
-			else if (this.chemins[i] != null && this.liens[i][2] >= 0)
+			else if (this.chemins[i] != null && this.estDansGrille(this.liens[i][2]))
 			{
 				int nb = this.tracerAssociation(i);
 				total += (nb < 0) ? 1000 : nb;
