@@ -202,6 +202,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 			}
 			this.ctrl.setNomAttributClasse(this.indiceClasse, numAttribut, nom);
 			this.setText(this.indiceClasse);
+			this.cmbNomAttribut.setSelectedIndex(numAttribut);
 		}
 		else if (e.getSource() == this.txtTypeAttribut)
 		{

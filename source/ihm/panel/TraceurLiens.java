@@ -38,6 +38,10 @@ public class TraceurLiens
 	private long        fin;               /* heure à laquelle on arrête de chercher */
 	private int[]       cible;             /* coût d'arrivée + 1 par état, 0 si pas une arrivée */
 
+	private int[]              etatsTouches;                       /* états modifiés par la recherche */
+	private int                nbTouches;
+	private ArrayList<Integer> cibles = new ArrayList<Integer>();  /* états mis dans cible            */
+
 	private ArrayList<Point>[] chemins;    /* de la classe fille à la classe mère              */
 	private Point[][]          trajets;    /* liens, puis pointillés des classes-associations  */
 
@@ -136,7 +140,7 @@ public class TraceurLiens
 	{
 		for (int[] v : vides) if (position > v[0]) position += v[1];
 		return position;
-}
+	}
 
 	private void creerGrille()
 	{
@@ -157,6 +161,10 @@ public class TraceurLiens
 		this.cout    = new int[this.bloque.length * 4];
 		this.origine = new int[this.bloque.length * 4];
 		this.cible   = new int[this.bloque.length * 4];
+
+		this.etatsTouches = new int[this.bloque.length * 4];
+		this.nbTouches    = 0;
+		Arrays.fill(this.cout, Integer.MAX_VALUE);
 
 		this.bloquer(new Rectangle(0, 0, BORD - 1, this.nbLig * PAS));
 		this.bloquer(new Rectangle(0, 0, this.nbCol * PAS, BORD - 1));
@@ -256,7 +264,7 @@ public class TraceurLiens
 	{
 		int     mere      = this.liens[numLien][0];
 		boolean rejoindre = false;
-		Arrays.fill(this.cible, 0);
+		this.viderCibles();
 
 		/* Flèche commune : un héritage s'arrête dès qu'il rejoint un autre héritage de la même mère */
 		if (this.liens[numLien][3] == 1)
@@ -269,7 +277,7 @@ public class TraceurLiens
 						int c = this.getCase(this.chemins[i].get(k));
 						if (this.bloque[c] || this.passage[0][c] + this.passage[1][c] != 1) continue;
 
-						for (int d = 0; d < 4; d++) this.cible[c * 4 + d] = 1;
+						for (int d = 0; d < 4; d++) this.ajouterCible(c * 4 + d, 1);
 					}
 				}
 
@@ -317,7 +325,7 @@ public class TraceurLiens
 		ArrayList<Point>    lien = this.chemins[numLien];
 		PriorityQueue<Long> file = this.nouvelleRecherche();
 
-		Arrays.fill(this.cible, 0);
+		this.viderCibles();
 		this.ajouterPorts(this.liens[numLien][2], true, null);
 
 		/* Départ : un point du lien sans virage ni croisement, le plus près possible du milieu */
@@ -406,7 +414,7 @@ public class TraceurLiens
 			}
 		}
 
-		if (arrivee) this.cible[c * 4 + (sortie + 2) % 4] = ecart + 1;
+		if (arrivee) this.ajouterCible(c * 4 + (sortie + 2) % 4, ecart + 1);
 		else         this.proposer(file, c * 4 + sortie, ecart, -1);
 	}
 
@@ -423,7 +431,7 @@ public class TraceurLiens
 
 	private PriorityQueue<Long> nouvelleRecherche()
 	{
-		Arrays.fill(this.cout, Integer.MAX_VALUE);
+		while (this.nbTouches > 0) this.cout[this.etatsTouches[--this.nbTouches]] = Integer.MAX_VALUE;
 		return new PriorityQueue<Long>();
 	}
 
@@ -431,6 +439,8 @@ public class TraceurLiens
 	private void proposer(PriorityQueue<Long> file, int etat, int nouveauCout, int precedent)
 	{
 		if (nouveauCout >= this.cout[etat]) return;
+
+		if (this.cout[etat] == Integer.MAX_VALUE) this.etatsTouches[this.nbTouches++] = etat;
 
 		this.cout   [etat] = nouveauCout;
 		this.origine[etat] = precedent;
@@ -455,17 +465,16 @@ public class TraceurLiens
 		this.xMinCible = this.yMinCible = Integer.MAX_VALUE;
 		this.xMaxCible = this.yMaxCible = -1;
 
-		for (int e = 0; e < this.cible.length; e++)
-			if (this.cible[e] > 0)
-			{
-				int x = e / 4 % this.nbCol;
-				int y = e / 4 / this.nbCol;
+		for (int e : this.cibles)
+		{
+			int x = e / 4 % this.nbCol;
+			int y = e / 4 / this.nbCol;
 
-				this.xMinCible = Math.min(this.xMinCible, x);
-				this.xMaxCible = Math.max(this.xMaxCible, x);
-				this.yMinCible = Math.min(this.yMinCible, y);
-				this.yMaxCible = Math.max(this.yMaxCible, y);
-			}
+			this.xMinCible = Math.min(this.xMinCible, x);
+			this.xMaxCible = Math.max(this.xMaxCible, x);
+			this.yMinCible = Math.min(this.yMinCible, y);
+			this.yMaxCible = Math.max(this.yMaxCible, y);
+		}
 	}
 
 	private ArrayList<Point> chercher(PriorityQueue<Long> departs)
@@ -529,6 +538,18 @@ public class TraceurLiens
 			chemin.add(0, new Point(e / 4 % this.nbCol * PAS, e / 4 / this.nbCol * PAS));
 
 		return chemin;
+	}
+
+	private void ajouterCible(int etat, int valeur)
+	{
+		this.cible[etat] = valeur;
+		this.cibles.add(etat);
+	}
+
+	private void viderCibles()
+	{
+		for (int e : this.cibles) if (e < this.cible.length) this.cible[e] = 0;
+		this.cibles.clear();
 	}
 
 	private boolean longeUnLien(int x, int y, int d)
