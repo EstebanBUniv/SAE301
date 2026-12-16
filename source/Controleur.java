@@ -566,6 +566,9 @@ public class Controleur
 
 	public void supprimerRelation(int numRel)
 	{
+		if (this.frm.getRelationSelectionnee() != -1)
+		    this.frm.deselectionnerClasse();
+
 		this.diagramme.supprimerRelation(numRel);
 		this.frm.majIhm();
 	}
@@ -630,14 +633,36 @@ public class Controleur
 		return null;
 	}
 
+	private String getNomSelection()
+	{
+		int indice = this.frm.getIndiceSelectionne();
+		return indice < 0 || indice >= this.diagramme.getNbClasses() ? "" : this.diagramme.getNomClasse(indice);
+	}
+
+	/* Si une classe est apparue ou a disparu, les numéros ont changé : on retrouve la classe par son nom */
+	private void majApresHistorique(int nbAvant, String nom)
+	{
+		int indice = this.frm.getIndiceSelectionne();
+		if (nbAvant != this.diagramme.getNbClasses()) indice = this.diagramme.rechercherClasse(nom);
+
+		if (indice >= 0 && indice < this.diagramme.getNbClasses()) this.frm.selectionnerClasse(indice);
+		else                                                       this.frm.deselectionnerClasse();
+	}
+
 	public void retour()
 	{
-		if (this.diagramme.retour()) this.majApresHistorique();
+		int    nb  = this.diagramme.getNbClasses();
+		String nom = this.getNomSelection();
+
+		if (this.diagramme.retour()) this.majApresHistorique(nb, nom);
 	}
 
 	public void avance()
 	{
-		if (this.diagramme.avance()) this.majApresHistorique();
+		int    nb  = this.diagramme.getNbClasses();
+		String nom = this.getNomSelection();
+
+		if (this.diagramme.avance()) this.majApresHistorique(nb, nom);
 	}
 
 	public void montrerMembre(int type, int num) { this.frm.montrerMembre(type, num); }

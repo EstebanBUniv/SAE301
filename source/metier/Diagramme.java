@@ -611,7 +611,7 @@ public class Diagramme
 	{
 		ArrayList<String> lst = new ArrayList<String>();
 		for (Methode m : this.tabClasse.get(numClasse).getMethodes())
-			lst.add(m.getNom());
+			lst.add((lst.size() + 1) + ". " + m.getNom());
 		return lst;
 	}
 
