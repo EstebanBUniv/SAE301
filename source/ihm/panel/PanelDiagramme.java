@@ -916,6 +916,7 @@ public class PanelDiagramme extends JPanel
 		Graphics2D gRegle = (Graphics2D) g2.create();
 		gRegle.setColor(Color.BLACK);
 		gRegle.setFont(gRegle.getFont().deriveFont(10f));
+		gRegle.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
 		// Ligne de base de la règle horizontale
 		gRegle.drawLine(0, 15, largeurTotale, 15);
@@ -932,7 +933,14 @@ public class PanelDiagramme extends JPanel
 		{
 			int largeurTrait = (y % (ECART * 5) == 0) ? 12 : 7;
 			gRegle.drawLine(15 - largeurTrait, y, 15, y);
-			gRegle.drawString(String.valueOf(y), 18, y + 4);
+
+			// Nombre écrit à la verticale, pour tenir à gauche du trait
+			String     texte  = String.valueOf(y);
+			Graphics2D gTexte = (Graphics2D) gRegle.create();
+			gTexte.translate(11, y + 2 + gRegle.getFontMetrics().stringWidth(texte));
+			gTexte.rotate(-Math.PI / 2);
+			gTexte.drawString(texte, 0, 0);
+			gTexte.dispose();
 		}
 
 		gRegle.dispose();
