@@ -54,7 +54,7 @@ public class Relation
 	public void setTypeRel             (String typeRel)             { this.typeRel             = typeRel;             }
 	public void setSens                (String sens)                { this.sens                = sens;                }
 	public void setClasseAssociation   (Classe classeAssociation)   { this.classeAssociation   = classeAssociation;   }
-	
+
 	public void echangerRelation()
 	{
 		if (this.sens.equals("bidirectionnel"))
@@ -64,7 +64,7 @@ public class Relation
 		else if (this.sens.equals("versFille"))
 			this.sens = "bidirectionnel";
 	}
-	
+
 	public String toString()
 	{
 		String sRet = typeRel + " : " + classeMere.getNom() + " (" + multipliciteClMere + ") ---- "

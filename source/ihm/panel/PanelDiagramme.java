@@ -29,7 +29,7 @@ public class PanelDiagramme extends JPanel
 	private int                  relationSelectionnee = -1;
 	private int typeMembre = 0;     /* 0 attribut, 1 méthode       */
 	private int numMembre  = -1;    /* membre surligné, -1 si aucun */
-	
+
 	private TraceurLiens         traceur    = new TraceurLiens();
 	private String               etatTrace  = "";    /* classes et liens du dernier calcul */
 	private ArrayList<Rectangle> rectTraces = new ArrayList<Rectangle>();
@@ -104,7 +104,7 @@ public class PanelDiagramme extends JPanel
 			g2.setColor(Color.WHITE);
 			g2.fillRect(xDebut, yDebut, largeur, hauteur);
 			g2.setColor(this.getForeground());
-			
+
 			if (this.getHauteurVoulue(i) > 0)
 			{
 				int hauteurVoulue = Math.max(15 * stereotypes.size() + 35, this.getHauteurVoulue(i));
@@ -188,7 +188,7 @@ public class PanelDiagramme extends JPanel
 		/* Le lien sélectionné en dernier, pour rester visible sur une flèche commune */
 		if (this.relationSelectionnee >= 0 && this.relationSelectionnee < this.ctrl.getNbRelation())
 			this.dessinerLien(g2, this.relationSelectionnee);
-		
+
 		this.mettreAJourTaillePreferee();
 		g2.dispose();
 	}
@@ -206,7 +206,7 @@ public class PanelDiagramme extends JPanel
 		}
 		return this.metriques;
 	}
-	
+
 	/* Un membre de portée classe est souligné, sans son symbole de visibilité */
 	private void dessinerMembre(Graphics2D g2, String texte, int x, int y, boolean souligne)
 	{
@@ -265,10 +265,10 @@ public class PanelDiagramme extends JPanel
 			double y = e.getY() / facteur;
 
 			redimension = false;
-			
+
 			int[] membreClique = null;
 			for (int i = rectangles.size() - 1; i >= 0; i--) // on parcours a l'envers pour recuperer la classe la plus "haute" du panel ( celle dessiné en dernier)
-			{	
+			{
 				if (rectangles.get(i).contains(x, y))
 				{
 					indiceSelectionne = i;

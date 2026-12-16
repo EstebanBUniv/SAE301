@@ -646,7 +646,7 @@ public class Controleur
 		if (indice >= 0 && indice < this.diagramme.getNbClasses()) this.frm.selectionnerClasse(indice);
 		else                                                       this.frm.deselectionnerClasse();
 	}
-	
+
 	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage,
                           int largeurPage, int hauteurPage, BiFunction<Integer, Integer, int[]> bandes)
 	{

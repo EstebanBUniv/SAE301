@@ -81,7 +81,7 @@ public class PanelModif extends JPanel
 
 		this.modifierTailleTexte(this.panelContenu, 12f);
 		this.modifierTailleComposants(this.panelContenu, 0.9f);
-		
+
 		this.annulerSaisies(this.panelContenu);
 	}
 
@@ -198,7 +198,7 @@ public class PanelModif extends JPanel
 			{
 				this.modifierTailleComposants((Container) c, zoom);
 			}
-			else if (false == (c instanceof JSeparator))
+			else if (!(c instanceof JSeparator))
 			{
 				c.setFont(c.getFont().deriveFont(12f * zoom));
 
