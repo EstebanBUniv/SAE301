@@ -8,18 +8,19 @@ import org.jdom2.output.*;
 
 public class Ecriture
 {
-	public static String ecrireXML(String nomFichier, ArrayList<Classe> tabClasse, ArrayList<Relation> tabRelation, boolean sauvegarde)
+	/* nom null : le diagramme prend le nom du fichier */
+	public static String ecrireXML(String nomFichier, String nom, ArrayList<Classe> tabClasse, ArrayList<Relation> tabRelation, boolean sauvegarde)
 	{
 		Element racine = new Element("diagramme");
 
-		racine.setAttribute("nom", nomDiagramme(nomFichier));
+		racine.setAttribute("nom", nom != null ? nom : nomDiagramme(nomFichier));
 
 		// CLASSES
 
 		for (Classe c : tabClasse)
 		{
 			Element classe = new Element("classe");
-			classe.setAttribute("id", c.getNom());
+			classe.setAttribute("id", Ecriture.idClasse(c, tabClasse));
 			classe.setAttribute("nom", c.getNom());
 			if (c.getVisibilite() != null && !c.getVisibilite().equals("public"))
 				classe.setAttribute("visibilite", c.getVisibilite());
@@ -54,8 +55,8 @@ public class Ecriture
 		{
 			Element relation = new Element("relation");
 
-			relation.setAttribute("classeMere",  r.getClasseMere ().getNom());
-			relation.setAttribute("classeFille", r.getClasseFille().getNom());
+			relation.setAttribute("classeMere",  Ecriture.idClasse(r.getClasseMere (), tabClasse));
+			relation.setAttribute("classeFille", Ecriture.idClasse(r.getClasseFille(), tabClasse));
 			if (r.getMultipliciteClMere() != null)
 				relation.setAttribute("multipliciteClMere", r.getMultipliciteClMere());
 			if (r.getMultipliciteClFille() != null)
@@ -69,7 +70,7 @@ public class Ecriture
 			if (r.getSens() != null && !r.getSens().equals("bidirectionnel"))
 				relation.setAttribute("sens", r.getSens());
 			if (r.getClasseAssociation() != null)
-				relation.setAttribute("classeAssociation", r.getClasseAssociation().getNom());
+				relation.setAttribute("classeAssociation", idClasse(r.getClasseAssociation(), tabClasse));
 
 			racine.addContent(relation);
 		}
@@ -94,7 +95,7 @@ public class Ecriture
 	}
 
 	// Nom du fichier sans dossier ni extension (fonctionne avec / et \ donc Linux et Windows)
-	private static String nomDiagramme(String nomFichier)
+	public static String nomDiagramme(String nomFichier)
 	{
 		String nom = new File(nomFichier).getName();
 
@@ -177,5 +178,14 @@ public class Ecriture
 			predefini.setAttribute("nom", s);
 			e.addContent(predefini);
 		}
+	}
+
+	private static String idClasse(Classe c, ArrayList<Classe> tabClasse)
+	{
+		int nb = 0;
+		for (Classe autre : tabClasse)
+			if (autre.getNom().equals(c.getNom())) nb++;
+
+		return (nb == 1 && c.getNom().matches("\\p{L}[\\p{L}\\p{N}_]*")) ? c.getNom() : "_" + (tabClasse.indexOf(c) + 1);
 	}
 }
