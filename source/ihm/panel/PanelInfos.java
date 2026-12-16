@@ -124,6 +124,16 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 		this.txtCoordY.setText( String.format("%d", y) );
 	}
 
+	public void activerCoord(boolean actif)
+	{
+		this.txtCoordX.setEnabled(actif);
+		this.txtCoordY.setEnabled(actif);
+		if (actif) return;
+
+		this.txtCoordX.setText("");
+		this.txtCoordY.setText("");
+	}
+
 	public void modifierZoom(int delta)
 	{
 		this.sliderZoom.setValue(this.sliderZoom.getValue() + delta);

@@ -123,9 +123,10 @@ public class PanelModif extends JPanel
 	/* Un lien sélectionné ne montre que les caractéristiques du lien */
 	private void afficherMembres(boolean visible)
 	{
-		this.sectionClasse  .setVisible(visible);
-		this.sectionAttribut.setVisible(visible);
-		this.sectionMethode .setVisible(visible);
+		this.sectionClasse  .bouton.setSelected(true);
+		this.sectionRelation.bouton.setSelected(true);
+		this.sectionAttribut.bouton.setSelected(true);
+		this.sectionMethode .bouton.setSelected(true);
 	}
 
 	public void deselectionner()
@@ -169,6 +170,11 @@ public class PanelModif extends JPanel
 	{
 		if (type == 0) this.panelAttribut.selectionner(num);
 		else           this.panelMethode .selectionner(num);
+	
+		this.sectionClasse  .bouton.setSelected(false);
+		this.sectionRelation.bouton.setSelected(false);
+		this.sectionAttribut.bouton.setSelected(type == 0);
+		this.sectionMethode .bouton.setSelected(type == 1);
 	}
 
 	private void setPanelEnabled(Container conteneur, boolean actif)
@@ -278,6 +284,7 @@ public class PanelModif extends JPanel
 	{
 		private final JToggleButton bouton;
 		private final Component contenu;
+		
 
 		private PanelSection(String titre, Component contenu)
 		{
@@ -289,6 +296,7 @@ public class PanelModif extends JPanel
 			this.add(this.bouton, BorderLayout.NORTH);
 			this.add(this.contenu, BorderLayout.CENTER);
 			this.bouton.addActionListener(e -> this.setOuverte(this.bouton.isSelected(), titre));
+			this.bouton.addItemListener(e -> this.setOuverte(this.bouton.isSelected(), titre));
 		}
 
 		private void setOuverte(boolean ouverte, String titre)

@@ -174,6 +174,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	public void majIhm()
 	{
 		this.panelXML.rafraichir();
+		this.panelInfos.activerCoord (this.getIndiceSelectionne() != -1);
 		this.panelInfos.setNbClasses (this.ctrl.getNbClasses ());
 		this.panelInfos.setNbMethodes(this.ctrl.getNbMethodes());
 		this.majTitre();

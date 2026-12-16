@@ -292,6 +292,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 
 		this.nomFichier = chemin;
+		this.frame.majTitre();
 		return true;
 	}
 
