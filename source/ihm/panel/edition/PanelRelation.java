@@ -42,7 +42,7 @@ public class PanelRelation extends JPanel implements ActionListener
 	private JTextField txtMultiMere;
 	private JTextField txtMultiFille;
 	private JButton    btnChangerSens;
-	
+
 	private JTextField txtRoleMere;
 	private JTextField txtRoleFille;
 	private JTextField txtClasseAsso;
@@ -76,7 +76,7 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.panelMultiplicite = new JPanel();
 		this.panelInfoMulti    = new JPanel();
 		this.panelRoles        = new JPanel();
-		
+
 		this.txtClasseHeritee = new JTextField();
 
 		this.cmbNomClasseMultiplicite       = new JComboBox<String>();
@@ -90,7 +90,7 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.txtMultiMere   = new JTextField(6);
 		this.txtMultiFille  = new JTextField(6);
 		this.btnChangerSens = new JButton("<->");
-		
+
 		this.txtRoleMere   = new JTextField(6);
 		this.txtRoleFille  = new JTextField(6);
 		this.txtClasseAsso = new JTextField();
@@ -122,7 +122,7 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.ligneMultiplicites    = this.ajouterChamp("Multiplicités / sens :", this.panelInfoMulti);
 		this.ligneRoles            = this.ajouterChamp("Rôles :", this.panelRoles);
 		this.ligneClasseAssociation = this.ajouterChamp("Classe-association :", this.txtClasseAsso);
-		
+
 		this.panelChamps.setVisible(false);
 		this.add(this.panelChamps, BorderLayout.CENTER);
 		this.add(new JSeparator(SwingConstants.HORIZONTAL), BorderLayout.SOUTH);

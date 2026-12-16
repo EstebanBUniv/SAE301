@@ -16,7 +16,7 @@ public class TraceurLiens
 	private static final int DUREE_MAX = 400; /* plus de nouvel essai après ce délai, en ms     */
 	private static final int CASES_MAX = 4_000_000; /* taille maximale de la grille */
 	private static final int VIDE_MAX = 400; /* espace vide gardé entre deux classes */
-	
+
 	private static final int COUT_PAS        = 10;
 	private static final int COUT_VIRAGE     = 60;
 	private static final int COUT_CROISEMENT = 600;
@@ -70,7 +70,7 @@ public class TraceurLiens
 		this.classes = new ArrayList<Rectangle>();
 		for (Rectangle r : classes)
 			this.classes.add(new Rectangle(this.sansVides(r.x, videsX), this.sansVides(r.y, videsY), r.width, r.height));
-		
+
 		this.liens   = liens;
 		this.creerGrille();
 
@@ -100,7 +100,7 @@ public class TraceurLiens
 		}
 
 		if (meilleur != null) this.trajets = meilleur;
-		
+
 		for (Point[] trajet : this.trajets)
 			for (int k = 0; trajet != null && k < trajet.length; k++)
 				trajet[k] = new Point(this.avecVides(trajet[k].x, videsX), this.avecVides(trajet[k].y, videsY));

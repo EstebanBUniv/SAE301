@@ -110,8 +110,8 @@ public class Methode
 		else if ( "protected".equals(visibilite) ) sRet += "#";
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
-		
-		
+
+
 		String nomAffiche = nom;
 
 		sRet += " " + nomAffiche + "(" + sArgs + ")";
@@ -120,7 +120,7 @@ public class Methode
 
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
-		
+
 		for (String s : stereotype)
 			sRet += " <<" + s + ">>";
 

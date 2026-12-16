@@ -460,7 +460,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 		boolean auMoinsUnVisible = false;
 		for (int i = 0; i < nbAttributs && !auMoinsUnVisible; i++)
-		auMoinsUnVisible = this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, i);
+			auMoinsUnVisible = this.ctrl.getEstVisibleAttributClasse(this.indiceClasse, i);
 
 		this.btnAfficherTout.setIcon( auMoinsUnVisible ? Icones.OEIL_DOUBLE : Icones.OEIL_DOUBLE_BARRE );
 	}

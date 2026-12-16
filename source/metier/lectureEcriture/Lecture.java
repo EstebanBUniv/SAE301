@@ -108,8 +108,7 @@ public class Lecture
 			throw new JDOMException("Conserve cette déclaration : " + declaration);
 		}
 
-		File dtd = new File(new File(nomFichier).getAbsoluteFile().getParentFile(),
-		                    "diagramme.dtd");
+		File dtd = new File(new File(nomFichier).getAbsoluteFile().getParentFile(), "diagramme.dtd");
 		String base = "https://diagramme.invalid/";
 		SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
 

@@ -87,7 +87,7 @@ public class Attribut
 		else if ( "package"  .equals(visibilite) ) sRet += "~";
 		else                                       sRet += "-";
 
-		
+
 		String nomAffiche = nom;
 		if ( predefini.contains("gelé") || predefini.contains("frozen") )
 			nomAffiche = nom.replaceAll("(\\p{Ll}|\\d)(\\p{Lu})", "$1_$2").toUpperCase();
@@ -100,7 +100,7 @@ public class Attribut
 
 
 		if ( !predefini.isEmpty() ) sRet += " {" + String.join(", ", predefini) + "}";
-		
+
 		for (String s : stereotype)
 			sRet += " <<" + s + ">>";
 

@@ -109,30 +109,30 @@ public class PanelXML extends JPanel
 
 	private void changerVue()
 	{
-			this.contenu.remove(this.modeArbre ? this.scrollArbo : this.scrollFichier);
-			this.modeArbre = !this.modeArbre;
-			this.contenu.add(this.modeArbre ? this.scrollArbo : this.scrollFichier,
-							 BorderLayout.CENTER);
-			this.btnVue.setText(this.modeArbre ? "Vue XML" : "Vue arbo");
-			this.btnAppliquer.setEnabled(!this.modeArbre && this.xmlBase != null);
+		this.contenu.remove(this.modeArbre ? this.scrollArbo : this.scrollFichier);
+		this.modeArbre = !this.modeArbre;
+		this.contenu.add(this.modeArbre ? this.scrollArbo : this.scrollFichier,
+						 BorderLayout.CENTER);
+		this.btnVue.setText(this.modeArbre ? "Vue XML" : "Vue arbo");
+		this.btnAppliquer.setEnabled(!this.modeArbre && this.xmlBase != null);
 
-			this.rafraichir();
-			this.contenu.revalidate();
-			this.contenu.repaint();
+		this.rafraichir();
+		this.contenu.revalidate();
+		this.contenu.repaint();
 	}
 
 	public void recharger() { this.chargerTexte(this.ctrl.getXmlEdition()); }
 
 	public void basculerVueXML()
 	{
-			if (!this.contenu.isVisible() && this.ctrl.getXmlEdition() == null) return;
+		if (!this.contenu.isVisible() && this.ctrl.getXmlEdition() == null) return;
 
-			boolean ouvrir = !this.contenu.isVisible();
-			this.contenu.setVisible(ouvrir);
-			this.btnOuvrir.setText(ouvrir ? "<" : ">");
-			this.rafraichir();
-			this.revalidate();
-			this.repaint();
-			this.frameMere.majTaillePanelXML();
+		boolean ouvrir = !this.contenu.isVisible();
+		this.contenu.setVisible(ouvrir);
+		this.btnOuvrir.setText(ouvrir ? "<" : ">");
+		this.rafraichir();
+		this.revalidate();
+		this.repaint();
+		this.frameMere.majTaillePanelXML();
 	}
 }
