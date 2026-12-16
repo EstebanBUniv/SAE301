@@ -119,6 +119,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 			this.panelInfos.setCoord(this.ctrl.getPosXClasse(indice), this.ctrl.getPosYClasse(indice));
 
 			this.panelModif.setText(indice);
+			this.montrerMembre(0, -1); /* nouvelle classe : aucun membre surligné */
 		}
 
 		if (selection && !this.panelModif.isVisible())
@@ -257,6 +258,11 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.panelDiagramme.reinitialiserTailles();
 	}
+
+	public void supprimerTaille(int indice)
+	{
+		this.panelDiagramme.supprimerTaille(indice);
+	}
 	
 	public void selectionnerRelation(int numRel)
 	{
@@ -277,7 +283,12 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.deselectionnerClasse();
 		this.ctrl.supprimerRelation(numRel);
 	}
-	
+
+	public void montrerMembre(int type, int num)
+	{
+		this.panelDiagramme.montrerMembre(type, num);
+	}
+
 	public void selectionnerMembre(int type, int num) 
 	{
 		this.panelModif.selectionnerMembre(type, num);
