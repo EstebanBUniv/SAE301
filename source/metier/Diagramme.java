@@ -1197,7 +1197,7 @@ public class Diagramme
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
-			this.erreurOuverture = e.getMessage();
+			this.erreurOuverture = Lecture.messageErreur(e);
 			return false;
 		}
 
@@ -1301,7 +1301,7 @@ public class Diagramme
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
-			return "Impossible d’appliquer le XML : " + e.getMessage();
+			return "Impossible d’appliquer le XML : " + Lecture.messageErreur(e);
 		}
 
 		/* le nom proposé par défaut, laissé tel quel, ne devient pas un nom choisi */
