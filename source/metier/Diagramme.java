@@ -1084,17 +1084,10 @@ public class Diagramme
 		return (valeur == null || valeur.trim().isEmpty()) ? null : valeur.trim();
 	}
 
-	/* Vide, *, 1, 0..1 ou 1..* ; le minimum ne dépasse pas le maximum */
+		/* Libre : lettres, chiffres, *, points et virgules (1, 0..1, 1..*, 1..n, "0, 2..5") */
 	public boolean multipliciteValide(String mult)
 	{
-		if (mult == null || mult.trim().isEmpty()) return true;
-
-		String m = mult.trim();
-		if (!m.matches("\\*|\\d{1,9}|\\d{1,9}\\.\\.(\\d{1,9}|\\*)")) return false;
-
-		int i = m.indexOf("..");
-		return i == -1 || m.endsWith("*")
-			|| Integer.parseInt(m.substring(0, i)) <= Integer.parseInt(m.substring(i + 2));
+		return mult == null || mult.matches("[\\p{L}\\d*., ]*");
 	}
 
 	/* Nom de l'autre classe de chaque association. Numéroté s'il est en double : "Matiere", "Matiere (2)" */
