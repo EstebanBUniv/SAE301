@@ -213,6 +213,11 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		Rectangle zoneClasse = new Rectangle(x, y,
 			Math.max(1, this.panelDiagramme.getLargeurClasse(indice) * zoom / 100),
 			Math.max(1, this.panelDiagramme.getHauteurClasse(indice) * zoom / 100));
+		/* La vue doit déjà contenir la classe pour pouvoir défiler jusqu'à elle */
+		Rectangle vue = new Rectangle(this.panelDiagramme.getPreferredSize());
+		this.panelDiagramme.setPreferredSize(vue.union(zoneClasse).getSize());
+		this.panelDiagramme.revalidate();
+		this.validate();
 		this.panelDiagramme.scrollRectToVisible(zoneClasse);
 	}
 
