@@ -2,7 +2,6 @@ package source;
 
 import source.ihm.FramePrincipale;
 import source.metier.Diagramme;
-import source.metier.lectureEcriture.EcriturePDF;
 import java.util.ArrayList;
 import java.util.Locale;
 import javax.swing.SwingUtilities;
@@ -73,6 +72,7 @@ public class Controleur
 	}
 
 	public String[]          getVisibilites()                            { return this.diagramme.getVisibilites(); }
+	public String[]          getTypesRetour()                            { return this.diagramme.getTypesRetour(); }
 	public int               getNbMethodes()                             { return this.diagramme.getNbMethodes(); }
 	public ArrayList<String> getNomsClasses(boolean interfacesSeulement) { return this.diagramme.getNomsClasses(interfacesSeulement); }
 	public int               rechercherClasse(String nom)                { return this.diagramme.rechercherClasse(nom); }
@@ -653,7 +653,7 @@ public class Controleur
 	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage,
                           int largeurPage, int hauteurPage, BiFunction<Integer, Integer, int[]> bandes)
 	{
-		return EcriturePDF.ecrirePDF(nomFichier, largeurImage, hauteurImage, largeurPage, hauteurPage, bandes);
+		return this.diagramme.exporterPDF(nomFichier, largeurImage, hauteurImage, largeurPage, hauteurPage, bandes);
 	}
 
 	public static void main(String[] args)
