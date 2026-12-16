@@ -20,6 +20,12 @@ public class Lecture
 		return Lecture.lireClasses(Lecture.construireDocument(nomFichier));
 	}
 
+	/* Nom du diagramme écrit dans le fichier (lecture de secours) */
+	public static String lireNom(String nomFichier) throws JDOMException, IOException
+	{
+		return Lecture.construireDocument(nomFichier).getRootElement().getAttributeValue("nom");
+	}
+
 	public static ArrayList<Relation> lireXMLRelation(String nomFichier, ArrayList<Classe> lstClasses)
 	{
 		try
@@ -75,8 +81,14 @@ public class Lecture
 	private static Document construireDocument(String nomFichier) throws JDOMException, IOException
 	{
 		SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-		return builder.build(new File(nomFichier));
+		Document   doc     = builder.build(new File(nomFichier));
+
+		if (!"diagramme".equals(doc.getRootElement().getName()))
+			throw new JDOMException("ce fichier n'est pas un diagramme de classes.");
+
+		return doc;
 	}
+
 
 	private static Document construireDocument(String fichier, String nomFichier) throws JDOMException, IOException
 	{
@@ -84,33 +96,35 @@ public class Lecture
 		return builder.build(new StringReader(fichier), new File(nomFichier).toURI().toString());
 	}
 
-	public static void lireEdition(String xml, String nomFichier, ArrayList<Classe> classes, List<Relation> relations) throws JDOMException, IOException
+	/* Remplit classes et relations, renvoie le nom du diagramme */
+	public static String lireEdition(String xml, String nomFichier, ArrayList<Classe> classes, List<Relation> relations) throws JDOMException, IOException
 	{
 		String declaration = "<!DOCTYPE diagramme SYSTEM \"diagramme.dtd\">";
 		int debut = xml.indexOf("<!DOCTYPE");
-	
+
 		if (debut < 0 || !xml.startsWith(declaration, debut)
 				|| xml.indexOf("<!DOCTYPE", debut + declaration.length()) >= 0)
 		{
-				throw new JDOMException("Conserve cette déclaration : " + declaration);
+			throw new JDOMException("Conserve cette déclaration : " + declaration);
 		}
-	
+
 		File dtd = new File(new File(nomFichier).getAbsoluteFile().getParentFile(),
-							"diagramme.dtd");
+		                    "diagramme.dtd");
 		String base = "https://diagramme.invalid/";
 		SAXBuilder builder = new SAXBuilder(XMLReaders.DTDVALIDATING);
-	
+
 		builder.setEntityResolver((publicId, systemId) ->
 		{
-				if (!(base + "diagramme.dtd").equals(systemId))
-						throw new org.xml.sax.SAXException("Référence XML externe interdite.");
-	
-				return new org.xml.sax.InputSource(dtd.toURI().toString());
+			if (!(base + "diagramme.dtd").equals(systemId))
+				throw new org.xml.sax.SAXException("Référence XML externe interdite.");
+
+			return new org.xml.sax.InputSource(dtd.toURI().toString());
 		});
-	
+
 		Document document = builder.build(new StringReader(xml), base);
 		classes.addAll(lireClasses(document));
 		relations.addAll(lireRelations(document, classes));
+		return document.getRootElement().getAttributeValue("nom");
 	}
 
 

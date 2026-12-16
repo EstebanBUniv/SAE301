@@ -8,6 +8,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.awt.geom.Line2D;
 import java.util.*;
 import org.jdom2.JDOMException;
@@ -24,6 +25,7 @@ public class Diagramme
 	private ArrayList<String>   tabHistorique;
 	private int                 cptHistorique;
 	private String              nomFichier;
+	private String              nom;             /* nom du diagramme ; null : nom du fichier */
 	private String              xmlEnregistre;   /* état lors du dernier enregistrement */
 	private String              erreurOuverture;
 
@@ -1172,10 +1174,11 @@ public class Diagramme
 	{
 		ArrayList<Classe>   classes   = new ArrayList<Classe>();
 		ArrayList<Relation> relations = new ArrayList<Relation>();
+		String              nomLu;
 
 		try
 		{
-			this.lireFichier(nomFichier, classes, relations);
+			nomLu = this.lireFichier(nomFichier, classes, relations);
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
@@ -1186,6 +1189,7 @@ public class Diagramme
 		this.tabClasse       = classes;
 		this.tabRelation     = relations;
 		this.nomFichier      = nomFichier;
+		this.nom             = this.videEnNull(nomLu);
 		this.erreurOuverture = null;
 
 		this.tabHistorique.clear();
@@ -1199,12 +1203,13 @@ public class Diagramme
 	public String getErreurOuverture() { return this.erreurOuverture; }
 
 	/* Lit avec la DTD de l'application, pour ouvrir un fichier même si la DTD n'est pas dans son dossier.
-	   Sinon (autre chemin de DTD, autre encodage), lit avec la DTD indiquée par le fichier. */
-	private void lireFichier(String nomFichier, ArrayList<Classe> classes, ArrayList<Relation> relations) throws JDOMException, IOException
+	   Sinon (autre chemin de DTD, autre encodage), lit avec la DTD indiquée par le fichier.
+	   Renvoie le nom du diagramme. */
+	private String lireFichier(String nomFichier, ArrayList<Classe> classes, ArrayList<Relation> relations) throws JDOMException, IOException
 	{
 		try
 		{
-			Lecture.lireEdition(Files.readString(Path.of(nomFichier)), Diagramme.getCheminDtd(), classes, relations);
+			return Lecture.lireEdition(Files.readString(Path.of(nomFichier)), Diagramme.getCheminDtd(), classes, relations);
 		}
 		catch (JDOMException | IOException premiereErreur)
 		{
@@ -1213,8 +1218,10 @@ public class Diagramme
 
 			try
 			{
+				String nomLu = Lecture.lireNom(nomFichier);
 				classes  .addAll(Lecture.lireXML(nomFichier));
 				relations.addAll(Lecture.lireXMLRelation(nomFichier, classes));
+				return nomLu;
 			}
 			catch (FileNotFoundException e) { throw premiereErreur; }
 		}
@@ -1238,15 +1245,12 @@ public class Diagramme
 	/* Renvoie null si tout s'est bien passé, sinon le message d'erreur */
 	public String enregistrer(String nomFichier)
 	{
-		Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation, true);
+		Path temporaire = Path.of(nomFichier + ".tmp");
 
-		/* on relit le fichier : c'est la seule façon de savoir s'il est complet */
 		try
 		{
-			String attendu = Ecriture.ecrireXML(nomFichier, this.tabClasse, this.tabRelation, false);
-
-			if (!Files.readString(Path.of(nomFichier)).equals(attendu))
-				return "Le fichier n'a pas pu être enregistré : " + nomFichier;
+			Files.writeString(temporaire, Ecriture.ecrireXML(nomFichier, this.nom, this.tabClasse, this.tabRelation, false));
+			Files.move(temporaire, Path.of(nomFichier), StandardCopyOption.REPLACE_EXISTING);
 		}
 		catch (IOException e) { return "Le fichier n'a pas pu être enregistré : " + nomFichier; }
 
@@ -1255,33 +1259,41 @@ public class Diagramme
 		return null;
 	}
 
+
 	public boolean getEstModifie() { return !this.getXmlInterne().equals(this.xmlEnregistre); }
 
 	public String getXmlEdition()
 	{
-		return Ecriture.ecrireXML(this.nomFichier, this.tabClasse, this.tabRelation, false);
+		return Ecriture.ecrireXML(this.nomFichier, this.nom, this.tabClasse, this.tabRelation, false);
 	}
 
-	/* Nom fixe : changer de fichier ne doit pas compter comme une modification */
+	/* Nom de fichier fixe : changer de fichier ne doit pas compter comme une modification.
+	   "" représente l'absence de nom, pour qu'annuler ne fige pas un nom par défaut. */
 	private String getXmlInterne()
 	{
-		return Ecriture.ecrireXML("diagramme.xml", this.tabClasse, this.tabRelation, false);
+		return Ecriture.ecrireXML("diagramme.xml", this.nom != null ? this.nom : "", this.tabClasse, this.tabRelation, false);
 	}
 
 	public String appliquerXml(String xml)
 	{
 		ArrayList<Classe>   classes   = new ArrayList<Classe>();
 		ArrayList<Relation> relations = new ArrayList<Relation>();
+		String              nomLu;
 
 		try
 		{
-			Lecture.lireEdition(xml, Diagramme.getCheminDtd(), classes, relations);
+			nomLu = Lecture.lireEdition(xml, Diagramme.getCheminDtd(), classes, relations);
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
 			return "Impossible d’appliquer le XML : " + e.getMessage();
 		}
 
+		/* le nom proposé par défaut, laissé tel quel, ne devient pas un nom choisi */
+		if (this.nom == null && Ecriture.nomDiagramme(this.nomFichier).equals(nomLu))
+			nomLu = null;
+
+		this.nom         = this.videEnNull(nomLu);
 		this.tabClasse   = classes;
 		this.tabRelation = relations;
 		this.sauvegarde();
@@ -1471,16 +1483,18 @@ public class Diagramme
 
 		ArrayList<Classe>   classes   = new ArrayList<Classe>();
 		ArrayList<Relation> relations = new ArrayList<Relation>();
+		String              nomLu;
 
 		try
 		{
-			Lecture.lireEdition(this.tabHistorique.get(etape), Diagramme.getCheminDtd(), classes, relations);
+			nomLu = Lecture.lireEdition(this.tabHistorique.get(etape), Diagramme.getCheminDtd(), classes, relations);
 		}
 		catch (JDOMException | IOException | RuntimeException e)
 		{
 			return false;
 		}
 
+		this.nom           = this.videEnNull(nomLu);
 		this.tabClasse     = classes;
 		this.tabRelation   = relations;
 		this.cptHistorique = etape;
