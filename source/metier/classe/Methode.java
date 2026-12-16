@@ -69,7 +69,7 @@ public class Methode
 
 	public void ajouterStereotype(String nom)
 	{
-		this.stereotype.add(nom);
+		if (!this.stereotype.contains(nom.trim())) this.stereotype.add(nom.trim());
 	}
 
 	public void supprimerStereotype(int stereotype)
@@ -79,7 +79,7 @@ public class Methode
 
 	public void ajouterPredefini(String nom)
 	{
-		this.predefini.add(nom);
+		if (!this.predefini.contains(nom.trim())) this.predefini.add(nom.trim());
 	}
 
 	public void supprimerPredefini(int predefini)
