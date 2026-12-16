@@ -5,7 +5,6 @@ import source.Controleur;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.nio.file.Path;
 import java.util.Locale;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.*;
@@ -175,9 +174,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 			{
 				File fichier = explorateur.getSelectedFile();
 
-				Path chemin = Path.of("").toAbsolutePath().relativize(fichier.toPath().toAbsolutePath());
-
-				String nouveauNomFichier = chemin.toString();
+				String nouveauNomFichier = fichier.getAbsolutePath();
 				if (!this.ctrl.ouvrirFichier(nouveauNomFichier))
 				{
 					JOptionPane.showMessageDialog(this.frame, "Impossible de lire ce fichier XML : " + this.ctrl.getErreurOuverture());
