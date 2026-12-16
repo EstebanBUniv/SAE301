@@ -4,6 +4,7 @@ import source.Controleur;
 import source.ihm.FramePrincipale;
 import java.util.*;
 
+import java.awt.font.FontRenderContext;
 import java.awt.geom.Line2D;
 
 import javax.swing.*;
@@ -539,7 +540,11 @@ public class PanelDiagramme extends JPanel
 		if (this.getLargeurVoulue(indice) > 0) return Math.max(40, this.getLargeurVoulue(indice));
 
 		FontMetrics fm      = this.getMetriques();
-		int         largeur = fm.stringWidth(this.getTitre(indice));
+
+		/* Le titre est dessiné en gras : on le mesure en gras, avec 2 pixels de marge pour les arrondis du zoom */
+		Font        gras    = this.getFont().deriveFont(Font.BOLD);
+		int         largeur = 2 + (int) Math.ceil(gras.getStringBounds(this.getTitre(indice),
+		                          new FontRenderContext(null, true, true)).getWidth());
 
 		for (String s : this.ctrl.getStereotypesClasse(indice)) largeur = Math.max(largeur, fm.stringWidth(" <<" + s + ">>"));
 		for (String a : this.ctrl.getAttributsClasse  (indice)) largeur = Math.max(largeur, fm.stringWidth(a));
@@ -557,8 +562,9 @@ public class PanelDiagramme extends JPanel
 	public int getHauteurClasse(int indice)
 	{
 		if (this.getHauteurVoulue(indice) > 0) return this.getHauteurVoulue(indice);
-		return 30 + 20 * (this.ctrl.getAttributsClasse(indice).size()
-			+ this.ctrl.getMethodes(indice).size());
+		return 30 + 15 * this.ctrl.getStereotypesClasse(indice).size()
+		          + 20 * (this.ctrl.getAttributsClasse(indice).size()
+		                + this.ctrl.getMethodes(indice).size());
 	}
 
 	public void setZoom(int zoom)
