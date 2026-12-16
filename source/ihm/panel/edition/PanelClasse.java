@@ -33,6 +33,9 @@ public class PanelClasse extends JPanel implements ActionListener
 	private boolean           enRemplissage;
 	private String[]          visibilites = {"public", "protected", "private", "package"};
 
+	private JCheckBox chkAttributs;
+	private JCheckBox chkMethodes;
+
 	private int indiceClasse = -1;
 
 	private Controleur ctrl;
@@ -68,6 +71,9 @@ public class PanelClasse extends JPanel implements ActionListener
 
 		this.cmbVisibilite = new JComboBox<String>(this.visibilites);
 
+		this.chkAttributs = new JCheckBox("Attributs");
+		this.chkMethodes  = new JCheckBox("Méthodes");
+
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
@@ -93,6 +99,8 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.panelChamps.add(this.cmbVisibilite);
 
 		JPanel panelCompartiments = new JPanel();
+		panelCompartiments.add(this.chkAttributs);
+		panelCompartiments.add(this.chkMethodes);
 		this.panelChamps.add(new JLabel("Compartiments affichés :"));
 		this.panelChamps.add(panelCompartiments);
 
@@ -119,6 +127,9 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.btnSupprimerPredefini.addActionListener(this);
 
 		this.cmbVisibilite.addActionListener(this);
+
+		this.chkAttributs.addActionListener(this);
+		this.chkMethodes .addActionListener(this);
 	}
 
 	public void actionPerformed( ActionEvent e )
@@ -205,6 +216,16 @@ public class PanelClasse extends JPanel implements ActionListener
 			if (this.enRemplissage || this.indiceClasse == -1) return;
 			this.ctrl.setVisibiliteClasse(this.indiceClasse, (String) this.cmbVisibilite.getSelectedItem());
 		}
+		else if (e.getSource() == this.chkAttributs)
+		{
+			if (this.indiceClasse == -1) return;
+			this.ctrl.setAfficheAttributsClasse(this.indiceClasse, this.chkAttributs.isSelected());
+		}
+		else if (e.getSource() == this.chkMethodes)
+		{
+			if (this.indiceClasse == -1) return;
+			this.ctrl.setAfficheMethodesClasse(this.indiceClasse, this.chkMethodes.isSelected());
+		}
 	}
 
 	private void afficherGestionNomClasse()
@@ -287,6 +308,9 @@ public class PanelClasse extends JPanel implements ActionListener
 		this.enRemplissage = true;
 		this.cmbVisibilite.setSelectedItem(this.ctrl.getVisibiliteClasse(indiceClasseSelectionne));
 		this.enRemplissage = false;
+
+		this.chkAttributs.setSelected(this.ctrl.getAfficheAttributsClasse(indiceClasseSelectionne));
+		this.chkMethodes .setSelected(this.ctrl.getAfficheMethodesClasse (indiceClasseSelectionne));
 	}
 
 	public void supprimerClasse()

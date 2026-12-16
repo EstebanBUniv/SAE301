@@ -6,12 +6,23 @@ import source.Controleur;
 
 import java.awt.event.ActionListener;
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 
 public class PanelRelation extends JPanel implements ActionListener
 {
 	private JPanel panelChamps;
+	private JPanel panelTypeLien;
+	private JPanel ligneTypeLien;
+	private JPanel ligneClasseHeritee;
+	private JPanel ligneInterfaces;
+	private JPanel ligneAssociations;
+	private JPanel ligneMultiplicites;
+	private JPanel ligneRoles;
+	private JPanel ligneClasseAssociation;
+	private JTextField txtTypeLien;
+	private JComboBox<String> cmbTypeLien;
 
 	private JTextField txtClasseHeritee;
 
@@ -38,6 +49,7 @@ public class PanelRelation extends JPanel implements ActionListener
 
 	private int indiceClasse = -1;
 	private int numRelation  = -1;
+	private boolean enRemplissage;
 
 	private Controleur ctrl;
 
@@ -50,7 +62,13 @@ public class PanelRelation extends JPanel implements ActionListener
 		/* Création des composants */
 		/*-------------------------*/
 
-		this.panelChamps = new JPanel(new GridLayout(0, 2, 5, 5));
+		this.panelChamps = new JPanel();
+		this.panelChamps.setLayout(new BoxLayout(this.panelChamps, BoxLayout.Y_AXIS));
+		this.panelTypeLien = new JPanel(new CardLayout());
+		this.txtTypeLien = new JTextField(12);
+		this.cmbTypeLien = new JComboBox<String>();
+		this.panelTypeLien.add(this.txtTypeLien, "texte");
+		this.panelTypeLien.add(this.cmbTypeLien, "liste");
 
 		this.panelInterface    = new JPanel();
 		this.panelMultiplicite = new JPanel();
@@ -94,18 +112,13 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.panelRoles.add(this.txtRoleMere);
 		this.panelRoles.add(this.txtRoleFille);
 
-		this.panelChamps.add(new JLabel("Classe héritée :"));
-		this.panelChamps.add(this.txtClasseHeritee);
-		this.panelChamps.add(new JLabel("Interfaces implémentées :"));
-		this.panelChamps.add(this.panelInterface);
-		this.panelChamps.add(new JLabel("Associations :"));
-		this.panelChamps.add(this.panelMultiplicite);
-		this.panelChamps.add(new JLabel("Multiplicités / sens :"));
-		this.panelChamps.add(this.panelInfoMulti);
-		this.panelChamps.add(new JLabel("Rôles :"));
-		this.panelChamps.add(this.panelRoles);
-		this.panelChamps.add(new JLabel("Classe-association :"));
-		this.panelChamps.add(this.txtClasseAsso);
+		this.ligneTypeLien         = this.ajouterChamp("Type de lien :", this.panelTypeLien);
+		this.ligneClasseHeritee    = this.ajouterChamp("Classe héritée :", this.txtClasseHeritee);
+		this.ligneInterfaces       = this.ajouterChamp("Interfaces implémentées :", this.panelInterface);
+		this.ligneAssociations     = this.ajouterChamp("Associations :", this.panelMultiplicite);
+		this.ligneMultiplicites    = this.ajouterChamp("Multiplicités / sens :", this.panelInfoMulti);
+		this.ligneRoles            = this.ajouterChamp("Rôles :", this.panelRoles);
+		this.ligneClasseAssociation = this.ajouterChamp("Classe-association :", this.txtClasseAsso);
 		
 		this.panelChamps.setVisible(false);
 		this.add(this.panelChamps, BorderLayout.CENTER);
@@ -116,6 +129,8 @@ public class PanelRelation extends JPanel implements ActionListener
 		/*---------------------------*/
 
 		this.txtClasseHeritee.addActionListener(this);
+		this.txtTypeLien.addActionListener(this);
+		this.cmbTypeLien.addActionListener(this);
 
 		this.cmbNomClasseInterface      .addActionListener(this);
 		this.btnAjouterClasseInterface  .addActionListener(this);
@@ -136,7 +151,17 @@ public class PanelRelation extends JPanel implements ActionListener
 
 	public void actionPerformed( ActionEvent e )
 	{
-		if (e.getSource() == this.txtClasseHeritee)
+		if ((e.getSource() == this.txtTypeLien || e.getSource() == this.cmbTypeLien)
+		 && this.numRelation != -1 && !this.enRemplissage)
+		{
+			String type = e.getSource() == this.cmbTypeLien
+				? (String) this.cmbTypeLien.getSelectedItem()
+				: this.txtTypeLien.getText().trim();
+			String erreur = this.ctrl.setTypeRel(this.numRelation, type);
+			if (erreur != null) JOptionPane.showMessageDialog(this, erreur);
+			this.afficherRelation();
+		}
+		else if (e.getSource() == this.txtClasseHeritee)
 		{
 			if (this.indiceClasse == -1) return;
 
@@ -304,6 +329,44 @@ public class PanelRelation extends JPanel implements ActionListener
 	private void afficherRelation()
 	{
 		boolean ok    = this.numRelation != -1;
+		this.enRemplissage = true;
+		String type = ok ? this.ctrl.getTypeRel(this.numRelation) : "";
+		boolean implementation = "implementation".equals(type);
+		this.ligneTypeLien.setVisible(ok);
+		this.ligneClasseHeritee.setVisible(!implementation);
+		this.ligneInterfaces.setVisible(!implementation);
+		this.ligneAssociations.setVisible(!implementation);
+		this.ligneMultiplicites.setVisible(!implementation);
+		this.ligneRoles.setVisible(!implementation);
+		this.ligneClasseAssociation.setVisible(!implementation);
+
+		String[] typesPossibles = ok ? this.ctrl.getTypesLien(this.numRelation) : new String[0];
+		boolean changementPossible = false;
+		for (String typePossible : typesPossibles)
+			if (!typePossible.equals(type)) changementPossible = true;
+
+		CardLayout dispositionType = (CardLayout) this.panelTypeLien.getLayout();
+		if (changementPossible)
+		{
+			this.cmbTypeLien.removeAllItems();
+			for (String typePossible : typesPossibles)
+				this.cmbTypeLien.addItem(typePossible);
+			this.cmbTypeLien.setSelectedItem(type);
+			dispositionType.show(this.panelTypeLien, "liste");
+		}
+		else
+		{
+			this.txtTypeLien.setText(type);
+			dispositionType.show(this.panelTypeLien, "texte");
+		}
+
+		String aide = typesPossibles.length == 0
+			? "Saisis un type de lien."
+			: "Types possibles : " + String.join(", ", typesPossibles);
+		this.txtTypeLien.setToolTipText(aide);
+		this.cmbTypeLien.setToolTipText(aide);
+		this.enRemplissage = false;
+
 		String  mere  = ok ? this.ctrl.getMultipliciteMereRelation (this.numRelation) : null;
 		String  fille = ok ? this.ctrl.getMultipliciteFilleRelation(this.numRelation) : null;
 		String  sens  = ok ? this.ctrl.getSensRelation             (this.numRelation) : "bidirectionnel";
@@ -319,5 +382,14 @@ public class PanelRelation extends JPanel implements ActionListener
 		this.txtRoleMere  .setText(roleMere  == null ? "" : roleMere );
 		this.txtRoleFille .setText(roleFille == null ? "" : roleFille);
 		this.txtClasseAsso.setText(asso      == null ? "" : asso     );
+	}
+
+	private JPanel ajouterChamp(String libelle, JComponent composant)
+	{
+		JPanel ligne = new JPanel(new GridLayout(1, 2, 5, 5));
+		ligne.add(new JLabel(libelle));
+		ligne.add(composant);
+		this.panelChamps.add(ligne);
+		return ligne;
 	}
 }

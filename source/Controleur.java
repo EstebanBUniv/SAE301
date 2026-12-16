@@ -480,6 +480,7 @@ public class Controleur
 	public String            getMultipliciteMereRelation(int numRel)                 { return this.diagramme.getMultipliciteMereRelation(numRel); }
 	public String            getMultipliciteFilleRelation(int numRel)                { return this.diagramme.getMultipliciteFilleRelation(numRel); }
 	public String            getTypeRel(int numRel)                                  { return this.diagramme.getTypeRel(numRel); }
+	public String[]          getTypesLien(int numRel)                                { return this.diagramme.getTypesLien(numRel); }
 	public String            getRoleMereRelation(int numRel)                         { return this.diagramme.getRoleMereRelation(numRel); }
 	public String            getRoleFilleRelation(int numRel)                        { return this.diagramme.getRoleFilleRelation(numRel); }
 	public String            getSensRelation(int numRel)                             { return this.diagramme.getSensRelation(numRel); }
