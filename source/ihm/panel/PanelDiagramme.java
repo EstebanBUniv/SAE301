@@ -11,6 +11,7 @@ import java.awt.event.*;
 import java.awt.*;
 
 import java.awt.image.BufferedImage;
+import java.awt.image.DataBufferInt;
 
 public class PanelDiagramme extends JPanel
 {
@@ -32,7 +33,9 @@ public class PanelDiagramme extends JPanel
 	private ArrayList<Rectangle> rectTraces = new ArrayList<Rectangle>();
 	private ArrayList<Rectangle> etiquettes = new ArrayList<Rectangle>();
 	private boolean              enGlisse   = false; /* une classe est en cours de déplacement */
-
+	
+	private boolean enExport = false;
+	
 	private FontMetrics          metriques;
 
 	public PanelDiagramme(Controleur ctrl, FramePrincipale frameMere)
@@ -69,8 +72,8 @@ public class PanelDiagramme extends JPanel
 		Graphics2D g2 = (Graphics2D) g.create();
 		double facteur = this.zoom / 100.0;
 		g2.scale(facteur, facteur);
-
-		dessinerRegle(g2);
+		
+		if (!this.enExport) this.dessinerRegle(g2);
 
 		g2.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON);
 		FontMetrics fm = this.getMetriques();
@@ -826,41 +829,46 @@ public class PanelDiagramme extends JPanel
 	}
 
 	/* Image du diagramme entier, à 100 % multiplié par echelle, sans la sélection */
-	public BufferedImage genererImage(int echelle)
+	/* Pixels d'une bande horizontale du diagramme, à partir de la ligne y de l'image, sans la sélection */
+	public int[] genererBande(int y, int largeur, int hauteur, double echelle)
 	{
-		int[]     taille            = this.getTailleDiagramme();
 		int       ancienZoom        = this.zoom;
 		int       ancienneSelection = this.indiceSelectionne;
+		int       ancienneRelation  = this.relationSelectionnee;
 		Dimension ancienneTaille    = this.getPreferredSize();
 
-		this.zoom              = 100;
-		this.indiceSelectionne = -1;
+		this.zoom                 = 100;
+		this.indiceSelectionne    = -1;
 		this.relationSelectionnee = -1;
+		this.enExport             = true;
 
-		BufferedImage image = new BufferedImage(taille[0] * echelle, taille[1] * echelle, BufferedImage.TYPE_INT_RGB);
+		BufferedImage image = new BufferedImage(largeur, hauteur, BufferedImage.TYPE_INT_RGB);
 		Graphics2D    g     = image.createGraphics();
 
 		g.setColor(Color.WHITE);
-		g.fillRect(0, 0, image.getWidth(), image.getHeight());
+		g.fillRect(0, 0, largeur, hauteur);
 
 		g.setColor(this.getForeground());
 		g.setFont(this.getFont());
 
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,      RenderingHints.VALUE_ANTIALIAS_ON);
 		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+		g.translate(0, -y);
 		g.scale(echelle, echelle);
 		g.translate(MARGE_EXPORT, MARGE_EXPORT);
 
 		this.paintComponent(g);
 		g.dispose();
 
-		this.zoom              = ancienZoom;
-		this.indiceSelectionne = ancienneSelection;
+		this.zoom                 = ancienZoom;
+		this.indiceSelectionne    = ancienneSelection;
+		this.relationSelectionnee = ancienneRelation;
+		this.enExport             = false;
 		this.setPreferredSize(ancienneTaille);
 		this.revalidate();
 		this.repaint();
 
-		return image;
+		return ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
 	}
 
 	private void dessinerRegle(Graphics2D g2)
