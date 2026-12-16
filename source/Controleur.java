@@ -25,7 +25,7 @@ public class Controleur
 
 	public String ajouterClasse(String nom)
 	{
-		String erreur = this.diagramme.ajouterClasse(nom);
+		String erreur = this.diagramme.ajouterClasse(nom, this.frm.getLargeurMax(), this.frm.getHauteurMax());
 		if (erreur != null) return erreur;
 
 		this.frm.majIhm();
@@ -437,6 +437,11 @@ public class Controleur
 	public boolean getEstVisibleAttributMethode(int numClasse, int numMethode, int numAttribut)
 	{
 		return this.diagramme.getEstVisibleAttributMethode(numClasse, numMethode, numAttribut);
+	}
+
+	public String validerSuppressionParametreMethode(int numClasse, int numMethode, int numParametre)
+	{
+		return this.diagramme.validerSuppressionParametreMethode(numClasse, numMethode, numParametre);
 	}
 
 	public void supprimerAttributMethode(int numClasse, int numMethode, int numAttribut)

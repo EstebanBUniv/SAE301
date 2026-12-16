@@ -228,9 +228,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 					"Ce fichier existe déjà. Voulez-vous le remplacer ?",
 					"Enregistrer sous", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
 
-				this.enregistrer(chemin);
-				
-				if (chemin.equals(this.nomFichier) && this.ctrl.estDtdManquante(chemin))
+				if (this.enregistrer(chemin) && this.ctrl.estDtdManquante(chemin))
 					this.proposerDtd(chemin);
 			}
 		}
@@ -279,16 +277,22 @@ public class ToolBar extends JMenuBar implements ActionListener
 		return this.nomFichier;
 	}
 
-	private void enregistrer(String chemin)
+	/* Renvoie true si le fichier a été enregistré */
+	private boolean enregistrer(String chemin)
 	{
-		String erreur = this.ctrl.enregistrer(chemin);
+		if (this.frame.aUnBrouillon() && JOptionPane.showConfirmDialog(this.frame,
+			"Le texte XML modifié n'a pas été appliqué : il ne sera pas enregistré. Continuer ?",
+			"Enregistrer", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return false;
 
-		if (erreur == null)
+		String erreur = this.ctrl.enregistrer(chemin);
+		if (erreur != null)
 		{
-			this.nomFichier = chemin;
-			this.frame.majTitre();
+			JOptionPane.showMessageDialog(this.frame, erreur);
+			return false;
 		}
-		else                JOptionPane.showMessageDialog(this.frame, erreur);
+
+		this.nomFichier = chemin;
+		return true;
 	}
 
 	private void proposerDtd(String chemin)

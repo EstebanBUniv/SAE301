@@ -128,7 +128,7 @@ public class Diagramme
 		return null;
 	}
 
-	public String ajouterClasse(String nom)
+	public String ajouterClasse(String nom, int largeurMax, int hauteurMax)
 	{
 		String erreur = this.validerNouveauNomClasse(nom);
 		if (erreur != null) return erreur;
@@ -143,7 +143,8 @@ public class Diagramme
 			y = 50 + (indice / 4) * 150;
 			positionOccupee = false;
 			for (Classe classe : this.tabClasse)
-				if (Math.abs(classe.getPosX() - x) < 300 && Math.abs(classe.getPosY() - y) < 200)
+				if (Math.abs(classe.getPosX() - x) < Math.max(300, largeurMax + 50)
+				 && Math.abs(classe.getPosY() - y) < Math.max(200, hauteurMax + 50))
 				{
 					positionOccupee = true;
 					indice++;
@@ -279,6 +280,8 @@ public class Diagramme
 			return nomMere + " est une interface : utilisez « Interfaces implémentées ».";
 		if (this.estAncetre(fille, mere)) return "Héritage circulaire impossible.";
 
+		if (this.estFeuille(mere)) return nomMere + " est une feuille : elle ne peut pas avoir de sous-classe.";
+
 		for (int i = this.tabRelation.size() - 1; i >= 0; i--)
 		{
 			Relation r = this.tabRelation.get(i);
@@ -306,6 +309,11 @@ public class Diagramme
 					vues.add(r.getClasseMere());
 
 		return vues.contains(ancetre);
+	}
+	
+	private boolean estFeuille(Classe classe)
+	{
+		return classe.getPredefini().contains("feuille") || classe.getPredefini().contains("leaf");
 	}
 
 	/* ====================================================== */
@@ -686,6 +694,16 @@ public class Diagramme
 		return null;
 	}
 
+	public String validerSuppressionParametreMethode(int numClasse, int numMethode, int numParametre)
+	{
+		ArrayList<String> types = new ArrayList<String>();
+		for (Attribut argument : this.getMethode(numClasse, numMethode).getArguments())
+			types.add(argument.getType());
+		types.remove(numParametre);
+
+		return this.validerSignatureMethode(numClasse, numMethode, this.getNomMethode(numClasse, numMethode), types);
+	}
+
 	public String validerAjoutParametreMethode(int numClasse, int numMethode)
 	{
 		if (numClasse < 0 || numClasse >= this.tabClasse.size()
@@ -1032,6 +1050,12 @@ public class Diagramme
 
 		if ("heritage".equals(typeRel) && this.estAncetre(r.getClasseFille(), r.getClasseMere()))
 			return "Héritage circulaire impossible.";
+
+		if ("heritage".equals(typeRel) && this.estFeuille(r.getClasseMere()))
+			return r.getClasseMere().getNom() + " est une feuille : elle ne peut pas avoir de sous-classe.";
+
+		if ("implementation".equals(typeRel) && this.getInterfaces(r.getClasseFille()).contains(r.getClasseMere()))
+			return "Cette interface est déjà implémentée.";
 
 		if (!"association".equals(typeRel)) r.setClasseAssociation(null);
 
