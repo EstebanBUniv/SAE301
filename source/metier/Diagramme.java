@@ -292,15 +292,20 @@ public class Diagramme
 		return null;
 	}
 
-	/* true si ancetre est classe ou l'une de ses classes mères (nb évite de boucler sur un cycle) */
+	/* true si ancetre est classe ou l'une de ses classes mères, en suivant tous les héritages */
 	private boolean estAncetre(Classe ancetre, Classe classe)
 	{
-		for (int nb = 0; classe != null && nb <= this.tabClasse.size(); nb++)
-		{
-			if (classe == ancetre) return true;
-			classe = this.getClasseMere(classe);
-		}
-		return false;
+		ArrayList<Classe> vues = new ArrayList<Classe>();
+		vues.add(classe);
+
+		for (int i = 0; i < vues.size(); i++)
+			for (Relation r : this.tabRelation)
+				if ("heritage".equals(r.getTypeRel())
+				 && r.getClasseFille() == vues.get(i)
+				 && !vues.contains(r.getClasseMere()))
+					vues.add(r.getClasseMere());
+
+		return vues.contains(ancetre);
 	}
 
 	/* ====================================================== */
