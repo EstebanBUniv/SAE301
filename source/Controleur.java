@@ -4,6 +4,7 @@ import source.ihm.FramePrincipale;
 import source.metier.Diagramme;
 import source.metier.lectureEcriture.EcriturePDF;
 import java.util.ArrayList;
+import java.util.Locale;
 import javax.swing.SwingUtilities;
 import java.util.function.BiFunction;
 
@@ -657,6 +658,7 @@ public class Controleur
 
 	public static void main(String[] args)
 	{
+		Locale.setDefault(Locale.FRANCE);
 		SwingUtilities.invokeLater(() -> new Controleur());
 	}
 }
