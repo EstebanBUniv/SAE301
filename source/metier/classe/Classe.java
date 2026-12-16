@@ -7,6 +7,10 @@ import java.util.*;
 
 public class Classe
 {
+	/* Position minimale : une classe ne peut pas être sur la règle du diagramme (graduations comprises) */
+	private static final int MIN_X = 45;
+	private static final int MIN_Y = 20;
+
 	/* ATTRIBUTS  */
 	private String              nom;
 	private String              visibilite;
@@ -27,8 +31,8 @@ public class Classe
 	{
 		this.nom              = nom;
 		this.visibilite       = visibilite;
-		this.coordX           = x;
-		this.coordY           = y;
+		this.setPosX(x);
+		this.setPosY(y);
 		this.afficheAttributs = afficheAttributs;
 		this.afficheMethodes  = afficheMethodes;
 		this.attributs        = (attributs  != null) ? attributs  : new ArrayList<Attribut>();
@@ -61,8 +65,8 @@ public class Classe
 
 	public void setNom(String nom)                          { this.nom              = nom;              }
 	public void setVisibilite(String visibilite)            { this.visibilite       = visibilite;       }
-	public void setPosX(int x)                              { this.coordX           = x;                }
-	public void setPosY(int y)                              { this.coordY           = y;                }
+	public void setPosX(int x)                              { this.coordX           = Math.max(MIN_X, x); }
+	public void setPosY(int y)                              { this.coordY           = Math.max(MIN_Y, y); }
 	public void setAfficheAttributs(boolean affiche)        { this.afficheAttributs = affiche;          }
 	public void setAfficheMethodes(boolean affiche)         { this.afficheMethodes  = affiche;          }
 	public void setAttributs(ArrayList<Attribut> attributs) { this.attributs        = attributs;        }
