@@ -88,10 +88,12 @@ public class PanelDiagramme extends JPanel
 			int y      = yDebut;
 			int x      = xDebut;
 
-			String            nom         = this.getTitre(i);
-			ArrayList<String> attributs   = this.ctrl.getAttributsClasse(i);
-			ArrayList<String> methodes    = this.ctrl.getMethodes(i);
-			ArrayList<String> stereotypes = this.ctrl.getStereotypesClasse(i);
+			String              nom                  = this.getTitre(i);
+			ArrayList<String>   attributs            = this.ctrl.getAttributsClasse(i);
+			ArrayList<String>   methodes             = this.ctrl.getMethodes(i);
+			ArrayList<String>   stereotypes          = this.ctrl.getStereotypesClasse(i);
+			ArrayList<Boolean>  soulignesAttributs    = this.ctrl.getSoulignementAttributsClasse(i);
+			ArrayList<Boolean>  soulignesMethodes     = this.ctrl.getSoulignementMethodesClasse(i);
 
 			int largeur = this.getLargeurClasse(i);
 
@@ -124,7 +126,15 @@ public class PanelDiagramme extends JPanel
 			for (int j = 0; j < attributs.size(); j++)
 			{
 				if (this.estSurligne(i, 0, j)) this.surligner(g2, x, y, largeur);
-				g2.drawString(this.couper(attributs.get(j), fm, largeur - 20), x + 10, y);
+
+				this.dessinerMembre(
+					g2,
+					this.couper(attributs.get(j), fm, largeur - 20),
+					x + 10,
+					y,
+					j < soulignesAttributs.size() && soulignesAttributs.get(j)
+				);
+
 				y += 20;
 			}
 			y -= 10;
@@ -134,7 +144,15 @@ public class PanelDiagramme extends JPanel
 			for (int j = 0; j < methodes.size(); j++)
 			{
 				if (this.estSurligne(i, 1, j)) this.surligner(g2, x, y, largeur);
-				g2.drawString(this.couper(methodes.get(j), fm, largeur - 20), x + 10, y);
+
+				this.dessinerMembre(
+					g2,
+					this.couper(methodes.get(j), fm, largeur - 20),
+					x + 10,
+					y,
+					j < soulignesMethodes.size() && soulignesMethodes.get(j)
+				);
+
 				y += 20;
 			}
 			y -= 10;
@@ -182,6 +200,24 @@ public class PanelDiagramme extends JPanel
 			g.dispose();
 		}
 		return this.metriques;
+	}
+	
+	/* Un membre de portée classe est souligné, sans son symbole de visibilité */
+	private void dessinerMembre(Graphics2D g2, String texte, int x, int y, boolean souligne)
+	{
+		FontMetrics fm = this.getMetriques();
+
+		g2.drawString(texte, x, y);
+
+		if (souligne)
+		{
+		    g2.drawLine(
+		        x + fm.stringWidth(texte.substring(0, Math.min(2, texte.length()))),
+		        y + 2,
+		        x + fm.stringWidth(texte),
+		        y + 2
+		    );
+		}
 	}
 
 	private void mettreAJourTaillePreferee()
