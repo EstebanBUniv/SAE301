@@ -280,6 +280,7 @@ public class PanelMethode extends JPanel implements ActionListener
 			if (numMethode == -1) return;
 
 			this.afficherMethode(numMethode);
+			this.ctrl.montrerMembre(1, numMethode);
 		}
 		else if (e.getSource() == this.btnAjouterMethode)
 		{

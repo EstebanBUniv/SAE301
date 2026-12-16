@@ -634,6 +634,8 @@ public class Controleur
 		if (this.diagramme.avance()) this.majApresHistorique();
 	}
 
+	public void montrerMembre(int type, int num) { this.frm.montrerMembre(type, num); }
+
 	private void majApresHistorique()
 	{
 		this.frm.deselectionnerClasse();
