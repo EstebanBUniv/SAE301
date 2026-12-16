@@ -48,6 +48,10 @@ public class PanelMethode extends JPanel implements ActionListener
 	private JPanel panelPredefini;
 	private JPanel panelPortee;
 
+	private JPanel panelPartieMethode;
+	private JPanel panelPartieParametre;
+	private JPanel panelPartieRetour;
+
 	private Controleur ctrl;
 
 	private int     indiceClasse;
@@ -58,7 +62,7 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.ctrl = ctrl;
 		this.indiceClasse  = -1;
 		this.enRemplissage = false;
-		this.setLayout(new GridLayout(0, 2, 20, 20));
+		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
 		/*-------------------------*/
 		/* Création des composants */
@@ -69,6 +73,10 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelMethodeStereotype = new JPanel();
 		this.panelPredefini = new JPanel();
 		this.panelPortee             = new JPanel();
+
+		this.panelPartieMethode   = new JPanel(new GridLayout(0, 2, 20, 20));
+		this.panelPartieParametre = new JPanel(new GridLayout(0, 2, 20, 20));
+		this.panelPartieRetour    = new JPanel(new GridLayout(0, 2, 20, 20));
 
 		this.cmbVisibilite        = new JComboBox<String>(this.ctrl.getVisibilites());
 		this.txtNomModifMethode   = new JTextField();
@@ -134,26 +142,34 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.panelPredefini.add(this.btnAjouterPredefini);
 		this.panelPredefini.add(this.btnSupprimerPredefini);
 
-		this.add( new JLabel("Méthodes :"));
-		this.add( this.panelModifMethode );
-		this.add( new JLabel("Visibilité :"));
-		this.add( this.cmbVisibilite );
-		this.add( new JLabel("Nom :"));
-		this.add( this.txtNomModifMethode );
-		this.add( new JLabel("Paramètres :"));
-		this.add( this.panelModifParametre );
-		this.add( new JLabel("Nom :"));
-		this.add( this.txtNomModifParametre );
-		this.add( new JLabel("Type :"));
-		this.add( this.txtTypeParametre );
-		this.add( new JLabel("Type de retour :"));
-		this.add( this.cmbTypeRetour );
-		this.add( new JLabel("Stéréotype :"));
-		this.add( this.panelMethodeStereotype );
-		this.add( new JLabel("Prédéfini :"));
-		this.add( this.panelPredefini);
-		this.add(new JLabel("Portée :"));
-		this.add(this.panelPortee);
+		this.panelPartieMethode.add( new JLabel("Méthodes :"));
+		this.panelPartieMethode.add( this.panelModifMethode );
+		this.panelPartieMethode.add( new JLabel("Visibilité :"));
+		this.panelPartieMethode.add( this.cmbVisibilite );
+		this.panelPartieMethode.add( new JLabel("Nom :"));
+		this.panelPartieMethode.add( this.txtNomModifMethode );
+
+		this.panelPartieParametre.add( new JLabel("Paramètres :"));
+		this.panelPartieParametre.add( this.panelModifParametre );
+		this.panelPartieParametre.add( new JLabel("Nom :"));
+		this.panelPartieParametre.add( this.txtNomModifParametre );
+		this.panelPartieParametre.add( new JLabel("Type :"));
+		this.panelPartieParametre.add( this.txtTypeParametre );
+
+		this.panelPartieRetour.add( new JLabel("Type de retour :"));
+		this.panelPartieRetour.add( this.cmbTypeRetour );
+		this.panelPartieRetour.add( new JLabel("Stéréotype :"));
+		this.panelPartieRetour.add( this.panelMethodeStereotype );
+		this.panelPartieRetour.add( new JLabel("Prédéfini :"));
+		this.panelPartieRetour.add( this.panelPredefini);
+		this.panelPartieRetour.add(new JLabel("Portée :"));
+		this.panelPartieRetour.add(this.panelPortee);
+
+		this.add(this.panelPartieMethode);
+		this.ajouterSeparateur();
+		this.add(this.panelPartieParametre);
+		this.ajouterSeparateur();
+		this.add(this.panelPartieRetour);
 
 		/*---------------------------*/
 		/* Activation des composants */
@@ -189,6 +205,14 @@ public class PanelMethode extends JPanel implements ActionListener
 		this.rbInstance.addActionListener(this);
 
 		this.cmbTypeRetour.addActionListener(this);
+	}
+
+	/* Ligne horizontale entre deux parties du panel */
+	private void ajouterSeparateur()
+	{
+		this.add(Box.createVerticalStrut(10));
+		this.add(new JSeparator(SwingConstants.HORIZONTAL));
+		this.add(Box.createVerticalStrut(10));
 	}
 
 	public void actionPerformed( ActionEvent e )
