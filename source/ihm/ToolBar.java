@@ -10,6 +10,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.InputEvent;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 public class ToolBar extends JMenuBar implements ActionListener
 {
@@ -234,13 +236,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 		else if (e.getSource() == this.itemRechercher)
 		{
-			String nom = JOptionPane.showInputDialog(this.frame, "Nom de la classe :");
-			if (nom == null || nom.isBlank()) return;
-
-			int indice = this.ctrl.rechercherClasse(nom.strip());
-
-			if (indice == -1) JOptionPane.showMessageDialog(this.frame, "Aucune classe trouvée.");
-			else              this.frame.selectionnerClasse(indice);
+			this.rechercher();
 		}
 		else if (e.getSource() == this.itemVueXML)
 		{
@@ -312,6 +308,38 @@ public class ToolBar extends JMenuBar implements ActionListener
 		return !this.ctrl.getEstModifie() && !this.frame.aUnBrouillon() || JOptionPane.showConfirmDialog(this.frame,
 			"Des modifications ne sont pas enregistrées. Continuer sans enregistrer ?",
 			"Modifications non enregistrées", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+	}
+
+	/* Cherche une classe, un attribut, une méthode ou un paramètre, puis le sélectionne */
+	private void rechercher()
+	{
+		String texte = JOptionPane.showInputDialog(this.frame, "Classe, attribut, méthode ou paramètre :");
+		if (texte == null || texte.isBlank()) return;
+
+		ArrayList<int[]> resultats = this.ctrl.rechercher(texte.strip());
+		if (resultats.isEmpty())
+		{
+			JOptionPane.showMessageDialog(this.frame, "Aucun résultat.");
+			return;
+		}
+
+		int num = 0;
+		if (resultats.size() > 1)
+		{
+			String[] libelles = new String[resultats.size()];
+			for (int i = 0; i < libelles.length; i++)
+				libelles[i] = (i + 1) + ". " + this.ctrl.getLibelleResultat(resultats.get(i));
+
+			Object choix = JOptionPane.showInputDialog(this.frame, libelles.length + " résultats :", "Rechercher",
+			                                           JOptionPane.QUESTION_MESSAGE, null, libelles, libelles[0]);
+			if (choix == null) return;
+
+			num = Arrays.asList(libelles).indexOf(choix);
+		}
+
+		int[] resultat = resultats.get(num);
+		this.frame.selectionnerClasse(resultat[0]);
+		if (resultat[1] != -1) this.frame.selectionnerMembre(resultat[1], resultat[2]);
 	}
 
 	private void exporterPDF()

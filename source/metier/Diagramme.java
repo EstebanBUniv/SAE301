@@ -92,6 +92,44 @@ public class Diagramme
 		return -1;
 	}
 
+	/* Classes, attributs, méthodes et paramètres dont le nom contient texte.
+	   Chaque résultat : { classe, type (-1 classe, 0 attribut, 1 méthode), numéro du membre, numéro du paramètre ou -1 } */
+	public ArrayList<int[]> rechercher(String texte)
+	{
+		ArrayList<int[]> lst = new ArrayList<int[]>();
+		String           t   = texte.toLowerCase();
+
+		for (int i = 0; i < this.tabClasse.size(); i++)
+			if (this.getNomClasse(i).toLowerCase().contains(t)) lst.add(new int[] { i, -1, -1, -1 });
+
+		for (int i = 0; i < this.tabClasse.size(); i++)
+		{
+			for (int j = 0; j < this.getNbAttributsClasse(i); j++)
+				if (this.getNomAttributClasse(i, j).toLowerCase().contains(t)) lst.add(new int[] { i, 0, j, -1 });
+
+			for (int j = 0; j < this.getNbMethodesClasse(i); j++)
+			{
+				if (this.getNomMethode(i, j).toLowerCase().contains(t)) lst.add(new int[] { i, 1, j, -1 });
+
+				for (int k = 0; k < this.getNbArgumentsMethode(i, j); k++)
+					if (this.getNomAttributMethode(i, j, k).toLowerCase().contains(t)) lst.add(new int[] { i, 1, j, k });
+			}
+		}
+
+		return lst;
+	}
+
+	public String getLibelleResultat(int[] r)
+	{
+		String classe = this.getNomClasse(r[0]);
+
+		if (r[1] == -1) return "Classe " + classe;
+		if (r[1] ==  0) return "Attribut " + this.getNomAttributClasse(r[0], r[2]) + " (" + classe + ")";
+		if (r[3] == -1) return "Méthode "  + this.getNomMethode       (r[0], r[2]) + " (" + classe + ")";
+
+		return "Paramètre " + this.getNomAttributMethode(r[0], r[2], r[3]) + " (" + classe + "." + this.getNomMethode(r[0], r[2]) + ")";
+	}
+
 	private boolean nomValide(String nom)
 	{
 		return nom != null && !nom.isEmpty()
