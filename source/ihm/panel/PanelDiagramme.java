@@ -313,9 +313,13 @@ public class PanelDiagramme extends JPanel
 			int[] membreClique = null;
 			for (int i = rectangles.size() - 1; i >= 0; i--) // on parcours a l'envers pour recuperer la classe la plus "haute" du panel ( celle dessiné en dernier)
 			{
-				if (rectangles.get(i).contains(x, y))
+				if (rectangles.get(i).contains(x, y) || surPoignee(rectangles.get(i), x, y))
 				{
 					indiceSelectionne = i;
+					redimension       = surPoignee(rectangles.get(i), x, y);
+
+					if (redimension) break;
+
 					decalageX = (int) Math.round(x - ctrl.getPosXClasse(i));
 					decalageY = (int) Math.round(y - ctrl.getPosYClasse(i));
 
