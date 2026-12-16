@@ -880,6 +880,27 @@ public class Diagramme
 		return this.tabRelation.get(numRel).getTypeRel();
 	}
 
+	public String[] getTypesLien(int numRel)
+	{
+		if (numRel < 0 || numRel >= this.tabRelation.size()) return new String[0];
+
+		Relation relation = this.tabRelation.get(numRel);
+		String typeActuel = relation.getTypeRel();
+		ArrayList<String> types = new ArrayList<String>();
+		types.add("association");
+
+		if ("heritage".equals(typeActuel)
+		 || !this.estAncetre(relation.getClasseFille(), relation.getClasseMere()))
+			types.add("heritage");
+
+		if ("implementation".equals(typeActuel)
+		 || (relation.getClasseMere().getStereotype().contains("interface")
+		     && relation.getClasseMere() != relation.getClasseFille()))
+			types.add("implementation");
+
+		return types.toArray(new String[0]);
+	}
+
 	public String getRoleMereRelation (int numRel) { return this.tabRelation.get(numRel).getRoleClMere();  }
 	public String getRoleFilleRelation(int numRel) { return this.tabRelation.get(numRel).getRoleClFille(); }
 	public String getSensRelation     (int numRel) { return this.tabRelation.get(numRel).getSens();        }
