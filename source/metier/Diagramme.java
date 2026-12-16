@@ -1073,12 +1073,6 @@ public class Diagramme
 		}
 		else
 		{
-			for (Relation r : this.tabRelation)
-				if ("association".equals(r.getTypeRel())
-				 && ((r.getClasseMere() == source && r.getClasseFille() == cible)
-				  || (r.getClasseMere() == cible  && r.getClasseFille() == source)))
-					return "Ces deux classes sont déjà associées.";
-
 			if (!this.multipliciteValide(multMere) || !this.multipliciteValide(multFille))
 				return "Multiplicité invalide (exemples : 1, 0..1, *, 1..*).";
 			this.tabRelation.add(new Relation(source, cible, multMere, multFille, null, null, "association", "bidirectionnel", null));
@@ -1157,8 +1151,8 @@ public class Diagramme
 		{
 			Relation r = this.tabRelation.get(i);
 
-			if (!"heritage".equals(r.getTypeRel()) && ((r.getClasseMere() == classe && r.getClasseFille().getNom().equals(nomAutreClasse))
-			     || (r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))))
+			if ("implementation".equals(r.getTypeRel()) && r.getClasseFille() == classe && r.getClasseMere().getNom().equals(nomAutreClasse))
+
 				this.tabRelation.remove(i);
 		}
 
