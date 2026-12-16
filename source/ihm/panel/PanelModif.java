@@ -16,6 +16,10 @@ import java.awt.FlowLayout;
 import java.awt.Insets;
 import java.awt.Rectangle;
 
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 public class PanelModif extends JPanel
 {
@@ -26,6 +30,9 @@ public class PanelModif extends JPanel
 
 	private PanelDefilable  panelContenu;
 	private JScrollPane     scrollPane;
+
+	private String  texteInitial;
+	private boolean enSaisie = false;
 
 	private Controleur ctrl;
 
@@ -74,6 +81,8 @@ public class PanelModif extends JPanel
 
 		this.modifierTailleTexte(this.panelContenu, 12f);
 		this.modifierTailleComposants(this.panelContenu, 0.9f);
+		
+		this.annulerSaisies(this.panelContenu);
 	}
 
 	public void supprimerClasse()
@@ -92,6 +101,7 @@ public class PanelModif extends JPanel
 		boolean selection = indiceClasseSelectionne >= 0;
 		this.setPanelEnabled(this.panelAttribut, selection);
 		this.setPanelEnabled(this.panelMethode, selection);
+		this.enSaisie = false;
 		this.revalidate();
 		this.repaint();
 	}
@@ -113,6 +123,38 @@ public class PanelModif extends JPanel
 	public void deselectionner()
 	{
 		this.setText(-1);
+	}
+
+	/* Une saisie non validée par Entrée est annulée quand on quitte le champ */
+	private void annulerSaisies(Container panel)
+	{
+		for (Component c : panel.getComponents())
+		{
+			if (c instanceof JTextField)
+			{
+				JTextField champ = (JTextField) c;
+
+				champ.setToolTipText("Entrée pour valider");
+				champ.addActionListener(e -> this.enSaisie = false);
+				champ.addKeyListener(new KeyAdapter()
+				{
+					public void keyPressed(KeyEvent e)
+					{
+						if (!enSaisie) texteInitial = champ.getText();
+						enSaisie = e.getKeyCode() != KeyEvent.VK_ENTER;
+					}
+				});
+				champ.addFocusListener(new FocusAdapter()
+				{
+					public void focusLost(FocusEvent e)
+					{
+						if (enSaisie && !e.isTemporary()) champ.setText(texteInitial);
+						if (!e.isTemporary()) enSaisie = false;
+					}
+				});
+			}
+			else if (c instanceof Container) this.annulerSaisies((Container) c);
+		}
 	}
 
 	public void selectionnerMembre(int type, int num)
