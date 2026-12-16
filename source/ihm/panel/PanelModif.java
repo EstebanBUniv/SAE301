@@ -83,6 +83,7 @@ public class PanelModif extends JPanel
 
 	public void setText(int indiceClasseSelectionne)
 	{
+		this.afficherMembres(true);
 		this.panelClasse.setText(indiceClasseSelectionne);
 		this.panelRelation.setText(indiceClasseSelectionne);
 		this.panelMethode.setText(indiceClasseSelectionne);
@@ -98,6 +99,15 @@ public class PanelModif extends JPanel
 	public void selectionnerRelation(int numRel)
 	{
 		this.panelRelation.selectionnerRelation(numRel);
+		this.afficherMembres(false);
+	}
+
+	/* Un lien sélectionné ne montre que les caractéristiques du lien */
+	private void afficherMembres(boolean visible)
+	{
+		this.panelClasse  .setVisible(visible);
+		this.panelAttribut.setVisible(visible);
+		this.panelMethode .setVisible(visible);
 	}
 
 	public void deselectionner()
