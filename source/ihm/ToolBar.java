@@ -27,7 +27,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 	private JMenuItem itemEnregistrerSous;
 	private JMenu     sousMenuExporter;
 	private JMenuItem itemExporterPDF;
-	private JMenuItem itemExporterXML;
 
 	private JMenuItem itemZoomPlus;
 	private JMenuItem itemZoomMoins;
@@ -36,9 +35,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 	private JMenuItem itemCreer;
 	private JMenuItem itemSupprimer;
-	private JMenuItem itemCopier;
-	private JMenuItem itemColler;
-	private JMenuItem itemCouper;
 	private JMenuItem itemDispositionAuto;
 	private JMenuItem itemAnnuler;
 	private JMenuItem itemRetablir;
@@ -69,33 +65,28 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 		this.sousMenuExporter = new JMenu("Exporter");
 		this.itemExporterPDF  = new JMenuItem("PDF");
-		this.itemExporterXML  = new JMenuItem("XML");
 
 		this.itemZoomPlus   = new JMenuItem("Zoom +");
 		this.itemZoomMoins  = new JMenuItem("Zoom -");
 		this.itemRechercher = new JMenuItem("Rechercher");
 		this.itemVueXML     = new JMenuItem("Vue XML");
-		this.itemAnnuler  = new JMenuItem("Annuler");
-		this.itemRetablir = new JMenuItem("Rétablir");
+		this.itemAnnuler    = new JMenuItem("Annuler");
+		this.itemRetablir   = new JMenuItem("Rétablir");
 
-		this.itemCreer         = new JMenuItem("Créer une classe");
-		this.itemSupprimer     = new JMenuItem("Supprimer");
-		this.itemCopier        = new JMenuItem("Copier");
-		this.itemColler        = new JMenuItem("Coller");
-		this.itemCouper        = new JMenuItem("Couper");
+		this.itemCreer           = new JMenuItem("Créer une classe");
+		this.itemSupprimer       = new JMenuItem("Supprimer");
 		this.itemDispositionAuto = new JMenuItem("Disposition automatique");
 
 
 
 		this.itemManuelUtilisateur = new JMenuItem("Manuel Utilisateur");
-		this.itemManuelRaccourcis    = new JMenuItem("Manuel Raccourcis");
+		this.itemManuelRaccourcis  = new JMenuItem("Manuel Raccourcis");
 
 		/*-------------------------*/
 		/* Ajout des composants    */
 		/*-------------------------*/
 
 		this.sousMenuExporter.add(this.itemExporterPDF);
-		this.sousMenuExporter.add(this.itemExporterXML);
 
 		this.menuFichier.add(this.itemOuvrir);
 		this.menuFichier.add(this.itemEnregistrer);
@@ -112,9 +103,6 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 		this.menuEditer.add(this.itemCreer);
 		this.menuEditer.add(this.itemSupprimer);
-		this.menuEditer.add(this.itemCopier);
-		this.menuEditer.add(this.itemColler);
-		this.menuEditer.add(this.itemCouper);
 
 		this.menuAide.add(this.itemManuelUtilisateur);
 		this.menuAide.add(this.itemManuelRaccourcis);
@@ -133,23 +121,19 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemEnregistrerSous.addActionListener(this);
 
 		this.itemExporterPDF.addActionListener(this);
-		this.itemExporterXML.addActionListener(this);
 
 		this.itemZoomPlus  .addActionListener(this);
 		this.itemZoomMoins .addActionListener(this);
 		this.itemRechercher.addActionListener(this);
 		this.itemVueXML    .addActionListener(this);
-		
+
 
 		this.itemCreer        .addActionListener(this);
 		this.itemSupprimer    .addActionListener(this);
-		this.itemCopier       .addActionListener(this);
-		this.itemColler       .addActionListener(this);
-		this.itemCouper       .addActionListener(this);
 		this.itemDispositionAuto.addActionListener(this);
 		this.itemAnnuler .addActionListener(this);
 		this.itemRetablir.addActionListener(this);
-		
+
 		this.itemManuelUtilisateur.addActionListener(this);
 		this.itemManuelRaccourcis  .addActionListener(this);
 
@@ -166,21 +150,19 @@ public class ToolBar extends JMenuBar implements ActionListener
 		this.itemVueXML    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
 
 		// Espace Éditer
-		this.itemCreer    .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_N       , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
-		this.itemSupprimer.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_DELETE  , 0                                                      ) );
-		this.itemCopier   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_C       , InputEvent.CTRL_DOWN_MASK                              ) );
-		this.itemColler   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_V       , InputEvent.CTRL_DOWN_MASK                              ) );
-		this.itemCouper   .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_X       , InputEvent.CTRL_DOWN_MASK                              ) );
-		this.itemDispositionAuto.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.CTRL_DOWN_MASK));
-		this.itemAnnuler .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Z, InputEvent.CTRL_DOWN_MASK ) );
-		this.itemRetablir.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Y, InputEvent.CTRL_DOWN_MASK ) );
-	
+		this.itemCreer          .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_N     , InputEvent.CTRL_DOWN_MASK | InputEvent.SHIFT_DOWN_MASK ) );
+		this.itemSupprimer      .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_DELETE, 0                                                      ) );
+		this.itemDispositionAuto.setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_L     , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemAnnuler        .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Z     , InputEvent.CTRL_DOWN_MASK                              ) );
+		this.itemRetablir       .setAccelerator( KeyStroke.getKeyStroke( KeyEvent.VK_Y     , InputEvent.CTRL_DOWN_MASK                              ) );
+
 	}
 
 	public void actionPerformed(ActionEvent e)
 	{
 		if (e.getSource() == this.itemOuvrir)
 		{
+			if (!this.confirmerAbandon()) return;
 			JFileChooser.setDefaultLocale(Locale.FRANCE);
 			JFileChooser explorateur = new JFileChooser(new File("./../"));
 
@@ -198,7 +180,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 				String nouveauNomFichier = chemin.toString();
 				if (!this.ctrl.ouvrirFichier(nouveauNomFichier))
 				{
-					JOptionPane.showMessageDialog(this.frame, "Impossible de lire ce fichier XML.");
+					JOptionPane.showMessageDialog(this.frame, "Impossible de lire ce fichier XML : " + this.ctrl.getErreurOuverture());
 					return;
 				}
 
@@ -206,6 +188,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 
 				// Lorsque qu'on change de diagramme donc fichier
 				// le panel de modification deviens plus visible
+				this.frame.reinitialiserTailles();
 				this.frame.deselectionnerClasse();
 			}
 		}
@@ -228,8 +211,8 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 		else if(e.getSource() == this.itemEnregistrer)
 		{
-			if (nomFichier != null)
-				this.ctrl.Enregistrer(nomFichier);
+			if (this.nomFichier == null) this.itemEnregistrerSous.doClick();
+			else                         this.enregistrer(this.nomFichier);
 		}
 		else if (e.getSource() == this.itemEnregistrerSous)
 		{
@@ -243,8 +226,11 @@ public class ToolBar extends JMenuBar implements ActionListener
 				if (!chemin.endsWith(".xml"))
 					chemin += ".xml";
 
-				this.nomFichier = chemin;
-				this.ctrl.Enregistrer(this.nomFichier);
+				if (new File(chemin).exists() && JOptionPane.showConfirmDialog(this.frame,
+					"Ce fichier existe déjà. Voulez-vous le remplacer ?",
+					"Enregistrer sous", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
+
+				this.enregistrer(chemin);
 			}
 		}
 		else if (e.getSource() == this.itemRechercher)
@@ -252,17 +238,10 @@ public class ToolBar extends JMenuBar implements ActionListener
 			String nom = JOptionPane.showInputDialog(this.frame, "Nom de la classe :");
 			if (nom == null || nom.isBlank()) return;
 
-			nom = nom.strip();
-			for (int i = 0; i < this.ctrl.getNbClasses(); i++)
-			{
-				if (this.ctrl.getNomClasse(i).equalsIgnoreCase(nom))
-				{
-					this.frame.selectionnerClasse(i);
-					return;
-				}
-			}
+			int indice = this.ctrl.rechercherClasse(nom.strip());
 
-			JOptionPane.showMessageDialog(this.frame, "Aucune classe trouvée.");
+			if (indice == -1) JOptionPane.showMessageDialog(this.frame, "Aucune classe trouvée.");
+			else              this.frame.selectionnerClasse(indice);
 		}
 		else if (e.getSource() == this.itemVueXML)
 		{
@@ -270,34 +249,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 		}
 		else if (e.getSource() == this.itemManuelRaccourcis)
 		{
-			new FrameRaccourcis(new JMenuItem[] {
-				this.itemOuvrir,
-				this.itemEnregistrer,
-				this.itemEnregistrerSous,
-				this.itemZoomPlus,
-				this.itemZoomMoins,
-				this.itemRechercher,
-				this.itemVueXML,
-				this.itemCreer,
-				this.itemSupprimer,
-				this.itemCopier,
-				this.itemColler,
-				this.itemCouper
-			},
-			new String[] {
-				"Ouvrir un fichier UML",
-				"Enregistrer le diagramme actuel",
-				"Enregistrer le diagramme sous un autre nom",
-				"Zoomer Plus",
-				"Zoomer Moins",
-				"Faire une recherche",
-				"Accéder à la vue XML",
-				"Créer une classe",
-				"Supprimer une classe",
-				"Copier une classe",
-				"Coller une classe",
-				"Couper une classe"
-			});
+			new FrameRaccourcis(this);
 		}
 		else if (e.getSource() == this.itemDispositionAuto)
 		{
@@ -315,6 +267,10 @@ public class ToolBar extends JMenuBar implements ActionListener
 		{
 			this.ctrl.avance();
 		}
+		else if (e.getSource() == this.itemSupprimer)
+		{
+			this.frame.supprimerClasse();
+		}
 	}
 
 	public String getFichier()
@@ -322,6 +278,22 @@ public class ToolBar extends JMenuBar implements ActionListener
 		return this.nomFichier;
 	}
 	
+	private void enregistrer(String chemin)
+	{
+		String erreur = this.ctrl.enregistrer(chemin);
+
+		if (erreur == null) this.nomFichier = chemin;
+		else                JOptionPane.showMessageDialog(this.frame, erreur);
+	}
+
+	/* true si on peut continuer : rien à perdre, ou l'utilisateur accepte */
+	public boolean confirmerAbandon()
+	{
+		return !this.ctrl.getEstModifie() || JOptionPane.showConfirmDialog(this.frame,
+			"Des modifications ne sont pas enregistrées. Continuer sans enregistrer ?",
+			"Modifications non enregistrées", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+	}
+
 	private void exporterPDF()
 	{
 		if (this.ctrl.getNbClasses() == 0)

@@ -12,80 +12,71 @@ public class Ecriture
 	{
 		Element racine = new Element("diagramme");
 
-		racine.setAttribute("nom", nomFichier.substring(nomFichier.lastIndexOf("/")+1, nomFichier.lastIndexOf(".")));
+		racine.setAttribute("nom", nomDiagramme(nomFichier));
+
+		// CLASSES
 
 		for (Classe c : tabClasse)
 		{
 			Element classe = new Element("classe");
 			classe.setAttribute("id", c.getNom());
 			classe.setAttribute("nom", c.getNom());
-			if(!c.getVisibilite().equals("private"))
+			if (c.getVisibilite() != null && !c.getVisibilite().equals("public"))
 				classe.setAttribute("visibilite", c.getVisibilite());
-			if(c.getHerite() != null)
-				classe.setAttribute("herite", c.getHerite().getNom());
 			if (c.getPosX() != 0)
 				classe.setAttribute("x", String.valueOf(c.getPosX()));
 			if (c.getPosY() != 0)
 				classe.setAttribute("y", String.valueOf(c.getPosY()));
+			if (!c.getAfficheAttributs())
+				classe.setAttribute("afficheAttributs", "false");
+			if (!c.getAfficheMethodes())
+				classe.setAttribute("afficheMethodes", "false");
+
+			// ordre imposé par la DTD : attribut*, stereotype*, predefini*, methode*
 
 			if (c.getAttributs() != null)
 				for (Attribut a : c.getAttributs())
-					creerAttribut(a,classe);
+					creerAttribut(a, classe);
 
 			ecrireStereotypes(c.getStereotype(), classe);
+			ecrirePredefinis (c.getPredefini(),  classe);
 
-			if(c.getImplemente() != null)
-			{
-				for (Classe i : c.getImplemente())
-				{
-					Element implemente = new Element("implemente");
-					implemente.setAttribute("classe", i.getNom());
-					classe.addContent(implemente);
-				}
-			}
-
-			ecrirePredefinis(c.getPredefini(), classe);
+			if (c.getMethodes() != null)
+				for (Methode m : c.getMethodes())
+					creerMethode(m, classe);
 
 			racine.addContent(classe);
-
-			for(Methode m : c.getMethodes())
-			{
-				Element methode = new Element("methode");
-
-				methode.setAttribute("nom", m.getNom());
-				if(!m.getVisibilite().equals("public"))
-					methode.setAttribute("visibilite", m.getVisibilite());
-				if (!m.getTypeRenvoi().equals("void"))
-					methode.setAttribute("typeRenvoi", m.getTypeRenvoi());
-
-				for (Attribut a : m.getArguments())
-					creerAttribut(a, methode);
-
-				ecrireStereotypes(m.getStereotype(), methode);
-				ecrirePredefinis (m.getPredefini(),  methode);
-
-				classe.addContent(methode);
-			}
 		}
 
-		for(Relation r : tabRelation)
+		// RELATIONS
+
+		for (Relation r : tabRelation)
 		{
 			Element relation = new Element("relation");
 
-			relation.setAttribute("classeMere", r.getClasseMere().getNom());
+			relation.setAttribute("classeMere",  r.getClasseMere ().getNom());
 			relation.setAttribute("classeFille", r.getClasseFille().getNom());
-			relation.setAttribute("type", r.getTypeRel());
 			if (r.getMultipliciteClMere() != null)
 				relation.setAttribute("multipliciteClMere", r.getMultipliciteClMere());
-			if(r.getMultipliciteClFille() != null)
+			if (r.getMultipliciteClFille() != null)
 				relation.setAttribute("multipliciteClFille", r.getMultipliciteClFille());
+			if (r.getRoleClMere() != null)
+				relation.setAttribute("roleClMere", r.getRoleClMere());
+			if (r.getRoleClFille() != null)
+				relation.setAttribute("roleClFille", r.getRoleClFille());
+			if (r.getTypeRel() != null)
+				relation.setAttribute("type", r.getTypeRel());
+			if (r.getSens() != null && !r.getSens().equals("bidirectionnel"))
+				relation.setAttribute("sens", r.getSens());
+			if (r.getClasseAssociation() != null)
+				relation.setAttribute("classeAssociation", r.getClasseAssociation().getNom());
 
 			racine.addContent(relation);
 		}
 
 		Document doc = new Document(racine, new DocType("diagramme", "diagramme.dtd"));
 
-		if(sauvegarde)
+		if (sauvegarde)
 		{
 			try (FileOutputStream fos = new FileOutputStream(nomFichier))
 			{
@@ -93,7 +84,7 @@ public class Ecriture
 				sortie.output(doc, fos);
 				return null;
 			}
-			catch(IOException e){System.out.println("Erreur sur le fichier : " + e.getMessage());}
+			catch (IOException e) { System.out.println("Erreur sur le fichier : " + e.getMessage()); }
 		}
 		else
 		{
@@ -102,17 +93,61 @@ public class Ecriture
 		return null;
 	}
 
+	// Nom du fichier sans dossier ni extension (fonctionne avec / et \ donc Linux et Windows)
+	private static String nomDiagramme(String nomFichier)
+	{
+		String nom = new File(nomFichier).getName();
+
+		if (nom.lastIndexOf(".") > 0)
+			nom = nom.substring(0, nom.lastIndexOf("."));
+
+		return nom;
+	}
+
+	private static void creerMethode(Methode m, Element e)
+	{
+		Element methode = new Element("methode");
+
+		methode.setAttribute("nom", m.getNom());
+		if (m.getVisibilite() != null && !m.getVisibilite().equals("public"))
+			methode.setAttribute("visibilite", m.getVisibilite());
+		if (m.getPortee() != null && !m.getPortee().equals("instance"))
+			methode.setAttribute("portee", m.getPortee());
+		if (!m.getEstVisible())
+			methode.setAttribute("affiche", "false");
+		if (m.getTypeRenvoi() != null && !m.getTypeRenvoi().equals("void"))
+			methode.setAttribute("typeRenvoi", m.getTypeRenvoi());
+
+		// ordre imposé par la DTD : attribut*, stereotype*, predefini*
+
+		if (m.getArguments() != null)
+			for (Attribut a : m.getArguments())
+				creerAttribut(a, methode);
+
+		ecrireStereotypes(m.getStereotype(), methode);
+		ecrirePredefinis (m.getPredefini(),  methode);
+
+		e.addContent(methode);
+	}
+
 	private static void creerAttribut(Attribut a, Element e)
 	{
 		Element attribut = new Element("attribut");
+
 		attribut.setAttribute("nom", a.getNom());
-		if(!a.getVisibilite().equals("private"))
+		if (a.getVisibilite() != null && !a.getVisibilite().equals("private"))
 			attribut.setAttribute("visibilite", a.getVisibilite());
 		attribut.setAttribute("type", a.getType());
+		if (a.getPortee() != null && !a.getPortee().equals("instance"))
+			attribut.setAttribute("portee", a.getPortee());
+		if (!a.getEstVisible())
+			attribut.setAttribute("affiche", "false");
 		if (a.getValeurInit() != null)
 			attribut.setAttribute("valeurDefaut", a.getValeurInit());
-		if(a.getMultiplicite() != null)
+		if (a.getMultiplicite() != null)
 			attribut.setAttribute("multiplicite", a.getMultiplicite());
+
+		// ordre imposé par la DTD : stereotype*, predefini*
 
 		ecrireStereotypes(a.getStereotype(), attribut);
 		ecrirePredefinis (a.getPredefini(),  attribut);

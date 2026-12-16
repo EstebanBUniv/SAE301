@@ -10,9 +10,6 @@ import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.awt.image.BufferedImage;
 
 import javax.swing.*;
 
@@ -23,7 +20,6 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	private PanelDiagramme panelDiagramme;
 	private PanelInfos     panelInfos;
 	private PanelModif     panelModif;
-	private PanelStyle     panelStyle;
 	private PanelXML       panelXML;
 
 	private JSplitPane splitGauche;
@@ -41,7 +37,15 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.setSize(1250, 750);
 
 		this.setLocationRelativeTo(null);
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+		this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		this.addWindowListener(new java.awt.event.WindowAdapter()
+		{
+			public void windowClosing(java.awt.event.WindowEvent e)
+			{
+				if (toolBar.confirmerAbandon()) System.exit(0);
+			}
+		});
 
 		/*-------------------------*/
 		/* Création des composants */
@@ -52,7 +56,6 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.panelInfos     = new PanelInfos(this);
 
 		this.panelModif = new PanelModif(this.ctrl);
-		this.panelStyle = new PanelStyle();
 		this.panelXML   = new PanelXML(this, this.ctrl);
 
 		this.toolBar = new ToolBar(this.ctrl, this);
@@ -78,7 +81,6 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.add(this.splitDroite, BorderLayout.CENTER);
 		this.add(this.panelInfos , BorderLayout.SOUTH );
-		this.add(this.panelStyle , BorderLayout.NORTH );
 
 		this.panelModif.setVisible(false);
 
@@ -111,18 +113,9 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		if (selection)
 		{
-			int nbMethodes=0;
-			int nbClasses = this.ctrl.getNbClasses();
-			
+
 			this.panelInfos.setCoord(this.ctrl.getPosXClasse(indice), this.ctrl.getPosYClasse(indice));
-			
-			this.panelInfos.setNbClasses(nbClasses);
-			for ( int i = 0; i < nbClasses; i++)
-			{
-				nbMethodes += this.ctrl.getNbMethodesClasse(i);
-			}
-			
-			this.panelInfos.setNbMethodes(nbMethodes);
+
 			this.panelModif.setText(indice);
 		}
 
@@ -135,11 +128,6 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		{
 			this.panelModif.deselectionner();
 			this.panelInfos.setCoord(0, 0);
-			this.panelInfos.setNbClasses(this.ctrl.getNbClasses());
-			int nbMethodes = 0;
-			for (int i = 0; i < this.ctrl.getNbClasses(); i++)
-				nbMethodes += this.ctrl.getNbMethodesClasse(i);
-			this.panelInfos.setNbMethodes(nbMethodes);
 			this.panelModif.setVisible(false);
 		}
 
@@ -178,6 +166,9 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 	public void majIhm()
 	{
+		this.panelXML.rafraichir();
+		this.panelInfos.setNbClasses (this.ctrl.getNbClasses ());
+		this.panelInfos.setNbMethodes(this.ctrl.getNbMethodes());
 		this.revalidate();
 		this.repaint();
 	}
@@ -220,18 +211,18 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 			return this.toolBar.getFichier();
 		return null;
 	}
-	
+
 	public void positionnerAutomatiquement()
 	{
 		this.ctrl.positionnerSansCroisement(this.panelDiagramme.getLargeurMax() + 80,
 		                                    this.panelDiagramme.getHauteurMax() + 80);
 	}
-	
+
 	public void majTaillePanelXML()
 	{
 		this.splitGauche.setDividerLocation(this.panelXML.getPreferredSize().width);
 	}
-	
+
 	public int getIndiceSelectionne()
 	{
 		return this.panelDiagramme.getIndiceSelectionne();
@@ -245,7 +236,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.ctrl.deplacerClasse(indice, x, y);
 		this.majIhm();
 	}
-	
+
 	/* Exporte le diagramme entier en PDF.                                */
 	/* L'IHM dessine l'image, le contrôleur la fait écrire par le métier. */
 	public String exporterPDF(String nomFichier)
@@ -261,5 +252,40 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		int[]         pixels  = image.getRGB(0, 0, largeur, hauteur, null, 0, largeur);
 
 		return this.ctrl.exporterPDF(nomFichier, largeur, hauteur, pixels, taille[0], taille[1]);
+	}
+	
+	public void reinitialiserTailles()
+	{
+		this.panelDiagramme.reinitialiserTailles();
+	}
+	
+	public void selectionnerRelation(int numRel)
+	{
+		this.setInfoClasse(this.ctrl.getIndiceClasseMereRelation(numRel));
+		this.panelModif.selectionnerRelation(numRel);
+	}
+	
+	public void supprimerClasse()
+	{
+		int numRel = this.panelDiagramme.getRelationSelectionnee();
+
+		if (numRel == -1)
+		{
+			this.panelModif.supprimerClasse();
+			return;
+		}
+
+		this.deselectionnerClasse();
+		this.ctrl.supprimerRelation(numRel);
+	}
+	
+	public void selectionnerMembre(int type, int num) 
+	{
+		this.panelModif.selectionnerMembre(type, num);
+	}
+	
+	public void majZoom(int zoom)
+	{
+		this.panelInfos.setZoom(zoom);
 	}
 }

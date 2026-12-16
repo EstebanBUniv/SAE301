@@ -1,6 +1,19 @@
-# SAE301 - Écrire un fichier XML de diagramme
+# SAE301 - Éditeur de diagrammes de classes
+
+## Installation et lancement
+
+Prérequis : un JDK 17 ou plus récent (`javac -version` pour vérifier).
+JDOM 2.0.6 est fourni dans `lib/`, il n'y a pas de `CLASSPATH` à configurer.
+
+- Linux / macOS : `./lancement.sh`
+- Windows : double-clic sur `lancement.bat`
+
+
+## Écrire un fichier XML de diagramme
 
 Le fichier XML décrit un diagramme de classes UML. Il doit respecter la DTD `diagramme.dtd`, placée dans le même dossier.
+
+Un exemple à ouvrir : `source/metier/xml/exemple.xml`
 
 ## Structure
 
@@ -10,69 +23,91 @@ Le fichier XML décrit un diagramme de classes UML. Il doit respecter la DTD `di
 
 <diagramme nom="NomDuDiagramme">
 
-    <classe ...>
+    <!-- Définition d'une classe -->
+    <classe id="C1" nom="NomClasse" ...>
+
+        <!-- Attributs de la classe -->
         <attribut .../>
+
+        <!-- Stéréotypes et éléments prédéfinis -->
         <stereotype .../>
-        <implemente .../>
         <predefini .../>
+
+        <!-- Méthode et ses paramètres -->
         <methode ...>
             <attribut .../>
+            <stereotype .../>
+            <predefini .../>
         </methode>
+
     </classe>
 
-    <relation .../>
+    <!-- Relations entre les classes -->
+    <relation classeMere="C1" classeFille="C2" .../>
 
 </diagramme>
 ```
 
-L'ordre est imposé :
+L'ordre des éléments est imposé :
 
-- dans `diagramme` : toutes les classes, puis toutes les relations ;
-- dans `classe` : tous les attributs, puis tous les stéréotypes, puis toutes les implémentations, puis tous les éléments prédéfinis, puis toutes les méthodes ;
-- dans `attribut` : tous les stéréotypes ;
-- dans `methode` : tous les paramètres, puis tous les stéréotypes.
+- Dans `diagramme` : les classes, puis les relations.
+- Dans `classe` : les attributs, les stéréotypes, les éléments prédéfinis, puis les méthodes.
+- Dans `attribut` : les stéréotypes, puis les éléments prédéfinis.
+- Dans `methode` : les paramètres, les stéréotypes, puis les éléments prédéfinis.
 
-Pour chaque classe, on donne ses attributs et ses méthodes. Pour chaque méthode, on donne ses paramètres, écrits avec la balise `attribut`.
+Les paramètres d'une méthode sont représentés par la balise `attribut`.
 
 ## diagramme
+
+Représente le diagramme dans son ensemble.
 
 - `nom` (obligatoire) : nom du diagramme.
 
 ## classe
 
-- `id` (obligatoire) : identifiant unique, utilisé par `herite`, `implemente` et `relation`. Il doit respecter les règles des identifiants XML.
+Représente une classe du diagramme.
+
+- `id` (obligatoire) : identifiant XML unique utilisé dans les relations.
 - `nom` (obligatoire) : nom de la classe.
-- `visibilite` : `public`, `private`, `protected` ou `package`. Par défaut `private`.
-- `herite` : id de la classe mère.
+- `visibilite` : `public`, `private`, `protected` ou `package`. Par défaut `public`.
 - `x`, `y` : position dans le diagramme, en pixels. Par défaut `0`.
+- `afficheAttributs` : affichage des attributs. Par défaut `true`.
+- `afficheMethodes` : affichage des méthodes. Par défaut `true`.
+
+```xml
+<classe id="Eleve" nom="Eleve" x="100" y="200">
+    <attribut nom="nom" type="String"/>
+    <methode nom="getNom" typeRenvoi="String"/>
+</classe>
+```
 
 ## attribut
 
-Directement dans une classe, c'est un attribut de la classe. Dans une méthode, c'est un paramètre de la méthode. La balise peut contenir des stéréotypes.
+Représente un attribut de classe ou un paramètre de méthode.
 
-- `nom` (obligatoire)
-- `type` (obligatoire) : `int`, `String`, `Liste(Attribut)`...
-- `visibilite` : par défaut `private`.
-- `statique` : `true` ou `false`. Par défaut `false`.
-- `constante` : `true` ou `false`. Par défaut `false`.
+- `nom` (obligatoire) : nom de l'attribut.
+- `type` (obligatoire) : type de l'attribut.
+- `visibilite` : `public`, `private`, `protected` ou `package`. Par défaut `private`.
+- `portee` : `instance` ou `classe`. Par défaut `instance`.
+- `affiche` : affichage de l'attribut. Par défaut `true`.
 - `valeurDefaut` : valeur initiale.
-- `multiplicite` : par exemple `1`, `0..1`, `0..*`.
-
-Les caractères `<` et `>` ne sont pas autorisés dans une valeur : écrire `&lt;` et `&gt;`, ou utiliser la notation `Liste(String)`.
+- `multiplicite` : multiplicité de l'attribut (`1`, `0..1`, `0..*`, etc.).
 
 ```xml
-<attribut nom="nbRoues" type="int" valeurDefaut="4"/>
-<attribut nom="MAX" type="int" visibilite="public" statique="true" constante="true"/>
-<attribut nom="options" type="Liste(Option)" multiplicite="0..*"/>
+<attribut nom="nom" type="String"/>
+<attribut nom="MAX_NOTE" type="double" portee="classe" valeurDefaut="20"/>
+<attribut nom="notes" type="Note" multiplicite="0..*"/>
 ```
 
-Un attribut peut également contenir des stéréotypes :
+Un attribut peut également contenir des stéréotypes et des éléments prédéfinis.
 
 ```xml
 <attribut nom="id" type="int">
-    <stereotype nom="primaryKey"/>
+    <stereotype nom="clePrimaire"/>
 </attribut>
 ```
+
+Pour utiliser les caractères `<` et `>` dans un type générique, il est possible d'utiliser `&lt;` et `&gt;`, ou une notation telle que `Liste(Note)`.
 
 ## stereotype
 
@@ -86,39 +121,28 @@ Permet d'ajouter un stéréotype à une classe, un attribut ou une méthode.
 <stereotype nom="repository"/>
 ```
 
-## implemente
-
-Permet d'indiquer qu'une classe implémente une interface.
-
-- `classe` (obligatoire) : id de la classe représentant l'interface implémentée.
-
-Une classe peut implémenter plusieurs interfaces.
-
-```xml
-<implemente classe="Serializable"/>
-<implemente classe="Comparable"/>
-```
-
 ## predefini
 
-Permet d'ajouter un élément prédéfini à une classe.
+Permet d'ajouter un élément prédéfini à une classe, un attribut ou une méthode.
 
 - `nom` (obligatoire) : nom de l'élément prédéfini.
 
 ```xml
-<predefini nom="Serializable"/>
+<predefini nom="abstract"/>
+<predefini nom="final"/>
 ```
 
 ## methode
 
-- `nom` (obligatoire)
-- `visibilite` : par défaut `public`.
-- `constructeur` : `true` ou `false`. Par défaut `false`.
-- `statique` : `true` ou `false`. Par défaut `false`.
-- `abstraite` : `true` ou `false`. Par défaut `false`.
-- `typeRenvoi` : type de retour de la méthode. Par défaut `void`.
+Représente une méthode de classe.
 
-Une méthode sans paramètre peut se fermer directement avec `/>`.
+- `nom` (obligatoire) : nom de la méthode.
+- `visibilite` : `public`, `private`, `protected` ou `package`. Par défaut `public`.
+- `portee` : `instance` ou `classe`. Par défaut `instance`.
+- `affiche` : affichage de la méthode. Par défaut `true`.
+- `typeRenvoi` : type de retour. Par défaut `void`.
+
+Une méthode peut contenir des paramètres, des stéréotypes et des éléments prédéfinis.
 
 ```xml
 <methode nom="getNom" typeRenvoi="String"/>
@@ -127,48 +151,50 @@ Une méthode sans paramètre peut se fermer directement avec `/>`.
     <attribut nom="nom" type="String"/>
 </methode>
 
-<methode nom="Personne" constructeur="true">
-    <attribut nom="nom" type="String"/>
-    <attribut nom="age" type="int"/>
-</methode>
-```
-
-Une méthode peut également contenir des stéréotypes :
-
-```xml
-<methode nom="getNom" typeRenvoi="String">
-    <stereotype nom="getter"/>
+<methode nom="calculerMoyenne" typeRenvoi="double">
+    <stereotype nom="calcul"/>
 </methode>
 ```
 
 ## relation
 
-Relie deux classes déjà déclarées. La balise est vide.
+Permet de relier des classes déjà déclarées dans le diagramme.
 
-- `classeMere` (obligatoire) : id de la première classe.
-- `classeFille` (obligatoire) : id de la seconde classe.
+- `classeMere` (obligatoire) : identifiant de la classe mère.
+- `classeFille` (obligatoire) : identifiant de la classe fille.
 - `multipliciteClMere` : multiplicité côté classe mère.
 - `multipliciteClFille` : multiplicité côté classe fille.
-- `type` : type de relation. Par défaut `multiplicite`.
+- `roleClMere` : rôle côté classe mère.
+- `roleClFille` : rôle côté classe fille.
+- `type` : type de relation. Par défaut `association`.
+- `sens` : sens de la relation. Par défaut `bidirectionnel`.
+- `classeAssociation` : identifiant de la classe d'association.
 
 Les types de relations possibles sont :
 
-- `multiplicite` : relation classique entre deux classes.
-- `implementation` : relation d'implémentation.
-- `heritage` : relation d'héritage.
+- `association` : association entre deux classes.
+- `implementation` : implémentation d'une interface.
+- `heritage` : héritage entre deux classes.
 
-Les multiplicités peuvent être `1`, `0..1`, `0..*`, `1..*`, etc.
+Les sens possibles sont :
 
-```xml
-<relation classeMere="Garage" classeFille="Voiture" multipliciteClMere="1" multipliciteClFille="0..*" type="multiplicite"/>
-```
-
-```xml
-<relation classeMere="Animal" classeFille="Chien" type="heritage"/>
-```
+- `bidirectionnel` : dans les deux sens.
+- `versMere` : vers la classe mère.
+- `versFille` : vers la classe fille.
 
 ```xml
-<relation classeMere="Serializable" classeFille="Personne" type="implementation"/>
+<relation classeMere="Domaine" classeFille="Matiere"
+          multipliciteClMere="1" multipliciteClFille="0..*"
+          type="association"/>
+
+<relation classeMere="Personne" classeFille="Eleve"
+          type="heritage"/>
+
+<relation classeMere="Serializable" classeFille="Eleve"
+          type="implementation"/>
+
+<relation classeMere="Eleve" classeFille="Matiere"
+          classeAssociation="Note" type="association"/>
 ```
 
 ## Exemple complet
@@ -177,36 +203,59 @@ Les multiplicités peuvent être `1`, `0..1`, `0..*`, `1..*`, etc.
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE diagramme SYSTEM "diagramme.dtd">
 
-<diagramme nom="SAE301">
+<diagramme nom="Gestion des notes">
 
-    <classe id="Personne" nom="Personne" visibilite="public" x="0" y="0">
+    <!-- Domaine d'enseignement -->
+    <classe id="Domaine" nom="Domaine" x="100" y="100">
         <attribut nom="nom" type="String"/>
-        <attribut nom="age" type="int"/>
+
+        <methode nom="getNom" typeRenvoi="String"/>
+    </classe>
+
+    <!-- Matière enseignée -->
+    <classe id="Matiere" nom="Matiere" x="500" y="100">
+        <attribut nom="nom" type="String"/>
+        <attribut nom="coefficient" type="double" valeurDefaut="1"/>
+
+        <methode nom="getCoefficient" typeRenvoi="double"/>
+    </classe>
+
+    <!-- Informations de l'élève -->
+    <classe id="Eleve" nom="Eleve" x="100" y="400">
+        <attribut nom="nom" type="String"/>
+        <attribut nom="prenom" type="String"/>
 
         <stereotype nom="entity"/>
-        <implemente classe="Serializable"/>
-        <predefini nom="Comparable"/>
 
-        <methode nom="Personne" constructeur="true">
-            <attribut nom="nom" type="String"/>
-            <attribut nom="age" type="int"/>
-        </methode>
-        <methode nom="getNom" typeRenvoi="String"/>
-        <methode nom="setNom">
-            <attribut nom="nom" type="String"/>
+        <methode nom="calculerMoyenne" typeRenvoi="double"/>
+    </classe>
+
+    <!-- Note obtenue par un élève -->
+    <classe id="Note" nom="Note" x="500" y="400">
+        <attribut nom="valeur" type="double"/>
+        <attribut nom="MAX_NOTE" type="double" portee="classe" valeurDefaut="20">
+            <predefini nom="final"/>
+        </attribut>
+
+        <methode nom="getValeur" typeRenvoi="double"/>
+
+        <methode nom="setValeur">
+            <attribut nom="valeur" type="double"/>
         </methode>
     </classe>
 
-    <classe id="Etudiant" nom="Etudiant" herite="Personne" x="500" y="100">
-        <attribut nom="numeroEtudiant" type="int"/>
+    <!-- Relations entre les classes -->
+    <relation classeMere="Domaine" classeFille="Matiere"
+              multipliciteClMere="1" multipliciteClFille="0..*"
+              type="association"/>
 
-        <methode nom="getNumeroEtudiant" typeRenvoi="int"/>
-    </classe>
+    <relation classeMere="Matiere" classeFille="Note"
+              multipliciteClMere="1" multipliciteClFille="0..*"
+              type="association"/>
 
-    <classe id="Serializable" nom="Serializable"/>
-
-    <relation classeMere="Personne" classeFille="Etudiant" type="heritage"/>
-    <relation classeMere="Serializable" classeFille="Personne" type="implementation"/>
+    <relation classeMere="Eleve" classeFille="Note"
+              multipliciteClMere="1" multipliciteClFille="0..*"
+              type="association"/>
 
 </diagramme>
 ```

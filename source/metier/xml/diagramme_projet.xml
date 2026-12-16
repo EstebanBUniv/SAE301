@@ -1,0 +1,2231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE diagramme SYSTEM "diagramme.dtd">
+<diagramme nom="diagramme_projet">
+  <classe id="Lecture" nom="Lecture" visibilite="public" x="60" y="60">
+    <methode nom="lireXML" visibilite="public" portee="classe" typeRenvoi="ArrayList&lt;Classe&gt;">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="lireXMLRelation" visibilite="public" portee="classe" typeRenvoi="ArrayList&lt;Relation&gt;">
+      <attribut nom="nomFichier" type="String" />
+      <attribut nom="lstClasses" type="ArrayList&lt;Classe&gt;" affiche="false" />
+    </methode>
+    <methode nom="lireHistoriqueClasses" visibilite="public" portee="classe" affiche="false" typeRenvoi="ArrayList&lt;Classe&gt;">
+      <attribut nom="fichier" type="String" />
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="lireHistoriqueRelations" visibilite="public" portee="classe" affiche="false" typeRenvoi="ArrayList&lt;Relation&gt;">
+      <attribut nom="fichier" type="String" />
+      <attribut nom="nomFichier" type="String" affiche="false" />
+      <attribut nom="lstClasses" type="ArrayList&lt;Classe&gt;" affiche="false" />
+    </methode>
+    <methode nom="construireDocument" visibilite="private" portee="classe" affiche="false" typeRenvoi="Document">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="construireDocument" visibilite="private" portee="classe" affiche="false" typeRenvoi="Document">
+      <attribut nom="fichier" type="String" />
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="lireEdition" visibilite="public" portee="classe" typeRenvoi="void">
+      <attribut nom="xml" type="String" />
+      <attribut nom="nomFichier" type="String" affiche="false" />
+      <attribut nom="classes" type="ArrayList&lt;Classe&gt;" affiche="false" />
+      <attribut nom="relations" type="List&lt;Relation&gt;" affiche="false" />
+    </methode>
+    <methode nom="lireClasses" visibilite="private" portee="classe" affiche="false" typeRenvoi="ArrayList&lt;Classe&gt;">
+      <attribut nom="document" type="Document" />
+    </methode>
+    <methode nom="lireRelations" visibilite="private" portee="classe" affiche="false" typeRenvoi="ArrayList&lt;Relation&gt;">
+      <attribut nom="document" type="Document" />
+      <attribut nom="lstClasses" type="ArrayList&lt;Classe&gt;" affiche="false" />
+    </methode>
+    <methode nom="trouverClasse" visibilite="private" portee="classe" affiche="false" typeRenvoi="Classe">
+      <attribut nom="idClasse" type="String" />
+      <attribut nom="lstElementsClasse" type="List&lt;Element&gt;" affiche="false" />
+      <attribut nom="lstClasses" type="ArrayList&lt;Classe&gt;" affiche="false" />
+    </methode>
+    <methode nom="creerMethode" visibilite="private" portee="classe" affiche="false" typeRenvoi="Methode">
+      <attribut nom="methode" type="Element" />
+    </methode>
+    <methode nom="creerAttribut" visibilite="private" portee="classe" affiche="false" typeRenvoi="ArrayList&lt;Attribut&gt;">
+      <attribut nom="element" type="Element" />
+    </methode>
+    <methode nom="lireStereotypes" visibilite="private" portee="classe" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="element" type="Element" />
+    </methode>
+    <methode nom="lirePredefinis" visibilite="private" portee="classe" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="element" type="Element" />
+    </methode>
+  </classe>
+  <classe id="Ecriture" nom="Ecriture" visibilite="public" x="60" y="260">
+    <methode nom="ecrireXML" visibilite="public" portee="classe" typeRenvoi="String">
+      <attribut nom="nomFichier" type="String" />
+      <attribut nom="tabClasse" type="ArrayList&lt;Classe&gt;" affiche="false" />
+      <attribut nom="tabRelation" type="ArrayList&lt;Relation&gt;" affiche="false" />
+      <attribut nom="sauvegarde" type="boolean" affiche="false" />
+    </methode>
+    <methode nom="nomDiagramme" visibilite="private" portee="classe" typeRenvoi="String">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="creerMethode" visibilite="private" portee="classe" affiche="false" typeRenvoi="void">
+      <attribut nom="m" type="Methode" />
+      <attribut nom="e" type="Element" />
+    </methode>
+    <methode nom="creerAttribut" visibilite="private" portee="classe" affiche="false" typeRenvoi="void">
+      <attribut nom="a" type="Attribut" />
+      <attribut nom="e" type="Element" />
+    </methode>
+    <methode nom="ecrireStereotypes" visibilite="private" portee="classe" affiche="false" typeRenvoi="void">
+      <attribut nom="lstStereotypes" type="ArrayList&lt;String&gt;" />
+      <attribut nom="e" type="Element" />
+    </methode>
+    <methode nom="ecrirePredefinis" visibilite="private" portee="classe" affiche="false" typeRenvoi="void">
+      <attribut nom="lstPredefinis" type="ArrayList&lt;String&gt;" />
+      <attribut nom="e" type="Element" />
+    </methode>
+  </classe>
+  <classe id="EcriturePDF" nom="EcriturePDF" visibilite="public" x="60" y="440">
+    <methode nom="ecrirePDF" visibilite="public" portee="classe" typeRenvoi="String">
+      <attribut nom="nomFichier" type="String" />
+      <attribut nom="largeurImage" type="int" affiche="false" />
+      <attribut nom="hauteurImage" type="int" affiche="false" />
+      <attribut nom="pixels" type="int[]" affiche="false" />
+      <attribut nom="largeurPage" type="int" affiche="false" />
+      <attribut nom="hauteurPage" type="int" affiche="false" />
+    </methode>
+    <methode nom="compresserPixels" visibilite="private" portee="classe" typeRenvoi="byte[]">
+      <attribut nom="pixels" type="int[]" />
+      <attribut nom="largeur" type="int" affiche="false" />
+      <attribut nom="hauteur" type="int" affiche="false" />
+    </methode>
+    <methode nom="ecrire" visibilite="private" portee="classe" affiche="false" typeRenvoi="void">
+      <attribut nom="pdf" type="ByteArrayOutputStream" />
+      <attribut nom="texte" type="String" />
+    </methode>
+  </classe>
+  <classe id="Controleur" nom="Controleur" visibilite="public" x="1060" y="60">
+    <methode nom="Controleur" visibilite="public" affiche="false">
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="ajouterClasse" visibilite="public" typeRenvoi="String">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="supprimerClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="deplacerClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="x" type="int" affiche="false" />
+      <attribut nom="y" type="int" affiche="false" />
+    </methode>
+    <methode nom="positionnerSansCroisement" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="largeurCase" type="int" />
+      <attribut nom="hauteurCase" type="int" />
+    </methode>
+    <methode nom="getNbClasses" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getNomClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getVisibiliteClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getStereotypesClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getPredefinisClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getPosXClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getPosYClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getAfficheAttributsClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getAfficheMethodesClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="validerNomClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="indice" type="int" />
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="getArbo" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getNumMembreAffiche" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="attribut" type="boolean" affiche="false" />
+      <attribut nom="ligne" type="int" affiche="false" />
+    </methode>
+    <methode nom="getVisibilites" visibilite="public" affiche="false" typeRenvoi="String[]" />
+    <methode nom="getNbMethodes" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getNomsClasses" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="interfacesSeulement" type="boolean" />
+    </methode>
+    <methode nom="rechercherClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="setNomClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="setVisibiliteClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="visibilite" type="String" />
+    </methode>
+    <methode nom="ajouterPredefiniClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="predefini" type="String" />
+    </methode>
+    <methode nom="supprimerPredefiniClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numPredefini" type="int" />
+    </methode>
+    <methode nom="setAfficheAttributsClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="affiche" type="boolean" />
+    </methode>
+    <methode nom="setAfficheMethodesClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="affiche" type="boolean" />
+    </methode>
+    <methode nom="ajouterStereotypeClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="stereotype" type="String" />
+    </methode>
+    <methode nom="supprimerStereotypeClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="stereotype" type="int" />
+    </methode>
+    <methode nom="getNbAttributsClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getAttributsClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomAttributsClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="validerValeurDefaut" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="type" type="String" />
+      <attribut nom="valeur" type="String" />
+    </methode>
+    <methode nom="getNomAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getTypeAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="validerNomAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="validerValeurDefaut" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="valeur" type="String" affiche="false" />
+    </methode>
+    <methode nom="getVisibiliteAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getValeurInitAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getMultipliciteAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getStereotypesAttributClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getPredefinisAttributClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getEstVisibleAttributClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getEstStatiqueAttributClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getSoulignementAttributsClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Boolean&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="basculerAttributsClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="setEstVisibleAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="estVisible" type="boolean" />
+      <attribut nom="numClasse" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="setPorteeAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="portee" type="String" affiche="false" />
+    </methode>
+    <methode nom="setNomAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="setTypeAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="type" type="String" affiche="false" />
+    </methode>
+    <methode nom="setVisibiliteAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="visibilite" type="String" affiche="false" />
+    </methode>
+    <methode nom="setValeurInitAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="valeurInit" type="String" affiche="false" />
+    </methode>
+    <methode nom="setMultipliciteAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="multiplicite" type="String" affiche="false" />
+    </methode>
+    <methode nom="ajouterPredefiniAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="predefini" type="String" affiche="false" />
+    </methode>
+    <methode nom="supprimerPredefiniAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="numPredefini" type="int" affiche="false" />
+    </methode>
+    <methode nom="supprimerAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="ajouterAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomAttribut" type="String" />
+    </methode>
+    <methode nom="ajouterStereotypeAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="stereotype" type="String" affiche="false" />
+    </methode>
+    <methode nom="supprimerStereotypeAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="stereotype" type="int" affiche="false" />
+    </methode>
+    <methode nom="getNbMethodesClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getMethodes" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomMethodes" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getSoulignementMethodesClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Boolean&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="validerNomMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="getVisibiliteMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getTypeRenvoiMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getStereotypesMethode" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getEstStatiqueMethode" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getPredefinisMethode" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getEstVisibleMethode" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="basculerMethodesClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="setPorteeMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="portee" type="String" affiche="false" />
+    </methode>
+    <methode nom="setEstVisibleMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="estVisible" type="boolean" />
+      <attribut nom="numClasse" type="int" affiche="false" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+    </methode>
+    <methode nom="setNomMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="setVisibiliteMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="visibilite" type="String" affiche="false" />
+    </methode>
+    <methode nom="setTypeRenvoiMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="typeRenvoi" type="String" affiche="false" />
+    </methode>
+    <methode nom="ajouterPredefiniMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="predefini" type="String" affiche="false" />
+    </methode>
+    <methode nom="supprimerPredefiniMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numPredefini" type="int" affiche="false" />
+    </methode>
+    <methode nom="ajouterMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomMethode" type="String" />
+    </methode>
+    <methode nom="supprimerMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="ajouterStereotypeMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="stereotype" type="String" affiche="false" />
+    </methode>
+    <methode nom="supprimerStereotypeMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="stereotype" type="int" affiche="false" />
+    </methode>
+    <methode nom="validerNomParametreMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numParametre" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="validerAjoutParametreMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="validerTypeParametreMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numParametre" type="int" affiche="false" />
+      <attribut nom="type" type="String" affiche="false" />
+    </methode>
+    <methode nom="getNbArgumentsMethode" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getNomsAttributsMethode" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getNomAttributMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="getTypeAttributMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="getEstVisibleAttributMethode" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="supprimerAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="ajouterAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="nomAttribut" type="String" affiche="false" />
+    </methode>
+    <methode nom="setEstVisibleAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="estVisible" type="boolean" />
+      <attribut nom="numClasse" type="int" affiche="false" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="setNomAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="setTypeAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="type" type="String" affiche="false" />
+    </methode>
+    <methode nom="getNomClasseHeritee" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomInterface" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNbRelation" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getIndiceClasseMereRelation" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getIndiceClasseFilleRelation" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getMultipliciteMereRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getMultipliciteFilleRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getTypeRel" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getRoleMereRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getRoleFilleRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getSensRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getIndiceClasseAssociationRelation" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getNomClasseAssociationRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="multipliciteValide" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="mult" type="String" />
+    </methode>
+    <methode nom="getNomMultiplicite" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getIndiceRelation" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomAutreClasse" type="String" />
+    </methode>
+    <methode nom="getNumRelationsClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Integer&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getLibelleRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="setClasseHeritee" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomMere" type="String" />
+    </methode>
+    <methode nom="setMultipliciteMereRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="multiplicite" type="String" />
+    </methode>
+    <methode nom="setMultipliciteFilleRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="multiplicite" type="String" />
+    </methode>
+    <methode nom="setRoleMereRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="role" type="String" />
+    </methode>
+    <methode nom="setRoleFilleRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="role" type="String" />
+    </methode>
+    <methode nom="setTypeRel" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="typeRel" type="String" />
+    </methode>
+    <methode nom="setSensRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="sens" type="String" />
+    </methode>
+    <methode nom="setClasseAssociationRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="nomClasse" type="String" />
+    </methode>
+    <methode nom="ajouterRelation" visibilite="public" typeRenvoi="String">
+      <attribut nom="indice" type="int" />
+      <attribut nom="nom" type="String" affiche="false" />
+      <attribut nom="implementation" type="String" affiche="false" />
+      <attribut nom="multMere" type="String" affiche="false" />
+      <attribut nom="multFille" type="String" affiche="false" />
+    </methode>
+    <methode nom="supprimerHeritage" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="changerSensRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="supprimerRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="supprimerRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomAutreClasse" type="String" />
+    </methode>
+    <methode nom="ajouterRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="indice" type="int" />
+      <attribut nom="nom" type="String" affiche="false" />
+      <attribut nom="implementation" type="String" affiche="false" />
+    </methode>
+    <methode nom="ouvrirFichier" visibilite="public" typeRenvoi="boolean">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="getErreurOuverture" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="enregistrer" visibilite="public" typeRenvoi="String">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="Enregistrer" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="getEstModifie" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getXmlEdition" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="sauvegarde" visibilite="public" typeRenvoi="void" />
+    <methode nom="appliquerXml" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="xml" type="String" />
+    </methode>
+    <methode nom="retour" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="avance" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="majApresHistorique" visibilite="private" affiche="false" typeRenvoi="void" />
+    <methode nom="exporterPDF" visibilite="public" typeRenvoi="String">
+      <attribut nom="nomFichier" type="String" />
+      <attribut nom="largeurImage" type="int" affiche="false" />
+      <attribut nom="hauteurImage" type="int" affiche="false" />
+      <attribut nom="pixels" type="int[]" affiche="false" />
+      <attribut nom="largeurPage" type="int" affiche="false" />
+      <attribut nom="hauteurPage" type="int" affiche="false" />
+    </methode>
+    <methode nom="main" visibilite="public" portee="classe" affiche="false" typeRenvoi="void">
+      <attribut nom="args" type="String[]" />
+    </methode>
+  </classe>
+  <classe id="Diagramme" nom="Diagramme" visibilite="public" x="520" y="60">
+    <attribut nom="NB_MAX_HISTORIQUE" visibilite="private" type="int" portee="classe" valeurDefaut="100">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="DUREE_MAX_PLACEMENT" visibilite="private" type="int" portee="classe" valeurDefaut="3000">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="ERREUR_NOM" visibilite="private" type="String" portee="classe">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="tabHistorique" visibilite="private" type="ArrayList&lt;String&gt;" />
+    <attribut nom="cptHistorique" visibilite="private" type="int" />
+    <attribut nom="nomFichier" visibilite="private" type="String" />
+    <attribut nom="xmlEnregistre" visibilite="private" type="String" />
+    <attribut nom="erreurOuverture" visibilite="private" type="String" />
+    <methode nom="Diagramme" visibilite="public" affiche="false">
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="getNbClasses" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getNomClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getVisibiliteClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getStereotypesClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getPredefinisClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getPosXClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getPosYClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getAfficheAttributsClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getAfficheMethodesClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getVisibilites" visibilite="public" affiche="false" typeRenvoi="String[]" />
+    <methode nom="getNbMethodes" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getNomsClasses" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="interfacesSeulement" type="boolean" />
+    </methode>
+    <methode nom="rechercherClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="nomValide" visibilite="private" affiche="false" typeRenvoi="boolean">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="validerNomClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="indice" type="int" />
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="validerNouveauNomClasse" visibilite="private" affiche="false" typeRenvoi="String">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="ajouterClasse" visibilite="public" typeRenvoi="String">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="supprimerClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="getNomClasseHeritee" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomInterface" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getClasseMere" visibilite="private" affiche="false" typeRenvoi="Classe">
+      <attribut nom="fille" type="Classe" />
+    </methode>
+    <methode nom="getInterfaces" visibilite="private" affiche="false" typeRenvoi="ArrayList&lt;Classe&gt;">
+      <attribut nom="classe" type="Classe" />
+    </methode>
+    <methode nom="getClasseParNom" visibilite="private" affiche="false" typeRenvoi="Classe">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="setNomClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="setVisibiliteClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="visibilite" type="String" />
+    </methode>
+    <methode nom="ajouterPredefiniClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="predefini" type="String" />
+    </methode>
+    <methode nom="supprimerPredefiniClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numPredefini" type="int" />
+    </methode>
+    <methode nom="setAfficheAttributsClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="affiche" type="boolean" />
+    </methode>
+    <methode nom="setAfficheMethodesClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="affiche" type="boolean" />
+    </methode>
+    <methode nom="setClasseHeritee" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomMere" type="String" />
+    </methode>
+    <methode nom="estAncetre" visibilite="private" affiche="false" typeRenvoi="boolean">
+      <attribut nom="ancetre" type="Classe" />
+      <attribut nom="classe" type="Classe" />
+    </methode>
+    <methode nom="getAttribut" visibilite="private" affiche="false" typeRenvoi="Attribut">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getNbAttributsClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getAttributsClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomAttributsClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getTypeAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="validerNomAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="validerValeurDefaut" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="valeur" type="String" affiche="false" />
+    </methode>
+    <methode nom="validerValeurDefaut" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="type" type="String" />
+      <attribut nom="valeur" type="String" />
+    </methode>
+    <methode nom="getVisibiliteAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getValeurInitAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getMultipliciteAttributClasse" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getStereotypesAttributClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getPredefinisAttributClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getEstVisibleAttributClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="setEstVisibleAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="estVisible" type="boolean" />
+      <attribut nom="numClasse" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="getEstStatiqueAttributClasse" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="getSoulignementAttributsClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Boolean&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="setPorteeAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="portee" type="String" affiche="false" />
+    </methode>
+    <methode nom="setNomAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="setTypeAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="type" type="String" affiche="false" />
+    </methode>
+    <methode nom="setVisibiliteAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="visibilite" type="String" affiche="false" />
+    </methode>
+    <methode nom="setValeurInitAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="valeurInit" type="String" affiche="false" />
+    </methode>
+    <methode nom="setMultipliciteAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="multiplicite" type="String" affiche="false" />
+    </methode>
+    <methode nom="ajouterPredefiniAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="predefini" type="String" affiche="false" />
+    </methode>
+    <methode nom="supprimerPredefiniAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="numPredefini" type="int" affiche="false" />
+    </methode>
+    <methode nom="getMethode" visibilite="private" affiche="false" typeRenvoi="Methode">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getNbMethodesClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getMethodes" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomMethodes" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getNomMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="validerNomMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="validerNomParametreMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numParametre" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="validerSignatureMethode" visibilite="private" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+      <attribut nom="types" type="ArrayList&lt;String&gt;" affiche="false" />
+    </methode>
+    <methode nom="validerAjoutParametreMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="validerTypeParametreMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numParametre" type="int" affiche="false" />
+      <attribut nom="type" type="String" affiche="false" />
+    </methode>
+    <methode nom="getVisibiliteMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getTypeRenvoiMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getNbArgumentsMethode" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getStereotypesMethode" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getEstStatiqueMethode" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="setPorteeMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="portee" type="String" affiche="false" />
+    </methode>
+    <methode nom="getSoulignementMethodesClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Boolean&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getPredefinisMethode" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getEstVisibleMethode" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="setEstVisibleMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="estVisible" type="boolean" />
+      <attribut nom="numClasse" type="int" affiche="false" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+    </methode>
+    <methode nom="setNomMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="setVisibiliteMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="visibilite" type="String" affiche="false" />
+    </methode>
+    <methode nom="setTypeRenvoiMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="typeRenvoi" type="String" affiche="false" />
+    </methode>
+    <methode nom="ajouterPredefiniMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="predefini" type="String" affiche="false" />
+    </methode>
+    <methode nom="supprimerPredefiniMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numPredefini" type="int" affiche="false" />
+    </methode>
+    <methode nom="supprimerAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="ajouterAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomAttribut" type="String" />
+    </methode>
+    <methode nom="supprimerAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="ajouterAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="nomAttribut" type="String" affiche="false" />
+    </methode>
+    <methode nom="ajouterMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomMethode" type="String" />
+    </methode>
+    <methode nom="supprimerMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getNomsAttributsMethode" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="getNomAttributMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="getTypeAttributMethode" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="getEstVisibleAttributMethode" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="setEstVisibleAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="estVisible" type="boolean" />
+      <attribut nom="numClasse" type="int" affiche="false" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+    </methode>
+    <methode nom="setNomAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="nom" type="String" affiche="false" />
+    </methode>
+    <methode nom="setTypeAttributMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="type" type="String" affiche="false" />
+    </methode>
+    <methode nom="getNumRelationsClasse" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Integer&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getLibelleRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getNbRelation" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getIndiceClasseMereRelation" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getIndiceClasseFilleRelation" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getMultipliciteMereRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getMultipliciteFilleRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getTypeRel" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getRoleMereRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getRoleFilleRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getSensRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getIndiceClasseAssociationRelation" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="getNomClasseAssociationRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="setMultipliciteMereRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="multiplicite" type="String" />
+    </methode>
+    <methode nom="setMultipliciteFilleRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="multiplicite" type="String" />
+    </methode>
+    <methode nom="setRoleMereRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="role" type="String" />
+    </methode>
+    <methode nom="setRoleFilleRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="role" type="String" />
+    </methode>
+    <methode nom="setTypeRel" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="typeRel" type="String" />
+    </methode>
+    <methode nom="setSensRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="sens" type="String" />
+    </methode>
+    <methode nom="changerSensRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="setClasseAssociationRelation" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="numRel" type="int" />
+      <attribut nom="nomClasse" type="String" />
+    </methode>
+    <methode nom="videEnNull" visibilite="private" affiche="false" typeRenvoi="String">
+      <attribut nom="valeur" type="String" />
+    </methode>
+    <methode nom="multipliciteValide" visibilite="public" affiche="false" typeRenvoi="boolean">
+      <attribut nom="mult" type="String" />
+    </methode>
+    <methode nom="getNomMultiplicite" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getIndiceRelation" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomAutreClasse" type="String" />
+    </methode>
+    <methode nom="ajouterRelation" visibilite="public" typeRenvoi="String">
+      <attribut nom="indice" type="int" />
+      <attribut nom="nom" type="String" affiche="false" />
+      <attribut nom="implementation" type="String" affiche="false" />
+      <attribut nom="multMere" type="String" affiche="false" />
+      <attribut nom="multFille" type="String" affiche="false" />
+    </methode>
+    <methode nom="ajouterStereotypeClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="stereotype" type="String" />
+    </methode>
+    <methode nom="ajouterStereotypeMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="stereotype" type="String" affiche="false" />
+    </methode>
+    <methode nom="ajouterStereotypeAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="stereotype" type="String" affiche="false" />
+    </methode>
+    <methode nom="supprimerStereotypeClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="stereotype" type="int" />
+    </methode>
+    <methode nom="supprimerStereotypeMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="numMethode" type="int" affiche="false" />
+      <attribut nom="stereotype" type="int" affiche="false" />
+    </methode>
+    <methode nom="supprimerStereotypeAttributClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasse" type="int" />
+      <attribut nom="numAttribut" type="int" affiche="false" />
+      <attribut nom="stereotype" type="int" affiche="false" />
+    </methode>
+    <methode nom="supprimerHeritage" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="supprimerRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="supprimerRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="nomAutreClasse" type="String" />
+    </methode>
+    <methode nom="ouvrirFichier" visibilite="public" typeRenvoi="boolean">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="getErreurOuverture" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="lireFichier" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="nomFichier" type="String" />
+      <attribut nom="classes" type="ArrayList&lt;Classe&gt;" affiche="false" />
+      <attribut nom="relations" type="ArrayList&lt;Relation&gt;" affiche="false" />
+    </methode>
+    <methode nom="getCheminDtd" visibilite="private" portee="classe" affiche="false" typeRenvoi="String" />
+    <methode nom="deplacerClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="i" type="int" />
+      <attribut nom="x" type="int" affiche="false" />
+      <attribut nom="y" type="int" affiche="false" />
+    </methode>
+    <methode nom="enregistrer" visibilite="public" typeRenvoi="String">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="getEstModifie" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getXmlEdition" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getXmlInterne" visibilite="private" affiche="false" typeRenvoi="String" />
+    <methode nom="appliquerXml" visibilite="public" affiche="false" typeRenvoi="String">
+      <attribut nom="xml" type="String" />
+    </methode>
+    <methode nom="positionnerSansCroisement" visibilite="public" typeRenvoi="void">
+      <attribut nom="largeurCase" type="int" />
+      <attribut nom="hauteurCase" type="int" />
+    </methode>
+    <methode nom="compterCroisements" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="place" type="int[]" />
+      <attribut nom="nbColonnes" type="int" affiche="false" />
+      <attribut nom="liens" type="int[][]" affiche="false" />
+      <attribut nom="limite" type="int" affiche="false" />
+    </methode>
+    <methode nom="basculerAttributsClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="basculerMethodesClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+    </methode>
+    <methode nom="getArbo" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="sauvegarde" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="retour" visibilite="public" typeRenvoi="boolean" />
+    <methode nom="avance" visibilite="public" typeRenvoi="boolean" />
+    <methode nom="chargerHistorique" visibilite="private" affiche="false" typeRenvoi="boolean">
+      <attribut nom="etape" type="int" />
+    </methode>
+    <methode nom="getNumMembreAffiche" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="attribut" type="boolean" affiche="false" />
+      <attribut nom="ligne" type="int" affiche="false" />
+    </methode>
+  </classe>
+  <classe id="Classe" nom="Classe" visibilite="public" x="520" y="600">
+    <attribut nom="nom" visibilite="private" type="String" />
+    <attribut nom="visibilite" visibilite="private" type="String" />
+    <attribut nom="coordX" visibilite="private" type="int" />
+    <attribut nom="coordY" visibilite="private" type="int" />
+    <attribut nom="afficheAttributs" visibilite="private" type="boolean" />
+    <attribut nom="afficheMethodes" visibilite="private" type="boolean" />
+    <attribut nom="stereotype" visibilite="private" type="ArrayList&lt;String&gt;" />
+    <attribut nom="predefini" visibilite="private" type="ArrayList&lt;String&gt;" />
+    <methode nom="Classe" visibilite="public" affiche="false">
+      <attribut nom="nom" type="String" />
+      <attribut nom="visibilite" type="String" affiche="false" />
+      <attribut nom="x" type="int" affiche="false" />
+      <attribut nom="y" type="int" affiche="false" />
+      <attribut nom="afficheAttributs" type="boolean" affiche="false" />
+      <attribut nom="afficheMethodes" type="boolean" affiche="false" />
+      <attribut nom="attributs" type="ArrayList&lt;Attribut&gt;" affiche="false" />
+      <attribut nom="stereotype" type="ArrayList&lt;String&gt;" affiche="false" />
+      <attribut nom="predefini" type="ArrayList&lt;String&gt;" affiche="false" />
+      <attribut nom="methodes" type="ArrayList&lt;Methode&gt;" affiche="false" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="Classe" visibilite="public" affiche="false">
+      <attribut nom="nom" type="String" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="getNom" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getVisibilite" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getPosX" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getPosY" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getAfficheAttributs" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getAfficheMethodes" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getAttributs" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Attribut&gt;" />
+    <methode nom="getStereotype" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;" />
+    <methode nom="getPredefini" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;" />
+    <methode nom="getMethodes" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Methode&gt;" />
+    <methode nom="getNbAttributs" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getNbMethodes" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getAttribut" visibilite="public" affiche="false" typeRenvoi="Attribut">
+      <attribut nom="i" type="int" />
+    </methode>
+    <methode nom="getMethode" visibilite="public" affiche="false" typeRenvoi="Methode">
+      <attribut nom="i" type="int" />
+    </methode>
+    <methode nom="setNom" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="setVisibilite" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="visibilite" type="String" />
+    </methode>
+    <methode nom="setPosX" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="x" type="int" />
+    </methode>
+    <methode nom="setPosY" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="y" type="int" />
+    </methode>
+    <methode nom="setAfficheAttributs" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="affiche" type="boolean" />
+    </methode>
+    <methode nom="setAfficheMethodes" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="affiche" type="boolean" />
+    </methode>
+    <methode nom="setAttributs" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="attributs" type="ArrayList&lt;Attribut&gt;" />
+    </methode>
+    <methode nom="setMethodes" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="methodes" type="ArrayList&lt;Methode&gt;" />
+    </methode>
+    <methode nom="ajouterAttribut" visibilite="public" typeRenvoi="void">
+      <attribut nom="nomAttribut" type="String" />
+    </methode>
+    <methode nom="supprimerAttribut" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="ajouterMethode" visibilite="public" typeRenvoi="void">
+      <attribut nom="nomMethode" type="String" />
+    </methode>
+    <methode nom="supprimerMethode" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="ajouterStereotype" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="supprimerStereotype" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="stereotype" type="int" />
+    </methode>
+    <methode nom="ajouterPredefini" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="supprimerPredefini" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="predefini" type="int" />
+    </methode>
+    <methode nom="toString" visibilite="public" affiche="false" typeRenvoi="String" />
+  </classe>
+  <classe id="Relation" nom="Relation" visibilite="public" x="60" y="640">
+    <attribut nom="multipliciteClMere" visibilite="private" type="String" />
+    <attribut nom="multipliciteClFille" visibilite="private" type="String" />
+    <attribut nom="roleClMere" visibilite="private" type="String" />
+    <attribut nom="roleClFille" visibilite="private" type="String" />
+    <attribut nom="typeRel" visibilite="private" type="String" />
+    <attribut nom="sens" visibilite="private" type="String" />
+    <methode nom="Relation" visibilite="public" affiche="false">
+      <attribut nom="classeMere" type="Classe" />
+      <attribut nom="classeFille" type="Classe" affiche="false" />
+      <attribut nom="multipliciteClMere" type="String" affiche="false" />
+      <attribut nom="multipliciteClFille" type="String" affiche="false" />
+      <attribut nom="roleClMere" type="String" affiche="false" />
+      <attribut nom="roleClFille" type="String" affiche="false" />
+      <attribut nom="typeRel" type="String" affiche="false" />
+      <attribut nom="sens" type="String" affiche="false" />
+      <attribut nom="classeAssociation" type="Classe" affiche="false" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="Relation" visibilite="public" affiche="false">
+      <attribut nom="classeMere" type="Classe" />
+      <attribut nom="classeFille" type="Classe" affiche="false" />
+      <attribut nom="typeRel" type="String" affiche="false" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="getClasseMere" visibilite="public" affiche="false" typeRenvoi="Classe" />
+    <methode nom="getClasseFille" visibilite="public" affiche="false" typeRenvoi="Classe" />
+    <methode nom="getMultipliciteClMere" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getMultipliciteClFille" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getRoleClMere" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getRoleClFille" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getTypeRel" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getSens" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getClasseAssociation" visibilite="public" affiche="false" typeRenvoi="Classe" />
+    <methode nom="setClasseMere" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="classeMere" type="Classe" />
+    </methode>
+    <methode nom="setClasseFille" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="classeFille" type="Classe" />
+    </methode>
+    <methode nom="setMultipliciteClMere" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="multipliciteClMere" type="String" />
+    </methode>
+    <methode nom="setMultipliciteClFille" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="multipliciteClFille" type="String" />
+    </methode>
+    <methode nom="setRoleClMere" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="roleClMere" type="String" />
+    </methode>
+    <methode nom="setRoleClFille" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="roleClFille" type="String" />
+    </methode>
+    <methode nom="setTypeRel" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="typeRel" type="String" />
+    </methode>
+    <methode nom="setSens" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="sens" type="String" />
+    </methode>
+    <methode nom="setClasseAssociation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="classeAssociation" type="Classe" />
+    </methode>
+    <methode nom="echangerRelation" visibilite="public" typeRenvoi="void" />
+    <methode nom="toString" visibilite="public" affiche="false" typeRenvoi="String" />
+  </classe>
+  <classe id="Attribut" nom="Attribut" visibilite="public" x="520" y="1060">
+    <attribut nom="nom" visibilite="private" type="String" />
+    <attribut nom="visibilite" visibilite="private" type="String" />
+    <attribut nom="type" visibilite="private" type="String" />
+    <attribut nom="portee" visibilite="private" type="String" />
+    <attribut nom="estVisible" visibilite="private" type="boolean" />
+    <attribut nom="valeurInit" visibilite="private" type="String" />
+    <attribut nom="multiplicite" visibilite="private" type="String" />
+    <attribut nom="stereotype" visibilite="private" type="ArrayList&lt;String&gt;" />
+    <attribut nom="predefini" visibilite="private" type="ArrayList&lt;String&gt;" />
+    <methode nom="Attribut" visibilite="public" affiche="false">
+      <attribut nom="nom" type="String" />
+      <attribut nom="visibilite" type="String" affiche="false" />
+      <attribut nom="type" type="String" affiche="false" />
+      <attribut nom="portee" type="String" affiche="false" />
+      <attribut nom="estVisible" type="boolean" affiche="false" />
+      <attribut nom="valeurInit" type="String" affiche="false" />
+      <attribut nom="multiplicite" type="String" affiche="false" />
+      <attribut nom="stereotype" type="ArrayList&lt;String&gt;" affiche="false" />
+      <attribut nom="predefini" type="ArrayList&lt;String&gt;" affiche="false" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="Attribut" visibilite="public" affiche="false">
+      <attribut nom="nom" type="String" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="getNom" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getVisibilite" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getType" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getPortee" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getEstStatique" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getEstVisible" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getValeurInit" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getMultiplicite" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getStereotype" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;" />
+    <methode nom="getPredefini" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;" />
+    <methode nom="setNom" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="setVisibilite" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="visibilite" type="String" />
+    </methode>
+    <methode nom="setType" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="type" type="String" />
+    </methode>
+    <methode nom="setPortee" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="portee" type="String" />
+    </methode>
+    <methode nom="setEstVisible" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="estVisible" type="boolean" />
+    </methode>
+    <methode nom="setValeurInit" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="valeurInit" type="String" />
+    </methode>
+    <methode nom="setMultiplicite" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="multiplicite" type="String" />
+    </methode>
+    <methode nom="ajouterStereotype" visibilite="public" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="supprimerStereotype" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="stereotype" type="int" />
+    </methode>
+    <methode nom="ajouterPredefini" visibilite="public" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="supprimerPredefini" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="predefini" type="int" />
+    </methode>
+    <methode nom="toString" visibilite="public" affiche="false" typeRenvoi="String" />
+  </classe>
+  <classe id="Methode" nom="Methode" visibilite="public" x="60" y="1060">
+    <attribut nom="nom" visibilite="private" type="String" />
+    <attribut nom="visibilite" visibilite="private" type="String" />
+    <attribut nom="portee" visibilite="private" type="String" />
+    <attribut nom="estVisible" visibilite="private" type="boolean" />
+    <attribut nom="typeRenvoi" visibilite="private" type="String" />
+    <attribut nom="stereotype" visibilite="private" type="ArrayList&lt;String&gt;" />
+    <attribut nom="predefini" visibilite="private" type="ArrayList&lt;String&gt;" />
+    <methode nom="Methode" visibilite="public" affiche="false">
+      <attribut nom="nom" type="String" />
+      <attribut nom="visibilite" type="String" affiche="false" />
+      <attribut nom="portee" type="String" affiche="false" />
+      <attribut nom="estVisible" type="boolean" affiche="false" />
+      <attribut nom="typeRenvoi" type="String" affiche="false" />
+      <attribut nom="arguments" type="ArrayList&lt;Attribut&gt;" affiche="false" />
+      <attribut nom="stereotype" type="ArrayList&lt;String&gt;" affiche="false" />
+      <attribut nom="predefini" type="ArrayList&lt;String&gt;" affiche="false" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="Methode" visibilite="public" affiche="false">
+      <attribut nom="nom" type="String" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="getNom" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getVisibilite" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getPortee" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getEstVisible" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getTypeRenvoi" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="getArguments" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;Attribut&gt;" />
+    <methode nom="getNbArguments" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getStereotype" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;" />
+    <methode nom="getPredefini" visibilite="public" affiche="false" typeRenvoi="ArrayList&lt;String&gt;" />
+    <methode nom="getEstConstructeur" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getEstStatique" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="getEstAbstraite" visibilite="public" affiche="false" typeRenvoi="boolean" />
+    <methode nom="setNom" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="setVisibilite" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="visibilite" type="String" />
+    </methode>
+    <methode nom="setPortee" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="portee" type="String" />
+    </methode>
+    <methode nom="setEstVisible" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="estVisible" type="boolean" />
+    </methode>
+    <methode nom="setTypeRenvoi" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="typeRenvoi" type="String" />
+    </methode>
+    <methode nom="setArguments" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="arguments" type="ArrayList&lt;Attribut&gt;" />
+    </methode>
+    <methode nom="ajouterAttribut" visibilite="public" typeRenvoi="void">
+      <attribut nom="nomAttribut" type="String" />
+    </methode>
+    <methode nom="supprimerAttribut" visibilite="public" typeRenvoi="void">
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="ajouterStereotype" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="supprimerStereotype" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="stereotype" type="int" />
+    </methode>
+    <methode nom="ajouterPredefini" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nom" type="String" />
+    </methode>
+    <methode nom="supprimerPredefini" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="predefini" type="int" />
+    </methode>
+    <methode nom="toString" visibilite="public" affiche="false" typeRenvoi="String" />
+  </classe>
+  <classe id="FramePrincipale" nom="FramePrincipale" visibilite="public" x="1060" y="440">
+    <attribut nom="splitGauche" visibilite="private" type="JSplitPane" affiche="false" />
+    <attribut nom="splitDroite" visibilite="private" type="JSplitPane" affiche="false" />
+    <attribut nom="scroll" visibilite="private" type="JScrollPane" affiche="false" />
+    <methode nom="FramePrincipale" visibilite="public" affiche="false">
+      <attribut nom="ctrl" type="Controleur" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="mouseWheelMoved" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="e" type="MouseWheelEvent" />
+    </methode>
+    <methode nom="setInfoClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="majCoordClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="setZoom" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="zoom" type="int" />
+    </methode>
+    <methode nom="setVisibiliteModif" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="value" type="boolean" />
+    </methode>
+    <methode nom="modifierZoom" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="valeur" type="int" />
+    </methode>
+    <methode nom="majIhm" visibilite="public" typeRenvoi="void" />
+    <methode nom="basculerVueXML" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="getClasseSelectionnee" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="selectionnerClasse" visibilite="public" typeRenvoi="void">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="deselectionnerClasse" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="getFichier" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="positionnerAutomatiquement" visibilite="public" typeRenvoi="void" />
+    <methode nom="majTaillePanelXML" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="getIndiceSelectionne" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="deplacerClasse" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="x" type="int" />
+      <attribut nom="y" type="int" />
+    </methode>
+    <methode nom="exporterPDF" visibilite="public" typeRenvoi="String">
+      <attribut nom="nomFichier" type="String" />
+    </methode>
+    <methode nom="reinitialiserTailles" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="selectionnerRelation" visibilite="public" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="supprimerClasse" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="selectionnerMembre" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="type" type="int" />
+      <attribut nom="num" type="int" />
+    </methode>
+    <methode nom="majZoom" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="zoom" type="int" />
+    </methode>
+  </classe>
+  <classe id="ToolBar" nom="ToolBar" visibilite="public" x="1600" y="60">
+    <attribut nom="ctrl" visibilite="private" type="Controleur" />
+    <attribut nom="menuFichier" visibilite="private" type="JMenu" affiche="false" />
+    <attribut nom="menuAffichage" visibilite="private" type="JMenu" affiche="false" />
+    <attribut nom="menuEditer" visibilite="private" type="JMenu" affiche="false" />
+    <attribut nom="menuAide" visibilite="private" type="JMenu" affiche="false" />
+    <attribut nom="itemOuvrir" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemEnregistrer" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemEnregistrerSous" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="sousMenuExporter" visibilite="private" type="JMenu" affiche="false" />
+    <attribut nom="itemExporterPDF" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemZoomPlus" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemZoomMoins" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemRechercher" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemVueXML" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemCreer" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemSupprimer" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemDispositionAuto" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemAnnuler" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemRetablir" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemManuelUtilisateur" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="itemManuelRaccourcis" visibilite="private" type="JMenuItem" affiche="false" />
+    <attribut nom="nomFichier" visibilite="private" type="String" />
+    <methode nom="ToolBar" visibilite="public" affiche="false">
+      <attribut nom="ctrl" type="Controleur" />
+      <attribut nom="frame" type="FramePrincipale" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="actionPerformed" visibilite="public" typeRenvoi="void">
+      <attribut nom="e" type="ActionEvent" />
+    </methode>
+    <methode nom="enregistrer" visibilite="private" typeRenvoi="void">
+      <attribut nom="chemin" type="String" />
+    </methode>
+    <methode nom="confirmerAbandon" visibilite="public" typeRenvoi="boolean" />
+    <methode nom="getFichier" visibilite="public" affiche="false" typeRenvoi="String" />
+    <methode nom="exporterPDF" visibilite="private" affiche="false" typeRenvoi="void" />
+  </classe>
+  <classe id="FrameRaccourcis" nom="FrameRaccourcis" visibilite="public" x="2060" y="60">
+    <methode nom="FrameRaccourcis" visibilite="public" affiche="false">
+      <attribut nom="barreMenus" type="JMenuBar" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="ajouterRaccourcis" visibilite="private" typeRenvoi="void">
+      <attribut nom="groupe" type="JPanel" />
+      <attribut nom="menu" type="JMenu" />
+    </methode>
+    <methode nom="formaterRaccourci" visibilite="private" affiche="false" typeRenvoi="String">
+      <attribut nom="raccourci" type="KeyStroke" />
+    </methode>
+  </classe>
+  <classe id="PanelInfos" nom="PanelInfos" visibilite="public" x="2060" y="240">
+    <attribut nom="panelInformations" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelX" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelY" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="LabelNbClasses" visibilite="private" type="JLabel" affiche="false" />
+    <attribut nom="LabelNbMethodes" visibilite="private" type="JLabel" affiche="false" />
+    <attribut nom="labelCoordX" visibilite="private" type="JLabel" affiche="false" />
+    <attribut nom="txtCoordX" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="labelCoordY" visibilite="private" type="JLabel" affiche="false" />
+    <attribut nom="txtCoordY" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="panelZoom" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="btnMoins" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnPlus" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="sliderZoom" visibilite="private" type="JSlider" />
+    <attribut nom="labelZoom" visibilite="private" type="JLabel" affiche="false" />
+    <methode nom="PanelInfos" visibilite="public" affiche="false">
+      <attribut nom="frame" type="FramePrincipale" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="setNbClasses" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nb" type="int" />
+    </methode>
+    <methode nom="setNbMethodes" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="nb" type="int" />
+    </methode>
+    <methode nom="setCoord" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="x" type="int" />
+      <attribut nom="y" type="int" />
+    </methode>
+    <methode nom="modifierZoom" visibilite="public" typeRenvoi="void">
+      <attribut nom="delta" type="int" />
+    </methode>
+    <methode nom="actionPerformed" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="e" type="ActionEvent" />
+    </methode>
+    <methode nom="stateChanged" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="e" type="ChangeEvent" />
+    </methode>
+    <methode nom="setZoom" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="zoom" type="int" />
+    </methode>
+  </classe>
+  <classe id="PanelXML" nom="PanelXML" visibilite="public" x="1600" y="300">
+    <attribut nom="ctrl" visibilite="private" type="Controleur" />
+    <attribut nom="txtFichier" visibilite="private" type="JTextArea" affiche="false" />
+    <attribut nom="txtArbo" visibilite="private" type="JTextArea" affiche="false" />
+    <attribut nom="contenu" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="scrollFichier" visibilite="private" type="JScrollPane" affiche="false" />
+    <attribut nom="scrollArbo" visibilite="private" type="JScrollPane" affiche="false" />
+    <attribut nom="btnOuvrir" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnVue" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnAppliquer" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="xmlBase" visibilite="private" type="String" />
+    <attribut nom="modeArbre" visibilite="private" type="boolean" />
+    <methode nom="PanelXML" visibilite="public" affiche="false">
+      <attribut nom="frameMere" type="FramePrincipale" />
+      <attribut nom="ctrl" type="Controleur" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="aUnBrouillon" visibilite="private" affiche="false" typeRenvoi="boolean" />
+    <methode nom="chargerTexte" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="xml" type="String" />
+    </methode>
+    <methode nom="rafraichir" visibilite="public" typeRenvoi="void" />
+    <methode nom="appliquer" visibilite="private" typeRenvoi="void" />
+    <methode nom="changerVue" visibilite="private" typeRenvoi="void" />
+    <methode nom="basculerVueXML" visibilite="public" affiche="false" typeRenvoi="void" />
+  </classe>
+  <classe id="PanelDiagramme" nom="PanelDiagramme" visibilite="public" x="1600" y="560">
+    <attribut nom="TAILLE_POIGNEE" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="10">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="ctrl" visibilite="private" type="Controleur" />
+    <attribut nom="rectangles" visibilite="private" type="ArrayList&lt;Rectangle&gt;" />
+    <attribut nom="indiceSelectionne" visibilite="private" type="int" />
+    <attribut nom="decalageX" visibilite="private" type="int" affiche="false" />
+    <attribut nom="decalageY" visibilite="private" type="int" affiche="false" />
+    <attribut nom="zoom" visibilite="private" type="int" />
+    <attribut nom="sourisX" visibilite="private" type="int" affiche="false" />
+    <attribut nom="sourisY" visibilite="private" type="int" affiche="false" />
+    <attribut nom="deplacementVue" visibilite="private" type="boolean" affiche="false" />
+    <attribut nom="tailles" visibilite="private" type="ArrayList&lt;Dimension&gt;" affiche="false" />
+    <attribut nom="relationSelectionnee" visibilite="private" type="int" />
+    <attribut nom="etatTrace" visibilite="private" type="String" affiche="false" />
+    <attribut nom="rectTraces" visibilite="private" type="ArrayList&lt;Rectangle&gt;" affiche="false" />
+    <attribut nom="etiquettes" visibilite="private" type="ArrayList&lt;Rectangle&gt;" affiche="false" />
+    <attribut nom="enGlisse" visibilite="private" type="boolean" affiche="false" />
+    <attribut nom="MARGE_EXPORT" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="20">
+      <predefini nom="gelé" />
+    </attribut>
+    <methode nom="PanelDiagramme" visibilite="public" affiche="false">
+      <attribut nom="ctrl" type="Controleur" />
+      <attribut nom="frameMere" type="FramePrincipale" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="paintComponent" visibilite="protected" affiche="false" typeRenvoi="void">
+      <attribut nom="g" type="Graphics" />
+    </methode>
+    <methode nom="mettreAJourTaillePreferee" visibilite="private" affiche="false" typeRenvoi="void" />
+    <methode nom="getIndiceSelectionne" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getZoom" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getLargeurClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="getHauteurClasse" visibilite="public" affiche="false" typeRenvoi="int">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="setZoom" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="zoom" type="int" />
+    </methode>
+    <methode nom="getLargeurMax" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="getHauteurMax" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="calculerLiens" visibilite="private" typeRenvoi="void" />
+    <methode nom="getTrajet" visibilite="private" affiche="false" typeRenvoi="Point[]">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="estEnPlace" visibilite="private" affiche="false" typeRenvoi="boolean">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="calculerTrajetSimple" visibilite="private" affiche="false" typeRenvoi="Point[]">
+      <attribut nom="r1" type="Rectangle" />
+      <attribut nom="r2" type="Rectangle" />
+    </methode>
+    <methode nom="dessinerLien" visibilite="private" typeRenvoi="void">
+      <attribut nom="g2" type="Graphics2D" />
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="dessinerTrajet" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="g2" type="Graphics2D" />
+      <attribut nom="p" type="Point[]" />
+    </methode>
+    <methode nom="dessinerEtiquette" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="g2" type="Graphics2D" />
+      <attribut nom="texte" type="String" affiche="false" />
+      <attribut nom="bord" type="Point" affiche="false" />
+      <attribut nom="angle" type="Point" affiche="false" />
+    </methode>
+    <methode nom="compterGenes" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="place" type="Rectangle" />
+    </methode>
+    <methode nom="dessinerFlechePleine" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="g2" type="Graphics2D" />
+      <attribut nom="debut" type="Point" affiche="false" />
+      <attribut nom="fin" type="Point" affiche="false" />
+    </methode>
+    <methode nom="dessinerFlecheOuverte" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="g2" type="Graphics2D" />
+      <attribut nom="debut" type="Point" affiche="false" />
+      <attribut nom="fin" type="Point" affiche="false" />
+    </methode>
+    <methode nom="getRelationSelectionnee" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="setIndiceSelectionne" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="surPoignee" visibilite="private" affiche="false" typeRenvoi="boolean">
+      <attribut nom="r" type="Rectangle" />
+      <attribut nom="x" type="double" affiche="false" />
+      <attribut nom="y" type="double" affiche="false" />
+    </methode>
+    <methode nom="getLargeurVoulue" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="getHauteurVoulue" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="indice" type="int" />
+    </methode>
+    <methode nom="reinitialiserTailles" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="getTailleDiagramme" visibilite="public" affiche="false" typeRenvoi="int[]" />
+    <methode nom="genererImage" visibilite="public" typeRenvoi="BufferedImage">
+      <attribut nom="echelle" type="int" />
+    </methode>
+    <methode nom="dessinerRegle" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="g2" type="Graphics2D" />
+    </methode>
+    <methode nom="couper" visibilite="private" affiche="false" typeRenvoi="String">
+      <attribut nom="texte" type="String" />
+      <attribut nom="fm" type="FontMetrics" affiche="false" />
+      <attribut nom="largeurMax" type="int" affiche="false" />
+    </methode>
+  </classe>
+  <classe id="GereSouris" nom="GereSouris" visibilite="private" x="2060" y="440">
+    <attribut nom="classeDeplacee" visibilite="private" type="boolean" />
+    <attribut nom="redimension" visibilite="private" type="boolean" />
+    <methode nom="mousePressed" visibilite="public" typeRenvoi="void">
+      <attribut nom="e" type="MouseEvent" />
+    </methode>
+    <methode nom="mouseDragged" visibilite="public" typeRenvoi="void">
+      <attribut nom="e" type="MouseEvent" />
+    </methode>
+    <methode nom="mouseWheelMoved" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="e" type="MouseWheelEvent" />
+    </methode>
+    <methode nom="mouseReleased" visibilite="public" typeRenvoi="void">
+      <attribut nom="e" type="MouseEvent" />
+    </methode>
+    <methode nom="mouseMoved" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="e" type="MouseEvent" />
+    </methode>
+  </classe>
+  <classe id="TraceurLiens" nom="TraceurLiens" visibilite="public" x="2060" y="700">
+    <attribut nom="PAS" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="10">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="MARGE" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="14">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="BORD" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="20">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="NB_ESSAIS" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="8">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="DUREE_MAX" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="400">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="COUT_PAS" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="10">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="COUT_VIRAGE" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="60">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="COUT_CROISEMENT" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="600">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="COUT_VOISIN" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="12">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="COUT_SERRE" visibilite="private" type="int" portee="classe" affiche="false" valeurDefaut="90">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="DX" visibilite="private" type="int[]" portee="classe" affiche="false">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="DY" visibilite="private" type="int[]" portee="classe" affiche="false">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="classes" visibilite="private" type="ArrayList&lt;Rectangle&gt;" />
+    <attribut nom="liens" visibilite="private" type="int[][]" />
+    <attribut nom="nbCol" visibilite="private" type="int" affiche="false" />
+    <attribut nom="nbLig" visibilite="private" type="int" affiche="false" />
+    <attribut nom="bloque" visibilite="private" type="boolean[]" affiche="false" />
+    <attribut nom="passage" visibilite="private" type="int[][]" affiche="false" />
+    <attribut nom="cout" visibilite="private" type="int[]" affiche="false" />
+    <attribut nom="origine" visibilite="private" type="int[]" affiche="false" />
+    <attribut nom="cible" visibilite="private" type="int[]" affiche="false" />
+    <attribut nom="chemins" visibilite="private" type="ArrayList&lt;Point&gt;[]" affiche="false" />
+    <attribut nom="trajets" visibilite="private" type="Point[][]" />
+    <attribut nom="xMinCible" visibilite="private" type="int" affiche="false" />
+    <attribut nom="xMaxCible" visibilite="private" type="int" affiche="false" />
+    <attribut nom="yMinCible" visibilite="private" type="int" affiche="false" />
+    <attribut nom="yMaxCible" visibilite="private" type="int" affiche="false" />
+    <methode nom="getTrajet" visibilite="public" affiche="false" typeRenvoi="Point[]">
+      <attribut nom="numLien" type="int" />
+    </methode>
+    <methode nom="getTrajetAssociation" visibilite="public" affiche="false" typeRenvoi="Point[]">
+      <attribut nom="numLien" type="int" />
+    </methode>
+    <methode nom="getNbLiens" visibilite="public" affiche="false" typeRenvoi="int" />
+    <methode nom="calculer" visibilite="public" typeRenvoi="void">
+      <attribut nom="classes" type="ArrayList&lt;Rectangle&gt;" />
+      <attribut nom="liens" type="int[][]" />
+    </methode>
+    <methode nom="creerGrille" visibilite="private" affiche="false" typeRenvoi="void" />
+    <methode nom="bloquer" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="r" type="Rectangle" />
+    </methode>
+    <methode nom="ordreDepart" visibilite="private" affiche="false" typeRenvoi="ArrayList&lt;Integer&gt;" />
+    <methode nom="estBoucle" visibilite="private" affiche="false" typeRenvoi="boolean">
+      <attribut nom="numLien" type="int" />
+    </methode>
+    <methode nom="distance" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="numLien" type="int" />
+    </methode>
+    <methode nom="tracerTout" visibilite="private" affiche="false" typeRenvoi="long">
+      <attribut nom="ordre" type="ArrayList&lt;Integer&gt;" />
+      <attribut nom="genants" type="ArrayList&lt;Integer&gt;" affiche="false" />
+    </methode>
+    <methode nom="tracerLien" visibilite="private" typeRenvoi="int">
+      <attribut nom="numLien" type="int" />
+    </methode>
+    <methode nom="tracerAssociation" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="numLien" type="int" />
+    </methode>
+    <methode nom="calculerBoucle" visibilite="private" affiche="false" typeRenvoi="Point[]">
+      <attribut nom="numLien" type="int" />
+    </methode>
+    <methode nom="ajouterPorts" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="arrivee" type="boolean" affiche="false" />
+      <attribut nom="file" type="PriorityQueue&lt;Long&gt;" affiche="false" />
+    </methode>
+    <methode nom="ajouterPort" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="x" type="int" />
+      <attribut nom="y" type="int" affiche="false" />
+      <attribut nom="sortie" type="int" affiche="false" />
+      <attribut nom="ecart" type="int" affiche="false" />
+      <attribut nom="arrivee" type="boolean" affiche="false" />
+      <attribut nom="file" type="PriorityQueue&lt;Long&gt;" affiche="false" />
+    </methode>
+    <methode nom="getBord" visibilite="private" affiche="false" typeRenvoi="Point">
+      <attribut nom="numClasse" type="int" />
+      <attribut nom="p" type="Point" />
+    </methode>
+    <methode nom="nouvelleRecherche" visibilite="private" affiche="false" typeRenvoi="PriorityQueue&lt;Long&gt;" />
+    <methode nom="proposer" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="file" type="PriorityQueue&lt;Long&gt;" />
+      <attribut nom="etat" type="int" affiche="false" />
+      <attribut nom="nouveauCout" type="int" affiche="false" />
+      <attribut nom="precedent" type="int" affiche="false" />
+    </methode>
+    <methode nom="estimer" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="c" type="int" />
+    </methode>
+    <methode nom="calculerZoneCible" visibilite="private" affiche="false" typeRenvoi="void" />
+    <methode nom="chercher" visibilite="private" typeRenvoi="ArrayList&lt;Point&gt;">
+      <attribut nom="departs" type="PriorityQueue&lt;Long&gt;" />
+    </methode>
+    <methode nom="longeUnLien" visibilite="private" affiche="false" typeRenvoi="boolean">
+      <attribut nom="x" type="int" />
+      <attribut nom="y" type="int" affiche="false" />
+      <attribut nom="d" type="int" affiche="false" />
+    </methode>
+    <methode nom="getCase" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="p" type="Point" />
+    </methode>
+    <methode nom="occuper" visibilite="private" affiche="false" typeRenvoi="int">
+      <attribut nom="chemin" type="ArrayList&lt;Point&gt;" />
+    </methode>
+    <methode nom="simplifier" visibilite="private" affiche="false" typeRenvoi="Point[]">
+      <attribut nom="chemin" type="ArrayList&lt;Point&gt;" />
+    </methode>
+  </classe>
+  <classe id="PanelModif" nom="PanelModif" visibilite="public" x="1060" y="820">
+    <attribut nom="ctrl" visibilite="private" type="Controleur" />
+    <methode nom="PanelModif" visibilite="public" affiche="false">
+      <attribut nom="ctrl" type="Controleur" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="supprimerClasse" visibilite="public" affiche="false" typeRenvoi="void" />
+    <methode nom="setText" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasseSelectionne" type="int" />
+    </methode>
+    <methode nom="selectionnerRelation" visibilite="public" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="deselectionner" visibilite="public" typeRenvoi="void" />
+    <methode nom="selectionnerMembre" visibilite="public" typeRenvoi="void">
+      <attribut nom="type" type="int" />
+      <attribut nom="num" type="int" />
+    </methode>
+    <methode nom="setPanelEnabled" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="conteneur" type="Container" />
+      <attribut nom="actif" type="boolean" />
+    </methode>
+    <methode nom="modifierTailleTexte" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="panel" type="Container" />
+      <attribut nom="taille" type="float" />
+    </methode>
+    <methode nom="modifierTailleComposants" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="panel" type="Container" />
+      <attribut nom="zoom" type="float" />
+    </methode>
+  </classe>
+  <classe id="PanelClasse" nom="PanelClasse" visibilite="public" x="1000" y="1140">
+    <attribut nom="txtNomClasse" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtNouveauNomClasse" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="btnAjouterClasse" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerClasse" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="panelGestionClasse" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="cmbNomClasseStereotype" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterStereotype" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerStereotype" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="cmbClassePredefini" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterPredefini" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerPredefini" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="panelChamps" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelStereotype" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelPredefini" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="cmbVisibilite" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="enRemplissage" visibilite="private" type="boolean" affiche="false" />
+    <attribut nom="visibilites" visibilite="private" type="String[]" affiche="false" />
+    <attribut nom="indiceClasse" visibilite="private" type="int" />
+    <attribut nom="ctrl" visibilite="private" type="Controleur" />
+    <methode nom="PanelClasse" visibilite="public" affiche="false">
+      <attribut nom="ctrl" type="Controleur" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="actionPerformed" visibilite="public" typeRenvoi="void">
+      <attribut nom="e" type="ActionEvent" />
+    </methode>
+    <methode nom="afficherGestionNomClasse" visibilite="private" affiche="false" typeRenvoi="void" />
+    <methode nom="ajouterStereotype" visibilite="private" typeRenvoi="void" />
+    <methode nom="ajouterPredefini" visibilite="private" affiche="false" typeRenvoi="void" />
+    <methode nom="setText" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasseSelectionne" type="int" />
+    </methode>
+    <methode nom="supprimerClasse" visibilite="public" affiche="false" typeRenvoi="void" />
+  </classe>
+  <classe id="PanelAttribut" nom="PanelAttribut" visibilite="public" x="1330" y="1140">
+    <attribut nom="cmbVisibilite" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="txtNomModifAttribut" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtTypeAttribut" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="cmbAttributPredefini" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterPredefini" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerPredefini" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="cmbNomAttribut" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterAttribut" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerAttribut" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnAfficherAttribut" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnAfficherTout" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="txtAjoutNomAttribut" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtValeurDefaut" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtMultiplicite" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="cmbAttributStereotype" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterStereotype" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerStereotype" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="rbStatique" visibilite="private" type="JRadioButton" affiche="false" />
+    <attribut nom="rbInstance" visibilite="private" type="JRadioButton" affiche="false" />
+    <attribut nom="panelAttributStereotype" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelModifAttribut" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelChamps" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelAttributPredefini" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelPortee" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="indiceClasse" visibilite="private" type="int" />
+    <attribut nom="enRemplissage" visibilite="private" type="boolean" affiche="false" />
+    <attribut nom="visibilites" visibilite="private" type="String[]" affiche="false" />
+    <attribut nom="ctrl" visibilite="private" type="Controleur" />
+    <methode nom="PanelAttribut" visibilite="public" affiche="false">
+      <attribut nom="ctrl" type="Controleur" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="actionPerformed" visibilite="public" typeRenvoi="void">
+      <attribut nom="e" type="ActionEvent" />
+    </methode>
+    <methode nom="setText" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasseSelectionne" type="int" />
+    </methode>
+    <methode nom="ajouterStereotype" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="ajouterPredefini" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="afficherAttribut" visibilite="public" typeRenvoi="void">
+      <attribut nom="numAttribut" type="int" />
+    </methode>
+    <methode nom="selectionner" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="num" type="int" />
+    </methode>
+  </classe>
+  <classe id="PanelMethode" nom="PanelMethode" visibilite="public" x="1660" y="1140">
+    <attribut nom="cmbVisibilite" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="txtNomModifMethode" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtNomModifParametre" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtTypeParametre" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="cmbTypeRetour" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="cmbMethode" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterMethode" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerMethode" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnAfficherMethode" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnAfficherTout" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="txtAjoutNomMethode" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="cmbParametre" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterParametre" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerParametre" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnAfficherParametre" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="txtAjoutNomParametre" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="cmbMethodeStereotype" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterMethodeStereotype" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerMethodeStereotype" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="cmbMethodePredefini" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterPredefini" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerPredefini" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="rbStatique" visibilite="private" type="JRadioButton" affiche="false" />
+    <attribut nom="rbInstance" visibilite="private" type="JRadioButton" affiche="false" />
+    <attribut nom="panelMethodeStereotype" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelModifMethode" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelModifParametre" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelPredefini" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelPortee" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="visibilites" visibilite="private" type="String[]" affiche="false" />
+    <attribut nom="types" visibilite="private" type="String[]" affiche="false" />
+    <attribut nom="ctrl" visibilite="private" type="Controleur" />
+    <attribut nom="indiceClasse" visibilite="private" type="int" />
+    <attribut nom="enRemplissage" visibilite="private" type="boolean" affiche="false" />
+    <attribut nom="OEIL" visibilite="package" type="Icon" portee="classe" affiche="false">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="OEIL_BARRE" visibilite="package" type="Icon" portee="classe" affiche="false">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="OEIL_DOUBLE" visibilite="private" type="Icon" portee="classe" affiche="false">
+      <predefini nom="gelé" />
+    </attribut>
+    <attribut nom="OEIL_DOUBLE_BARRE" visibilite="private" type="Icon" portee="classe" affiche="false">
+      <predefini nom="gelé" />
+    </attribut>
+    <methode nom="PanelMethode" visibilite="public" affiche="false">
+      <attribut nom="ctrl" type="Controleur" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="actionPerformed" visibilite="public" typeRenvoi="void">
+      <attribut nom="e" type="ActionEvent" />
+    </methode>
+    <methode nom="setText" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasseSelectionne" type="int" />
+    </methode>
+    <methode nom="afficherMethode" visibilite="public" typeRenvoi="void">
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="afficherStereotypes" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="ajouterStereotype" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="afficherPredefinis" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="ajouterPredefini" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="numMethode" type="int" />
+    </methode>
+    <methode nom="afficherParametre" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numMethode" type="int" />
+      <attribut nom="numParametre" type="int" />
+    </methode>
+    <methode nom="selectionner" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="num" type="int" />
+    </methode>
+    <methode nom="icone" visibilite="private" portee="classe" affiche="false" typeRenvoi="Icon">
+      <attribut nom="fichier" type="String" />
+    </methode>
+    <methode nom="icone" visibilite="private" portee="classe" affiche="false" typeRenvoi="Icon">
+      <attribut nom="fichier" type="String" />
+      <attribut nom="largeur" type="int" />
+    </methode>
+    <methode nom="actualiserIconeAfficherTout" visibilite="private" affiche="false" typeRenvoi="void" />
+  </classe>
+  <classe id="PanelRelation" nom="PanelRelation" visibilite="public" x="1990" y="1140">
+    <attribut nom="panelChamps" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="txtClasseHeritee" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="cmbNomClasseInterface" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterClasseInterface" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerClasseInterface" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="cmbNomClasseMultiplicite" visibilite="private" type="JComboBox&lt;String&gt;" affiche="false" />
+    <attribut nom="btnAjouterClasseMultiplicite" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="btnSupprimerClasseMultiplicite" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="panelInterface" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelMultiplicite" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="panelInfoMulti" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="txtMultiMere" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtMultiFille" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="btnChangerSens" visibilite="private" type="JButton" affiche="false" />
+    <attribut nom="txtRoleMere" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtRoleFille" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="txtClasseAsso" visibilite="private" type="JTextField" affiche="false" />
+    <attribut nom="panelRoles" visibilite="private" type="JPanel" affiche="false" />
+    <attribut nom="indiceClasse" visibilite="private" type="int" />
+    <attribut nom="numRelation" visibilite="private" type="int" />
+    <attribut nom="ctrl" visibilite="private" type="Controleur" />
+    <methode nom="PanelRelation" visibilite="public" affiche="false">
+      <attribut nom="ctrl" type="Controleur" />
+      <stereotype nom="create" />
+    </methode>
+    <methode nom="actionPerformed" visibilite="public" typeRenvoi="void">
+      <attribut nom="e" type="ActionEvent" />
+    </methode>
+    <methode nom="demanderRelation" visibilite="private" affiche="false" typeRenvoi="void">
+      <attribut nom="implementation" type="String" />
+    </methode>
+    <methode nom="setText" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="indiceClasseSelectionne" type="int" />
+    </methode>
+    <methode nom="selectionnerRelation" visibilite="public" affiche="false" typeRenvoi="void">
+      <attribut nom="numRel" type="int" />
+    </methode>
+    <methode nom="afficherRelation" visibilite="private" typeRenvoi="void" />
+  </classe>
+
+  <!-- Controleur : relie l'IHM et le metier -->
+  <relation classeMere="Controleur" classeFille="FramePrincipale" multipliciteClMere="1" multipliciteClFille="1" roleClMere="ctrl" roleClFille="frm" type="association" sens="bidirectionnel" />
+  <relation classeMere="Controleur" classeFille="Diagramme" multipliciteClMere="1" multipliciteClFille="1" roleClFille="diagramme" type="association" sens="versFille" />
+  <relation classeMere="Controleur" classeFille="EcriturePDF" type="association" sens="versFille" />
+
+  <!-- Metier -->
+  <relation classeMere="Diagramme" classeFille="Lecture" type="association" sens="versFille" />
+  <relation classeMere="Diagramme" classeFille="Ecriture" type="association" sens="versFille" />
+  <relation classeMere="Diagramme" classeFille="Classe" multipliciteClMere="1" multipliciteClFille="0..*" roleClFille="tabClasse" type="association" sens="versFille" />
+  <relation classeMere="Diagramme" classeFille="Relation" multipliciteClMere="1" multipliciteClFille="0..*" roleClFille="tabRelation" type="association" sens="versFille" />
+  <relation classeMere="Relation" classeFille="Classe" multipliciteClMere="0..*" multipliciteClFille="1" roleClFille="classeMere" type="association" sens="versFille" />
+  <relation classeMere="Relation" classeFille="Classe" multipliciteClMere="0..*" multipliciteClFille="1" roleClFille="classeFille" type="association" sens="versFille" />
+  <relation classeMere="Relation" classeFille="Classe" multipliciteClMere="0..*" multipliciteClFille="0..1" roleClFille="classeAssociation" type="association" sens="versFille" />
+  <relation classeMere="Classe" classeFille="Attribut" multipliciteClMere="1" multipliciteClFille="0..*" roleClFille="attributs" type="association" sens="versFille" />
+  <relation classeMere="Classe" classeFille="Methode" multipliciteClMere="1" multipliciteClFille="0..*" roleClFille="methodes" type="association" sens="versFille" />
+  <relation classeMere="Methode" classeFille="Attribut" multipliciteClMere="1" multipliciteClFille="0..*" roleClFille="arguments" type="association" sens="versFille" />
+
+  <!-- IHM -->
+  <relation classeMere="FramePrincipale" classeFille="ToolBar" multipliciteClMere="1" multipliciteClFille="1" roleClMere="frame" roleClFille="toolBar" type="association" sens="bidirectionnel" />
+  <relation classeMere="FramePrincipale" classeFille="PanelDiagramme" multipliciteClMere="1" multipliciteClFille="1" roleClMere="frameMere" roleClFille="panelDiagramme" type="association" sens="bidirectionnel" />
+  <relation classeMere="FramePrincipale" classeFille="PanelXML" multipliciteClMere="1" multipliciteClFille="1" roleClMere="frameMere" roleClFille="panelXML" type="association" sens="bidirectionnel" />
+  <relation classeMere="FramePrincipale" classeFille="PanelInfos" multipliciteClMere="1" multipliciteClFille="1" roleClMere="frame" roleClFille="panelInfos" type="association" sens="bidirectionnel" />
+  <relation classeMere="FramePrincipale" classeFille="PanelModif" multipliciteClMere="1" multipliciteClFille="1" roleClFille="panelModif" type="association" sens="versFille" />
+  <relation classeMere="ToolBar" classeFille="FrameRaccourcis" type="association" sens="versFille" />
+  <relation classeMere="PanelDiagramme" classeFille="TraceurLiens" multipliciteClMere="1" multipliciteClFille="1" roleClFille="traceur" type="association" sens="versFille" />
+  <relation classeMere="PanelDiagramme" classeFille="GereSouris" type="association" sens="versMere" />
+  <relation classeMere="PanelModif" classeFille="PanelClasse" multipliciteClMere="1" multipliciteClFille="1" roleClFille="panelClasse" type="association" sens="versFille" />
+  <relation classeMere="PanelModif" classeFille="PanelAttribut" multipliciteClMere="1" multipliciteClFille="1" roleClFille="panelAttribut" type="association" sens="versFille" />
+  <relation classeMere="PanelModif" classeFille="PanelMethode" multipliciteClMere="1" multipliciteClFille="1" roleClFille="panelMethode" type="association" sens="versFille" />
+  <relation classeMere="PanelModif" classeFille="PanelRelation" multipliciteClMere="1" multipliciteClFille="1" roleClFille="panelRelation" type="association" sens="versFille" />
+</diagramme>

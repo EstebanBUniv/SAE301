@@ -4,14 +4,15 @@
     nom  CDATA  #REQUIRED>
 
 <!-- Classe -->
-<!ELEMENT classe (attribut*,  stereotype*, implemente*, predefini*,methode*)>
+<!ELEMENT classe (attribut*,  stereotype*, predefini*,methode*)>
 <!ATTLIST classe
     id                ID                                         #REQUIRED
     nom               CDATA                                      #REQUIRED
-    visibilite        (public|private|protected|package)         "private"
-    herite            IDREF                                      #IMPLIED
+    visibilite        (public|private|protected|package)         "public"
     x                 CDATA                                      "0"
-    y                 CDATA                                      "0">
+    y                 CDATA                                      "0"
+    afficheAttributs  (true|false)                               "true"
+    afficheMethodes   (true|false)                               "true">
 
 <!-- Stereotype -->
 <!ELEMENT stereotype EMPTY>
@@ -23,18 +24,14 @@
 <!ATTLIST predefini
    nom CDATA #REQUIRED>
 
-
-<!-- implemente -->
-<!ELEMENT implemente EMPTY>
-<!ATTLIST implemente
-   classe IDREF #REQUIRED>
-
 <!-- Attribut -->
 <!ELEMENT attribut (stereotype*, predefini*)>
 <!ATTLIST attribut
     nom           CDATA                                 #REQUIRED
     visibilite    (public|private|protected|package)    "private"
     type          CDATA                                 #REQUIRED
+    portee        (instance|classe)                     "instance"
+    affiche       (true|false)                          "true"
     valeurDefaut  CDATA                                 #IMPLIED
     multiplicite  CDATA                                 #IMPLIED>
 
@@ -43,6 +40,8 @@
 <!ATTLIST methode
     nom           CDATA                                 #REQUIRED
     visibilite    (public|private|protected|package)    "public"
+    portee        (instance|classe)                     "instance"
+    affiche       (true|false)                          "true"
     typeRenvoi    CDATA                                 "void">
 
 
@@ -53,6 +52,10 @@
     classeFille         IDREF                                   #REQUIRED
     multipliciteClMere  CDATA                                   #IMPLIED
     multipliciteClFille CDATA                                   #IMPLIED
-    type                (multiplicite|implementation|heritage)  "multiplicite">
+    roleClMere          CDATA                                   #IMPLIED
+    roleClFille         CDATA                                   #IMPLIED
+    type                (association|implementation|heritage)   "association"
+    sens                (bidirectionnel|versMere|versFille)     "bidirectionnel"
+    classeAssociation   IDREF                                   #IMPLIED>
 
 

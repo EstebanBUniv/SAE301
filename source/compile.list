@@ -1,5 +1,7 @@
 ./source/Controleur.java
 
+./source/metier/Diagramme.java
+
 ./source/metier/classe/Classe.java
 ./source/metier/classe/Relation.java
 ./source/metier/classe/Methode.java
@@ -13,10 +15,12 @@
 ./source/ihm/ToolBar.java
 ./source/ihm/panel/edition/PanelAttribut.java
 ./source/ihm/panel/edition/PanelClasse.java
+./source/ihm/panel/edition/PanelRelation.java
 ./source/ihm/panel/PanelDiagramme.java
 ./source/ihm/panel/PanelInfos.java
 ./source/ihm/panel/edition/PanelMethode.java
 ./source/ihm/panel/PanelModif.java
-./source/ihm/panel/PanelStyle.java
 ./source/ihm/panel/PanelXML.java
 ./source/ihm/FrameRaccourcis.java
+./source/ihm/panel/edition/Icones.java
+./source/ihm/panel/TraceurLiens.java

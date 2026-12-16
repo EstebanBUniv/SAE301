@@ -1,8 +1,4 @@
 @echo off
-cd /d "%~dp0" || exit /b 1
-
+cd /d "%~dp0"
 if not exist class mkdir class
-
-javac -d class @source/compile.list || exit /b 1
-
-java -cp "class;%CLASSPATH%" source.Controleur
+javac -encoding UTF-8 -cp "lib/*" -d class @source/compile.list && java -cp "class;.;lib/*" source.Controleur

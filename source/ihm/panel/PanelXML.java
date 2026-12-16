@@ -1,151 +1,136 @@
 package source.ihm.panel;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.util.Objects;
+import javax.swing.*;
+
 import source.Controleur;
 import source.ihm.FramePrincipale;
 
-import javax.swing.*;
-import java.awt.event.ActionListener;
-import java.awt.BorderLayout;
-import java.awt.Label;
-import java.awt.event.ActionEvent;
-import javax.swing.JTextArea;
-import javax.swing.JScrollPane;
-
-import java.awt.Font;
-
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.io.IOException;
-
-
-public class PanelXML extends JPanel implements ActionListener
+public class PanelXML extends JPanel
 {
-	private boolean visibiliteViaRaccourcis = false;
-	private boolean modeArbre               = false;
-
-	private JButton btnOuvrirXML;
-	private JTextArea txtFichier;
-	private boolean afficher;
-	private Controleur ctrl;
-	private FramePrincipale frameMere;
-	private JScrollPane scrollFichier;
-	private JScrollPane scrollArbo;
-	private JButton     btnChangerMod;
-	private JTextArea txtArbo;
+	private final Controleur ctrl;
+	private final FramePrincipale frameMere;
+	private final JTextArea txtFichier = new JTextArea();
+	private final JTextArea txtArbo = new JTextArea();
+	private final JPanel contenu = new JPanel(new BorderLayout());
+	private final JScrollPane scrollFichier = new JScrollPane(this.txtFichier);
+	private final JScrollPane scrollArbo = new JScrollPane(this.txtArbo);
+	private final JButton btnOuvrir = new JButton(">");
+	private final JButton btnVue = new JButton("Vue arbo");
+	private final JButton btnAppliquer = new JButton("Appliquer");
+	private String xmlBase;
+	private boolean modeArbre;
 
 	public PanelXML(FramePrincipale frameMere, Controleur ctrl)
 	{
-		this.setLayout(new BorderLayout());
+		super(new BorderLayout());
 		this.ctrl = ctrl;
 		this.frameMere = frameMere;
+		this.txtArbo.setEditable(false);
 
+		JButton btnRecharger = new JButton("Recharger");
+		JPanel boutons = new JPanel(new GridLayout(1, 3));
+		boutons.add(this.btnVue);
+		boutons.add(this.btnAppliquer);
+		boutons.add(btnRecharger);
 
+		this.contenu.setPreferredSize(new Dimension(350, 0));
+		this.contenu.add(boutons, BorderLayout.NORTH);
+		this.contenu.add(this.scrollFichier, BorderLayout.CENTER);
+		this.contenu.setVisible(false);
 
-		/*-------------------------*/
-		/* Création des composants */
-		/*-------------------------*/
+		this.add(this.contenu, BorderLayout.CENTER);
+		this.add(this.btnOuvrir, BorderLayout.EAST);
 
-		this.btnOuvrirXML = new JButton(">");
-		this.btnChangerMod = new JButton("Vue Arbo");
-		this.txtFichier = new JTextArea();
-		this.txtArbo    = new JTextArea(this.ctrl.getArbo());
-		this.afficher = false;
+		this.btnOuvrir.addActionListener(e -> this.basculerVueXML());
+		this.btnVue.addActionListener(e -> this.changerVue());
+		this.btnAppliquer.addActionListener(e -> this.appliquer());
 
-
-
-		/*-------------------------*/
-		/* Ajout des composants    */
-		/*-------------------------*/
-
-
-		this.scrollFichier = new JScrollPane(this.txtFichier);
-		this.scrollArbo    = new JScrollPane(this.txtArbo);
-		
-		this.add(this.scrollFichier, BorderLayout.CENTER);
-		this.add(this.btnChangerMod, BorderLayout.NORTH);
-		
-		this.add(this.btnOuvrirXML, BorderLayout.EAST);
-
-		this.btnOuvrirXML.addActionListener(this);
-		this.btnChangerMod.addActionListener(this);
-
-		this.setVisible(true);
+		btnRecharger.addActionListener(e ->
+		{
+			if (!this.aUnBrouillon() || JOptionPane.showConfirmDialog(this,
+				"Abandonner le brouillon XML ?", "Recharger",
+				JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION)
+			{
+				this.chargerTexte(this.ctrl.getXmlEdition());
+			}
+		});
 	}
 
-	public void actionPerformed(ActionEvent e)
+	private boolean aUnBrouillon()
 	{
-		if (e.getSource() == this.btnOuvrirXML)
-		{
-			if (this.frameMere.getFichier() == null) return;
-
-			if (this.afficher)
-			{
-				this.scrollFichier.setPreferredSize(new java.awt.Dimension(0, 0));
-				this.btnOuvrirXML.setText(">");
-			}
-			else
-			{
-				try
-				{
-					this.txtFichier.setText(Files.readString(Path.of(this.frameMere.getFichier())));
-				}
-				catch(IOException ex){ this.txtFichier.setText("Erreur"); }
-
-				this.txtFichier.setCaretPosition(0);
-				this.btnOuvrirXML.setText("<");
-				this.scrollFichier.setPreferredSize(new java.awt.Dimension(350, 0));
-			}
-
-			this.afficher = !this.afficher;
-			this.revalidate();
-			this.repaint();
-			this.frameMere.majTaillePanelXML();
-		}
-		else if (e.getSource() == this.btnChangerMod)
-		{
-			if(this.ctrl.getArbo() == null) return;
-			this.modeArbre = !this.modeArbre;
-
-			if (this.modeArbre)
-			{
-				this.txtFichier.setText(this.ctrl.getArbo());
-				this.btnChangerMod.setText("Vue XML");
-			}
-			else
-			{
-				try
-				{
-					if (this.frameMere.getFichier() == null) return;
-					this.txtFichier.setText(Files.readString(Path.of(this.frameMere.getFichier())));
-				}
-				catch(IOException ex){ this.txtFichier.setText("Erreur"); }
-				this.btnChangerMod.setText("arborescence");
-			}
-
-			this.txtFichier.setCaretPosition(0);
-		}
+		return this.xmlBase != null && !this.xmlBase.equals(this.txtFichier.getText());
 	}
+
+	private void chargerTexte(String xml)
+	{
+		this.txtFichier.setText(xml == null ? "" : xml);
+		this.txtFichier.setCaretPosition(0);
+		this.xmlBase = xml == null ? null : this.txtFichier.getText();
+		this.btnAppliquer.setEnabled(xml != null && !this.modeArbre);
+	}
+
+	public void rafraichir()
+	{
+		if (!this.contenu.isVisible()) return;
+
+		if (!this.aUnBrouillon())
+		{
+			String xml = this.ctrl.getXmlEdition();
+			if (!Objects.equals(xml, this.xmlBase))
+				this.chargerTexte(xml);
+		}
+
+		if (this.modeArbre)
+			this.txtArbo.setText(this.ctrl.getArbo());
+	}
+
+	private void appliquer()
+	{
+		if (!Objects.equals(this.xmlBase, this.ctrl.getXmlEdition()))
+		{
+			JOptionPane.showMessageDialog(this,
+				"Le diagramme a changé depuis le chargement du brouillon. "
+				+ "Copie tes modifications avant de cliquer sur Recharger.");
+			return;
+		}
+
+		if (!this.aUnBrouillon()) return;
+
+		String erreur = this.ctrl.appliquerXml(this.txtFichier.getText());
+		if (erreur != null)
+			JOptionPane.showMessageDialog(this, erreur);
+		else
+			this.chargerTexte(this.ctrl.getXmlEdition());
+	}
+
+	private void changerVue()
+		{
+				this.contenu.remove(this.modeArbre ? this.scrollArbo : this.scrollFichier);
+				this.modeArbre = !this.modeArbre;
+				this.contenu.add(this.modeArbre ? this.scrollArbo : this.scrollFichier,
+								 BorderLayout.CENTER);
+				this.btnVue.setText(this.modeArbre ? "Vue XML" : "Vue arbo");
+				this.btnAppliquer.setEnabled(!this.modeArbre && this.xmlBase != null);
+
+				this.rafraichir();
+				this.contenu.revalidate();
+				this.contenu.repaint();
+		}
 
 	public void basculerVueXML()
 	{
-		if (this.visibiliteViaRaccourcis == false)
-		{
-			this.btnOuvrirXML.doClick(0);
-			this.visibiliteViaRaccourcis = true;
-		}
-		else
-		{
-			this.btnOuvrirXML.doClick(1);
-			this.visibiliteViaRaccourcis = false;
-		}
-	}
+			if (!this.contenu.isVisible() && this.ctrl.getXmlEdition() == null) return;
 
-	/*
-public String getFichier()
-	{
-		if (this.toolBar != null)
-			return this.toolBar.getFichier();
-		return null;
+			boolean ouvrir = !this.contenu.isVisible();
+			this.contenu.setVisible(ouvrir);
+			this.btnOuvrir.setText(ouvrir ? "<" : ">");
+			this.rafraichir();
+			this.revalidate();
+			this.repaint();
+			this.frameMere.majTaillePanelXML();
 	}
-	*/
 }
