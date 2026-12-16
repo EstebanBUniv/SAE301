@@ -265,7 +265,12 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	}
 
 	public boolean aUnBrouillon() { return this.panelXML.aUnBrouillon(); }
-
+	
+	public int getRelationSelectionnee()
+	{
+		return this.panelDiagramme.getRelationSelectionnee();
+	}
+	
 	public void supprimerTaille(int indice)
 	{
 		this.panelDiagramme.supprimerTaille(indice);

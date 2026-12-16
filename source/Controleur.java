@@ -566,6 +566,9 @@ public class Controleur
 
 	public void supprimerRelation(int numRel)
 	{
+		if (this.frm.getRelationSelectionnee() != -1)
+		    this.frm.deselectionnerClasse();
+
 		this.diagramme.supprimerRelation(numRel);
 		this.frm.majIhm();
 	}
