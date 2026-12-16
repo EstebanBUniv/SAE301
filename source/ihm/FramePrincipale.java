@@ -220,6 +220,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.ctrl.positionnerSansCroisement(this.panelDiagramme.getLargeurMax() + 80,
 		                                    this.panelDiagramme.getHauteurMax() + 80);
+		this.majCoordClasse(this.getIndiceSelectionne());
 	}
 
 	public void majTaillePanelXML()
@@ -239,7 +240,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 
 		this.ctrl.deplacerClasse(indice, x, y);
 		this.majCoordClasse(indice);
-		this.majIhm();
+		this.ctrl.sauvegarde();
 	}
 
 	/* Exporte le diagramme entier en PDF.                                */
@@ -255,7 +256,7 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		return this.ctrl.exporterPDF(nomFichier, largeur, hauteur, taille[0], taille[1],
 				                     (y, h) -> this.panelDiagramme.genererBande(y, largeur, h, echelle));
 	}
-	
+
 	public void reinitialiserVue()
 	{
 		this.panelDiagramme.reinitialiserTailles();
@@ -274,13 +275,13 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	{
 		this.panelDiagramme.supprimerTaille(indice);
 	}
-	
+
 	public void selectionnerRelation(int numRel)
 	{
 		this.setInfoClasse(this.ctrl.getIndiceClasseMereRelation(numRel));
 		this.panelModif.selectionnerRelation(numRel);
 	}
-	
+
 	public void supprimerClasse()
 	{
 		int numRel = this.panelDiagramme.getRelationSelectionnee();
@@ -300,11 +301,11 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 		this.panelDiagramme.montrerMembre(type, num);
 	}
 
-	public void selectionnerMembre(int type, int num) 
+	public void selectionnerMembre(int type, int num)
 	{
 		this.panelModif.selectionnerMembre(type, num);
 	}
-	
+
 	public void majZoom(int zoom)
 	{
 		this.panelInfos.setZoom(zoom);

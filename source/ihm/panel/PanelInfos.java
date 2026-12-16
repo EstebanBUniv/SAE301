@@ -22,8 +22,8 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 	private JPanel panelX;
 	private JPanel panelY;
 
-	private JLabel LabelNbClasses;
-	private JLabel LabelNbMethodes;
+	private JLabel labelNbClasses;
+	private JLabel labelNbMethodes;
 
 	private JLabel labelCoordX;
 	private JTextField txtCoordX;
@@ -51,8 +51,8 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 
 		this.panelInformations = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-		this.LabelNbClasses = new JLabel("0 classe");
-		this.LabelNbMethodes = new JLabel("0 méthode");
+		this.labelNbClasses = new JLabel("0 classe");
+		this.labelNbMethodes = new JLabel("0 méthode");
 
 		this.panelX = new JPanel();
 
@@ -87,8 +87,8 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 		this.panelZoom.add(this.btnPlus);
 		this.panelZoom.add(this.labelZoom);
 
-		panelInformations.add(this.LabelNbClasses);
-		panelInformations.add(this.LabelNbMethodes);
+		panelInformations.add(this.labelNbClasses);
+		panelInformations.add(this.labelNbMethodes);
 		panelInformations.add(this.panelX);
 		panelInformations.add(this.panelY);
 
@@ -108,14 +108,14 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 	{
 		if (nb < 0) return;
 
-		this.LabelNbClasses.setText(nb + (nb > 1 ? " classes" : " classe"));
+		this.labelNbClasses.setText(nb + (nb > 1 ? " classes" : " classe"));
 	}
 
 	public void setNbMethodes(int nb)
 	{
 		if (nb < 0) return;
 
-		this.LabelNbMethodes.setText(nb + (nb > 1 ? " méthodes" : " méthode"));
+		this.labelNbMethodes.setText(nb + (nb > 1 ? " méthodes" : " méthode"));
 	}
 
 	public void setCoord(int x, int y)
@@ -165,7 +165,7 @@ public class PanelInfos extends JPanel implements ActionListener, ChangeListener
 		}
 
 	}
-	
+
 	public void setZoom(int zoom)
 	{
 		this.sliderZoom.setValue(zoom);

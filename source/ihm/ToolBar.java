@@ -277,7 +277,7 @@ public class ToolBar extends JMenuBar implements ActionListener
 	{
 		return this.nomFichier;
 	}
-	
+
 	private void enregistrer(String chemin)
 	{
 		String erreur = this.ctrl.enregistrer(chemin);

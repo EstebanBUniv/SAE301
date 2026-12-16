@@ -4,6 +4,7 @@ import source.Controleur;
 import source.ihm.FramePrincipale;
 import java.util.*;
 
+import java.awt.font.FontRenderContext;
 import java.awt.geom.Line2D;
 
 import javax.swing.*;
@@ -29,7 +30,7 @@ public class PanelDiagramme extends JPanel
 	private int                  relationSelectionnee = -1;
 	private int typeMembre = 0;     /* 0 attribut, 1 méthode       */
 	private int numMembre  = -1;    /* membre surligné, -1 si aucun */
-	
+
 	private TraceurLiens         traceur    = new TraceurLiens();
 	private String               etatTrace  = "";    /* classes et liens du dernier calcul */
 	private ArrayList<Rectangle> rectTraces = new ArrayList<Rectangle>();
@@ -46,7 +47,7 @@ public class PanelDiagramme extends JPanel
 		this.rectangles        = new ArrayList<Rectangle>();
 		this.indiceSelectionne = -1;
 		this.zoom              = 100;
-		
+
 		this.setBackground(Color.WHITE);
 		this.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
 		this.setPreferredSize(new Dimension(1500, 1000));
@@ -108,7 +109,7 @@ public class PanelDiagramme extends JPanel
 			g2.setColor(Color.WHITE);
 			g2.fillRect(xDebut, yDebut, largeur, hauteur);
 			g2.setColor(this.getForeground());
-			
+
 			if (this.getHauteurVoulue(i) > 0)
 			{
 				int hauteurVoulue = Math.max(15 * stereotypes.size() + 35, this.getHauteurVoulue(i));
@@ -231,6 +232,7 @@ public class PanelDiagramme extends JPanel
 		if (this.relationSelectionnee >= 0
 			&& this.relationSelectionnee < this.ctrl.getNbRelation())
 			this.dessinerLien(g2, this.relationSelectionnee);
+
 		this.mettreAJourTaillePreferee();
 		g2.dispose();
 	}
@@ -248,7 +250,7 @@ public class PanelDiagramme extends JPanel
 		}
 		return this.metriques;
 	}
-	
+
 	/* Un membre de portée classe est souligné, sans son symbole de visibilité */
 	private void dessinerMembre(Graphics2D g2, String texte, int x, int y, boolean souligne)
 	{
@@ -307,13 +309,17 @@ public class PanelDiagramme extends JPanel
 			double y = e.getY() / facteur;
 
 			redimension = false;
-			
+
 			int[] membreClique = null;
 			for (int i = rectangles.size() - 1; i >= 0; i--) // on parcours a l'envers pour recuperer la classe la plus "haute" du panel ( celle dessiné en dernier)
-			{	
-				if (rectangles.get(i).contains(x, y))
+			{
+				if (rectangles.get(i).contains(x, y) || surPoignee(rectangles.get(i), x, y))
 				{
 					indiceSelectionne = i;
+					redimension       = surPoignee(rectangles.get(i), x, y);
+
+					if (redimension) break;
+
 					decalageX = (int) Math.round(x - ctrl.getPosXClasse(i));
 					decalageY = (int) Math.round(y - ctrl.getPosYClasse(i));
 
@@ -335,13 +341,20 @@ public class PanelDiagramme extends JPanel
 
 			if (indiceSelectionne == -1)
 			{
-				for (int k = 0; k < ctrl.getNbRelation(); k++)
-				{
-					Point[] p = getTrajet(k);
-					for (int s = 0; p != null && s < p.length - 1; s++)
-						if (Line2D.ptSegDist(p[s].x, p[s].y, p[s + 1].x, p[s + 1].y, x, y) <= 5)
+				/* Lien le plus proche du clic, à 5 pixels au plus, pointillé compris */
+				double distanceMin = 5;
+				int    nbLiens     = Math.min(ctrl.getNbRelation(), traceur.getNbLiens());
+
+				for (int k = 0; k < nbLiens; k++)
+					for (Point[] p : new Point[][] { getTrajet(k), traceur.getTrajetAssociation(k) })
+						for (int s = 0; p != null && s < p.length - 1; s++)
+						{
+							double distance = Line2D.ptSegDist(p[s].x, p[s].y, p[s + 1].x, p[s + 1].y, x, y);
+							if (distance > distanceMin) continue;
+
+							distanceMin          = distance;
 							relationSelectionnee = k;
-				}
+						}
 
 				if (relationSelectionnee != -1)
 				{
@@ -538,7 +551,11 @@ public class PanelDiagramme extends JPanel
 		if (this.getLargeurVoulue(indice) > 0) return Math.max(40, this.getLargeurVoulue(indice));
 
 		FontMetrics fm      = this.getMetriques();
-		int         largeur = fm.stringWidth(this.getTitre(indice));
+
+		/* Le titre est dessiné en gras : on le mesure en gras, avec 2 pixels de marge pour les arrondis du zoom */
+		Font        gras    = this.getFont().deriveFont(Font.BOLD);
+		int         largeur = 2 + (int) Math.ceil(gras.getStringBounds(this.getTitre(indice),
+		                          new FontRenderContext(null, true, true)).getWidth());
 
 		for (String s : this.ctrl.getStereotypesClasse(indice)) largeur = Math.max(largeur, fm.stringWidth(" <<" + s + ">>"));
 		for (String a : this.ctrl.getAttributsClasse  (indice)) largeur = Math.max(largeur, fm.stringWidth(a));
@@ -556,8 +573,9 @@ public class PanelDiagramme extends JPanel
 	public int getHauteurClasse(int indice)
 	{
 		if (this.getHauteurVoulue(indice) > 0) return this.getHauteurVoulue(indice);
-		return 30 + 20 * (this.ctrl.getAttributsClasse(indice).size()
-			+ this.ctrl.getMethodes(indice).size());
+		return 30 + 15 * this.ctrl.getStereotypesClasse(indice).size()
+		          + 20 * (this.ctrl.getAttributsClasse(indice).size()
+		                + this.ctrl.getMethodes(indice).size());
 	}
 
 	public void setZoom(int zoom)
@@ -905,10 +923,13 @@ public class PanelDiagramme extends JPanel
 	/* Taille du diagramme entier à 100 %, marges comprises : { largeur, hauteur } */
 	public int[] getTailleDiagramme()
 	{
-		int       ancienZoom     = this.zoom;
-		Dimension ancienneTaille = this.getPreferredSize();
+		int       ancienZoom       = this.zoom;
+		int       ancienneRelation = this.relationSelectionnee;
+		Dimension ancienneTaille   = this.getPreferredSize();
 
-		this.zoom = 100;
+		/* Sans sélection, comme dans genererBande, pour que les textes soient placés au même endroit */
+		this.zoom                 = 100;
+		this.relationSelectionnee = -1;
 
 		BufferedImage essai = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB);
 		Graphics2D    g     = essai.createGraphics();
@@ -925,6 +946,13 @@ public class PanelDiagramme extends JPanel
 			hauteur = Math.max(hauteur, r.y + r.height);
 		}
 
+		/* Rôles et multiplicités */
+		for (Rectangle r : this.etiquettes)
+		{
+			largeur = Math.max(largeur, r.x + r.width);
+			hauteur = Math.max(hauteur, r.y + r.height);
+		}
+
 		for (int i = 0; i < this.ctrl.getNbRelation(); i++)
 			for (Point[] trajet : new Point[][] { this.getTrajet(i), this.traceur.getTrajetAssociation(i) })
 				for (int k = 0; trajet != null && k < trajet.length; k++)
@@ -933,7 +961,8 @@ public class PanelDiagramme extends JPanel
 					hauteur = Math.max(hauteur, trajet[k].y);
 				}
 
-		this.zoom = ancienZoom;
+		this.zoom                 = ancienZoom;
+		this.relationSelectionnee = ancienneRelation;
 		this.setPreferredSize(ancienneTaille);
 		this.revalidate();
 		this.repaint();
