@@ -257,7 +257,6 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 			this.ctrl.ajouterAttributClasse(this.indiceClasse, nomAttribut);
 
-			this.txtAjoutNomAttribut.setText("");
 			this.afficherAjout(false);
 
 			if (this.indiceClasse != -1)
@@ -354,6 +353,7 @@ public class PanelAttribut extends JPanel implements ActionListener
 
 	private void afficherAjout(boolean ajout)
 	{
+		this.txtAjoutNomAttribut.setText("");
 		this.panelModifAttribut.remove(0);
 		this.panelModifAttribut.add(ajout ? this.txtAjoutNomAttribut : this.cmbNomAttribut, 0);
 		this.btnSupprimerAttribut.setEnabled(!ajout);
