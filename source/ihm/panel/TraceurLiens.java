@@ -34,6 +34,7 @@ public class TraceurLiens
 	private int[][]     passage;           /* [0] liens horizontaux, [1] verticaux, par case   */
 	private int[]       cout;
 	private int[]       origine;
+	private long        fin;               /* heure à laquelle on arrête de chercher */
 	private int[]       cible;             /* coût d'arrivée + 1 par état, 0 si pas une arrivée */
 
 	private ArrayList<Point>[] chemins;    /* de la classe fille à la classe mère              */
@@ -61,7 +62,7 @@ public class TraceurLiens
 		this.liens   = liens;
 		this.creerGrille();
 
-		long               fin       = System.currentTimeMillis() + DUREE_MAX;
+		this.fin = System.currentTimeMillis() + DUREE_MAX;
 		ArrayList<Integer> ordre     = this.ordreDepart();
 		Point[][]          meilleur  = null;
 		long               coutMin   = Long.MAX_VALUE;
@@ -69,7 +70,7 @@ public class TraceurLiens
 		/* Le premier lien tracé a le meilleur passage : on recommence en commençant par ceux qui gênent */
 		for (int essai = 0; essai < NB_ESSAIS && coutMin > 0; essai++)
 		{
-			if (essai > 0 && System.currentTimeMillis() > fin) break;
+			if (essai > 0 && System.currentTimeMillis() > this.fin) break;
 
 			ArrayList<Integer> genants = new ArrayList<Integer>();
 			long               total   = this.tracerTout(ordre, genants);
@@ -168,6 +169,7 @@ public class TraceurLiens
 
 		for (int i : ordre)
 		{
+			if (System.currentTimeMillis() > this.fin) break; /* les liens restants auront un trajet simple */
 			int nb = this.tracerLien(i);
 			if (nb != 0) genants.add(i);
 			total += (nb < 0) ? 1000 : nb;

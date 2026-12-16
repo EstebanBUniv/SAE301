@@ -5,6 +5,7 @@ import source.metier.Diagramme;
 import source.metier.lectureEcriture.EcriturePDF;
 import java.util.ArrayList;
 import javax.swing.SwingUtilities;
+import java.util.function.BiFunction;
 
 /* Transmet les demandes des vues au métier, puis met les vues à jour */
 public class Controleur
@@ -638,11 +639,11 @@ public class Controleur
 		this.frm.deselectionnerClasse();
 		this.frm.majIhm();
 	}
-
-	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage, int[] pixels,
-	                          int largeurPage, int hauteurPage)
+	
+	public String exporterPDF(String nomFichier, int largeurImage, int hauteurImage,
+                          int largeurPage, int hauteurPage, BiFunction<Integer, Integer, int[]> bandes)
 	{
-		return EcriturePDF.ecrirePDF(nomFichier, largeurImage, hauteurImage, pixels, largeurPage, hauteurPage);
+		return EcriturePDF.ecrirePDF(nomFichier, largeurImage, hauteurImage, largeurPage, hauteurPage, bandes);
 	}
 
 	public static void main(String[] args)

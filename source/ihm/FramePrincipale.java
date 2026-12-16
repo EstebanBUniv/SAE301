@@ -28,6 +28,8 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	private ToolBar     toolBar;
 	private JScrollPane scroll;
 
+	private static final double PIXELS_MAX = 200_000_000;
+
 	public FramePrincipale(Controleur ctrl)
 	{
 		this.ctrl = ctrl;
@@ -242,16 +244,13 @@ public class FramePrincipale extends JFrame implements MouseWheelListener
 	public String exporterPDF(String nomFichier)
 	{
 		int[] taille = this.panelDiagramme.getTailleDiagramme();
+		// 4 fois plus fin que l'écran (288 points par pouce), moins si le diagramme est immense
+		double echelle = Math.min(4, Math.sqrt(PIXELS_MAX / ((double) taille[0] * taille[1])));
+		int    largeur = (int) (taille[0] * echelle);
+		int    hauteur = (int) (taille[1] * echelle);
 
-		// Image deux fois plus fine pour un PDF net, sauf pour un très grand diagramme
-		int echelle = (taille[0] * taille[1] <= 4_000_000) ? 2 : 1;
-
-		BufferedImage image   = this.panelDiagramme.genererImage(echelle);
-		int           largeur = image.getWidth();
-		int           hauteur = image.getHeight();
-		int[]         pixels  = image.getRGB(0, 0, largeur, hauteur, null, 0, largeur);
-
-		return this.ctrl.exporterPDF(nomFichier, largeur, hauteur, pixels, taille[0], taille[1]);
+		return this.ctrl.exporterPDF(nomFichier, largeur, hauteur, taille[0], taille[1],
+				                     (y, h) -> this.panelDiagramme.genererBande(y, largeur, h, echelle));
 	}
 	
 	public void reinitialiserTailles()
