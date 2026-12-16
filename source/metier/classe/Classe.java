@@ -7,9 +7,8 @@ import java.util.*;
 
 public class Classe
 {
-	/* Position minimale : une classe ne peut pas être sur la règle du diagramme (graduations comprises) */
-	private static final int MIN_X = 45;
-	private static final int MIN_Y = 20;
+	/* Position minimale : une classe peut être collée à la règle du diagramme (trait à 15), mais pas dessus */
+	private static final int POS_MIN = 17;
 
 	/* ATTRIBUTS  */
 	private String              nom;
@@ -65,8 +64,8 @@ public class Classe
 
 	public void setNom(String nom)                          { this.nom              = nom;              }
 	public void setVisibilite(String visibilite)            { this.visibilite       = visibilite;       }
-	public void setPosX(int x)                              { this.coordX           = Math.max(MIN_X, x); }
-	public void setPosY(int y)                              { this.coordY           = Math.max(MIN_Y, y); }
+	public void setPosX(int x)                              { this.coordX           = Math.max(POS_MIN, x); }
+	public void setPosY(int y)                              { this.coordY           = Math.max(POS_MIN, y); }
 	public void setAfficheAttributs(boolean affiche)        { this.afficheAttributs = affiche;          }
 	public void setAfficheMethodes(boolean affiche)         { this.afficheMethodes  = affiche;          }
 	public void setAttributs(ArrayList<Attribut> attributs) { this.attributs        = attributs;        }
