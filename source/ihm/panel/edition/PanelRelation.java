@@ -162,7 +162,8 @@ public class PanelRelation extends JPanel implements ActionListener
 				: this.txtTypeLien.getText().trim();
 			String erreur = this.ctrl.setTypeRel(this.numRelation, type);
 			if (erreur != null) JOptionPane.showMessageDialog(this, erreur);
-			this.afficherRelation();
+			if (this.relationSelectionneeSeule == -1) this.setText(this.indiceClasse);
+			else                                      this.afficherRelation();
 		}
 		else if (e.getSource() == this.txtClasseHeritee)
 		{
@@ -294,6 +295,7 @@ public class PanelRelation extends JPanel implements ActionListener
 		}
 
 		this.setText(indice);
+		this.cmbNomClasseMultiplicite.setSelectedIndex(this.cmbNomClasseMultiplicite.getItemCount() - 1);
 	}
 
 	public void setText(int indiceClasseSelectionne)
