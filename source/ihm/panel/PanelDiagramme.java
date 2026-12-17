@@ -639,7 +639,14 @@ public class PanelDiagramme extends JPanel
 
 		if (trajet != null && this.estEnPlace(mere) && this.estEnPlace(fille)) return trajet;
 
-		return (mere == fille) ? null : this.calculerTrajetSimple(this.rectangles.get(mere), this.rectangles.get(fille));
+		if (mere != fille) return this.calculerTrajetSimple(this.rectangles.get(mere), this.rectangles.get(fille));
+
+		/* Boucle au coin bas droit de la classe */
+		Rectangle r = this.rectangles.get(mere);
+		int       x = r.x + r.width, y = r.y + r.height;
+
+		return new Point[] { new Point(x - 20, y), new Point(x - 20, y + 40), 
+		       new Point(x + 40, y + 40), new Point(x + 40, y - 12), new Point(x, y - 12) };
 	}
 
 	private boolean estEnPlace(int indice)
@@ -712,7 +719,14 @@ public class PanelDiagramme extends JPanel
 		Point[] asso   = this.traceur.getTrajetAssociation(numRel);
 		int     indice = this.ctrl.getIndiceClasseAssociationRelation(numRel);
 
-		if (asso != null && indice != -1 && this.estEnPlace(indice) && p == this.traceur.getTrajet(numRel))
+		/* Classe en train de bouger : pointillé simple, depuis le milieu du lien */
+		if (indice != -1 && (!this.estEnPlace(indice) || p != this.traceur.getTrajet(numRel)))
+		{
+			Point a = p[n / 2], b = p[n / 2 + 1];
+			asso = this.calculerTrajetSimple(new Rectangle((a.x + b.x) / 2, (a.y + b.y) / 2, 1, 1), this.rectangles.get(indice));
+		}
+
+		if (asso != null && indice != -1)
 		{
 			g2.setStroke(pointilles);
 			this.dessinerTrajet(g2, asso);
